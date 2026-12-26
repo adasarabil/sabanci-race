@@ -7,7 +7,7 @@ export const YERLER={
   ayar:{opt:['genel','o'],ayar:['kontrol','o'],radio:['kanal','n'],sonKanal:['sonKanal','n'],kulak:['kulaklik','b'],aracKucuk:['aracKucuk','b'],paylas:['paylas','n'],oneri:['oneri','n']},
   oyuncu:{name:['ad','s'],plate:['plaka','s'],karakter:['karakter','s'],kim:['kimlik','s']},
   para:{atm:['bakiye','n'],hesap:['hareketler','d'],canta:['canta','d']},
-  ilerleme:{karne:['transkript','o'],seen:['yerler','d'],bulgu:['bulgu','d'],kedi:['kedi','d'],gol:['balik','d'],kapi:['kapi','n'],sinav:['sinav','o'],calisma:['calisma','n'],mesaj:['mesaj','o'],rehber:['rehber','o'],footTip:['yayaIpucu','n'],stil:['stil','o'],hafta:['hafta','o'],kafa:['kafa','n'],penalti:['penalti','n'],tavla:['tavla','n'],basket:['basket','n'],gym:['gym','n']}};
+  ilerleme:{karne:['transkript','o'],seen:['yerler','d'],bulgu:['bulgu','d'],kedi:['kedi','d'],gol:['balik','d'],kapi:['kapi','n'],sinav:['sinav','o'],calisma:['calisma','n'],mesaj:['mesaj','o'],devam:['kalinanYer','o'],rehber:['rehber','o'],footTip:['yayaIpucu','n'],stil:['stil','o'],hafta:['hafta','o'],kafa:['kafa','n'],penalti:['penalti','n'],tavla:['tavla','n'],basket:['basket','n'],gym:['gym','n']}};
 /** sonuna araç, rota ya da yer adı gelen anahtarlar: her biri ayrı bölümdür */
 export const ONEKLER={tune_:['parca','s'],hasar_:['hasar','s'],dirt_:['kir','n'],best_:['rekor','n'],iz_:['iz','n']};
 const YER=new Map(),TUR=new Map();for(const b in YERLER)for(const k in YERLER[b]){const[ad,t]=YERLER[b][k];YER.set(k,[b,ad]);TUR.set(b+'\n'+ad,t)}

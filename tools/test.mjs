@@ -13,6 +13,7 @@ import {DERECE,KURAL,Stil,TUR} from '../src/stil/stil.js';
 import {BOLGE,KAMERA,Yerler,yerel} from '../src/stil/stil-yer.js';
 import {LISTE} from '../src/ses/sesler.js';
 import {ONEKLER,SURUM,YERLER,kayitAc} from '../src/kayit.js';
+import {devamOku} from '../src/devam.js';
 import {ADIM,IPUCU,Rehber} from '../src/rehber.js';
 import {adresBul} from './tunel.mjs';
 import {createServer} from 'node:http';
@@ -66,6 +67,11 @@ console.log('Skor tablosu ve ayarlar');
   const p=[];for(let i=0;i<801;i++)p.push(i*.9-350,2,300-i*.4,3+i*.01,.03,-.02,0);const q=ac(sikistir(p));let m=0;for(let i=0;i<q.length;i++){let d=q[i]-p[i];if(i%7===3)d=Math.atan2(Math.sin(d),Math.cos(d));m=Math.max(m,Math.abs(d))}ok(q.length===5600&&m<.06,'hayalet',`en çok ${m.toFixed(3)} sapma`);
   tusVer('KeyE','KeyZ');const a=kod('KeyZ')==='KeyE'&&kod('KeyE')===''&&tusYaz('E: bin')==='Z: bin';tusVer('KeyF','KeyZ');const b=kod('KeyZ')==='KeyF'&&kod('KeyF')==='KeyE',c=!tusVer('KeyE','Escape');tusSifirla();tusVer('KeyE','KeyX');const d=kod('KeyX')==='KeyE'&&kod('KeyE')==='KeyX';tusSifirla();ok(a&&b&&c&&d&&kod('KeyE')==='KeyE'&&!Object.keys(AY.tus).length,'tuş atama','değişir, yer değiştirir, sıfırlanır')}
 
+console.log('Kaldığın yer');
+{const D={car:'a',araba:[1,2,.5],yaya:[3,4,5,.1],saat:20.5,gok:'night',hedef:{n:'Göl',x:1,y:2},is:{id:'drift'}},o=(e={})=>devamOku({...D,...e},['a']);
+  ok(JSON.stringify(o())===JSON.stringify(D),'sağlam kayıt','olduğu gibi okunuyor');
+  ok([null,'x',{},{...D,car:'yok'},{...D,araba:[1,null,2]},{...D,araba:[1,2]},{...D,araba:[1e9,2,0]},{...D,yaya:[1,2]}].every(q=>devamOku(q,['a'])===null),'yeri bozuk kayıt','sayılmıyor, düğme çıkmaz');
+  const b=o({saat:'x',gok:'mor',hedef:{n:1},is:3,yaya:null});ok(b&&b.saat===null&&b.gok==='day'&&!b.hedef&&!b.is&&!b.yaya,'yan bilgisi bozuk kayıt','yer duruyor, bozuk olan atlanıyor')}
 console.log('Kayıt');
 {/* tarayıcının kayıt alanı gibi: sinir toplam harf sayısı */const alan=(o={},sinir=1e9)=>{const m=new Map(Object.entries(o));return{m,get length(){return m.size},key:i=>[...m.keys()][i]??null,getItem:k=>m.get(k)??null,removeItem:k=>{m.delete(k)},setItem(k,v){let n=k.length+v.length;for(const[a,b]of m)if(a!==k)n+=a.length+b.length;if(n>this.sinir)throw new Error('dolu');m.set(k,String(v))},sinir}},ana=d=>JSON.parse(d.m.get('sr_kayit'));
   const eski={atm:4321,hesap:[['Kurye',90]],canta:[['Su',128,2],null],karakter:'abcdef',name:'Batu',plate:'34 SU 7',seen:['Kule','Gizli göl'],karne:{kafa:{s:80,n:2}},opt:{car:'sahmeran',quality:0},ayar:{ses:{ana:.4}},tune_sahmeran:'x1',dirt_sahmeran:.25,hasar_sahmeran:'h',best_göl_sahmeran:71.5,kulak:true,iz_ps:1,yeniBirSey:{a:1}},E=Object.fromEntries(Object.entries(eski).map(([k,v])=>['sr_'+k,JSON.stringify(v)]));E['sr_ghost_göl_sahmeran']=JSON.stringify({t:71.5,p:[1,2]});E.baska='1';
