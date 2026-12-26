@@ -20,7 +20,7 @@ import {adresBul} from './tunel.mjs';
 import {createServer} from 'node:http';
 import {room} from './mp.mjs';
 import {odaSunucu} from './oda.mjs';
-import {oku,ozet} from './bina.mjs';
+import {blenderBul,oku,ozet} from './bina.mjs';
 import {ROTA,ekle,kisa as kisaS,temiz} from './skor.mjs';
 const run=promisify(execFile),root=new URL('..',import.meta.url),bad=[];
 const ok=(c,ad,ne)=>{console.log((c?'  tamam  ':'  HATA   ')+ad+': '+ne);if(!c)bad.push(ad)};
@@ -42,6 +42,10 @@ const yerinde=q=>{const o=camp.buildings[q.b]?.o;return!!o&&q.P.every(p=>o.some(
   for(const ad of D)try{const{J,V,F,bas}=oku(new URL(ad+'.z',K)),b=J.b[0],y=existsSync(new URL(`blender/${ad}.blend`,root));if(!y)kotu.push(`${ad}: blender/${ad}.blend yok`);else if(J.kaynak!==ozet(ad))kotu.push(`${ad}: .blend değişmiş, çalıştır: npm run bina ${ad}`);
     if(b.b>=0&&!yerinde(b))kotu.push(ad+': yerinde değil');if(b.b>=0&&sira.has(b.b))kotu.push(`${ad} ile ${sira.get(b.b)} aynı bina`);sira.set(b.b,ad);if(J.b.length!==1||F.length!==J.nf*2||V.length!==J.nv*3||bas[0]!==0)kotu.push(ad+': dosya bozuk')}catch(e){kotu.push(`${ad}: ${e.message}`)}
   ok(!kotu.length,'bina klasörü',kotu.length?kotu.join('; '):D.length?D.length+' bina kendi dosyasından, hepsi güncel':'henüz kendi dosyası olan bina yok')}
+// blender/oyun: oyunda bilerek farklı duran binaların değişikliği, her aktarmada yeniden uygulanır
+{const K=new URL('blender/oyun/',root),D=existsSync(K)?readdirSync(K).filter(f=>f.endsWith('.z')):[],kotu=D.filter(f=>{try{const{J,F,V}=oku(new URL(f,K));return!existsSync(new URL('blender/'+f.replace(/z$/,'blend'),root))||F.length!==J.nf*2||V.length!==J.nv*3||!Array.isArray(J.camCik)}catch{return true}});ok(!kotu.length,'oyuna özel değişiklik',kotu.length?'bozuk: '+kotu.join(', '):D.length+' bina')}
+{const F=o=>{const V=new Set(Object.entries(o).flatMap(([k,v])=>[k,...v.map(x=>k+'/'+x+'/blender.exe')]));return{var_:p=>V.has(p),liste:p=>o[p]||[]}},W='C:/Program Files/Blender Foundation',b=(platform,env,dosya)=>blenderBul({platform,env,...F(dosya)});
+  ok(b('win32',{},{[W]:['Blender 5.2','Blender 5.10','Blender 4.5']})===W+'/Blender 5.10/blender.exe'&&b('win32',{Path:'C:/x;D:/b'},{'D:/b/blender.exe':[]})==='D:/b/blender.exe'&&b('linux',{PATH:'/usr/local/bin:/usr/bin'},{'/usr/bin/blender':[]})==='/usr/bin/blender'&&b('linux',{},{'/snap/bin/blender':[]})==='/snap/bin/blender'&&b('darwin',{HOME:'/U/a'},{'/U/a/Applications/Blender.app/Contents/MacOS/Blender':[]})?.startsWith('/U/a/')&&b('linux',{},{})===undefined,'Blender\'ı bulma','Windows, Linux ve Mac yerleri')}
 {const p=bas('parca.z').p,eksik=p.filter(q=>q.k===0&&!p.some(r=>r.ad===q.ad&&r.k===1)),agir=p.filter(q=>q.i[1]/3>1500);ok(!eksik.length&&!agir.length,'parca.z',p.length/2+' parça, uzak hâlleri var, hepsi 1500 üçgenin altında')}
 
 console.log('Tavla');

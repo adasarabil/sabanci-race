@@ -44,7 +44,7 @@ npm run bina coffy
 - **Başkasının binasına dokunmaz.** Yalnız adı verilen binanın dosyası yazılır, ortak liste yoktur. İki kişi iki binayı ayrı dalda aktarınca çakışma olmaz.
 - **Dosyası olmayan bina** `public/m/bina.z` içindeki eski hâliyle ya da oyunun kendi çizimiyle görünür.
 - **Birden çok bina:** `npm run bina yurt-a1 yurt-a2`. **Yazmadan denetle:** `npm run bina coffy -- --kuru`.
-- **Blender bulunamazsa** yerini göster: `BLENDER=/yol/blender npm run bina coffy`.
+- **Blender bulunamazsa** yerini `BLENDER` ortam değişkeniyle göster: `BLENDER=/yol/blender npm run bina coffy`.
 
 Komut şunları da yazar: oyundaki hâlinden kaç yüz farklı, üçgen sayısı, neyin alınmadığı ve dikkat edilecekler.
 
@@ -58,8 +58,8 @@ Komut şunları da yazar: oyundaki hâlinden kaç yüz farklı, üçgen sayısı
 
 Üç özel durum:
 
-- **Oyunun özel kodla çizdiği yapılar** (`ana-giris`, `ana-giris-2`, `ana-giris-3`, `fasshane`, `gozlem-kulesi`, `sabanci-gosteri-merkezi`, `sabanci-simit`, `sera-ve-binasi-2`, `sera-ve-binasi-3`, `sera-ve-binasi-4`, `shuttle-alani-barakalari-5`, `spor-merkezi`, `sucool`): kendi dosyası gelince o kod çalışmaz, tabelası ve önündeki eşya kaybolur. Görevinde bunlar ayrıca taşınır. Bugünkü `gozlem-kulesi` dosyası oyundaki kuleden kısadır.
-- **Dosyası oyundaki hâlinden farklı olanlar:** `fman` (aktarılırsa teras kaybolur, N7), `universite-merkezi`, `universite-merkezi-2`, `catili-yol-fman-sinema`, `catili-yol-sl-fman`. Aktarmadan önce oyundakiyle karşılaştır.
+- **Oyunun özel kodla çizdiği yapılar** (`ana-giris`, `ana-giris-2`, `ana-giris-3`, `fasshane`, `gozlem-kulesi`, `sabanci-gosteri-merkezi`, `sabanci-simit`, `sera-ve-binasi-2`, `sera-ve-binasi-3`, `sera-ve-binasi-4`, `shuttle-alani-barakalari-5`, `spor-merkezi`, `sucool`): kendi dosyası gelince o kod çalışmaz, tabelası ve önündeki eşya kaybolur. Görevinde bunlar ayrıca taşınır. Bugünkü `gozlem-kulesi` dosyası oyundaki kuleden kısadır; `sucool` ile `sabanci-simit` oyunda haritadakinden farklı bir tabana çizilir, kendi dosyaları gelince haritadaki yerlerinde dururlar.
+- **Oyunda bilerek gerçeğinden farklı duranlar:** `fman` (teras, avluya 4,5 m çıkan üst kat), `universite-merkezi` ve `universite-merkezi-2` (kapalı sundurma), `catili-yol-fman-sinema`, `catili-yol-sl-fman` (kaldırılan sütun, yükseklik). Blender dosyası gerçekteki gibi kalır, fark `blender/oyun/<ad>.z` içindedir ve her aktarmada kendiliğinden uygulanır. O bölgeyi Blender'da da değiştirdiysen komut uyarır: üst üste binen parça var mı, oyunda bak. Farkı tamamen bırakmak için o dosyayı sil.
 - **Bu yolla aktarılmayanlar:** `buyuk-merdiven` harita dosyasından gelir, `shuttle-alani-barakalari-2` (araba yıkama) oyunda ayrı çizilir. Komut bunu söyleyip durur.
 
 ## Ne kadar ayrıntı
