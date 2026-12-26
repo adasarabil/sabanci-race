@@ -4,13 +4,13 @@ Kampüsteki 83 yapının Blender modeli, her biri ayrı dosyada ve yalnızca alt
 
 **Kaynak bu dosyalardır.** Batu'nun bilgisayarındaki tek parça kampüs dosyası (`map rnd`) artık binalar için kullanılmaz; yeniden bölünürse elle yapılan işin üstüne yazar.
 
-**Oyuna aktarma tek komut:** `npm run bina coffy`. Aşağıda "Oyuna aktarma" bölümünde. Deneme binası N2, öbür bina görevleri o bitince başlar.
+**Oyuna aktarma tek komut:** `npm run bina coffy`. Aşağıda "Oyuna aktarma" bölümünde. Deneme binası Coffy'ydi (N2): üçgen sınırı ve süre "Ne kadar ayrıntı" bölümünde.
 
 ## Dosyanın içi
 
 - `Bina`: düzenlenecek koleksiyon. Ana gövde, ona bağlı pencere, kapı ve sütun parçaları.
 - `Zemin (dokunma)`: yalnız görmek için, seçilemez ve oyuna gitmez.
-- Blender 5.2 ile kaydedildi, aynı ya da yeni sürümle aç. Bina ekranda yoksa **Home** tuşuna bas.
+- Blender 5.2 ile kaydedildi (`coffy` 5.3 ile), aynı ya da yeni sürümle aç. Bina ekranda yoksa **Home** tuşuna bas.
 
 ## Bozulmaması gerekenler
 
@@ -19,6 +19,7 @@ Kampüsteki 83 yapının Blender modeli, her biri ayrı dosyada ve yalnızca alt
 - **Parça adları** (`M_pencere_...`, `M_kapi_...`): oyun camı ve kapıyı bunlardan çizer. Yeni pencere için var olanı **Alt+D** ile çoğalt; **Shift+D** her seferinde yeni kopya açar, dosyayı ve oyunu ağırlaştırır.
 - **Malzemeler:** `DC_` ile başlayanları kullan (`DC_Tugla`, `DC_Siva`, `DC_Cam`...). Renk ve doku oyunda bunlara göre verilir. Görüntü dokusu eklenmez, ayrıntı şekille yapılır.
 - **Kapı yerleri:** binaya giriş oyunda buna bağlı.
+- **Üst üste iki yüz arası en az 3 cm:** dosyanın adımı 2 cm, daha ince katman (afiş, pano) oyunda titrer.
 
 ## Bir binayı yapmak
 
@@ -56,23 +57,36 @@ Komut şunları da yazar: oyundaki hâlinden kaç yüz farklı, üçgen sayısı
 | Pencere, kapı ve loca camı | Oyun kendi camını çizer: çerçeve, yansıma, gece ışığı. Yalnız yeri ve boyu gider |
 | `Yazi ...` ve `M_tente_...` | Alınmaz, tabelaları oyun çizer |
 
-Üç özel durum:
+Dört özel durum:
 
 - **Oyunun özel kodla çizdiği yapılar** (`ana-giris`, `ana-giris-2`, `ana-giris-3`, `fasshane`, `gozlem-kulesi`, `sabanci-gosteri-merkezi`, `sabanci-simit`, `sera-ve-binasi-2`, `sera-ve-binasi-3`, `sera-ve-binasi-4`, `shuttle-alani-barakalari-5`, `spor-merkezi`, `sucool`): kendi dosyası gelince o kod çalışmaz, tabelası ve önündeki eşya kaybolur. Görevinde bunlar ayrıca taşınır. Bugünkü `gozlem-kulesi` dosyası oyundaki kuleden kısadır; `sucool` ile `sabanci-simit` oyunda haritadakinden farklı bir tabana çizilir, kendi dosyaları gelince haritadaki yerlerinde dururlar.
 - **Oyunda bilerek gerçeğinden farklı duranlar:** `fman` (teras, avluya 4,5 m çıkan üst kat), `universite-merkezi` ve `universite-merkezi-2` (kapalı sundurma), `catili-yol-fman-sinema`, `catili-yol-sl-fman` (kaldırılan sütun, yükseklik). Blender dosyası gerçekteki gibi kalır, fark `blender/oyun/<ad>.z` içindedir ve her aktarmada kendiliğinden uygulanır. O bölgeyi Blender'da da değiştirdiysen komut uyarır: üst üste binen parça var mı, oyunda bak. Farkı tamamen bırakmak için o dosyayı sil.
+- **`coffy`:** gövde, harfler ve raf Blender'dan gelir. Işık, "COFFY" yazısı, ekran, çalışan, satış yeri ve bankların çarpışması `src/world/spots.js` içindedir. Büfenin yeri değişirse `src/world/kiosks.js` (`COFFY`), `tools/build-map.py` ve `.blend` birlikte değişir; ilk ikisini `npm test` karşılaştırır.
 - **Bu yolla aktarılmayanlar:** `buyuk-merdiven` harita dosyasından gelir, `shuttle-alani-barakalari-2` (araba yıkama) oyunda ayrı çizilir. Komut bunu söyleyip durur.
 
 ## Ne kadar ayrıntı
 
 Önce uzaktan belli olan şekil, sonra göz hizasındaki ayrıntı. Oyuncunun göremediği yere, çatı arkasına ya da pencerenin içine ayrıntı konmaz. Tekrarlanan her şey ortak parçadır.
 
-Kesin üçgen sınırı N2'de ölçülüp buraya yazılacak. O zamana kadar tablodaki bugünkü sayı başvuru değeridir.
+**Üçgen sınırı.** Sayılan, `npm run bina` komutunun yazdığı oyundaki üçgendir; Blender'daki sayı bunun 2-4 katı olabilir, çünkü pencereyi oyun kendi çizer.
+
+| Yapı | En çok (oyunda) | Bugün |
+|---|---|---|
+| Büfe, kulübe, baraka, çatılı yol | 1.500 | 60-1.400 |
+| Yurt, lojman, kreş, tenis kortu gibi orta boy | 6.000 | 400-5.600 |
+| Büyük bina: FASS, FENS, FMAN, SL, Üniversite Merkezi, Bilgi Merkezi, Rektörlük, Sunum, Gösteri ve Spor Merkezi | 25.000 | 2.600-19.600 |
+
+Dayanağı (N2, MacBook Air M2, "Hızlı"): ekrana giren her 100 bin üçgen kareyi 0,1-0,2 ms uzatıyor. Bütün binalar sınıra kadar dolsa toplam 220 binden 500 bine çıkar, kare en çok yarım milisaniye uzar. Telefonda ölçülmedi: orada yavaşlık görülürse sınır iner.
+
+**Süre.** Coffy, Claude ile bir saatten az sürdü; yarısı fotoğraf bulmaya ve yerini çıkarmaya gitti. Tabanı da yanlış olduğu için harita işi içeriyordu. Pencereli, çok cepheli bir bina için ölçü sayılmaz.
 
 ## Dosyalar
 
+Üçgen sayıları Blender'daki hâlidir.
+
 | Görev | Dosya | Bugünkü üçgen |
 |---|---|---|
-| N2 [#65](https://github.com/kutluhangok/sabanci-race/issues/65) | `coffy` | 1.204 |
+| N2 [#65](https://github.com/kutluhangok/sabanci-race/issues/65) | `coffy` | 693 |
 | N3 [#70](https://github.com/kutluhangok/sabanci-race/issues/70) | `bilgi-merkezi` | 17.729 |
 | N4 [#71](https://github.com/kutluhangok/sabanci-race/issues/71) | `universite-merkezi`, `universite-merkezi-2`, `buyuk-merdiven` | 21.080, 3.700, 300 |
 | N5 [#72](https://github.com/kutluhangok/sabanci-race/issues/72) | `fens` | 40.253 |

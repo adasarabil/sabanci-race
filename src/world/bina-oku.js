@@ -4,7 +4,7 @@
 //   JSON b[]: b campus.json sırası (-1 çatılı yol, -2 oyunda karşılığı olmayan yapı), p parça adı, c orta nokta, P taban köşeleri (çatılı yolda sütunlar),
 //   y o köşelerde Blender zemininin kotu, f ve g yüz ve cam aralığı, t tabelanın asılacağı duvar üstü, ic ve ayak revaklı binada çarpışma, r ilk camın bina.z'deki sırası
 /** malzeme (Blender'da DC_ ile başlar) -> [renk, doku katmanı]: 1 tuğla, 2 sıva, 3 kiremit, 4 düz (buildings.js L) */
-export const MALZEME={Tas:[.93,.90,.82,2],Tugla:[1,1,1,1],Siva:[.93,.91,.87,2],Kiremit:[1,1,1,3],Beton:[.62,.61,.58,2],Panel:[.88,.88,.86,2],Celik:[.42,.46,.49,4],Metal:[.55,.57,.58,4],Sacak:[.86,.84,.80,4],Cati:[.44,.43,.41,2],Tavan:[.78,.77,.73,4],Cam:[.10,.17,.22,4],Cam_cati:[.62,.72,.75,4],Denizlik:[.80,.78,.73,4],Korkuluk:[.80,.80,.79,4],Koyu:[.05,.05,.05,4],Tente:[.42,.06,.10,4],Ahsap:[.40,.28,.18,4],Mozaik:[.40,.24,.30,4],Su:[.05,.22,.34,4],Dograma:[.8,.81,.8,4]};
+export const MALZEME={Tas:[.93,.90,.82,2],Tugla:[1,1,1,1],Siva:[.93,.91,.87,2],Kiremit:[1,1,1,3],Beton:[.62,.61,.58,2],Panel:[.88,.88,.86,2],Celik:[.42,.46,.49,4],Metal:[.55,.57,.58,4],Sacak:[.86,.84,.80,4],Cati:[.44,.43,.41,2],Tavan:[.78,.77,.73,4],Cam:[.10,.17,.22,4],Cam_cati:[.62,.72,.75,4],Denizlik:[.80,.78,.73,4],Korkuluk:[.80,.80,.79,4],Koyu:[.05,.05,.05,4],Tente:[.42,.06,.10,4],Ahsap:[.40,.28,.18,4],Mozaik:[.40,.24,.30,4],Su:[.05,.22,.34,4],Dograma:[.8,.81,.8,4],Antrasit:[.10,.115,.135,4]};
 /** metre -> dosyanın adımı (2 cm). Tam ortaya düşen değer her zaman yukarı gider, kayan nokta kırıntısı sonucu değiştirmez */
 export const adim=(x,k=50)=>Math.round(x*k+1e-3);
 /** açılmış dosya (ArrayBuffer) -> {J, V, C, F, bas}; bas: her binanın ilk köşesinin sırası */

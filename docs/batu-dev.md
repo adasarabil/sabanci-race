@@ -677,7 +677,7 @@ Kare süresi, `?harita=eski` / yeni, altı nokta, iki tur: Intel UHD 630 35,6 ve
 - **Otoparklar tek yüzey** (`otoparkKot`, `tools/build-map.py`): altıncı parça yaya yolu kotunu otoparkların içine de işlemişti, SL otoparkı kaymış görünüyordu. Kampüsteki her otopark artık kendi kotlarına oturan pürüzsüz bir yüzey; dışarıda 7 m içinde araziye karışır.
 - **Kaldırım kotu geri alındı:** halka yolun göl kıyısında 4 m'ye varan çim tümsek yapıyordu, yan eğime kazancı ise çok azdı.
 - **FASSHANE:** arka duvarı yamaçta havada kalıyor, altından haritanın altı görünüyordu. Duvar yamacın altına iner ve FASS'a bitişir; pergolanın altı taş.
-- **Coffy** kütüphaneye bitişik (planı `build-map.py` içinde), içi de o kadar genişledi. Kütüphanenin önündeki üç taş bank içeride kaldığı için oyunda yok. **Subway ile Pizzabulls** arasındaki yarık duvarla kapandı.
+- **Coffy** kütüphaneye bitişik (planı `build-map.py` içinde), içi de o kadar genişledi. Kütüphanenin önündeki üç taş bank içeride kaldığı için oyunda yok. (27 Aralık'ta değişti: Coffy küçük büfe oldu, banklar geri geldi, #65.) **Subway ile Pizzabulls** arasındaki yarık duvarla kapandı.
 - **Yaya GPS'i:** 78 hedefin 78'ine takılmadan yürünüyor (önce 76). Halka yolda çizgi oyunun kaldırımına oturdu; FASSHANE, stüdyo ve Küçükev kapılarına bağlantı eklendi.
 - **Boşluk taraması:** kampüste ve göl çevresinde 1221 noktadan bakıldı. Bilerek açılan deliği buldu; kalan küçük işaretlerin en büyük altısına fotoğrafla bakıldı, görünen boşluk yok.
 - **Kapsam:** okul dışına dokunulmadı.
