@@ -1,5 +1,5 @@
 // Haritada süreyle yapılan işler: derse yetişme, kuryelik ve drift. Oyuncu serbestçe yürür, sürer.
-import {el,mix,pick} from './oyun.js';import {say} from '../device.js';import {islem} from '../para.js';import {kayma} from '../stil/kayma.js';
+import {el,mix,pick} from './oyun.js';import {say} from '../device.js';import {islem} from '../para.js';import {kayma} from '../stil/kayma.js';import {ara} from '../devam.js';
 const DERS=[['fens','PHYS 113','FENS'],['fman','ACC 201','FMAN'],['ic','Grup çalışması','Bilgi Merkezi'],['sgm','Oryantasyon semineri','Gösteri Merkezi'],['sport','Spor dersi','Spor Merkezi'],['dine','Kulüp toplantısı','Yemekhane']];
 const PAKET=[['Türk kahvesi','Köpüğü inmesin.'],['Tost','Kaşarı bol olsun demişti.'],['Sütlaç','Sallama, dağılır.'],['Limonata','Nane koymayı unutmadılar.'],['Dört çay','Biri şekersiz, hangisi belli değil.'],['Islak kek','Çatal da istedi.'],['Ayran ve gözleme','Kampüsün en ciddi siparişi.']];
 const VARIS=['Öğrenci Birliği','Bilgi Merkezi','FENS','FMAN','Spor Merkezi','Göl','Halı saha','Kule','SUNUM','Medline','Hangar','SUCool','Göbek','Çeşmeli meydan','FASS'];
@@ -13,6 +13,12 @@ export class Gorev{
     this.L=id==='yetis'?mix(DERS).slice(0,3):mix(VARIS).slice(0,3).map((v,i)=>[v,...(this.pk??=mix(PAKET))[i]]);this.pk=null;this.O.ui.msg(id==='yetis'?'Alarm çalmamış!':'Üç paket hazır',id==='yetis'?say('Üç derse yetiş. T: arabanı getir','Üç derse yetiş. Araban da bir dokunuş uzakta'):'Sırayla teslim et, hızlıya bahşiş var',3);this.sira()}
   sira(){const w=this.who(),q=this.L[this.n];if(!q){this.bitir();return}if(this.on==='yetis'){const R=this.rooms.find(r=>r.id===q[0]),d=(R.kapi||R.doors)[0],p=d.e.at(d.t,0);this.h={x:p[0],y:p[1],ad:q[2]};this.top=Math.hypot(p[0]-w.x,p[1]+w.z)/4.1+11}else{const p=this.places.find(v=>v[0]===q[0]);this.h={x:p[1],y:p[2],ad:p[0],R:Math.min(30,Math.max(13,p[3]*.62))};const P=this.nav.path(w.x,-w.z,p[1],p[2]);let l=0;if(P)for(let i=1;i<P.length;i++)l+=Math.hypot(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1]);this.top=(l||Math.hypot(p[1]-w.x,p[2]+w.z)*1.4)/10.5+17}
     this.t=this.top;this.gps(this.h.ad,this.h.x,this.h.y);this.yaz()}
+  /** süren işi kayda çevir; kaz kovalamacası saklanmaz (kazların yeri kayıtta yok) */
+  sakla(){if(!this.on||this.on==='kaz')return null;const o={id:this.on,t:+this.t.toFixed(1)};return this.on==='drift'?{...o,ham:Math.round(this.ham),en:Math.round(this.en)}:{...o,top:+this.top.toFixed(1),L:this.L,n:this.n,pt:+this.pt.toFixed(1),R:this.R,para:this.para}}
+  /** kayıttaki işi kaldığı adımdan sürdür; bozuksa ya da artık olmayan bir yere aitse false */
+  yukle(o){if(!o)return false;if(o.id==='drift'){if(this.foot.on)return false;this.basla('drift');this.t=ara(o.t,5,60,60);this.ham=ara(o.ham,0,1e6);this.en=ara(o.en,0,1e6);this.yaz();return true}
+    const D=o.id==='yetis'?DERS.filter(d=>this.rooms.some(r=>r.id===d[0])).map(d=>d[0]):o.id==='kurye'?VARIS.filter(v=>this.places.some(p=>p[0]===v)):[],L=o.L;if(!Array.isArray(L)||L.length!==3||!L.every(q=>Array.isArray(q)&&D.includes(q[0])&&q.slice(1).every(s=>typeof s==='string'))||!(Number.isInteger(o.n)&&o.n>=0&&o.n<3))return false;
+    if(this.on)this.iptal();Object.assign(this,{on:o.id,L,n:o.n,pt:ara(o.pt,0,100),R:(Array.isArray(o.R)?o.R:[]).slice(0,o.n).map(Boolean),para:ara(o.para,0,100*o.n)});this.sira();this.top=ara(o.top,10,900,this.top);this.t=ara(o.t,5,this.top,this.top);this.yaz();this.O.ui.msg(o.id==='yetis'?'Ders beklemez':'Paketler sende',`${o.n+1}. ${o.id==='yetis'?'derse':'teslimata'} devam, ${Math.ceil(this.t)} sn`,3);return true}
   /** p: 0..1 kalan süre payı, −1 geç kaldı */
   puan(p){const m=100/this.L.length;this.pt+=p<0?0:m*(.62+.38*Math.min(1,p/.4));this.n++;this.R.push(p>=0)}
   iptal(t){if(!this.on)return;if(this.on==='kaz'){this.hay.dur();this.kb=60}this.on=null;this.car().kay=0;this.e.hidden=true;this.gps(null);if(t)this.O.ui.msg(t,'Bu sayılmaz',2)}

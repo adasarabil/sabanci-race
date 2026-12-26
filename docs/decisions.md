@@ -218,3 +218,12 @@ Görev planında yazmayan her karar buraya girer. Yeni kayıt **en alta** ekleni
 - **Karar:** Her açılışta son sağlam kaydın bir yedeği tutulur.
 - **Karar:** Kayıt yazılamazsa oyuncuya bir kez uyarı çıkar.
 - **Etkisi:** K1 (#11), `src/kayit.js`, `docs/gelistirme.md` "Kayıt" bölümü; K2, K3, E2 ve G5 bunun üstüne kurulur
+
+## 2026-12-27 · Kaldığın yerden devam
+- **Kim:** Claude, onaysız
+- **Karar:** Tek kayıt vardır, elle kaydetme yoktur. "Devam et" yalnız tek başına gezintiyi sürdürür; yarış, sınav ve mini oyun yarıda saklanmaz. Yeni gezinti başlatınca eskisinin yerine geçer.
+- **Karar:** Süren kuryelik, derse yetişme ve drift kaldığı adımdan, kalan süresiyle sürer. En az 5 saniye verilir. Kaz kovalamacası saklanmaz, kazların yeri kayıtta yok.
+- **Karar:** Odada kaldığın yer yazılmaz; saat ve araçlar orada ortak. Önceki tek başına gezinti kaydı durur.
+- **Karar:** Kaydedilen yerde durulamıyorsa en yakın uygun yere, harita dışındaysa seçili başlangıç yerine konur. Jetskideyken kapatan kıyıda, arkadaşının arabasındayken kapatan yaya devam eder.
+- **Karar:** Saat "Gerçek saat" ayarındaysa kayıttaki değil o anki saat kullanılır.
+- **Etkisi:** K2 (#15), `src/game/devam.js`, `src/devam.js`, `src/oyun/gorev.js`

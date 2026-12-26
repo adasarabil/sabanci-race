@@ -19,7 +19,7 @@ export class UI{
   constructor(opt,store){this.o=opt;this.store=store;this.r=document.getElementById('ui');this.on={};
     this.r.innerHTML=`
 <section id="load"><h1>SABANCI RACE</h1><div class="bar"><i></i></div><p>Yükleniyor</p><p class="wait">${say('Kampüsün tamamı bilgisayarında kuruluyor. 1-2 dakika beklemen normaldir, sayfayı kapatma.','Kampüsün tamamı telefonunda kuruluyor. Yarım dakika kadar sürebilir, sayfayı kapatma.')}</p></section>
-<section id="menu" hidden>${PHONE?'':DAVET+'<aside id="hft"></aside>'}<div class="panel" id="mL"><h1>SABANCI RACE</h1><p class="sub">Tuzla kampüsü ve çevresi, gerçek ölçülerle.</p>${PHONE?'<aside id="hft"></aside>':''}
+<section id="menu" hidden>${PHONE?'':DAVET+'<aside id="hft"></aside>'}<div class="panel" id="mL"><h1>SABANCI RACE</h1><p class="sub">Tuzla kampüsü ve çevresi, gerçek ölçülerle.</p><div id="dvm" hidden></div>${PHONE?'<aside id="hft"></aside>':''}
  <label>Mod</label>${seg('mode',[['race','Yarış'],['time','Süreli'],['free','Gezinti'],['net','Birlikte']])}<p class="hint" id="modeH"></p>
  <div id="netW"><label for="nm">Adın</label><input id="nm" maxlength="14" autocomplete="off" spellcheck="false"><label>Oyuncular</label><ul id="pl"></ul><div id="lnk"></div></div>
  <div id="rtW"><label>Rota</label><div class="carsel"><button data-r="-1" aria-label="Önceki rota">‹</button><div><b id="rn"></b><span id="rd"></span></div><button data-r="1" aria-label="Sonraki rota">›</button></div><canvas id="rm" width="696" height="230"></canvas></div>
