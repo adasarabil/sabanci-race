@@ -20,18 +20,30 @@ Bu kurallar `bina.z` ile `.blend` dosyaları karşılaştırılarak çıkarıld�
 
 Değişmemiş köşe ve cam `bina.z`'deki değerini ve sırasını korur. Oyun perdeyi ve gece ışığını camın sırasından seçtiği için sıra değişseydi pencereler de değişirdi.
 
+## Oyuna özel değişiklikler
+
+Beş yapı oyunda bilerek gerçeğinden farklıdır (`docs/batu-dev.md`, `docs/decisions.md`). Farkları `blender/oyun/<ad>.z` içinde iki liste olarak durur: `.blend`'den çıkarılacak yüzler ve eklenecek yüzler. `npm run bina <ad>` listeyi modele uygular, `.blend`'in geri kalanındaki değişiklikler korunur. Dosyalar bugünkü `.blend` ile `bina.z` karşılaştırılarak bir kez üretildi (`--oyuna-ozel`); komut var olan dosyanın üstüne yazmaz.
+
+FMAN'a bir kutu eklenip aktarıldı: kutu oyuna geldi, teras yerinde kaldı.
+
 ## Ölçülen
 
-`bina.z`'deki 45 yapı aktarılıp eskisiyle karşılaştırıldı:
+`bina.z`'deki 45 yapı aktarılıp eskisiyle karşılaştırıldı: 42'si aynı (en çok 5 cm oynar, çoğunda her köşe birebir). `fass` 19, `sl` 2, `fens` 1 yüz farklı; bunlar görünmeyen kat alt ve üst yüzleri.
 
-| Sonuç | Yapı |
+**Görüntü:** 45 yapının hepsi kendi dosyasından gelirken oyun 14 noktadan bugünküyle karşılaştırıldı.
+
+| | Farklı piksel |
 |---|---|
-| Aynı (yüzler ve camlar; loca çubukları en çok 5 cm oynar) | 37 |
-| Birkaç yüz farklı: `fass` 19, `sl` 2, `fens` 1 (görünmeyen kat alt ve üst yüzleri) | 3 |
-| `.blend` oyundaki hâlinden farklı: `fman`, `universite-merkezi`, `universite-merkezi-2`, `catili-yol-fman-sinema`, `catili-yol-sl-fman` | 5 |
+| Gündüz, 14 kare | en çok %0,15 |
+| Gece, 12 kare | en çok %0,27 |
+| Gece, `sl` ve `fman` kuzeyi | %4,4 ve %0,8; bugünkü oyun iki kez açılınca da %4,5 ve %0,9 oynuyor |
 
-Yedi bina (`yurt-a1`, `fass`, `bilgi-merkezi`, `sl`, `lojman-h`, `yurt-b13`, `rektorluk`) oyunda aynı on noktadan önce ve sonra görüntülendi. Dokuzunda farklı piksel en çok %0,05. `yurt-b13` karesinde %0,9; aynı oyun iki kez açılınca da orada %2,3 oynuyor (geçen bulutun gölgesi).
+**Çarpışma:** ilk kez kendi dosyasından gelecek 36 yapıya 24'er yönden yüründü, duvardan geçilmedi. Tek istisna `isletme-merkezi`'nde bir nokta (219,4 / -304,3), bugünkü oyunda da aynı yerde var. Kapıdan girilen mekânlara (Coffy, SUSAM, Spor Merkezi, Hangar...) girilebiliyor. Bu denemede `sucool` ile `sabanci-simit`'in çarpışmasının modelden kaymış olduğu görüldü ve düzeltildi.
 
-İki dal: `coffy` ve `susam` ayrı dallarda değiştirilip aktarıldı, birleştirirken çakışma çıkmadı.
+**Telefon:** iPhone 17 Pro simülatöründe (iOS 26.5, Safari) 36 yapı kendi dosyasından gelirken açıldı, dokunmatik çubukla Coffy'nin kapısına yüründü. Gerçek telefon denenmedi, hız ölçülmedi.
+
+**İki dal:** `coffy` ve `susam` ayrı dallarda değiştirilip aktarıldı, birleştirirken çakışma çıkmadı.
+
+**Blender'ın yeri:** Windows ve Linux'taki kurulum yerleri `npm test` içinde sahte klasörlerle denenir; o sistemlerde gerçekten çalıştırılmadı.
 
 83 dosyanın 81'i aktarılabiliyor, toplam 600 KB kadar. Kalan ikisi `buyuk-merdiven` ve `shuttle-alani-barakalari-2`.
