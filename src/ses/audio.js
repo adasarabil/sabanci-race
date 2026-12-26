@@ -1,6 +1,6 @@
 // Tamamen sentezlenen ses: rüzgâr, çarpma, korna, hayvanlar; motor ve lastiğin örnekleri motor-ses.js, kısa olay sesleri sesler.js içinde
-import {U,clamp} from './core.js';
-import {AY} from './ayar.js';
+import {U,clamp} from '../core.js';
+import {AY} from '../ayar.js';
 import {ISLEM,sesOf} from './motor-ses.js';
 import {kur} from './sesler.js';
 export class Sound{
