@@ -1,0 +1,10 @@
+// Oyundaki görevler. Yalnız veri: motor (motor.js) hiçbir görevi adıyla tanımaz. Yazım hatasını npm test söyler. Anlatımı: docs/gorevler.md
+// Görev: {id, ad, tanit, adim: [...], kosul?: {bitti, yer, para, kredi}, odul?: {para}, tekrar?: 1, dene?: 1 (yalnız ?dev ile başlatılır)}
+// Adım kimlikleri kayda yazılır: yayınlanmış bir adımın id'si değişirse o adımdaki oyuncu görevin başına döner
+export const LISTE=[
+  {id:'deneme',ad:'Deneme görevi',dene:1,tekrar:1,tanit:'Git, konuş ve süreli taşı: üç adım.',odul:{para:60},adim:[
+    {id:'git',tip:'git',yer:'Çeşmeli meydan',yaz:'Çeşmeli meydana git'},
+    {id:'konus',tip:'konus',yer:'Çeşmeli meydan',kim:'Görevli',yaz:'Görevliyle konuş',soz:['Hah, tam zamanında geldin.','Köpüklü’de bir koli bekliyor, Piazza’ya gidecek.','Aldıktan sonra iki dakikan var.']},
+    {id:'koli',tip:'tasi',esya:'Koli',sure:120,al:{yer:'Köpüklü',yaz:'Koliyi al'},ver:{yer:'Piazza',kim:'Teslim alan',yaz:'Koliyi teslim et',soz:['Bana ver, ben hallederim.']}}]},
+  {id:'denemeYaris',ad:'Deneme yarışı',dene:1,tekrar:1,tanit:'Yarış adımı: ilk üçe gir.',odul:{para:100},adim:[
+    {id:'yaris',tip:'yaris',yer:'Göbek',rota:'Kampüs çevresi',sira:3,yaz:'Göbekte yarışa başla, ilk üçe gir'}]}];
