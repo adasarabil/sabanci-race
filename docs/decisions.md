@@ -175,3 +175,9 @@ Görev planında yazmayan her karar buraya girer. Yeni kayıt **en alta** ekleni
 - **Karar:** Yeni görev sprintsiz açılır, sprintini Batu ya da Kutlu verince Todo'ya geçer. Oyunu bozan hatalar beklemez.
 - **Neden:** Fikirler kaybolmasın, ama öncelik sırası da kendiliğinden değişmesin.
 - **Etkisi:** `PROJE.md`, `CLAUDE.md`, `.github/ISSUE_TEMPLATE/gorev.md`
+
+## 2026-12-26 · El freniyle başlayan drift gazla sürer
+- **Kim:** Drifti kolaylaştırmayı Ada istedi; ölçüler Claude, onaysız
+- **Karar:** El freniyle kayma başlayınca drift görevindeki kolaylık açılır. Gaz ya da direksiyon bırakılınca, ters kırınca ve araba toparlanınca kapanır. Yalnız oyuncunun arabasında çalışır, el freni kullanılmayan sürüş aynıdır.
+- **Neden:** 70 km/s'de kısa el freni 1,7 saniyede bitiyor, bir saniyelik el freni spin attırıyordu; arası yoktu.
+- **Etkisi:** `src/car/physics.js` (`driftDestek`, açı `DACI`)
