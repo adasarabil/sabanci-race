@@ -14,7 +14,8 @@ import {gunzipSync,gzipSync} from 'node:zlib';
 import {MALZEME,adim,coz,yaz} from '../src/world/bina-oku.js';
 
 const KOK=fileURLToPath(new URL('..',import.meta.url)),YER=join(KOK,'public/m/bina'),PORT=5199;
-export const ozet=ad=>createHash('sha256').update(readFileSync(join(KOK,'blender',ad+'.blend'))).digest('hex').slice(0,16);
+/** aktarmanın kaynağı: .blend ve varsa oyuna özel değişikliği */
+export const ozet=ad=>{const h=createHash('sha256');for(const f of[ad+'.blend','oyun/'+ad+'.z'])if(existsSync(join(KOK,'blender',f)))h.update(readFileSync(join(KOK,'blender',f)));return h.digest('hex').slice(0,16)};
 export const oku=yol=>{const b=gunzipSync(readFileSync(yol));return coz(b.buffer.slice(b.byteOffset,b.byteOffset+b.length))};
 /** dosyadaki k. binanın yüzleri ve camları, dünya ölçüsünde */
 export function ac({J,V,C,F,bas},k=0){const b=J.b[k],{nv,nf,nc}=J,yuz=[],cam=[];let v=bas[k];
@@ -106,12 +107,13 @@ function oturt({yuz,cam},eski){
   const dolu=new Set,C=cam.map(q=>{const i=eski.cam.findIndex((e,k)=>!dolu.has(k)&&uz(e[0]-q[0],e[1]-q[1],e[2]-q[2])<.03&&Math.abs(e[4]-q[4])+Math.abs(e[5]-q[5])+Math.abs(e[6]-q[6])<.03&&Math.cos(e[3]-q[3])>.9999);if(i<0)return[1e9,q];dolu.add(i);return[i,eski.cam[i]]}).sort((a,b)=>a[0]-b[0]).map(q=>q[1]);
   return{yuz:Y,cam:C}}
 /** okunan .blend -> {dosya, rapor} */
-export function kur(s){
+export function kur(s,ozelle){
   if(s.hata)throw new Error(s.hata);
   const analar=s.nesne.filter(o=>!o.ust&&o.kat);if(analar.length!==1)throw new Error(analar.length?`birden çok ana gövde var: ${analar.map(o=>o.ad).join(', ')}`:'ana gövde bulunamadı: "kat" ve "osm_id" özellikli nesne silinmiş ya da gizlenmiş');
   const ana=analar[0],M=ana.M;if([0,1,2].some(i=>[0,1,2].some(j=>Math.abs(M[i][j]-(i===j?1:0))>1e-3)))throw new Error(`"${ana.ad}" döndürülmüş ya da ölçeklenmiş. Dönüş 0, ölçek 1 olmalı`);
   ana.dunya=s.orgu[ana.orgu].V.map(p=>carp(M,p));
-  const e=esles(s,ana),eski=e.eski>=0?ac(harita().eski,e.eski):null,ham=yuzler(s,ana,e.b),{not}=ham,{yuz,cam}=eski?oturt(ham,eski):ham,hata=Object.entries(not.malzeme).map(([k,v])=>`${k}: ${[...v].slice(0,4).join(', ')}${v.size>4?` ve ${v.size-4} nesne daha`:''}`);
+  const e=esles(s,ana),eski=e.eski>=0?ac(harita().eski,e.eski):null,ham=yuzler(s,ana,e.b),{not}=ham;if(ozelle&&eski)ozelYaz(s.ad,ham,eski);
+  const oz=oyunaOzel(s.ad,ham),{yuz,cam}=eski?oturt(oz,eski):oz,hata=Object.entries(not.malzeme).map(([k,v])=>`${k}: ${[...v].slice(0,4).join(', ')}${v.size>4?` ve ${v.size-4} nesne daha`:''}`);
   if(hata.length)throw new Error(`oyunun tanımadığı malzeme var.\n    ${hata.join('\n    ')}\n    Kullanılabilenler: ${Object.keys(MALZEME).map(m=>'DC_'+m).join(', ')}`);
   if(!yuz.length)throw new Error('aktarılacak yüz yok');
   // taban, zemin kotu ve çarpışma: bina oyunda zaten Blender'dansa oradaki bilgi sürer, taban şekli değişmez
@@ -126,28 +128,49 @@ export function kur(s){
   if(e.oyun){const[c,d]=kutu(e.oyun.o),u=uz((a[0]+z[0]-c[0]-d[0])/2,(a[1]+z[1]-c[1]-d[1])/2);if(u>12)throw new Error(`bina yerinden ${u.toFixed(0)} m kaymış. Blender'da yeri değişmemeli, oyundaki duvarlar eski yerinde kalır`);if(u>4)not.uyar.push(`gövdenin ortası oyundaki tabandan ${u.toFixed(1)} m uzakta: bina kaymış olabilir`)}
   const ic=yaz({surum:1,kaynak:ozet(s.ad),b,yuz,cam}),dosya=gzipSync(ic,{level:9});dosya[9]=255; // işletim sistemi baytı sabit: aynı bina her bilgisayarda aynı başlığı verir
   const ucgen=yuz.reduce((n,q)=>n+q[1].length-2,0)+cam.length*2,blend=s.nesne.reduce((n,o)=>n+s.orgu[o.orgu].F.reduce((k,f)=>k+f[1].length-2,0),0);
-  return{dosya,ic,b,rapor:{e,not,ucgen,ham:blend,cam:cam.length,yuz:yuz.length,fark:eski&&fark({yuz,cam,c:b.c},eski),...(eski?{once:eski.yuz.reduce((n,q)=>n+q[1].length-2,0)+eski.cam.length*2}:{}),bak:bakis(b,cam,z[2]-a[2])},disari:s.disari,gizli:s.gizli};
+  return{dosya,ic,b,rapor:{e,not,ozel:oz.ozel,ucgen,ham:blend,cam:cam.length,yuz:yuz.length,fark:eski&&fark({yuz,cam,c:b.c},eski),...(eski?{once:eski.yuz.reduce((n,q)=>n+q[1].length-2,0)+eski.cam.length*2}:{}),bak:bakis(b,cam,z[2]-a[2])},disari:s.disari,gizli:s.gizli};
 }
 /** tabelanın asılacağı yükseklik: taban çizgisindeki dik yüzlerin en üstü */
 function duvarUstu(ana,yuz,T){let t=0;for(const[,P]of yuz){const n=normal(P),l=uz(...n);if(l<2||Math.abs(n[2])/l>.1)continue;const c=orta(P);if(kenar(c,T)>1)continue;t=Math.max(t,...P.map(p=>p[2]))}return t?+t.toFixed(1):undefined}
-/** oyundaki hâliyle karşılaştırma: 5 cm'den çok oynayan yüz ve camların sayısı */
-export function fark(yeni,eski){
-  const L=q=>[...q.yuz.map(([m,P])=>({m:m+P.length,k:kutu(P).flat()})),...q.cam.map(c=>({m:'cam',k:[c[0],c[1],c[2],c[0]+Math.cos(c[3])*c[4],c[1]+Math.sin(c[3])*c[4],c[2]+c[5]]}))].sort((a,b)=>a.k[0]-b.k[0]);
-  const Y=L(yeni),E=L(eski),dolu=new Set;let i0=0,cikan=0;
-  for(const e of E){while(i0<Y.length&&Y[i0].k[0]<e.k[0]-.05)i0++;let b=-1,bd=.05;for(let i=i0;i<Y.length&&Y[i].k[0]<=e.k[0]+.05;i++){if(dolu.has(i)||Y[i].m!==e.m)continue;const d=Math.max(...e.k.map((v,j)=>Math.abs(v-Y[i].k[j])));if(d<bd){bd=d;b=i}}b<0?cikan++:dolu.add(b)}
-  return{eklenen:Y.length-dolu.size,cikan}}
+/** iki binanın aynı yüz ve camlarını eşler (en çok `pay` metre oynayan aynı sayılır) -> karşılığı olmayanlar {a, b}, girdinin biçiminde {yuz, cam} */
+function esle(A,B,pay=.05){
+  const L=q=>[...q.yuz.map(y=>({y,m:y[0]+y[1].length,k:kutu(y[1]).flat()})),...q.cam.map(c=>({c,m:'cam',k:[c[0],c[1],c[2],c[0]+Math.cos(c[3])*c[4],c[1]+Math.sin(c[3])*c[4],c[2]+c[5]]}))].sort((p,q)=>p.k[0]-q.k[0]);
+  const X=L(A),Y=L(B),dolu=new Set,b=[];let i0=0;
+  for(const e of Y){while(i0<X.length&&X[i0].k[0]<e.k[0]-pay)i0++;let r=-1,rd=pay;for(let i=i0;i<X.length&&X[i].k[0]<=e.k[0]+pay;i++){if(dolu.has(i)||X[i].m!==e.m)continue;const u=Math.max(...e.k.map((v,j)=>Math.abs(v-X[i].k[j])));if(u<rd){rd=u;r=i}}r<0?b.push(e):dolu.add(r)}
+  const ayir=Q=>({yuz:Q.filter(q=>q.y).map(q=>q.y),cam:Q.filter(q=>q.c).map(q=>q.c)});return{a:ayir(X.filter((_,i)=>!dolu.has(i))),b:ayir(b)}}
+const adet=q=>q.yuz.length+q.cam.length;
+/** oyundaki hâliyle karşılaştırma */
+export function fark(yeni,eski){const{a,b}=esle(yeni,eski);return{eklenen:adet(a),cikan:adet(b)}}
+
+// ---- oyuna özel değişiklikler: blender/oyun/<ad>.z
+// Bazı binalar oyunda bilerek gerçeğinden farklıdır (FMAN'ın terası, Üniversite Merkezi'nin kapalı sundurması). Blender dosyası gerçekteki gibi kalır,
+// fark burada durur ve her aktarmada yeniden uygulanır. '-' ile başlayan malzeme: .blend'den çıkarılacak yüz; camCik: çıkarılacak camlar
+const OYUN=ad=>join(KOK,'blender/oyun',ad+'.z');
+/** aktarılan bina + oyuna özel değişiklik; kayip: çıkarılacaktı ama .blend'de artık bulunmayan parça sayısı (o bölge elle değişmiş) */
+function oyunaOzel(ad,q){
+  if(!existsSync(OYUN(ad)))return{...q,ozel:null};const D=oku(OYUN(ad)),{yuz,cam}=ac(D),ek=yuz.filter(y=>y[0][0]!=='-'),cik={yuz:yuz.filter(y=>y[0][0]==='-').map(([m,P])=>[m.slice(1),P]),cam:D.J.camCik};
+  const{a,b}=esle(q,cik);return{yuz:[...a.yuz,...ek],cam:[...a.cam,...cam],ozel:{ek:ek.length+cam.length,cik:adet(cik),kayip:adet(b)}}}
+/** bugünkü .blend ile bina.z arasındaki farkı oyuna özel değişiklik olarak yazar (--oyuna-ozel). Var olanın üstüne yazmaz */
+function ozelYaz(ad,q,eski){
+  if(existsSync(OYUN(ad)))throw new Error(`blender/oyun/${ad}.z zaten var. Yenilemek için önce sil`);const{a,b}=esle(q,eski,.0125),{c}=eski.b;/* dosyanın adımı 2 cm: yuvarlama farkı 1 cm'yi geçmez */
+  mkdirSync(join(KOK,'blender/oyun'),{recursive:true});const z=gzipSync(yaz({camCik:a.cam.map(k=>k.map(x=>+x.toFixed(4))),b:{b:eski.b.b,c},yuz:[...b.yuz,...a.yuz.map(([m,P])=>['-'+m,P])],cam:b.cam}),{level:9});z[9]=255;writeFileSync(OYUN(ad),z)}
+
 /** oyunda binaya bakılacak yer: en geniş kapının önü, kapı yoksa ortadan güneye. [x,y, bakılan x,y] */
 function bakis(b,cam,boy){const Y=Math.min(...cam.map(c=>c[2])),k=cam.filter(c=>c[2]<Y+1.5&&c[5]>2&&c[4]>=1.6).sort((p,q)=>q[4]-p[4])[0],r=Math.min(45,Math.max(13,boy*1.6)),n=k?[Math.sin(k[3]),-Math.cos(k[3])]:[0,-1],m=k||b.c;return[m[0]+n[0]*r+n[1]*r*.35,m[1]+n[1]*r-n[0]*r*.35,m[0],m[1]].map(x=>+x.toFixed(1))}
 
 // ---- Blender
+/** Blender'ın yeri, yoksa undefined. Windows'ta birden çok sürüm varsa en yenisi */
+export function blenderBul({platform=process.platform,env=process.env,var_=existsSync,liste=readdirSync}={}){
+  const win=platform==='win32',ad=win?'blender.exe':'blender',ev=env.HOME||env.USERPROFILE||'',b=(...p)=>p.join('/'),A=[];
+  if(platform==='darwin')A.push('/Applications/Blender.app/Contents/MacOS/Blender',b(ev,'Applications/Blender.app/Contents/MacOS/Blender'));
+  if(win)for(const p of[b(env.ProgramFiles||'C:/Program Files','Blender Foundation'),b(env.ProgramFiles||'C:/Program Files','Steam/steamapps/common/Blender'),b(env['ProgramFiles(x86)']||'C:/Program Files (x86)','Steam/steamapps/common/Blender')])if(var_(p))A.push(b(p,ad),...liste(p).sort((x,y)=>y.localeCompare(x,'en',{numeric:true})).map(k=>b(p,k,ad)));
+  A.push(...(env.PATH||env.Path||'').split(win?';':':').filter(Boolean).map(p=>b(p,ad)));if(platform==='linux')A.push('/snap/bin/blender','/var/lib/flatpak/exports/bin/org.blender.Blender',b(ev,'.local/share/flatpak/exports/bin/org.blender.Blender'));
+  return A.find(p=>var_(p))}
 function blender(){
-  const ad='blender',A=[process.env.BLENDER,'/Applications/Blender.app/Contents/MacOS/Blender',join(process.env.HOME||'','Applications/Blender.app/Contents/MacOS/Blender'),...(process.env.PATH||'').split(process.platform==='win32'?';':':').map(p=>join(p,ad+(process.platform==='win32'?'.exe':''))),'/snap/bin/blender'];
-  for(const p of['C:/Program Files/Blender Foundation','C:/Program Files (x86)/Steam/steamapps/common/Blender'])if(existsSync(p)){A.push(join(p,'blender.exe'));for(const k of readdirSync(p).sort((a,b)=>b.localeCompare(a,'en',{numeric:true})))A.push(join(p,k,'blender.exe'))}
-  if(process.env.BLENDER&&!existsSync(process.env.BLENDER))throw new Error('BLENDER ile verilen dosya yok: '+process.env.BLENDER);
-  const y=A.find(p=>p&&existsSync(p));if(!y)throw new Error('Blender bulunamadı. Kur (5.2 ya da yenisi) ya da yerini BLENDER=yol ile göster');return y;
-}
+  const e=process.env.BLENDER;if(e&&!existsSync(e))throw new Error('BLENDER ile verilen dosya yok: '+e);
+  const y=e||blenderBul();if(!y)throw new Error('Blender bulunamadı. Kur (5.2 ya da yenisi) ya da yerini BLENDER ortam değişkeniyle göster');return y}
 export async function blendOku(yollar){const g=mkdtempSync(join(tmpdir(),'sr-bina-')),c=join(g,'bina.json');
-  try{const r=await promisify(execFile)(blender(),['-b','--factory-startup','--python-exit-code','1','--python',join(KOK,'tools/bina.py'),'--',JSON.stringify([yollar,c])],{maxBuffer:1<<28}).catch(e=>{throw new Error('Blender çalışmadı:\n'+String(e.stderr||e.stdout||e.message).slice(-1500))});
+  try{const r=await promisify(execFile)(blender(),['-b','--factory-startup','--python-exit-code','1','--python',join(KOK,'tools/bina.py'),'--',c,...yollar],{maxBuffer:1<<28}).catch(e=>{throw new Error('Blender çalışmadı:\n'+String(e.stderr||e.stdout||e.message).slice(-1500))});
     if(!existsSync(c))throw new Error('Blender sonuç vermedi:\n'+r.stdout.slice(-1500));const s=JSON.parse(readFileSync(c,'utf8'));if(s.hata)throw new Error(s.hata);return s.bina}finally{rmSync(g,{recursive:true,force:true})}}
 
 // ---- komut
@@ -159,17 +182,18 @@ function yazdir(ad,r,boy,kuru){const{e,not,fark:f}=r.rapor,q=r.rapor;
   if(f)console.log(f.eklenen||f.cikan?`    bina.z içindeki hâlinden farklı: ${sayi(f.eklenen)} yüz yeni, ${sayi(f.cikan)} yüz artık yok`:'    bina.z içindeki hâliyle aynı');
   else if(e.b>=0)console.log('    ilk kez aktarıldı: oyunun kendi çizdiği cephenin yerine geçer');
   if(e.ozel)console.log("    DİKKAT: bu yapıyı oyun özel kodla çiziyordu (src/world/landmarks.js). Oradaki tabela, eşya ve ek çarpışma artık çizilmez, duvarları taban çizgisinden çarpışır. Oyunda denetle");
-  if(ad==='fman'&&f?.cikan)console.log('    DİKKAT: oyundaki terasın ve iç katların yeri bu dosyada kapalı, aktarınca kaybolur (görev N7)');
+  if(q.ozel){console.log(`    oyuna özel değişiklik uygulandı (blender/oyun/${ad}.z): ${sayi(q.ozel.ek)} yüz eklendi, ${sayi(q.ozel.cik-q.ozel.kayip)} çıkarıldı`);
+    if(q.ozel.kayip)console.log(`    DİKKAT: oyunda farklı duran bölge Blender'da da değişmiş (${sayi(q.ozel.kayip)} yüz bulunamadı). Üst üste binen ya da havada kalan parça var mı, oyunda bak`)}
   for(const[k,n]of Object.entries(not.atla))console.log(`    alınmadı: ${n} ${k}`);
   if(r.gizli.length)console.log(`    alınmadı: gizli ${r.gizli.slice(0,5).join(', ')}${r.gizli.length>5?` ve ${r.gizli.length-5} nesne`:''}`);
   if(r.disari.length)console.log(`    DİKKAT: "Bina" koleksiyonunun dışında, alınmadı: ${r.disari.slice(0,5).join(', ')}`);
   for(const u of not.uyar.slice(0,5))console.log('    DİKKAT: '+u)}
 async function ana(){
-  const A=process.argv.slice(2),kuru=A.includes('--kuru'),kapali=A.includes('--acma'),D=readdirSync(join(KOK,'blender')).filter(f=>f.endsWith('.blend')).map(f=>f.slice(0,-6)),ad=[...new Set(A.filter(a=>!a.startsWith('--')).map(a=>basename(a).replace(/\.blend$/,'').toLowerCase()))];
+  const A=process.argv.slice(2),kuru=A.includes('--kuru'),kapali=A.includes('--acma'),ozelle=A.includes('--oyuna-ozel'),D=readdirSync(join(KOK,'blender')).filter(f=>f.endsWith('.blend')).map(f=>f.slice(0,-6)),ad=[...new Set(A.filter(a=>!a.startsWith('--')).map(a=>basename(a).replace(/\.blend$/,'').toLowerCase()))];
   if(!ad.length){console.log('Kullanım: npm run bina <ad>   örnek: npm run bina coffy\n\nBinalar:\n  '+D.join(', '));process.exit(1)}
   const yok=ad.filter(a=>!D.includes(a));if(yok.length){for(const y of yok){const b=D.filter(d=>d.includes(y)||y.includes(d));console.error(`blender/${y}.blend yok.${b.length?' Bunlardan biri mi: '+b.join(', '):''}`)}process.exit(1)}
   console.log(`Blender okuyor: ${ad.join(', ')}`);const S=await blendOku(ad.map(a=>join(KOK,'blender',a+'.blend')));let kotu=0,bak;
-  for(const s of S)try{const r=kur(s);if(!kuru){mkdirSync(YER,{recursive:true});writeFileSync(join(YER,s.ad+'.z'),r.dosya)}yazdir(s.ad,r,r.dosya.length,kuru);bak??=r.rapor.bak}catch(e){kotu++;console.error(`\n  ${s.ad} AKTARILMADI: ${e.message}`)}
+  for(const s of S)try{const r=kur(s,ozelle);if(!kuru){mkdirSync(YER,{recursive:true});writeFileSync(join(YER,s.ad+'.z'),r.dosya)}yazdir(s.ad,r,r.dosya.length,kuru);bak??=r.rapor.bak}catch(e){kotu++;console.error(`\n  ${s.ad} AKTARILMADI: ${e.message}`)}
   if(kuru||!bak)process.exit(kotu?1:0);
   const url=`http://localhost:${PORT}/?dev&bak=${bak.join()}`,acik=await fetch(`http://localhost:${PORT}/`).then(r=>r.ok,()=>false);
   if(acik||kapali||process.env.CI){console.log(`\n  ${acik?'Oyun açık, sayfa kendiliğinden yenilenir. ':''}Binanın önü: ${url}`);process.exit(kotu?1:0)}

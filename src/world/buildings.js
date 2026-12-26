@@ -25,7 +25,7 @@ export async function buildBuildings(scene,m,ground,col,plan){
   const cell=(x,y)=>{const k=Math.floor(x/170)+','+Math.floor(y/170);let c=cells.get(k);if(!c)cells.set(k,c={w:new Geo,g:new Geo});return c};
   const V=(x,h,y)=>[x,h,-y];
   Object.assign(LM,{sucool,susimit});for(const[sira,b]of m.buildings.entries()){
-    if(b.n==='SuCool'){b.s='sucool';b.o=[coolAt(0,0),coolAt(COOL.w,0),coolAt(COOL.w,COOL.d),coolAt(0,COOL.d)]}else if(b.n==='Sabanci Simit'){b.s='susimit';b.o=SIMIT.o}else if(b.n==='Hangar')b.l=1;
+    if(yeni.has(sira)&&(b.n==='SuCool'||b.n==='Sabanci Simit')){/* oyun bu ikisini başka tabana çizer; kendi dosyası gelince haritadaki tabanda durur */}else if(b.n==='SuCool'){b.s='sucool';b.o=[coolAt(0,0),coolAt(COOL.w,0),coolAt(COOL.w,COOL.d),coolAt(0,COOL.d)]}else if(b.n==='Sabanci Simit'){b.s='susimit';b.o=SIMIT.o}else if(b.n==='Hangar')b.l=1;
     const P=clean(b.o);if(P.length<3)continue;
     const cx=P.reduce((s,p)=>s+p[0],0)/P.length,cy=P.reduce((s,p)=>s+p[1],0)/P.length,C=cell(cx,cy),W=C.w,G=C.g;
     const far=b.f===1&&Math.hypot(cx+390,cy-1140)>170;

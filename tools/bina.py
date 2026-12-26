@@ -2,7 +2,7 @@
 Bina dosyalarındaki nesneleri olduğu gibi okuyup JSON'a yazar; hangi yüzün oyuna gideceğine bina.mjs karar verir."""
 import bpy, json, os, sys
 
-girdi, cikti = json.loads(sys.argv[sys.argv.index('--') + 1])
+cikti, *girdi = sys.argv[sys.argv.index('--') + 1:]
 
 
 def icbukey(p, V):

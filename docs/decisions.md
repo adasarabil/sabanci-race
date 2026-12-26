@@ -236,3 +236,10 @@ Görev planında yazmayan her karar buraya girer. Yeni kayıt **en alta** ekleni
 - **Karar:** Oyunun özel kodla çizdiği yapılar da aktarılabilir ama özel kodları devreden çıkar; komut uyarır. Tabela ve eşyaları kendi görevlerinde taşınır.
 - **Neden:** Bina görevleri aynı anda yürüyecek, tek ortak dosya her PR'da çakışırdı.
 - **Etkisi:** N1 (#64), N2-N26; `blender/README.md`, `docs/raporlar/64-blender-aktarma.md`
+
+## 2026-12-27 · Oyuna özel bina değişiklikleri aktarırken korunur
+- **Kim:** Farkların kendisi eski kararlar (FMAN'ın terası, Üniversite Merkezi'nin sundurması, çatılı yol sütunları); saklama biçimi Claude, onaysız
+- **Karar:** Oyunda bilerek gerçeğinden farklı duran beş yapının farkı `blender/oyun/<ad>.z` dosyasında durur ve her `npm run bina` komutunda uygulanır. Blender dosyaları gerçekteki gibi kalır.
+- **Karar:** SuCool ve Sabancı Simit kendi dosyasından gelince oyunun seçtiği tabanda değil, haritadaki yerinde durur.
+- **Neden:** Bu farkları yalnız Batu'nun bilgisayarındaki `OYUN=1` seçeneği üretiyordu; tek komutla aktaran herkes terası silerdi.
+- **Etkisi:** N1 (#64), N4, N7, N15, N22, N24; `blender/oyun/`, `tools/bina.mjs`, `src/world/buildings.js`
