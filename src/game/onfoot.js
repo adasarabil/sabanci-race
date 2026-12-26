@@ -17,7 +17,7 @@ export function summon(){if(!foot.on||S.pas||ski.on||opt.mode!=='free'||S.state!
 export const lock=()=>{if(PHONE||D.S_ex||D.MG)return;try{const r=canvas.requestPointerLock?.();r?.catch?.(()=>{})}catch{}},unlock=()=>{if(document.pointerLockElement){D.freeing=1;document.exitPointerLock()}};
 
 /** gezintiye arabasız başla: seçilen yerde yaya, araba yakındaki yolda */
-export function yayaBasla(){const[,x,y,a]=dogma(opt.yer),k=net.play?net.slot*1.4:0,q=footSpot(x-Math.sin(a)*k,y-Math.cos(a)*k);if(!q)return;Object.assign(foot,{on:true,x:q[0],z:q[1],y:q[2],vx:0,vz:0,vy:0,a,yaw:a,pitch:.12,em:0,look:9,cy:undefined,d:undefined,air:0});foot.put();post.first=true;lock()}
+export function yayaBasla([,x,y,a]=dogma(opt.yer)){const k=net.play?net.slot*1.4:0,q=footSpot(x-Math.sin(a)*k,y-Math.cos(a)*k);if(!q)return;Object.assign(foot,{on:true,x:q[0],z:q[1],y:q[2],vx:0,vz:0,vy:0,a,yaw:a,pitch:.12,em:0,look:9,cy:undefined,d:undefined,air:0});foot.put();post.first=true;lock()}
 
 export function getOut(){if(opt.mode!=='free'||S.state!=='race'||S.wash||S.tune||D.paused||S.pz||S.map)return;const p=S.me.p;if(S.pas){unboard();return}
   if(ski.on){if(ski.speed>5)ui.msg('Önce yavaşla','',1.4);else if(ski.leave(foot)){snd.foot(3,1);post.first=true}else ui.msg('Kıyıya ya da iskeleye yanaş','',1.8);return}

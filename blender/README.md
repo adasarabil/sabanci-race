@@ -4,7 +4,7 @@ Kampüsteki 83 yapının Blender modeli, her biri ayrı dosyada ve yalnızca alt
 
 **Kaynak bu dosyalardır.** Batu'nun bilgisayarındaki tek parça kampüs dosyası (`map rnd`) artık binalar için kullanılmaz; yeniden bölünürse elle yapılan işin üstüne yazar.
 
-**Oyuna aktarma henüz hazır değil.** Bugün `.blend` değişince oyun değişmez. Tek komutla aktarma N1 görevi, deneme binası N2. Bina görevleri ikisi bitince başlar.
+**Oyuna aktarma tek komut:** `npm run bina coffy`. Aşağıda "Oyuna aktarma" bölümünde. Deneme binası N2, öbür bina görevleri o bitince başlar.
 
 ## Dosyanın içi
 
@@ -28,8 +28,39 @@ Kampüsteki 83 yapının Blender modeli, her biri ayrı dosyada ve yalnızca alt
 4. Claude'a fotoğrafları ve farkları ver, tek seferde tek cephe iste. Örnek:
    > `blender/fass.blend` dosyasında yalnız `Bina` koleksiyonunu düzenle. Bu fotoğraf batı cephesi. Pencereler ikişerli gruplar hâlinde ve 20 cm içeride, üstünde çıkma saçak var. Var olan parçaları kullan, taban şekline ve kapıya dokunma. Bitince aynı açıdan görüntüsünü al.
 5. Küçük düzeltmeleri elle yap, her cepheden sonra kaydet.
-6. Oyuna aktar (N1'den sonra komutu burada), gündüz, gece ve uzaktan bak.
-7. `.blend` ile oyuna giden dosyayı aynı PR'da gönder. `.blend` dosyaları birleştirilemez: bir binada aynı anda tek kişi çalışır.
+6. Oyuna aktar (`npm run bina <ad>`), gündüz, gece ve uzaktan bak.
+7. `.blend` ile oyuna giden dosyayı (`public/m/bina/<ad>.z`) aynı PR'da gönder. `.blend` dosyaları birleştirilemez: bir binada aynı anda tek kişi çalışır.
+
+## Oyuna aktarma
+
+Bir kez: Node ve Blender 5.2 ya da yenisi kurulu olsun, depoda `npm ci` çalıştır.
+
+```bash
+npm run bina coffy
+```
+
+`blender/coffy.blend` okunur, `public/m/bina/coffy.z` yazılır, oyun binanın önünde yaya olarak açılır. Blender'da değiştirip **kaydettikten** sonra komutu ikinci bir pencerede yinele, açık sayfa kendiliğinden yenilenir.
+
+- **Başkasının binasına dokunmaz.** Yalnız adı verilen binanın dosyası yazılır, ortak liste yoktur. İki kişi iki binayı ayrı dalda aktarınca çakışma olmaz.
+- **Dosyası olmayan bina** `public/m/bina.z` içindeki eski hâliyle ya da oyunun kendi çizimiyle görünür.
+- **Birden çok bina:** `npm run bina yurt-a1 yurt-a2`. **Yazmadan denetle:** `npm run bina coffy -- --kuru`.
+- **Blender bulunamazsa** yerini göster: `BLENDER=/yol/blender npm run bina coffy`.
+
+Komut şunları da yazar: oyundaki hâlinden kaç yüz farklı, üçgen sayısı, neyin alınmadığı ve dikkat edilecekler.
+
+| Blender'da | Oyunda |
+|---|---|
+| Elle eklenen nesne (`Bina` koleksiyonunda) | Aktarılır. Mirror, Array, Bevel gibi değiştiriciler uygulanır |
+| `Bina` koleksiyonunun dışındaki ya da render'a kapalı nesne | Alınmaz, komut adını yazar |
+| `DC_` listesinde olmayan ya da boş malzeme | Aktarma durur, nesnenin adını ve kullanılabilecek malzemeleri yazar |
+| Pencere, kapı ve loca camı | Oyun kendi camını çizer: çerçeve, yansıma, gece ışığı. Yalnız yeri ve boyu gider |
+| `Yazi ...` ve `M_tente_...` | Alınmaz, tabelaları oyun çizer |
+
+Üç özel durum:
+
+- **Oyunun özel kodla çizdiği yapılar** (`ana-giris`, `ana-giris-2`, `ana-giris-3`, `fasshane`, `gozlem-kulesi`, `sabanci-gosteri-merkezi`, `sabanci-simit`, `sera-ve-binasi-2`, `sera-ve-binasi-3`, `sera-ve-binasi-4`, `shuttle-alani-barakalari-5`, `spor-merkezi`, `sucool`): kendi dosyası gelince o kod çalışmaz, tabelası ve önündeki eşya kaybolur. Görevinde bunlar ayrıca taşınır. Bugünkü `gozlem-kulesi` dosyası oyundaki kuleden kısadır.
+- **Dosyası oyundaki hâlinden farklı olanlar:** `fman` (aktarılırsa teras kaybolur, N7), `universite-merkezi`, `universite-merkezi-2`, `catili-yol-fman-sinema`, `catili-yol-sl-fman`. Aktarmadan önce oyundakiyle karşılaştır.
+- **Bu yolla aktarılmayanlar:** `buyuk-merdiven` harita dosyasından gelir, `shuttle-alani-barakalari-2` (araba yıkama) oyunda ayrı çizilir. Komut bunu söyleyip durur.
 
 ## Ne kadar ayrıntı
 
