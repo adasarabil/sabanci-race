@@ -218,3 +218,12 @@ Görev planında yazmayan her karar buraya girer. Yeni kayıt **en alta** ekleni
 - **Karar:** Her açılışta son sağlam kaydın bir yedeği tutulur.
 - **Karar:** Kayıt yazılamazsa oyuncuya bir kez uyarı çıkar.
 - **Etkisi:** K1 (#11), `src/kayit.js`, `docs/gelistirme.md` "Kayıt" bölümü; K2, K3, E2 ve G5 bunun üstüne kurulur
+## 2026-12-27 · Binalar Blender'dan tek komutla, her biri kendi dosyasına aktarılır
+- **Kim:** İşi Batu tanımladı (N1, #64); ayrıntılar Claude, onaysız
+- **Karar:** `npm run bina <ad>` binayı `public/m/bina/<ad>.z` dosyasına yazar. Bu dosya varsa oyun onu, yoksa `bina.z` içindeki eski hâli kullanır. `bina.z` artık yeniden üretilmez.
+- **Karar:** Klasördeki dosyaların listesi depoda tutulmaz, derlerken çıkarılır. Böylece iki dal aynı satıra dokunmaz.
+- **Karar:** Tanınmayan malzemede aktarma durur, yaklaşık bir renk seçilmez.
+- **Karar:** `.blend` değişip aktarma unutulursa `npm test` hata verir. Bunun için dosyaya `.blend`'in özeti yazılır.
+- **Karar:** Oyunun özel kodla çizdiği yapılar da aktarılabilir ama özel kodları devreden çıkar; komut uyarır. Tabela ve eşyaları kendi görevlerinde taşınır.
+- **Neden:** Bina görevleri aynı anda yürüyecek, tek ortak dosya her PR'da çakışırdı.
+- **Etkisi:** N1 (#64), N2-N26; `blender/README.md`, `docs/raporlar/64-blender-aktarma.md`
