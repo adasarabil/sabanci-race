@@ -14,7 +14,7 @@ import {tuneStart,tuneEnd} from './garage.js';
 import {hud} from './hud.js';
 import {oyun,gorev,mini,karne,exam,examStart,examEnd,study,studyStep} from './minigames.js';
 import {board,unboard,friendCar,paxOf,netState,ride,tags} from './multi.js';
-import {summon,getOut} from './onfoot.js';
+import {summon,getOut,yayaBasla} from './onfoot.js';
 import {onRoad,safeSpot,fits,respawn} from './places.js';
 import {render,dyn} from './quality.js';
 import {record,ghost} from './race.js';
@@ -49,4 +49,6 @@ if(DEV){window.G={rehber,stil,yerler,stilKayit,film,HAREKET,KLIP,skor,trafikKur,
   room(id,u,v,h,tu,tv,th,fov=66,world=false){D.paused=true;const R=w.rooms.rooms.find(r=>r.id===id),d=R.doors[0]||R,at=(a,b)=>world?[a,b]:d.e.at(d.t+a,b),p=at(u,v),q=at(tu,tv);cam.position.set(p[0],R.y+h,-p[1]);cam.fov=fov;cam.updateProjectionMatrix();cam.lookAt(q[0],R.y+th,-q[1]);cam.updateMatrixWorld();VIEW.set(cam,true);w.lite?.update(cam,true);U.uCam.value.copy(cam.position);G.lod(cam.position);scene.userData.parked.update(cam.position,true);w.forest.update(cam,true);w.crowd.here=w.rooms.at(cam.position.x,-cam.position.z,cam.position.y-.9);w.crowd.last=null;w.rooms.update(0,cam.position,[]);w.spots.update(0,cam,[]);post.first=true;for(let i=0;i<6;i++)render(.016);return ren.info.render.calls+' çizim '+(ren.info.render.triangles/1e6).toFixed(2)+' M'},
   dyn,
   bench(n=40){const gl=ren.getContext(),px=new Uint8Array(4),t=performance.now();for(let i=0;i<n;i++){render(1/60)}gl.readPixels(0,0,1,1,6408,5121,px);return((performance.now()-t)/n).toFixed(2)+' ms/kare '+D.RW+'x'+D.RH}};
-  if(Q.has('go')){await start()}window.READY=1;if(Q.has('perf'))window.G.perf()}
+  if(Q.has('go')){await start()}
+  // ?dev&bak=x,y,X,Y: gezinti (x,y) noktasında yaya başlar, (X,Y) noktasına bakar (npm run bina açar)
+  if(Q.has('bak')){const[x,y,X,Y]=Q.get('bak').split(',').map(Number);opt.mode='free';await start();yayaBasla(['',x,y,Math.atan2(y-Y,X-x)])}window.READY=1;if(Q.has('perf'))window.G.perf()}
