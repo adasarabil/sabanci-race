@@ -45,6 +45,7 @@ Sıradaki işler: [roadmap.md](roadmap.md).
 | `src/car/` | Araç fiziği, modeli ve yapay zekâ sürücüsü |
 | `src/car/park.js`, `src/car/hasar.js` | Park etmiş araçların itilmesi; görsel hasarın hesabı (çizimi `model.js` içinde) |
 | `src/world/` | Zemin, binalar, iç mekânlar, ağaçlar, insanlar, gökyüzü, özel noktalar |
+| `src/kayit.js` | Oyuncunun tek kaydı: okuma, yazma, eski kaydı taşıma ([aşağıda](#kayıt)) |
 | `src/karakter/karakter.js` | Karakter seçenekleri ve kayıt biçimi |
 | `src/game/foto.js`, `src/game/mesaj.js` | Telefonun kamerası ve galerisi; Mete, Onat ve Alper'in mesajları ve teklifleri |
 | `src/game/phone.js`, `src/para.js` | Oyun içi telefon; bakiye ve hesap hareketleri (para değiştiren her yer `islem()` kullanır) |
@@ -86,7 +87,24 @@ Sıradaki işler: [roadmap.md](roadmap.md).
 - Karakterde yeni satır ve yeni seçenek hep sona eklenir, yoksa eski kayıtlar kayar. Eklerken `G.kadro` ile bak (ayrıntı `batu-dev.md`, 4. aşama).
 - `main`'den birleştirirken `main.js`'e eklenmiş satırları ilgili `src/game/` dosyasına taşı.
 
-**Göndermeden önce**
+## Kayıt
+
+Para, karakter, ilerleme, ayarlar ve rekorlar tarayıcıda tek metindedir: `sr_kayit`. Yalnız `src/kayit.js` okur ve yazar; kod `store.get('atm',0)` ve `store.set('atm',b)` kullanır.
+
+```json
+{"v":1,"b":{"ayar":{},"oyuncu":{"ad":"","plaka":""},"para":{"bakiye":1860},"ilerleme":{"transkript":{}},
+ "parca":{"sahmeran":""},"hasar":{},"kir":{},"rekor":{"rota_araç":71.5},"iz":{}}}
+```
+
+- **`v`** biçimin sürümü. Bir anahtarın yeri ya da anlamı değişirse `SURUM` artar ve `GOC`'a eski biçimi çeviren işlev eklenir. Yeni anahtar eklemek sürüm değiştirmez.
+- **Yeni anahtar:** `YERLER` tablosuna kayıttaki adı ve türüyle eklenir. Araç ya da rota başına tutulanlar `ONEKLER`'dedir. Tabloda olmayan anahtar `diger` bölümüne yazılır ve `npm test` hata verir.
+- **Bozulursa:** türü tutmayan değer yok sayılır. Kayıt hiç açılmazsa son açılıştaki yedek (`sr_kayit_yedek`), o da yoksa eski anahtarlar okunur; bozuk metin `sr_kayit_bozuk`'ta kalır.
+- **Yer kalmazsa** önce yedek, sonra en büyük tur hayaleti silinir. Yine yazılamazsa oyun bellekteki kayıtla sürer ve oyuncuya bir kez söyler.
+- **İki sekme** birbirinin yazdığını silmez, yalnız kendi değiştirdiği anahtarları yazar.
+- **Ayrı duranlar:** tur hayaletleri (`sr_ghost_...`, büyük ve yeniden yapılabilir) ve fotoğraflar (IndexedDB `sr_foto`).
+- **Eski `sr_atm` gibi anahtarlar** ilk açılışta taşınır, silinmez; oyun artık onlara yazmaz.
+
+## Göndermeden önce
 
 ```bash
 npm run build

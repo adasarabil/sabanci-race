@@ -56,7 +56,7 @@ Her görevin bir alanı var. Kendi alanının dosyalarında serbestsin, başka a
 
 | Alan | Dosyalar |
 |---|---|
-| `kayıt` | `src/kayit.js` (yeni), `src/game/state.js` içindeki `store` |
+| `kayıt` | `src/kayit.js` |
 | `görev` | `src/gorev/` (yeni), `src/oyun/gorev.js`, `src/game/mesaj.js` |
 | `ekonomi` | `src/para.js`, `src/canta.js`, `src/game/bag.js`, `src/game/garage.js` |
 | `dış çevre` | `tools/build-*.py`, `data/`, `public/campus.json`, `public/map.bin`, `public/m/`, `src/world/` içinde `ground`, `buildings`, `landmarks`, `trees`, `props`, `yeni`, `parca`; `blender/` |
@@ -72,7 +72,7 @@ Her görevin bir alanı var. Kendi alanının dosyalarında serbestsin, başka a
 - **Binalar bina bina:** `blender/` içindeki her dosyada aynı anda tek kişi çalışır, `.blend` birleştirilemez. N1 bitince her bina oyuna kendi dosyasıyla gider ve üstteki kural bina görevlerini kapsamaz.
 - **Dosya klasörüne:** `src/` köküne yalnız birçok alanın kullandığı dosya konur, gerisi alanının klasörüne (`docs/gelistirme.md`).
 - **Yeni özellik yeni dosyaya:** `main.js` ve `ui.js`'e yalnızca bağlantı satırı ekle.
-- **Ortak anahtarlar:** yeni bir kayıt anahtarı, ağ mesajı ya da duruş numarası eklersen PR'da yaz.
+- **Ortak anahtarlar:** yeni kayıt anahtarı `src/kayit.js` tablosuna yazılır, yoksa `npm test` geçmez. Yeni bir kayıt anahtarı, ağ mesajı ya da duruş numarası eklersen PR'da yaz.
 - Her gün işe `development`'ı kendi dalına alarak başla. Uzun süre ayrı kalan dal zor birleşir.
 
 ## Karar defteri
