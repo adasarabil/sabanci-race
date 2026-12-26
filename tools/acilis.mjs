@@ -40,6 +40,21 @@ const MENU="document.querySelector('#menu')&&!document.querySelector('#menu').hi
 const ilk=p=>p.js(`document.querySelector('#hata pre')?.textContent||document.querySelector('#load p')?.textContent||'sayfa boş'`).catch(e=>e.message);
 
 async function acilis(ad,url,o={}){const p=await sayfa(url,o),t=await p.bek(`${MENU}||${HATA}`,100e3),m=t&&await p.js(`!!(${MENU})&&!${HATA}`);ok(m&&!p.E.length,ad,m&&!p.E.length?`menü ${t.toFixed(0)} sn`:p.E[0]||await ilk(p));return[p,m]}
+/** oyuncu kayıtları: eski (tek kayıttan önceki dağınık anahtarlar), bozuk, boş ve dolu. Aynı sayfa sırayla yenilenir; bakılan yer oyuncunun gördüğü menü ve tarayıcıdaki kayıttır */
+const ESKI={opt:'{"car":"yok","sky":7,"mode":"x","quality":9,"route":-3}',plate:'"34 KYT 16"',name:'"Deneme"',atm:'4321',karne:'{"kafa":{"s":80,"n":2}}'};
+const GOR="(()=>{let k=null;try{k=JSON.parse(localStorage.getItem('sr_kayit'))}catch{}return{plaka:document.querySelector('#pt').textContent,ad:document.querySelector('#nm').value,para:k?.b?.para?.bakiye,surum:k?.v,transkript:k?.b?.ilerleme?.transkript?.kafa?.s,bozuk:localStorage.getItem('sr_kayit_bozuk'),uyari:document.querySelector('#msg').textContent,devam:!document.querySelector('#dvm').hidden}})()";
+async function kayitlar(){const[p,m]=await acilis('eski kayıt, ayarı bozuk',DER+'?mobil',{kayit:ESKI});if(!m){await p.kapat();return}
+  const bak=async(ad,f,ne)=>{const g=await p.js(GOR).catch(e=>({hata:e.message})),d=f(g)&&!p.E.length;ok(d,ad,d?ne:p.E[0]||JSON.stringify(g));p.E.length=0};
+  /** kaydı değiştir, sayfayı yenile, menüyü bekle */
+  const yeniden=async(ad,kur)=>{await p.js(`${kur};window.once=1;location.reload()`).catch(()=>{});const t=await p.bek(`!window.once&&(${MENU}||${HATA})`,100e3),v=t&&await p.js(`!${HATA}`);if(!v)ok(false,ad,p.E[0]||await ilk(p));return v};
+  const tam=g=>g.plaka==='34 KYT 16'&&g.ad==='Deneme'&&g.para===4321&&g.surum>=1&&g.transkript===80;
+  await bak('eski kayıt taşındı',tam,'plaka, ad, para ve transkript tek kayıtta');
+  if(await yeniden('bozuk kayıt',"localStorage.setItem('sr_kayit_yedek',localStorage.getItem('sr_kayit'));for(const k of Object.keys(localStorage))if(!/^sr_kayit/.test(k))localStorage.removeItem(k);localStorage.setItem('sr_kayit','{\"v\":1,\"b\":{\"par')"))await bak('bozuk kayıt',g=>tam(g)&&!!g.bozuk,'yedekten döndü, bozuğu sakladı');
+  if(await yeniden('kayıt da yedek de bozuk',"localStorage.setItem('sr_kayit','{');localStorage.setItem('sr_kayit_yedek','x')"))await bak('kayıt da yedek de bozuk',g=>g.plaka==='34 SU 1999'&&!g.uyari,'baştan başladı, menü açık');
+  if(await yeniden('boş kayıt','localStorage.clear()'))await bak('boş kayıt',g=>g.plaka==='34 SU 1999'&&g.ad===''&&!g.devam&&!g.uyari,'yeni oyuncu gibi açıldı');
+  // alanı oyunun silemeyeceği başka bir anahtar doldurur: eski kayıt okunur ama tek kayda yazılamaz
+  if(await yeniden('dolu kayıt alanı',`localStorage.clear();for(const[k,v]of Object.entries(${JSON.stringify(ESKI)}))localStorage.setItem('sr_'+k,v);{let t='',n=1<<22;while(n>=1){try{localStorage.setItem('dolgu',t+'x'.repeat(n));t+='x'.repeat(n)}catch{}n=n>>1}}`))await bak('dolu kayıt alanı',g=>g.plaka==='34 KYT 16'&&g.ad==='Deneme'&&g.surum===undefined&&/Kayıt yazılamıyor/.test(g.uyari),'açıldı, ilerleme görünüyor, oyuncuya söylendi');
+  await p.kapat()}
 const isler=[
   // geliştirme sunucusu: modül sırası derlenmiş sürümden farklıdır, yalnız burada çıkan hatalar olur
   async()=>{const[p,m]=await acilis('geliştirme sürümü',GEL+'?mobil&dev');if(m){const r=await p.js(`(async()=>{for(let i=0;i<80&&!window.READY;i++)await new Promise(r=>setTimeout(r,100));G.opt.mode='free';await G.start();const t=G.D.time;for(let i=0;i<450&&G.D.time-t<.5;i++)await new Promise(r=>setTimeout(r,100));return[G.S.state,G.D.time-t>=.5,!!document.querySelector('#hata')].join()})()`).catch(e=>e.message);ok(r==='race,true,false'&&!p.E.length,'gezinti',p.E[0]||(r==='race,true,false'?'başladı, hata yok':r));
@@ -47,8 +62,8 @@ const isler=[
     const g=await p.js(`(()=>{const p=G.S.me.p,o=[...G.col.h.values()].flat().filter(o=>o.tree&&!o.tree.f&&o.y1===undefined);return[0,1].map(b=>{const a=o.find(o=>(o.tree.k==='bush')==b);if(!a)return'yok';p.x=a.x-1.8;p.z=a.z;p.psi=0;p.setW(9,0);p.speed=9;G.D.shake=0;G.col.resolve(p);return!!a.tree.f&&G.D.shake>0&&p.wvx<9}).join()})()`).catch(e=>e.message);ok(g==='true,true','ağaca ve çalıya çarpma',g==='true,true'?'sarsıldı, yavaşladı':g)}await p.kapat()},
   // masaüstü düzeni: son aşama kartsız sunucuda dakikalar sürdüğü için, bütün kodun yüklendiği yere kadar beklenir
   async()=>{const p=await sayfa(GEL),S="document.querySelector('#load p')?.textContent==='Son hazırlık'",t=await p.bek(`${S}||${HATA}`,100e3),m=t&&!p.E.length&&!await p.js(`!!${HATA}`).catch(()=>false);ok(m,'masaüstü düzeni',m?`son aşamaya ${t.toFixed(0)} sn`:p.E[0]||await ilk(p));await p.kapat()},
-  async()=>{const[p]=await acilis('derlenmiş sürüm, bozuk ayar kaydıyla',DER+'?mobil',{kayit:{opt:'{"car":"yok","sky":7,"mode":"x","quality":9,"route":-3}'}});
-    await p.kapat()},
+  // derlenmiş sürüm
+  kayitlar,
   async()=>{const p=await sayfa(DER+'?mobil',{engel:['*campus.json*']}),t=await p.bek(HATA,40e3);ok(t,'inmeyen dosya','hata ekranı '+(t?`${t.toFixed(0)} sn sonra çıktı`:'çıkmadı'));await p.kapat()},
   async()=>{const p=await sayfa(DER+'?mobil',{once:"HTMLCanvasElement.prototype.getContext=()=>null;"}),t=await p.bek(HATA,40e3),y=t?await p.js(`${HATA}.innerText`):'';ok(/3B/.test(y),'3B görüntü yoksa',t?'hata ekranı nedenini söylüyor':'hata ekranı çıkmadı');await p.kapat()},
 ];

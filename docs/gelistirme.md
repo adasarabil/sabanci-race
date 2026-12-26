@@ -104,6 +104,7 @@ Para, karakter, ilerleme, ayarlar ve rekorlar tarayıcıda tek metindedir: `sr_k
 - **Yer kalmazsa** önce yedek, sonra en büyük tur hayaleti silinir. Yine yazılamazsa oyun bellekteki kayıtla sürer ve oyuncuya bir kez söyler.
 - **İki sekme** birbirinin yazdığını silmez, yalnız kendi değiştirdiği anahtarları yazar.
 - **Kaldığın yer** (`devam`): araba, yaya yeri ve katı, saat, hedef ve süren iş. `src/game/devam.js` tek başına gezintide üç saniyede bir, iş ilerleyince, menüye dönünce ve sayfa kapanırken yazar; yarışta ve odada yazmaz. Biçimi ve denetimi `src/devam.js`'te. Yeni bir iş türü saklanacaksa `Gorev.sakla` ve `Gorev.yukle`'ye eklenir.
+- **Testler:** `npm test` modülü tek başına dener. `npm run test:acilis` oyunu tarayıcıda eski, bozuk, boş ve dolu kayıtla açar. `SURUM` artınca eski sürümün kaydı da `tools/acilis.mjs`'teki `kayitlar` listesine eklenir.
 - **Ayrı duranlar:** tur hayaletleri (`sr_ghost_...`, büyük ve yeniden yapılabilir) ve fotoğraflar (IndexedDB `sr_foto`).
 - **Eski `sr_atm` gibi anahtarlar** ilk açılışta taşınır, silinmez; oyun artık onlara yazmaz.
 
