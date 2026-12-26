@@ -2,6 +2,7 @@
 import {Driver,HUY} from '../car/ai.js';
 import {SPECS} from '../car/physics.js';
 import {hasarKur} from '../car/hasar.js';
+import {dogma} from '../dogma.js';
 import {COLORS} from '../net.js';
 import {karakter,yerles} from './character.js';
 import {drop,entry,gridPos,rivals,sync,tuneOf} from './cars.js';
@@ -22,10 +23,13 @@ export function setup(menu){if(D.S_ex)examEnd();oyun.close(true);gorev.iptal();i
   if(menu){me.p.T=null;me.p.hint=-1;me.p.place(...HERO);S.cars=[me];if(!free)me.s=0}else if(free){freeStart(me);S.cars=[me];if(net.play)net.peers.forEach(addPeer);else freeBots()}else if(net.play){const g=S.grid||[net.slot];gridPos(me,Math.max(0,g.indexOf(net.slot)));S.cars=[me];net.peers.forEach(addPeer)}else if(race){const ks=rivals(opt.car),slot=3,sk=[.80,.885,.965][opt.diff];let g=0;for(let i=0;i<=NAMES.length;i++){if(i===slot){gridPos(me,i);S.cars.push(me);continue}const e=entry(ks[g%3],LIV[g],['06 KMP 14','35 FEN 77','34 FSS 08'][g],NAMES[g],false);gridPos(e,i);e.ai=new Driver(e.p,D.T,D.line,sk*(1-.012*g+.012),g+3,HUYLAR[g]);S.cars.push(e);g++}}
   else{gridPos(me,0);S.cars.push(me);const gh=store.get('ghost_'+rk(),null);S.best=store.get('best_'+rk(),null);const rq=D.rakip?.rota===opt.route?D.rakip:null;if(rq||gh)mkGhost(rq||gh)}
   if(Q.has('auto')&&!free)me.ai=new Driver(me.p,D.T,D.line,+Q.get('auto')||.95,1);
-  w.crowd.near=menu?49:0;w.crowd.last=null;S.t=0;S.raceT=0;D.acc=0;D.ghostRec=[];S.results=null;S.me.p.assist=true;S.cars.forEach(e=>sync(e,0));camD.set(Math.cos(me.p.psi),0,Math.sin(me.p.psi));camP.set(0,0,0);w.forest.last=null;post.first=true;if(menu)yerles();else w.crowd.dirty=true;
+  w.crowd.near=menu?49:0;w.crowd.last=null;S.t=0;S.raceT=0;D.acc=0;D.ghostRec=[];S.results=null;S.me.p.assist=true;S.me.p.destek=true;S.cars.forEach(e=>sync(e,0));camD.set(Math.cos(me.p.psi),0,Math.sin(me.p.psi));camP.set(0,0,0);w.forest.last=null;post.first=true;if(menu)yerles();else w.crowd.dirty=true;
 }
 /** Alper atak, Mete temkinli, Onat hızlı ama dalgın */
 const HUYLAR=[HUY.alper,HUY.mete,HUY.onat];
-const GATE=[-388.6,-262,-1.5];
-function freeStart(e){e.p.T=null;e.p.hint=-1;e.s=0;e.prog=0;e.laps=0;e.times=[];const h=net.play&&[...net.peers.values()].map(p=>net.sample(p)).find(Boolean);if(h)onRoad(e,h.x-Math.cos(h.psi)*8*(net.slot+1),-(h.z-Math.sin(h.psi)*8*(net.slot+1)),h.psi);else onRoad(e,...GATE)}
+/** araba seçilen yerin en yakın yolunda başlar; odada aynı yeri seçenler yan yana değil arka arkaya durur */
+function freeStart(e){e.p.T=null;e.p.hint=-1;e.s=0;e.prog=0;e.laps=0;e.times=[];const[,x,y,a]=dogma(opt.yer),psi=opt.yer?null:a,P=[...(net.play?net.peers.values():[])].map(p=>net.sample(p)).filter(Boolean),n=net.play?net.slot:0;
+  // sıra oyuncu numarasından çıkar: arkadaşın konumu henüz gelmemiş olsa da arabalar üst üste binmez
+  onRoad(e,x,y,psi);const o={x:e.p.x,z:e.p.z,c:Math.cos(e.p.psi),s:Math.sin(e.p.psi)};
+  for(let k=0,i=0;k<24;k++){const m=(k+1>>1)*(k&1?-8:8);if(k)onRoad(e,o.x+o.c*m,-o.z-o.s*m,psi);const q={x:e.p.x,z:e.p.z};if(P.some(h=>Math.hypot(h.x-q.x,h.z-q.z)<7))continue;if(i++>=n)break;P.push(q)}}
 function freeBots(){['poyraz','karaca','sahmeran'].forEach((k,i)=>{const r=route([1,0,2][i]),e=entry(k,LIV[i],['06 KMP 14','35 FEN 77','34 FSS 08'][i],NAMES[i],false);e.p.T=r.T;e.p.hint=-1;const p=r.T.pos(r.T.L*[.3,.55,.8][i],1.2);e.p.place(p.x,p.z,Math.atan2(p.tz,p.tx));e.ai=new Driver(e.p,r.T,r.line,[.62,.70,.58][i],i+3,HUYLAR[i]);e.ai.v=e.ai.v.map(v=>Math.min(v,21));e.s=0;e.prog=0;e.times=[];S.cars.push(e)});S.kuruluyor=1;trafikKur();S.kuruluyor=0}
