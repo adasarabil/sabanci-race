@@ -175,3 +175,12 @@ Görev planında yazmayan her karar buraya girer. Yeni kayıt **en alta** ekleni
 - **Karar:** Yeni görev sprintsiz açılır, sprintini Batu ya da Kutlu verince Todo'ya geçer. Oyunu bozan hatalar beklemez.
 - **Neden:** Fikirler kaybolmasın, ama öncelik sırası da kendiliğinden değişmesin.
 - **Etkisi:** `PROJE.md`, `CLAUDE.md`, `.github/ISSUE_TEMPLATE/gorev.md`
+
+## 2026-12-26 · Stil puanı, sentez sesler ve ilk adımlar
+- **Kim:** Özellikleri Ada istedi; ayrıntılar Claude, onaysız
+- **Karar:** Stil puanı para vermez, yalnız rekor tutar. Ekonomi dengesi #22'de kararlaşınca bağlanabilir.
+- **Karar:** Drift bölgeleri ve hız kameraları yalnız gezintide çalışır. Zincir yarışta da işler ama sıralamayı etkilemez.
+- **Karar:** Sesler kayıt değil, oyunda üretilir. Kayıt kullanılıp kullanılmayacağı #67'de Batu'ya açık soru olarak kalır.
+- **Karar:** İlk adımlar görev motoru (#12) beklenmeden veri listesi olarak yazıldı (`src/rehber.js`). Motor gelince liste oraya taşınır. Daha önce oynamış kişiye gösterilmez.
+- **Neden:** Beklenen işler bitmeden denenebilsin, sonra yeniden yazılmasın.
+- **Etkisi:** #37, #66, #67; `src/stil.js`, `src/sesler.js`, `src/rehber.js`
