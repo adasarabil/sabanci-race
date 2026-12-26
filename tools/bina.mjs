@@ -35,14 +35,16 @@ const kenar=(c,T)=>Math.min(...T.map((p,i)=>{const q=T[(i+1)%T.length],u=[q[0]-p
 /** iki çokgenin ortak alanı / toplam alanı, yarım metrelik örneklerle */
 function ortusme(A,B){const[a,b]=kutu(A),[c,d]=kutu(B);if(a[0]>d[0]||c[0]>b[0]||a[1]>d[1]||c[1]>b[1])return 0;let n=0,t=0;for(let x=Math.min(a[0],c[0])+.25;x<Math.max(b[0],d[0]);x+=.5)for(let y=Math.min(a[1],c[1])+.25;y<Math.max(b[1],d[1]);y+=.5){const i=icinde(x,y,A),j=icinde(x,y,B);n+=i&&j;t+=i||j}return t?n/t:0}
 function kabuk(P){P=[...P].sort((a,b)=>a[0]-b[0]||a[1]-b[1]);const yari=Q=>{const h=[];for(const p of Q){while(h.length>1&&(h.at(-1)[0]-h.at(-2)[0])*(p[1]-h.at(-2)[1])-(h.at(-1)[1]-h.at(-2)[1])*(p[0]-h.at(-2)[0])<=.01)h.pop();h.push(p)}h.pop();return h};return[...yari(P),...yari(P.reverse())]}
-/** arazinin (x,y) noktasındaki kotu; üst üste gelirse alttaki, yoksa undefined */
-function kot(Z,x,y){let e;for(const[a,b,c]of Z){if(x<Math.min(a[0],b[0],c[0])-.01||x>Math.max(a[0],b[0],c[0])+.01)continue;const d=(b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0]);if(Math.abs(d)<1e-9)continue;const u=((x-a[0])*(c[1]-a[1])-(y-a[1])*(c[0]-a[0]))/d,v=((b[0]-a[0])*(y-a[1])-(b[1]-a[1])*(x-a[0]))/d;if(u<-1e-4||v<-1e-4||u+v>1.0001)continue;const z=a[2]+u*(b[2]-a[2])+v*(c[2]-a[2]);if(e===undefined||z<e)e=z}return e}
+/** Z yüzeyinin (x,y) noktasındaki kotu; üst üste gelirse alttaki (ust: üstteki), yoksa undefined */
+function kot(Z,x,y,ust){let e;for(const[a,b,c]of Z){if(x<Math.min(a[0],b[0],c[0])-.01||x>Math.max(a[0],b[0],c[0])+.01)continue;const d=(b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0]);if(Math.abs(d)<1e-9)continue;const u=((x-a[0])*(c[1]-a[1])-(y-a[1])*(c[0]-a[0]))/d,v=((b[0]-a[0])*(y-a[1])-(b[1]-a[1])*(x-a[0]))/d;if(u<-1e-4||v<-1e-4||u+v>1.0001)continue;const z=a[2]+u*(b[2]-a[2])+v*(c[2]-a[2]);if(e===undefined||(ust?z>e:z<e))e=z}return e}
+/** oyunun bastığı zemin: yol ve kaplama arazinin yarım metre üstünde olabilir (SUSAM, Coffy) */
+const yerKotu=(s,p)=>{const a=kot(s.zemin,...p),k=kot(s.kaplama||[],...p,true);return a===undefined?k:k===undefined?a:Math.max(a,k)};
 
 // ---- hangi yüz oyuna gider
 const sade=s=>s?.replace(/\.\d{3}$/,''); // Blender kopyaya .001 ekler
 const SINIF=v=>/^M_(\w+?)_/.exec(v+'_')?.[1];
-/** oyunda başka bir binanın içinde ya da duvarının dibinde mi (kütüphanenin üç bankı Coffy'ye denk geliyor) */
-const baskaBinada=(p,kendi)=>harita().B.some((q,i)=>i!==kendi&&(icinde(p[0],p[1],q.o)||kenar(p,q.o)<1.2));
+/** oyunda başka bir binanın içinde ya da duvarına değiyor mu */
+const baskaBinada=(p,kendi)=>harita().B.some((q,i)=>i!==kendi&&(icinde(p[0],p[1],q.o)||kenar(p,q.o)<.3));
 /** bir nesnenin yüzleri -> yuz ve cam listesine */
 function parca(o,g,{yuz,cam,altlik,not,sira}){
   const M=o.M,ters=M[0][0]*(M[1][1]*M[2][2]-M[1][2]*M[2][1])-M[0][1]*(M[1][0]*M[2][2]-M[1][2]*M[2][0])+M[0][2]*(M[1][0]*M[2][1]-M[1][1]*M[2][0])<0;
@@ -94,8 +96,9 @@ function esles(s,ana){
   if(ana.kat==='Catili_yol'){const D=ana.dunya,[a,b]=kutu(D),m=[(a[0]+b[0])/2,(a[1]+b[1])/2];const k=eski.J.b.map((q,i)=>[q.b===-1?uz(q.c[0]-m[0],q.c[1]-m[1]):1e9,i]).sort((x,y)=>x[0]-y[0])[0];if(k[0]>8)throw new Error('oyunda bu yerde çatılı yol yok');return{b:-1,eski:k[1],ad:'çatılı yol'}}
   const id=+ana.osm;if(AYRI[id])throw new Error(AYRI[id]);
   if(!(id>0))return{b:-2,ad:'oyunda karşılığı yok, yeni yapı olarak eklenir'};
-  const T=taban(id);if(!T)throw new Error(`osm_id ${ana.osm} haritada bulunamadı, "${ana.ad}" nesnesindeki değer değişmiş olabilir`);
-  const k=B.map((q,i)=>[ortusme(T,q.o),i]).sort((x,y)=>y[0]-x[0])[0];if(k[0]<.3)throw new Error(`osm_id ${ana.osm} oyundaki hiçbir binaya oturmuyor`);
+  const T=taban(id),ad=harita().W.get(id)?.tags?.name;if(!T)throw new Error(`osm_id ${ana.osm} haritada bulunamadı, "${ana.ad}" nesnesindeki değer değişmiş olabilir`);
+  // tabanı elle verilen bina OSM'deki şekline benzemez (tools/build-map.py, Coffy): adından tanınır
+  const k=B.map((q,i)=>[ortusme(T,q.o)||0,i]).sort((x,y)=>y[0]-x[0])[0];if(k[0]<.3&&ad){const i=B.findIndex(q=>q.n===ad&&T.some(p=>kenar(p,q.o)<15));if(i>=0)k.splice(0,2,1,i)}if(k[0]<.3)throw new Error(`osm_id ${ana.osm} oyundaki hiçbir binaya oturmuyor`);
   const q=B[k[1]],e=eski.J.b.findIndex(x=>x.b===k[1]);return{b:k[1],eski:e,ad:q.n||'',oyun:q,ozel:e<0&&(OZEL.includes(q.s)||OZELAD.includes(q.n))};
 }
 
@@ -120,7 +123,7 @@ export function kur(s,ozelle){
   let b;const D=ana.dunya,[a,z]=kutu(D);
   if(eski){const{f,g,...k}=eski.b;b={...k,r:g[0]}}
   else{
-    const alt=a[2]+1.5,P=(e.oyun?e.oyun.o:kabuk(D.filter(p=>p[2]<alt))).map(p=>[+p[0].toFixed(2),+p[1].toFixed(2)]),Q=P.map(p=>[p,kot(s.zemin,...p)]).filter(q=>q[1]!==undefined);
+    const alt=a[2]+1.5,P=(e.oyun?e.oyun.o:kabuk(D.filter(p=>p[2]<alt))).map(p=>[+p[0].toFixed(2),+p[1].toFixed(2)]),Q=P.map(p=>[p,yerKotu(s,p)]).filter(q=>q[1]!==undefined);
     if(!Q.length)throw new Error('binanın altında "Zemin Arazi" bulunamadı, yüksekliği bilinemiyor');
     b={b:e.b,p:'kendi',c:[+((a[0]+z[0])/2).toFixed(1),+((a[1]+z[1])/2).toFixed(1)],P:Q.map(q=>q[0]),y:Q.map(q=>+q[1].toFixed(2))};
     if(e.oyun){const t=duvarUstu(ana,yuz,e.oyun.o);if(t)b.t=t}
@@ -155,8 +158,10 @@ function ozelYaz(ad,q,eski){
   if(existsSync(OYUN(ad)))throw new Error(`blender/oyun/${ad}.z zaten var. Yenilemek için önce sil`);const{a,b}=esle(q,eski,.0125),{c}=eski.b;/* dosyanın adımı 2 cm: yuvarlama farkı 1 cm'yi geçmez */
   mkdirSync(join(KOK,'blender/oyun'),{recursive:true});const z=gzipSync(yaz({camCik:a.cam.map(k=>k.map(x=>+x.toFixed(4))),b:{b:eski.b.b,c},yuz:[...b.yuz,...a.yuz.map(([m,P])=>['-'+m,P])],cam:b.cam}),{level:9});z[9]=255;writeFileSync(OYUN(ad),z)}
 
-/** oyunda binaya bakılacak yer: en geniş kapının önü, kapı yoksa ortadan güneye. [x,y, bakılan x,y] */
-function bakis(b,cam,boy){const Y=Math.min(...cam.map(c=>c[2])),k=cam.filter(c=>c[2]<Y+1.5&&c[5]>2&&c[4]>=1.6).sort((p,q)=>q[4]-p[4])[0],r=Math.min(45,Math.max(13,boy*1.6)),n=k?[Math.sin(k[3]),-Math.cos(k[3])]:[0,-1],m=k||b.c;return[m[0]+n[0]*r+n[1]*r*.35,m[1]+n[1]*r-n[0]*r*.35,m[0],m[1]].map(x=>+x.toFixed(1))}
+/** oyunda binaya bakılacak yer: en geniş kapının önü; kapı yoksa güneyi, arada başka bina varsa önü açık ilk yön. [x,y, bakılan x,y] */
+function bakis(b,cam,boy){const Y=Math.min(...cam.map(c=>c[2])),k=cam.filter(c=>c[2]<Y+1.5&&c[5]>2&&c[4]>=1.6).sort((p,q)=>q[4]-p[4])[0],r=Math.min(45,Math.max(13,boy*1.6)),m=k||b.c;
+  const yer=n=>[m[0]+n[0]*r+n[1]*r*.35,m[1]+n[1]*r-n[0]*r*.35],acik=n=>{const p=yer(n);return!harita().B.some((q,i)=>i!==b.b&&[.25,.4,.55,.7,.85,1].some(u=>icinde(m[0]+(p[0]-m[0])*u,m[1]+(p[1]-m[1])*u,q.o)))};
+  const n=k?[Math.sin(k[3]),-Math.cos(k[3])]:[0,1,-1,2,-2,3,-3,4].map(i=>[Math.sin(i*Math.PI/4),-Math.cos(i*Math.PI/4)]).find(acik)||[0,-1];return[...yer(n),m[0],m[1]].map(x=>+x.toFixed(1))}
 
 // ---- Blender
 /** Blender'ın yeri, yoksa undefined. Windows'ta birden çok sürüm varsa en yenisi */

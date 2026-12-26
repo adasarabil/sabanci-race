@@ -1,6 +1,6 @@
-// Sonradan eklenen mekânlar: McDonald's, Akademi Gurme, Coffy, Medline, hangarda Muzikus, Öğrenci Birliği ve RadyoSU DJ Stüdyosu
+// Sonradan eklenen mekânlar: McDonald's, Akademi Gurme, Medline, hangarda Muzikus, Öğrenci Birliği ve RadyoSU DJ Stüdyosu
 
-import {lerp,clamp,inPoly} from '../core.js';
+import {lerp,clamp} from '../core.js';
 import {prism} from './landmarks.js';
 import {clean} from './buildings.js';
 import {A,FL as PF} from './people.js';
@@ -12,7 +12,6 @@ export function planVenues(m,G,{door,cut,fin,edge,nearEdge,inset,rooms}){
   // bağımsız dikdörtgen yapılar (güney yolu üzerinde)
   const stand=(id,name,c,a,w,d,H,off,F)=>{const u=[Math.cos(a),Math.sin(a)],v=[-Math.sin(a),Math.cos(a)],at=(p,q)=>[c[0]+u[0]*p+v[0]*(q+off),c[1]+u[1]*p+v[1]*(q+off)];const O=[at(w/2,d/2),at(-w/2,d/2),at(-w/2,-d/2),at(w/2,-d/2)],e=edge(O,0),R={name,H,shop:1,O};R.y=Math.max(...O.map(p=>G.surface(p[0],-p[1],0,{}).y))+.07;door(R,e,F.door,F.dw||2.4,2.55,{ramp:2.2});R.front=F.front.map(([i,x,y])=>[edge(O,i),x,y]);R.P=inset(O,.3);R.e=e;fin(id,R)};
   const S=G.south?.d;if(S){stand('mcd',"McDonald's",S.mcd.c,S.mcd.a,26,13,3.3,0,{door:13,front:[[0,1.2,24.8],[1,1,7],[3,6,12]]});stand('ak','Akademi Gurme',S.ak.c,S.ak.a,28,12,3.6,-3,{door:14,front:[[0,.8,27.2],[1,.8,6],[3,6,11.2]]})}
-  {const P=clean(B('Coffy').o),e=nearEdge(P,-83.4,-124.6),R={name:'Coffy',H:2.62,shop:1};door(R,e,6,1.9,2.35,{main:1,ramp:1.6});R.front=[[e,1.9,13.4]];cut(R,e,1.9,13.4,2.5,-.6);R.P=inset(P,.28);R.e=e;fin('coffy',R)}
   {const P=clean(near('dorm',351.2,15.3).o),e=nearEdge(P,345.8,9.9),R={name:'Medline',H:2.75,shop:1};door(R,e,e.l/2,2.6,2.45,{main:1,ramp:1.8});R.front=[[e,e.l/2-1.5,e.l/2+1.5]];cut(R,e,e.l/2-1.5,e.l/2+1.5,2.6,-.8);R.P=[e.at(.3,.3),e.at(e.l-.3,.3),e.at(e.l-.3,11),e.at(.3,11)];fin('med',R)}
   {const P=clean(B('Hangar').o),e=nearEdge(P,7.5,-343.4),R={name:'Hangar · Muzikus',H:3.1,shop:1};door(R,e,6.6,2.6,2.5,{main:1,ramp:1.6});R.front=[[e,5.1,8.1]];cut(R,e,5.1,8.1,2.65,-.6);R.P=[e.at(.35,.3),e.at(13.2,.3),e.at(13.2,10.2),e.at(.35,10.2)];fin('muz',R)}
   // hangarın güney kanadı: dans stüdyosu. Odanın yarısı gerçek, öteki yarısı aynanın içi
@@ -90,16 +89,6 @@ export function buildVenues(E,rooms,K){
       const TC=[.42,.27,.16,1];for(const[u,v]of[[-12,1.7],[-9.2,1.7],[-6.4,1.7],[-3.6,1.7],[3.6,1.7],[6.4,1.7],[9.2,1.7],[12,1.7],[-12,4.6],[-9.2,4.6],[-6.4,4.6],[-3.6,4.6],[3.6,4.6],[6.4,4.6],[9.2,4.6],[12,4.6],[12,7.6],[12,10.3]])table(f,u,v,{w:1.3,d:.8,c:TC,cc:pick([[.20,.30,.24,7],[.52,.34,.20,6]]),n:4,sit:.58,food:.75});for(const[u,v]of[[-13.2,6.4],[13.2,.9],[-1.8,.9],[1.8,.9],[2.4,11]])plant(f,u,v,1.25);
       for(let i=0;i<8;i++)for(const v of[1.7,4.6])lamp(f,-12+i*3.43,2.45,v,[.34,.20,.34],WARM,.95);for(let i=0;i<3;i++)art(S,f,13.64,2.2+i*3.1,2.1,-1,0,1.7,1.2,i*2+4);f.man(1,3.2,1.6,{an:A.WALK});st(-1.6,3.6,.3,{flags:0,an:A.WALK})}})}
 
-  // ------------------------------------------------------------------ Coffy
-  shop('coffy',{floor:[.66,.64,.60,2],wall:[.93,.92,.89,0],ceil:[.20,.20,.21,0],front:{cl:[.05,.05,.055,4],bc:[.05,.13,.42,4],step:1.7},n:10,fill(S,f,R,d){const BL=[.05,.16,.55,0],BD=[.62,.44,.27,6],c=(u,v)=>{const p=f.at(u,v);return inPoly(p[0],p[1],R.P)};
-    gsign(S,d,'Coffy',2.86,3.2,.55,{bg:'#12308c',fg:'#ffffff',em:.8},d.t+1.2,-.22);
-    f.box(-2.1,.52,3.5,3.4,1.04,.62,BL);f.box(-2.1,1.06,3.5,3.5,.05,.72,BD);f.solid(-3.8,3.2,-.4,3.82,{y0:R.y-1,y1:R.y+1.3});register(f,-1.0,3.5,1.08);f.box(-3.2,1.28,3.5,1.0,.40,.42,[.75,.82,.84,8]);for(let i=0;i<6;i++)f.box(-2.85-(i%3)*.32,1.20+(i>2)*.18,3.42,.18,.08,.16,pick([[.62,.36,.15,7],[.35,.18,.08,7],[.85,.68,.42,7]]));
-    f.box(-2.1,.5,4.95,2.6,1.0,.5,[.14,.14,.15,8]);espresso(f,-1.5,4.95,1.02);espresso(f,-2.6,4.95,1.02);f.man(-1.1,4.25,-Math.PI/2,{an:A.SERVE,...EMP,top:0x12308c,flags:PF.CAP});f.man(-2.6,4.35,Math.PI/2,{an:A.SERVE,...EMP,top:0x12308c});
-    board(S,f,-2.1,5.42,2.05,0,-1,3.2,.92,[['SICAK',['Americano','Latte','Cappuccino','Filtre Kahve']],['SOĞUK',['Ice Americano','Ice Latte','Cold Brew','Limonata']]],{bg:'#12308c',ac:'#ffffff',fg:'#dfe8ff',em:.7});
-    buy(f,-1.2,2.4,'Coffy',[['Filtre Kahve',CUP],['Latte',CUP],['Ice Americano',CUP],['Cappuccino',CUP],['Kruvasan',SAND]],2.3);for(const[u,v,a,an]of[[-1.1,2.55,1.64,A.PHONE],[-2.0,2.1,1.24,A.IDLE],[1.2,2.0,2.5,A.DRINK]])f.man(u,v,a,{an});for(const u of[7.0,5.0,3.2])if(c(u,1.4))table(f,u,1.3,{w:.65,d:.65,c:BD,cc:BL,sit:.8});for(let i=0;i<6;i++)if(c(7-i*1.8,1.4))lamp(f,7-i*1.8,2.05,1.5,[.16,.14,.16],WARM,.5);
-    f.box(2.6,2.52,1.7,9,.03,.12,LIT);if(c(-3.6,1))plant(f,-3.7,.9,.95)}});
-  // önünde iki ayaküstü masa
-  {const d=rooms.coffy.doors[0];for(const[t,v,n]of[[4.4,-3.0,2],[7.6,-3.2,3],[-3.4,-3.4,3]]){const p=d.e.at(d.t+t,v);E.cafe(p[0],p[1],[.05,.16,.55],n)}}
 
   // ------------------------------------------------------------------ Medline
   shop('med',{floor:[.80,.84,.84,2],wall:[.93,.95,.95,0],ceil:[.96,.96,.96,10],front:{cl:[.75,.76,.77,4],bc:[.75,.76,.77,4],step:1.5},n:7,fill(S,f,R,d){const BL=[.05,.34,.60,0],TQ=[.40,.70,.72,7],H=2.75,DOC={an:A.IDLE,...EMP,top:0xf4f4f2,bot:0x2b4a5e,fem:1};

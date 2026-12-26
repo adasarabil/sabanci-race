@@ -169,9 +169,9 @@ for i,b in enumerate(blds):
     for j in _t.query(b['g'],predicate='intersects'):
         c=blds[j]
         if j>i and b['t']['building']!='roof' and c['t']['building']!='roof' and .3<b['g'].intersection(c['g']).area<.3*min(b['g'].area,c['g'].area):c['g']=P_(c['g'].difference(b['g'].buffer(.4,join_style='mitre')));kirp+=1
-# Coffy kütüphaneye bitişik: arkasındaki 2-5 m'lik yarık kapatılır, ön cephesi yerinde kalır
+# Coffy: kütüphanenin duvarına dayalı 4,2 x 2,1 m'lik büfe (OSM'deki 100 m²'lik taban gerçekte yok). Modeli blender/coffy.blend, ölçüleri src/world/kiosks.js COFFY
 for b in blds:
-    if b['t'].get('name')=='Coffy':b['g']=P_([(-77.61,-130.53),(-89.2,-118.59),(-94.2,-124.05),(-91.42,-126.3),(-88.45,-129.8),(-85.2,-134.6),(-83.21,-134.16)])
+    if b['t'].get('name')=='Coffy':b['g']=P_([(-90.17,-124.89),(-93.49,-122.32),(-94.77,-123.98),(-91.45,-126.55)])
 log('kırpılan bina',kirp)
 BU=unary_union([b['g'] for b in blds if b['t']['building']!='roof'])
 # ---------------------------------------------------------------- alanlar

@@ -20,6 +20,7 @@ import {createServer} from 'node:http';
 import {room} from './mp.mjs';
 import {odaSunucu} from './oda.mjs';
 import {blenderBul,oku,ozet} from './bina.mjs';
+import {binaNode} from './binalar.mjs';
 import {ROTA,ekle,kisa as kisaS,temiz} from './skor.mjs';
 const run=promisify(execFile),root=new URL('..',import.meta.url),bad=[];
 const ok=(c,ad,ne)=>{console.log((c?'  tamam  ':'  HATA   ')+ad+': '+ne);if(!c)bad.push(ad)};
@@ -41,6 +42,10 @@ const yerinde=q=>{const o=camp.buildings[q.b]?.o;return!!o&&q.P.every(p=>o.some(
   for(const ad of D)try{const{J,V,F,bas}=oku(new URL(ad+'.z',K)),b=J.b[0],y=existsSync(new URL(`blender/${ad}.blend`,root));if(!y)kotu.push(`${ad}: blender/${ad}.blend yok`);else if(J.kaynak!==ozet(ad))kotu.push(`${ad}: .blend değişmiş, çalıştır: npm run bina ${ad}`);
     if(b.b>=0&&!yerinde(b))kotu.push(ad+': yerinde değil');if(b.b>=0&&sira.has(b.b))kotu.push(`${ad} ile ${sira.get(b.b)} aynı bina`);sira.set(b.b,ad);if(J.b.length!==1||F.length!==J.nf*2||V.length!==J.nv*3||bas[0]!==0)kotu.push(ad+': dosya bozuk')}catch(e){kotu.push(`${ad}: ${e.message}`)}
   ok(!kotu.length,'bina klasörü',kotu.length?kotu.join('; '):D.length?D.length+' bina kendi dosyasından, hepsi güncel':'henüz kendi dosyası olan bina yok')}
+// tools/build-routes.mjs oyunun kodunu Vite olmadan açar; Vite'a özgü bir içe aktarma onu sessizce bozar
+binaNode();const[bufe,yeni]=await Promise.all(['kiosks','yeni'].map(f=>import(`../src/world/${f}.js`).catch(e=>e)));ok(bufe.COFFY&&yeni.yeniBilgi,'düz Node',bufe.COFFY&&yeni.yeniBilgi?'oyunun bina kodu Vite olmadan da açılıyor':'oyunun bina kodu açılmıyor, build-routes.mjs çalışmaz: '+(yeni.message||bufe.message));
+// Coffy büfesinin tabanı iki yerde yazılı: harita (tools/build-map.py) ve büfenin ışığı, çalışanı, satış yeri (src/world/kiosks.js)
+{const P=camp.buildings.find(b=>b.n==='Coffy')?.o||[],u=Math.max(...(bufe.COFFY?.o||[[1e3,1e3]]).map(q=>Math.min(99,...P.map(p=>Math.hypot(p[0]-q[0],p[1]-q[1])))));ok(P.length===4&&u<.03,'Coffy büfesi',u<.03?'haritadaki yeriyle aynı':`haritadaki yerinden ${u.toFixed(2)} m farklı`)}
 // blender/oyun: oyunda bilerek farklı duran binaların değişikliği, her aktarmada yeniden uygulanır
 {const K=new URL('blender/oyun/',root),D=existsSync(K)?readdirSync(K).filter(f=>f.endsWith('.z')):[],kotu=D.filter(f=>{try{const{J,F,V}=oku(new URL(f,K));return!existsSync(new URL('blender/'+f.replace(/z$/,'blend'),root))||F.length!==J.nf*2||V.length!==J.nv*3||!Array.isArray(J.camCik)}catch{return true}});ok(!kotu.length,'oyuna özel değişiklik',kotu.length?'bozuk: '+kotu.join(', '):D.length+' bina')}
 {const F=o=>{const V=new Set(Object.entries(o).flatMap(([k,v])=>[k,...v.map(x=>k+'/'+x+'/blender.exe')]));return{var_:p=>V.has(p),liste:p=>o[p]||[]}},W='C:/Program Files/Blender Foundation',b=(platform,env,dosya)=>blenderBul({platform,env,...F(dosya)});

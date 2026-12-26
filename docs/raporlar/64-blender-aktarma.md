@@ -16,7 +16,7 @@ Bu kurallar `bina.z` ile `.blend` dosyaları karşılaştırılarak çıkarıld�
 - Pencere, kapı ve locanın camı, doğraması ve kapı kasası (oyun kendi camını çizer). Denizliğin yalnız üstü ve önü kalır.
 - Denizliğin altında kalan duvar yüzü ve 2 cm'lik adımda alanı sıfırlanan yüzler.
 - Loca korkuluğunda çubuklar 36 cm'den sık dizilmez ve yalnız önden çizilir.
-- Yazılar, tenteler ve oyunda yerinde başka bir bina olan banklar (kütüphanenin üç bankı Coffy'ye denk gelir).
+- Yazılar, tenteler ve oyunda yerinde başka bir bina olan banklar (kütüphanenin üç bankı Coffy'ye denk geliyordu, #65'ten beri aktarılıyor).
 
 Değişmemiş köşe ve cam `bina.z`'deki değerini ve sırasını korur. Oyun perdeyi ve gece ışığını camın sırasından seçtiği için sıra değişseydi pencereler de değişirdi.
 
@@ -37,6 +37,8 @@ FMAN'a bir kutu eklenip aktarıldı: kutu oyuna geldi, teras yerinde kaldı.
 | Gündüz, 14 kare | en çok %0,15 |
 | Gece, 12 kare | en çok %0,27 |
 | Gece, `sl` ve `fman` kuzeyi | %4,4 ve %0,8; bugünkü oyun iki kez açılınca da %4,5 ve %0,9 oynuyor |
+
+**Zemin kotu (#65'te düzeltildi):** ilk kez aktarılan binanın zemini yalnız araziden okunuyordu. Yol ve kaplama arazinin yarım metre üstünde olabildiği için `susam` 53 cm, `coffy` 63 cm havada duracaktı. Şimdi üstteki yüzey okunur, öbür binalarda fark en çok birkaç santim.
 
 **Çarpışma:** ilk kez kendi dosyasından gelecek 36 yapıya 24'er yönden yüründü, duvardan geçilmedi. Tek istisna `isletme-merkezi`'nde bir nokta (219,4 / -304,3), bugünkü oyunda da aynı yerde var. Kapıdan girilen mekânlara (Coffy, SUSAM, Spor Merkezi, Hangar...) girilebiliyor. Bu denemede `sucool` ile `sabanci-simit`'in çarpışmasının modelden kaymış olduğu görüldü ve düzeltildi.
 
