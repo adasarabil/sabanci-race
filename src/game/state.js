@@ -15,6 +15,7 @@ import {Ski} from '../world/ski.js';
 import {UI} from '../ui.js';
 import {Walker} from '../karakter/walk.js';
 import {ayarYukle} from '../ayar.js';
+import {store} from '../kayit.js';
 import {Skor} from '../skor.js';
 import {Hava} from '../world/hava.js';
 import {foodRoutes} from '../world/gidis.js';
@@ -22,7 +23,7 @@ import {loadWorld} from '../world/index.js';
 import * as THREE from 'three';
 
 export const Q=new URLSearchParams(location.search),DEV=Q.has('dev');
-export const store={get(k,d){try{return JSON.parse(localStorage.getItem('sr_'+k))??d}catch{return d}},set(k,v){try{localStorage.setItem('sr_'+k,JSON.stringify(v))}catch{}}};
+export {store};
 ayarYukle(store);export const skor=new Skor(store);
 export const opt=Object.assign({mode:'race',car:'sahmeran',sky:'day',diff:1,quality:1,haze:1,isik:1,akis:1,hava:2,trafik:1,hasar:1,stil:1,arac:0,cam:0,laps:3,route:0,yer:0,yaya:0},store.get('opt',{}));for(const k of['mode','car','sky'])if(Q.has(k))opt[k]=Q.get(k);if(Q.has('route'))opt.route=+Q.get('route');if(Q.has('laps'))opt.laps=+Q.get('laps');if(Q.has('quality'))opt.quality=+Q.get('quality');if(/^#[A-Za-z]{4,5}$/.test(location.hash))opt.mode='net';
 // bozuk ya da eski bir kayıt oyunu açılmaz hâle getirmesin

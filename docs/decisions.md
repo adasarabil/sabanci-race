@@ -209,3 +209,12 @@ Görev planında yazmayan her karar buraya girer. Yeni kayıt **en alta** ekleni
 - **Karar:** Yalnız yollar değişti, kodun içi aynı. Karar defteri ve `batu-dev.md` eski yolları olduğu gibi taşır.
 - **Neden:** Kökte 50'den fazla dosya vardı, kimin hangi dosyada çalıştığı görünmüyordu. In progress'te başka iş yokken yapıldı.
 - **Etkisi:** A4 (#63), `PROJE.md` alan tablosu, `docs/gelistirme.md`
+
+## 2026-12-27 · Tek kaydın biçimi
+- **Kim:** Claude, onaysız
+- **Karar:** Kayıt bölümlere ayrılmış tek metindir, sürüm numarası taşır. Kodun geri kalanı `store.get` ve `store.set` kullanmaya devam eder.
+- **Karar:** Tur hayaletleri tek kaydın dışında kalır. Büyükler, içinde olsalar her küçük değişiklikte yeniden yazılırlardı; yer kalmayınca da ilk onlar silinir.
+- **Karar:** Eski anahtarlar taşındıktan sonra silinmez, eski sürüme dönülürse orada dururlar. Eski sürümde sonradan yapılan ilerleme yeni kayda geçmez.
+- **Karar:** Her açılışta son sağlam kaydın bir yedeği tutulur.
+- **Karar:** Kayıt yazılamazsa oyuncuya bir kez uyarı çıkar.
+- **Etkisi:** K1 (#11), `src/kayit.js`, `docs/gelistirme.md` "Kayıt" bölümü; K2, K3, E2 ve G5 bunun üstüne kurulur
