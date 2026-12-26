@@ -5,13 +5,13 @@ import {execFile} from 'node:child_process';
 import {existsSync,readFileSync,readdirSync} from 'node:fs';
 import {gunzipSync} from 'node:zlib';
 import {promisify} from 'node:util';
-import {STEPS,karar} from '../src/dynres.js';
+import {STEPS,karar} from '../src/goruntu/dynres.js';
 import {AY,kod,tusVer,tusSifirla,tusYaz} from '../src/ayar.js';
 import {ac,kisa,sikistir} from '../src/skor.js';
 import {GUN,ILK,agir,gok,nadir,ortak,sirada,yazi} from '../src/saat.js';
-import {DERECE,KURAL,Stil,TUR} from '../src/stil.js';
-import {BOLGE,KAMERA,Yerler,yerel} from '../src/stil-yer.js';
-import {LISTE} from '../src/sesler.js';
+import {DERECE,KURAL,Stil,TUR} from '../src/stil/stil.js';
+import {BOLGE,KAMERA,Yerler,yerel} from '../src/stil/stil-yer.js';
+import {LISTE} from '../src/ses/sesler.js';
 import {ADIM,IPUCU,Rehber} from '../src/rehber.js';
 import {adresBul} from './tunel.mjs';
 import {createServer} from 'node:http';
@@ -20,7 +20,7 @@ import {odaSunucu} from './oda.mjs';
 import {ROTA,ekle,kisa as kisaS,temiz} from './skor.mjs';
 const run=promisify(execFile),root=new URL('..',import.meta.url),bad=[];
 const ok=(c,ad,ne)=>{console.log((c?'  tamam  ':'  HATA   ')+ad+': '+ne);if(!c)bad.push(ad)};
-const sim=async(a,h='')=>(await run(process.execPath,['src/car/test-sim.mjs',String(a),h],{cwd:root,timeout:300000})).stdout;
+const sim=async(a,h='')=>(await run(process.execPath,['tools/test-sim.mjs',String(a),h],{cwd:root,timeout:300000})).stdout;
 const num=(s,re)=>{const m=s.match(re);return m?+m[1]:NaN};
 
 console.log('Haritalar');
@@ -88,7 +88,7 @@ console.log('Stil puanı, sesler ve rehber');
 // aşağıdaki dosyalar three.js'i de çağırır: tarayıcı olmadığı için boş bir tuval verilir
 globalThis.document={createElement:()=>({getContext:()=>new Proxy({},{get:()=>()=>{},set:()=>true})})};
 const {Car,Colliders,SPECS,carVsCar}=await import('../src/car/physics.js'),{Park}=await import('../src/car/park.js'),{darbe,hasarKur,hasarOku,hasarSoguma,hasarTop,hasarYaz}=await import('../src/car/hasar.js');
-const {ODUL,hafta,isle,kalan:kalanH,secim,tarih}=await import('../src/hafta.js'),{konusmalar,serpistir}=await import('../src/music.js');
+const {ODUL,hafta,isle,kalan:kalanH,secim,tarih}=await import('../src/hafta.js'),{konusmalar,serpistir}=await import('../src/ses/music.js');
 const DUZ={surface:(x,z,h,o)=>{o.y=0;o.m=0;return o}},H=1/240,arac=(k,x,z=0,psi=0)=>{const c=new Car(SPECS[k],DUZ);c.place(x,z,psi);return c};
 
 console.log('İtme ve hasar');

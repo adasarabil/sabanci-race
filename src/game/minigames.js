@@ -1,7 +1,7 @@
 // Sınav, ders çalışma, mini oyunlar ve süreli işler
 import {U} from '../core.js';
-import {Exam} from '../exam.js';
-import {BPM} from '../music.js';
+import {Exam} from '../oyun/exam.js';
+import {BPM} from '../ses/music.js';
 import {Balik} from '../oyun/balik.js';
 import {Basket} from '../oyun/basket.js';
 import {Dans} from '../oyun/dans.js';
