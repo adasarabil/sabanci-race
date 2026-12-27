@@ -45,6 +45,8 @@ export function room({log=()=>{},code=newCode(),sakla=20000,degis=()=>{}}={}){le
     if(m.t==='fin'){all({t:'fin',i:p.i,T:num(m.T,0,1e5),b:num(m.b,0,1e5)});return}
     // itilen park araçları: [sıra, x, z, yön] satırları
     if(m.t==='park'){if(Array.isArray(m.L)&&m.L.length&&m.L.length<=40&&m.L.every(q=>Array.isArray(q)&&q.length===4&&q.every(Number.isFinite)))all({t:'park',L:m.L},p);return}
+    // yıkılan eşyalar: [x, z, yön x, yön z, hız, kaç sn önce] satırları
+    if(m.t==='yik'){if(Array.isArray(m.L)&&m.L.length&&m.L.length<=40&&m.L.every(q=>Array.isArray(q)&&q.length===6&&q.every(Number.isFinite)))all({t:'yik',L:m.L},p);return}
     // sohbet: 5 saniyede en çok 5 yazı; denetim ve yön karakterleri atılır, gönderen de sunucudan geri alır
     if(m.t==='yaz'){const x=[...String(m.m??'').replace(/[\p{Cc}\u2028-\u202e\u2066-\u2069]+/gu,' ').trim()].slice(0,160).join(''),z=Date.now();p.yz=(p.yz||[]).filter(t=>z-t<5000);if(!x||!p.ok||p.yz.length>=5)return;p.yz.push(z);all({t:'yaz',i:p.i,m:x});return}
     // mini oyun iletisi: yalnız hedef oyuncuya gider
