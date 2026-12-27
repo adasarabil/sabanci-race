@@ -596,6 +596,13 @@ Görev planında yazmayan her karar buraya girer. Yeni kayıt **en alta** ekleni
 - **Karar:** Karşıdan gelen araçlar net kalır ve bulanıklığın genel şiddeti değişmez.
 - **Etkisi:** Y8 (#154). Y2 (#44), E6 (#45), Y7 (#152): kol sayısı ya da jant ölçüsü değişirse disk de değişmeli; `src/car/teker.js`, `src/car/model.js`, `src/game/cars.js`, `src/world/raid.js`, `src/goruntu/post.js`, `src/game/quality.js`
 
+## 2026-12-27 · Garaj kamerası duvara girmez
+- **Kim:** Hata Honda City (Y7, #152) denenirken görüldü; görevin başlaması onaylandı (Çağdaş iletti), ayrıntılar Claude, onaysız
+- **Karar:** Modifiye ekranında kamera duvarda durur, araç aynı boyda kalsın diye görüş açısı genişler. Yalnız açık kapıdan dışarı çıkabilir. Garajın ölçüsü ve arabanın yeri değişmedi.
+- **Karar:** Spoyler tam arkadan değil, sol arka köşeden gösterilir: arabanın arkasında duvara yalnız 1,4 metre var.
+- **Karar:** Tezgâhtaki usta bilgisayarın yanına geçti, eski yerinde kanadın önünü kesiyordu.
+- **Karar:** 700 pikselden dar pencerede modifiye paneli alta iner; yanda durunca arabayı bütünüyle örtüyordu. Telefon düzeni aynı.
+- **Etkisi:** Y9 (#157); `src/world/garaj-yer.js`, `src/world/garage.js`, `src/game/camera.js`, `src/css/style.css`
 ## 2026-12-27 · Yükleme ekranı: gece kampüs filmi
 - **Kim:** Ada istedi ve onayladı; ayrıntılar Claude
 - **Karar:** Siyah yükleme ekranının yerine kampüsün gece ışıklarında üç yerden göründüğü 12,6 saniyelik film gelir. Önce gün batımında kayan araba denendi, bulanık ve yapay durduğu için bırakıldı.
