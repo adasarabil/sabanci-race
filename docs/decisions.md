@@ -258,3 +258,12 @@ Görev planında yazmayan her karar buraya girer. Yeni kayıt **en alta** ekleni
 - **Karar:** Oyundaki üçgen büfe ve kulübede en çok 1.500, yurt ve lojmanda 6.000, büyük binada 25.000.
 - **Neden:** M2'de 100 bin üçgen kareyi 0,1-0,2 ms uzatıyor; sınıra kadar dolsalar bile toplam yarım milisaniyeyi geçmez. Telefonda ölçülmedi, orada yavaşlarsa iner.
 - **Etkisi:** N3-N26; `blender/README.md`
+
+## 2026-12-27 · Bilgi Merkezi'nin revakı açıldı, Coffy altına girdi
+- **Kim:** İşi Batu tanımladı (N3, #70); ayrıntılar Claude, onaysız
+- **Karar:** Girişin yanındaki iki göz gerçekteki gibi açık revak oldu, altında yürünür. Coffy ikinci göze alındı, harflerin arkasındaki koyu levha kalktı. N2'de "revak yapılınca içeri alınır" denmişti.
+- **Karar:** #70 "zemine dokunma" diyordu. Binanın tabanı ve arazi aynı kaldı; yalnız Coffy'nin tabanı taşındı, revakın dibindeki 12 m² çim taş oldu ve yaya tarifinin bir parçası yeni ayağın çevresinden geçirildi. Büfe onsuz revaka giremediği için aynı PR'da.
+- **Karar:** Güney kapısı 15 m doğuya, gerçekteki yükleme kapısının gözüne alındı. Servis yolu zaten oraya çıkıyordu.
+- **Karar:** Altından geçilen yapının duvar çizgisi Blender dosyasındaki `Carpisma` nesnesinden gelir. Bu nesne yoksa her şey eskisi gibi çalışır.
+- **Karar:** Doğudaki çiçeklik teras yapılmadı ve güney ile batıda alt pencereler gerçeğinden basık kaldı: oyunun zemini orada gerçeğinden yüksek, düzeltmek arazi işidir.
+- **Etkisi:** N3 (#70), M2 (iç mekân), revaklı öteki binalar (N5-N7); `blender/bilgi-merkezi.blend`, `blender/coffy.blend`, `tools/bina.mjs`, `tools/bina.py`, `tools/build-map.py`, `src/world/interiors.js`, `public/m/yaya.z`, `docs/raporlar/70-bilgi-merkezi.md`

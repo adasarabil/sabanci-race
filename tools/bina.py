@@ -26,7 +26,7 @@ def orgu(me):
 
 def oku(yol):
     bpy.ops.wm.open_mainfile(filepath=yol, load_ui=False)
-    s = {'ad': os.path.basename(yol)[:-6], 'orgu': {}, 'nesne': [], 'gizli': [], 'zemin': [], 'kaplama': []}
+    s = {'ad': os.path.basename(yol)[:-6], 'orgu': {}, 'nesne': [], 'gizli': [], 'zemin': [], 'kaplama': [], 'carpisma': []}
     kol = bpy.data.collections.get('Bina')
     if not kol:
         return {**s, 'hata': '"Bina" koleksiyonu yok, adı değişmiş olabilir'}
@@ -39,7 +39,7 @@ def oku(yol):
     for i in dg.object_instances:
         o = i.object.original
         sahip = i.parent.original if i.is_instance and i.parent else o
-        if sahip not in bina or i.object.type not in {'MESH', 'CURVE', 'FONT', 'SURFACE'}:
+        if o.name.startswith('Carpisma') or sahip not in bina or i.object.type not in {'MESH', 'CURVE', 'FONT', 'SURFACE'}:
             continue
         gorulen.add(o)
         if sahip.hide_render:
@@ -51,9 +51,19 @@ def oku(yol):
             s['orgu'][ad] = orgu(me)
             i.object.to_mesh_clear()
         s['nesne'].append({'ad': o.name, 'veri': o.data.name, 'orgu': ad, 'M': [[round(x, 6) for x in r] for r in i.matrix_world],
-                           'ust': o.parent.name if o.parent else None, 'osm': o.get('osm_id'), 'kat': o.get('kat')})
-    s['gizli'] = sorted(o.name for o in bina if o.type in {'MESH', 'CURVE', 'FONT', 'SURFACE'} and (o.hide_render or o not in gorulen))
+                           'ust': o.parent.name if o.parent else None, 'osm': o.get('osm_id'), 'kat': o.get('kat'), 'tabela': o.get('tabela')})
+    s['gizli'] = sorted(o.name for o in bina if not o.name.startswith('Carpisma') and o.type in {'MESH', 'CURVE', 'FONT', 'SURFACE'} and (o.hide_render or o not in gorulen))
     s['disari'] = disari
+    # "Carpisma": oyunun duvar çizgisi. Her dik yüz bir duvar parçası, dışarıdan bakınca sağdan sola
+    for o in bina:
+        if o.type != 'MESH' or not o.name.startswith('Carpisma'):
+            continue
+        for p in o.data.polygons:
+            k = sorted((o.matrix_world @ o.data.vertices[i].co for i in p.vertices), key=lambda q: q.z)[:2]
+            n = (o.matrix_world.to_3x3() @ p.normal)
+            if (k[1].x - k[0].x) * -n.y + (k[1].y - k[0].y) * n.x < 0:
+                k.reverse()
+            s['carpisma'].append([[round(q.x, 2), round(q.y, 2)] for q in k])
     for o in zemin.all_objects if zemin else []:
         if o.type == 'MESH' and not o.name.startswith('Zemin Merdiven'):
             yer = s['zemin' if o.name.startswith('Zemin Arazi') else 'kaplama']
