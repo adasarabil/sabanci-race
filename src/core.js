@@ -88,12 +88,16 @@ C.fog_fragment=`#ifdef USE_FOG
 THREE.Material.prototype.onBeforeCompile=function(s){for(const k in U)s.uniforms[k]=U[k]};
 
 // Sokak lambalarının ışığı: yüklenirken bir kez hesaplanan harita (props.js). Gündüz okunmaz, gece piksel başına tek doku okumasıdır
-const LAMBA=/^(road2d?|terrain(dis)?|walk|pave|curb|mark|hedge|prop|paint|partH?|bark|leaf|grass|parcaB?)$/,lambaV=[['#include <common>','#include <common>\nvarying vec2 vLw;'],['#include <fog_vertex>',`#include <fog_vertex>
+const LAMBA=/^(road2d?|terrain(dis)?|walk|pave|curb|mark|hedge|prop|paint|partH?|bark|leaf|grass|parcaB?|person)$/,lambaV=[['#include <common>','#include <common>\nvarying vec3 vLw;'],['#include <fog_vertex>',`#include <fog_vertex>
  { vec4 lw=vec4(transformed,1.);
  #ifdef USE_INSTANCING
  lw=instanceMatrix*lw;
  #endif
- vLw=(modelMatrix*lw).xz; }`]],lambaF=[['#include <common>','#include <common>\nvarying vec2 vLw; uniform sampler2D tLamba; uniform vec4 uLamba; /*LIT*/'],['#include <emissivemap_fragment>','#include <emissivemap_fragment>\nif(uLit>0.){ vec2 lq=(vLw-uLamba.xy)/uLamba.zw; if(all(lessThan(abs(lq-.5),vec2(.499)))) totalEmissiveRadiance+=diffuseColor.rgb*textureLod(tLamba,lq,0.).r*uLit*vec3(1.15,.80,.44); }']];
+ vLw=(modelMatrix*lw).xzy; vLw.z=0.;
+ #ifdef USE_INSTANCING
+ vLw.z=max(0.,lw.y-instanceMatrix[3].y-3.5); // yerden yüksekliğin lambayı aşan payı
+ #endif
+ }`]],lambaF=[['#include <common>','#include <common>\nvarying vec3 vLw; uniform sampler2D tLamba; uniform vec4 uLamba; /*LIT*/'],['#include <emissivemap_fragment>','#include <emissivemap_fragment>\nif(uLit>0.){ vec2 lq=(vLw.xy-uLamba.xy)/uLamba.zw; if(all(lessThan(abs(lq-.5),vec2(.499)))) totalEmissiveRadiance+=diffuseColor.rgb*textureLod(tLamba,lq,0.).r*uLit*vec3(1.15,.80,.44)/(1.+.16*vLw.z*vLw.z); }']];
 /** Malzemeye ortak değişkenleri bağlar ve parça değiştirmeleri uygular. */
 export function patch(mat,{uniforms={},v=[],f=[],key=''}={}){
   if(LAMBA.test(key)){const var_=f.some(q=>/uniform float [^;]*\buLit\b/.test(q[1]));v=[...lambaV,...v];f=[...lambaF.map(([a,b])=>[a,b.replace('/*LIT*/',var_?'':'uniform float uLit;')]),...f]}

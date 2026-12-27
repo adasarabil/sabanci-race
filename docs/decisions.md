@@ -552,3 +552,11 @@ Görev planında yazmayan her karar buraya girer. Yeni kayıt **en alta** ekleni
 - **Karar:** Araç ekranı bu kamerada küçük açılır, X ile büyür. Oyuncunun öbür kameralardaki seçimi değişmez.
 - **Karar:** Aynalar yansıma göstermez: ikinci kez sahne çizmek "Hızlı" ayarda pahalıdır.
 - **Etkisi:** Y5 (#149), Y2 (#44), E6 (#45); `src/car/arac-ici.js`, `src/car/direksiyon.js`, `src/car/model.js` (`uIc`), `src/game/camera.js`, `src/game/phone.js`
+
+## 2026-12-27 · Gece ışığı ve yol boyu
+- **Kim:** İşi Batu tanımladı (D4, #30); ayrıntılar Claude, onaysız
+- **Karar:** Kampüsün yaya yollarına renkli merdivenin yanındaki gerçek küre lamba dizilir. Aralık en az 16 metredir; iki lamba arası biraz loş kalır.
+- **Karar:** Lamba ve bankların yeri haritada tutulmaz, yüklenirken yaya yollarından hesaplanır. Yol değişince kendiliğinden uyar, harita dosyasına dokunulmaz.
+- **Karar:** Işık gerçek ışık kaynağı değil, yüklenirken hazırlanan tek haritadır. Lamba sayısı kare süresini belirgin artırmaz, Hızlı ayarında ve telefonda da çalışır.
+- **Karar:** Lamba ışığı yerden 3,5 metreden sonra azalır; ağaçların tepesi daha koyu kalır.
+- **Etkisi:** D4 (#30); `src/world/lamba.js`, `src/world/props.js`, `src/core.js`, `docs/raporlar/30-gece.md`
