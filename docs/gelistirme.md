@@ -45,12 +45,14 @@ Sıradaki işler: [roadmap.md](roadmap.md).
 | `src/car/` | Araç fiziği, modeli ve yapay zekâ sürücüsü |
 | `src/car/girdi.js` | Oyuncunun direksiyonu: klavye, oyun kolu ve dokunmatiğin yumuşatılması (`raporlar/151-dengeli-surus.md`) |
 | `src/car/arac-ici.js`, `src/car/direksiyon.js` | Direksiyon kamerasında araç içi; simidin tekerleği izlemesi. Yeni gövde `ICLI` listesine eklenir, ölçüleri gövdeden türer. Çerçeve gövdenin kendisidir: `uIc` açıkken `model.js` camları çizmez ([rapor](raporlar/149-arac-ici.md)) |
+| `src/car/model.js` içinde `BODIES` | Araba gövdeleri; günlük arabalar gerçek ölçüden `mkBody` ile türer. Yüzleri `st` alanında, metre cinsinden çokgenlerdir: `g` ortadaki, `k` iki yandaki siyah parça, `l` far, `d` far çizgisi, `o` yuvarlak lamba (`oy` boyu), `r` stop, `rd` stop çizgisi, `c` krom, `lc` far camının parlaklığı, `pl` ön ve arka plakanın yüksekliği. Krom maskede kırmızı ile yeşilin birlikte olduğu yerdir ve yalnız `c` yazan gövdede açılır |
 | `src/car/teker.js` | Hızlanınca jant kollarının yerine beliren bulanık disk. Ölçüleri `model.js` içindeki `wheelGeo` ile aynı tutulur |
 | `src/car/park.js`, `src/car/hasar.js` | Park etmiş araçların itilmesi; görsel hasarın hesabı (çizimi `model.js` içinde) |
 | `src/world/` | Zemin, binalar, iç mekânlar, ağaçlar, insanlar, gökyüzü, özel noktalar |
 | `src/kayit.js` | Oyuncunun tek kaydı: okuma, yazma, eski kaydı taşıma ([aşağıda](#kayıt)) |
 | `src/game/anamenu.js`, `src/game/anamenu-html.js` | Ana menü: dört mod, modların ilk ekranı ve oda ekranı; iskeleti. Öğenin hangi ekranlarda görüneceği `data-m`'de yazar. `opt.mode` eski değerleriyle kalır (`race`, `time`, `free`, `net`), oynanan mod `D.mod`'dadır (`yaris`, `hayat`, `sandbox`, `oda`) |
 | `src/css/menu/`, `tools/kart.mjs` | Mod kartlarının görüntüleri ve onları oyundan çeken araç |
+| `src/yukleme.js`, `src/css/yukleme.css`, `src/css/acilis/`, `tools/yukleme-filmi.mjs` | Yükleme ekranı, arkasındaki film ve filmi oyundan çeken araç. Açılış aşamalarının adı ya da süresi değişince `ASAMA` tablosu da değişir, yoksa çubuk takılır |
 | `src/karakter/karakter.js` | Karakter seçenekleri ve kayıt biçimi |
 | `src/game/foto.js`, `src/game/mesaj.js` | Telefonun kamerası ve galerisi; Mete, Onat ve Alper'in mesajları ve teklifleri |
 | `src/game/phone.js`, `src/para.js` | Oyun içi telefon; bakiye ve hesap hareketleri (para değiştiren her yer `islem()` kullanır) |

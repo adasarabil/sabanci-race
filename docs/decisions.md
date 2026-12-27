@@ -568,6 +568,16 @@ Görev planında yazmayan her karar buraya girer. Yeni kayıt **en alta** ekleni
 - **Karar:** Lamba ışığı yerden 3,5 metreden sonra azalır; ağaçların tepesi daha koyu kalır.
 - **Etkisi:** D4 (#30); `src/world/lamba.js`, `src/world/props.js`, `src/core.js`, `docs/raporlar/30-gece.md`
 
+## 2026-12-27 · Honda City
+- **Kim:** İşi Çağdaş tanımladı (Y7, #152), Batu ya da Kutlu onayladı (Çağdaş iletti). Görünüşü ve rengi Çağdaş seçti; kalanı Claude, onaysız
+- **Karar:** 2023 model, makyaj öncesi sedan; fabrika rengi meteor gri. Türkiye'de 2023'te satılanın hangi yüz olduğunu kaynaklar yazmıyor.
+- **Karar:** Güç ve tork gerçek araçtaki gibidir (121 bg, 145 Nm). Ağırlık kaynaklara göre 1.107-1.189 kg arasında, 1.150 alındı. CVT yerine altı vites var, oyunda CVT yok. 0-100 gerçeğinden yaklaşık bir saniye kısa; öbür günlük arabalarla aynı ölçüde.
+- **Karar:** City de gerçeği gibi önden çeker. Y6'daki sekiz arabayla aynı kurala uyar: yalnız oyuncu sürerken.
+- **Karar:** Kilitler gelince (E2) City kilitli başlar. Baştan açık kalanlar yine Kalos, i20 ve Vitara'dır.
+- **Karar:** Hazır model kullanılmadı, öbür günlük arabalar gibi ölçüden üretildi. Farların arasındaki krom bant için boyaya krom eklendi; yalnız City'de açık, öbür arabaların görüntüsü değişmedi. Marka amblemi çizilmedi.
+- **Yan etkisi:** Haftanın yarışındaki araba sırası değişir, site hafta ortasında güncellenmemeli. 308'in rakiplerinde Vitara'nın, Corsa'nınkilerde BMW 320'nin yerini City alır.
+- **Etkisi:** Y7 (#152), Y2 (#44), Y6 (#151), E2 (#20); `src/car/physics.js`, `src/car/model.js`, `src/ses/motor-ses.js`
+
 ## 2026-12-27 · Dengeli sürüş: klavye ve önden çekiş
 - **Kim:** İşi Çağdaş tanımladı ve yönü seçti (Y6, #151). Görevin alınmasını Batu ya da Kutlu onayladı (Çağdaş iletti). Sayılar ve ayrıntılar Claude, onaysız
 - **Karar:** Klavyede tuş, hızlı giderken kırmanın %40'ına çabuk, kalanına yavaş döner. Baştan sona aynı hızla dönmesi denendi ve bırakıldı: ilk tepki geciktiği için sanal sürücünün turları %3-7 uzadı.
@@ -593,3 +603,11 @@ Görev planında yazmayan her karar buraya girer. Yeni kayıt **en alta** ekleni
 - **Karar:** Tezgâhtaki usta bilgisayarın yanına geçti, eski yerinde kanadın önünü kesiyordu.
 - **Karar:** 700 pikselden dar pencerede modifiye paneli alta iner; yanda durunca arabayı bütünüyle örtüyordu. Telefon düzeni aynı.
 - **Etkisi:** Y9 (#157); `src/world/garaj-yer.js`, `src/world/garage.js`, `src/game/camera.js`, `src/css/style.css`
+## 2026-12-27 · Yükleme ekranı: gece kampüs filmi
+- **Kim:** Ada istedi ve onayladı; ayrıntılar Claude
+- **Karar:** Siyah yükleme ekranının yerine kampüsün gece ışıklarında üç yerden göründüğü 12,6 saniyelik film gelir. Önce gün batımında kayan araba denendi, bulanık ve yapay durduğu için bırakıldı.
+- **Karar:** Film hazır videodur, çünkü yüklenirken sayfa takılır ve 3B dünya daha yoktur. Kampüs değişince kendiliğinden güncellenmez, `node tools/yukleme-filmi.mjs` ile yeniden çekilir.
+- **Karar:** Filmin göğü ve duvar ışıkları filme özeldir, oyundaki gece değişmez.
+- **Karar:** "1-2 dakika sürer" yazısı kalktı. Çubuk biten işe göre değil, aşamaların ölçülen süresine göre ilerler. Altta beş ipucu döner.
+- **Karar:** Bu ekran #69'u kapatmaz: örnek ekranın hangisi olacağı ve arayüz kuralları hâlâ Batu'nun kararı.
+- **Etkisi:** C8 (#69); `src/yukleme.js`, `src/css/yukleme.css`, `src/css/acilis/`, `src/ui.js`, `tools/yukleme-filmi.mjs`

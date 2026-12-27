@@ -2,7 +2,7 @@
 import {SPECS} from './car/physics.js';
 import {icon,blip} from './nav.js';import {PARTS} from './car/tune.js';import {legend,short} from './keys.js';
 import {tusYaz} from './ayar.js';import {UZAK} from './net.js';import {yazi} from './saat.js';import {PHONE,IOS,APP,say} from './device.js';import {ico,canFull,isFull,full} from './touch.js';
-import {DOGMA,dogma} from './dogma.js';import {menuHtml} from './game/anamenu-html.js';
+import {DOGMA,dogma} from './dogma.js';import {menuHtml} from './game/anamenu-html.js';import {yuklemeHtml,yukle} from './yukleme.js';
 export const fmt=t=>t==null?'--:--.--':`${Math.floor(t/60)}:${(t%60).toFixed(2).padStart(5,'0')}`;
 const $=(h)=>{const d=document.createElement('div');d.innerHTML=h.trim();return d.firstChild},KEYS=Object.keys(SPECS);
 const seg=(k,items)=>`<div class="seg" data-k="${k}">${items.map(([v,l])=>`<button data-v="${v}">${l}</button>`).join('')}</div>`;
@@ -18,7 +18,7 @@ export const DAVET=`<aside id="dvt"><p>Sabancı Race tamamen açık kaynak. Eksi
 export class UI{
   constructor(opt,store){this.o=opt;this.store=store;this.r=document.getElementById('ui');this.on={};
     this.r.innerHTML=`
-<section id="load"><h1>SABANCI RACE</h1><div class="bar"><i></i></div><p>Yükleniyor</p><p class="wait">${say('Kampüsün tamamı bilgisayarında kuruluyor. 1-2 dakika beklemen normaldir, sayfayı kapatma.','Kampüsün tamamı telefonunda kuruluyor. Yarım dakika kadar sürebilir, sayfayı kapatma.')}</p></section>
+${yuklemeHtml()}
 ${menuHtml(seg,short())}
 <section id="plk" hidden><div class="panel"><h2>Plakan ne olsun?</h2><div class="plate big2"><i>TR</i><input id="pt0" maxlength="11" autocomplete="off" spellcheck="false" aria-label="Plaka"></div><p class="hint">Harf ve rakam yazabilirsin.</p><div class="row"><button id="ptR">Rastgele</button><button class="go" id="ptK">Devam</button></div></div></section>
 <section id="hud" hidden><div class="tl"><div id="pos"><b></b><span></span></div><div id="lap"></div><ol id="ord"></ol></div>
@@ -89,7 +89,7 @@ ${menuHtml(seg,short())}
   lostView(){const d=document.createElement('div');d.id='dik';d.style.display='flex';d.innerHTML='<b>Görüntü kapandı</b><span>Telefonun belleği doldu. Başka uygulamaları kapatıp devam etmek için dokun.</span>';d.onclick=()=>location.reload();document.body.append(d)}
   /** telefon haritasında yer listesini aç, kapat */
   places(v=!this.q('#map').classList.contains('yer')){this.q('#map').classList.toggle('yer',v);this.q('#mpL').textContent=v?'Listeyi kapat':'Yerler';this.drawMap()}
-  load(f,t){const l=this.q('#load');l.querySelector('i').style.width=f*100+'%';l.querySelector('p').textContent=t;if(f>=1)l.hidden=true}
+  load(f,t){yukle(this.q('#load'),f,t)}
   show(n,mode){this.ft=undefined;this.q('.br').hidden=false;for(const s of['menu','hud'])this.q('#'+s).hidden=s!==n;const f=mode==='free';this.q('.tl').hidden=this.q('.tr').hidden=f;this.q('#fr').hidden=!f;this.q('#act').hidden=true;this.q('#wrong').hidden=true;this.rp=null;if(PHONE){this.tc?.acts('');this.q('#hud').classList.toggle('yar',!f)}this.q('#res').hidden=true;if(n==='menu')this.sync()}
   busy(v){this.q('#busy').hidden=!v}
   pause(v,N=null){const q=this.q;q('#pause').hidden=!v;if(!v)return;const h=N?.host,race=this.o.mode==='race';q('#pause h2').textContent=N?'Menü':'Duraklatıldı';q('#pN').hidden=!h;q('#pH').hidden=!N||h;q('#pH').textContent=N?'Yarışı kurucu başlatır: '+N.hostName:'';q('#pR').hidden=!N||!race;q('#pB').hidden=!!N;q('#pC').hidden=!N?.info?.code;if(N?.info?.code)q('#pC').textContent=`Oda kodu: ${N.info.code}`+(N.links[0]?`. Adres: ${N.links[0]}`:'');if(h){this.nr??=this.o.route;this.rname()}}
