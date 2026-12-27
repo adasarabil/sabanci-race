@@ -13,7 +13,7 @@ import {begin} from './flow.js';
 import {oyun,es,study} from './minigames.js';
 import {unlock,lock} from './onfoot.js';
 import {safeSpot} from './places.js';
-import {showResults} from './race.js';
+import {ele,showResults} from './race.js';
 import {S,park,w,net,scene,foot,opt,ski,ui,raid,D,M,PL,store,cam,lec,post,camD,snd,G,wOut} from './state.js';
 import * as THREE from 'three';
 
@@ -33,7 +33,8 @@ park.durdu=l=>{if(net.play)parkYolla([l])};
 export function parkAg(dt){if(!net.play||!park.A.length||(pt+=dt)<.25)return;pt=0;parkYolla(park.A)}
 net.cb={...net.cb,park:m=>{if(net.play&&Array.isArray(m.L))for(const q of m.L)park.koy(...q)},join:q=>{if(net.play){if(net.host)parkYolla(park.L.filter(l=>l.oynadi&&!l.p));addPeer(q);if(performance.now()-net.don>4e3)ui.msg(q.n+' geldi','',2)}},leave:q=>{if(net.on&&net.play&&S.cars.some(e=>e.net===q))ui.msg(q.n+' ayrıldı','',2);es?.gitti(q.i);dropPeer(q)},car:q=>{dropPeer(q);if(net.play)addPeer(q)},list:()=>ui.net(net),raid:m=>{if(net.play&&opt.mode==='free')raid.start(m.i)},
   lost:()=>{if(net.play&&net.err==='koptu'){rejoin();return}if(net.play){net.play=false;S.pz=false;ui.pause(false);ui.msg('Bağlantı koptu','Tek başına devam ediyorsun',4)}},
-  race:m=>{if(!net.play||!M.routes[m.r])return;opt.mode='race';opt.route=m.r;opt.laps=m.l;S.grid=m.g;S.at=m.at;begin();ui.msg('Yarış!',M.routes[m.r].n+(M.routes[m.r].laps?', gidiş dönüş':', '+m.l+' tur'),3)},
+  race:m=>{if(!net.play||!M.routes[m.r])return;opt.mode='race';opt.route=m.r;opt.laps=m.l;S.grid=m.g;S.at=m.at;S.eleN=m.e?1:0;begin();ui.msg('Yarış!',M.routes[m.r].n+(M.routes[m.r].laps?', gidiş dönüş':', '+m.l+' tur')+(S.ele?', eleme':m.e?'. Eleme için 3 kişi gerekir':''),3)},
+  ele:m=>{if(net.play&&S.ele&&opt.mode==='race')ele(m.i===net.slot?S.me:S.cars.find(e=>e.net?.i===m.i),m.p)},
   fin:m=>{const e=S.cars.find(e=>e.net?.i===m.i);if(!e||opt.mode!=='race')return;e.done=true;e.total=m.T;e.times=m.b?[m.b]:[];if(S.results)showResults()}};
 /** bağlantı koptuysa oyunu durdurmadan geri katıl; telefon uykudaysa ekran açılınca. Sunucu yeri 20 saniye tutar, sonra boş yer varsa yeni oyuncu olarak girilir */
 async function rejoin(){ui.msg('Bağlantı koptu','Odaya dönülüyor…',4);while(document.hidden)await new Promise(r=>setTimeout(r,400));for(let i=0;i<5;i++){if(!net.play||S.state==='menu')return;if(await net.open(ui.name(),opt.car,PL(),store.get('tune_'+opt.car,''))){if(!net.play)return;net.don=performance.now();ui.msg('Odaya geri döndün','',2);return}if(net.err!=='sunucu'&&net.err!=='koptu')break;await new Promise(r=>setTimeout(r,1200+i*900))}if(!net.play)return;net.play=false;S.pz=false;ui.pause(false);ui.msg('Bağlantı koptu','Tek başına devam ediyorsun',4)}

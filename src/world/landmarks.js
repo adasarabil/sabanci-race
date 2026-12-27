@@ -146,7 +146,7 @@ export function POST(c){const{b,P,wall,W,G,base,top,signs,ground,cx,cy,col,R}=c,
   if(NAMES[b.n]){const L=P.map((p,i)=>{const q=P[(i+1)%P.length];return{p,q,l:Math.hypot(q[0]-p[0],q[1]-p[1])}}).sort((a,b)=>b.l-a.l).slice(0,b.n==='University Center'?3:2);for(const{p,q,l}of L){if(l<5)continue;const n=[(q[1]-p[1])/l,-(q[0]-p[0])/l],w=Math.min(l*.7,NAMES[b.n].length*.85+1.5),ac=b.s==='academic'||b.s==='library';signs.add(NAMES[b.n],[(p[0]+q[0])/2+n[0]*.4,top+(ac?.48:-.36),(p[1]+q[1])/2+n[1]*.4],n,ac?w:w*.6,ac?.8:.62,{fg:ac?'#4b1411':'#1f2a3a'})}}
   if(b.n==='SUNUM'){const f=face(P,-1,.2);signs.add('SUNUM',[f.m[0]+f.n[0]*.25,top-8.9,f.m[1]+f.n[1]*.25],f.n,Math.min(f.l,9),1.5,{fg:'#1b3f7a'})} // camın altındaki düz taş kuşak
   if(b.n==='Subway'){const f=face(P,-.3,.95);signs.add('SUBWAY',[f.m[0]+f.n[0]*.15,base+2.95,f.m[1]+f.n[1]*.15],f.n,Math.min(4,f.l),.7,{bg:'#0a6b35',fg:'#ffd21f',em:.45})}
-  // Köşe apartman: batı yarısında SU Tekel (interiors.js), doğu yarısında Bereket 2; taş kaplama, sütunlar ve dişli korniş
+  // Köşe apartman: batı yarısında SU Tekel (ic/su-tekel.js), doğu yarısında Bereket 2; taş kaplama, sütunlar ve dişli korniş
   if(b.n==='SU TEKEL'){const ix=(x,y)=>P.findIndex(p=>Math.hypot(p[0]-x,p[1]-y)<.1),iA=ix(-395.4,1156.67),A=P[iA],D=P[(iA+1)%P.length],Bk=P[(iA+P.length-1)%P.length],BG=[.93,.88,.78],BRN=[.30,.20,.13],BLKK=[.03,.03,.034],r=rng(4);
     const y=g(A,[-.52,.855],1.5),yM=g([(A[0]+D[0])/2,(A[1]+D[1])/2],[-.52,.855],1.5);
     wall(A,D,w=>{const n=w.len;for(const t of[.28,5.85,n-.26]){w.rect(t-.27,t+.27,yM-1.2,top+.1,.13,ST,BG);w.side(t-.27,yM-1.2,top+.1,0,.13,false,ST,BG);w.side(t+.27,yM-1.2,top+.1,0,.13,true,ST,BG)}
@@ -202,8 +202,6 @@ export function extras({W,G,V,signs,col,ground,R,scene,m,gecit}){
     ground.setZones([...(ground.zones||[]),{P:ring(HR+.4),y:()=>y0}]);for(let i=0;i<12;i++){const p=at(i/12*6.2832,HR-.25);W.box(p[0],y0+.05,-p[1],.18,.10,.18,0,[.95,.75,.10,FL])}}
   // gölün batı kıyısındaki iskele: suya uzanan dikmeler ve uçtaki yuvarlak platform
   {const L=ground.lakes.find(l=>l.big),a=[-262,195.5],b=[-226,206.5],A=Math.atan2(b[1]-a[1],b[0]-a[0]);for(let i=0;i<9;i++){const x=lerp(a[0],b[0],i/8),y=lerp(a[1],b[1],i/8);W.box(x,L.y+.45,-y,3.1,.16,1.7,A,[.50,.38,.26,FL]);for(const s of[-.7,.7])W.box(x-Math.sin(A)*s,L.y-.4,-(y+Math.cos(A)*s),.18,2,.18,A,[.36,.27,.19,FL])}for(let k=0;k<3;k++)W.box(b[0]+2.4,L.y+.45,-(b[1]+.7),4.4,.18,4.4,A+k*.524,[.52,.40,.27,FL]);W.box(b[0]+2.4,L.y+2,-(b[1]+.7),.1,3,.1,0,[.15,.15,.16,FL]);
-    // kıyı taşları
-    const r=rng(9);for(const l of ground.lakes){if(!l.big)continue;const P=l.P;for(let i=0;i<P.length;i++){const p=P[i],q=P[(i+1)%P.length],d=Math.hypot(q[0]-p[0],q[1]-p[1]);for(let t=0;t<d;t+=1.1+r()*1.6){const o=r()*1.8-.6,nx=(q[1]-p[1])/d,nz=-(q[0]-p[0])/d,x=p[0]+(q[0]-p[0])*t/d+nx*o,z=p[1]+(q[1]-p[1])*t/d+nz*o,s=.35+r()*r()*1.1,c=.38+r()*.25;W.box(x,Math.max(l.y-.12,ground.h(x,z)-.05)+s*.12,z,s*1.3,s*.6,s,r()*3,[c,c*.97,c*.90,ST])}}}
     // banklar
     for(let i=0;i<9;i++){const t=i/8,x=lerp(-281,-247,t)+3,y=lerp(300,175,t),g=sf(x,y),A2=-1.3;W.box(x,g+.45,-y,1.8,.07,.45,A2,[.45,.30,.18,FL]);W.box(x-.2,g+.75,-y,1.8,.4,.06,A2,[.45,.30,.18,FL]);for(const s of[-.7,.7])W.box(x+Math.cos(A2)*s,g+.2,-(y+Math.sin(A2)*s),.08,.45,.4,A2,[.12,.12,.13,FL]);col.circle(x,-y,.5)}}
   // çeşme
