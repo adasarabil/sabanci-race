@@ -209,18 +209,20 @@ Bugün her oyun transkriptte bir derstir: 60 ve üstü puan geçer, harf notuna 
 
 ### Örnek alınan oyun
 
-**Karar:** Bu mod Rockstar'ın *Bully* oyunu tipinde olacak: okulda geçen, hikâyesi bölüm bölüm ilerleyen açık dünya. Hangi parçalarının alınacağı **açık** (AS23).
+**Karar:** Bu mod Rockstar'ın *Bully* oyunu tipinde olacak: okulda geçen, hikâyesi bölüm bölüm ilerleyen açık dünya.
 
-| Bully'de | Sabancı Race'te bugün |
-|---|---|
-| Bölümlü ana hikâye, yan görevler | Görev motoru var, hikâye yok |
-| Derse gir, geçince yeni beceri kazan | Dersler mini oyun olarak var, beceri vermiyor |
-| Günün saatine bağlı ders programı, gece yasağı | Akan saat var, program ve yasak yok |
-| Öğrenci grupları ve onlarla aranın iyi ya da kötü olması | Yok |
-| Kural çiğneyince peşine düşen görevliler | Yalnız ana kapıyı kırınca güvenlik |
-| Bölüm ilerledikçe açılan yerler ve özellikler | Yok (**karar**) |
-| Bisiklet, kaykay, para kazandıran küçük işler | Kuryelik ve fotoğraf işi var; bisiklet ve kaykay planlı (Z4) |
-| Kavga ve şaka | Yok |
+| Bully'den | Karar | Bugün |
+|---|---|---|
+| Bölümlü hikâye, ilerledikçe açılan özellikler | Alınır | Görev motoru var, hikâye yok |
+| Dersler | Alınır, geçilen ders beceri verir. Ders sayısı artacak | 18 ders var, beceri vermiyor |
+| Ders programı | Alınır, esnek: kaçan ders ceza değil, kaçan fırsattır | Akan saat var, program yok |
+| Öğrenci grupları | Alınır: öğrenci kulüpleri. Çok sayıda kulüp eklenecek, her biri görev verir | Yok |
+| Peşe düşen görevliler | Alınır: güvenlik daha çok şeye karışacak | Yalnız ana kapıyı kırınca |
+| Şakalar | Alınır, çeşidi artacak | Yok |
+| Gece yasağı | Alınmaz | Yok |
+| Kavga | Alınmaz | Yok |
+
+**Açık:** hangi dersin hangi beceriyi verdiği ve yeni dersler (AS23), hangi kulüplerin olacağı (AS24), hangi şakaların olduğu ve güvenliğin nelere karıştığı (AS25), hikâyeyi oyuncunun kendi karakterinin mi yaşadığı (AS26).
 
 ### Hikâye
 
@@ -343,6 +345,9 @@ Cevaplanan soru buradan silinir, cevabı ilgili bölüme ve karar defterine yaz�
 | AS20 | Serbest lisanslı ses kaydı kullanılır mı? | S2 (#67) |
 | AS21 | Oyun önce kimin için: Sabancılılar mı, herkes mi? | Rehber, hikâye |
 | AS22 | Kampüs hayatında ışınlanma dışında neler kapalı başlar, hikâyede hangi sırayla açılır? | G4, G5 |
-| AS23 | Bully'nin hangi parçaları alınır: ders programı, derslerin beceri vermesi, öğrenci grupları, yasaklar, kavga? | G4, G5, C6, C7 |
+| AS23 | Hangi ders hangi beceriyi verir, hangi yeni dersler eklenir? | G4, G5 |
+| AS24 | Hangi kulüpler olur, oyuncu birden çoğuna girebilir mi? | G4, G5, C7 |
+| AS25 | Hangi şakalar yapılır, güvenlik nelere karışır, yakalanınca ne olur? | G5 |
+| AS26 | Hikâyeyi oyuncunun kendi karakteri mi, hazır bir kahraman mı yaşar? | G4 |
 
-**Önce cevaplanması gerekenler:** AS2, AS5, AS6 ve AS23. Mod seçimi, kayıt ve bütün ekonomi görevleri (E1-E5) bunlara bağlı.
+**Önce cevaplanması gerekenler:** AS2, AS5, AS6 ve AS26. Mod seçimi, kayıt ve bütün ekonomi görevleri (E1-E5) bunlara bağlı.

@@ -290,3 +290,9 @@ Görev planında yazmayan her karar buraya girer. Yeni kayıt **en alta** ekleni
 - **Karar:** Kampüs hayatı Rockstar'ın Bully oyunu tipindedir. Özellikler hikâye ilerledikçe açılır, arabalar ve parçalar parayla alınır. Bully'nin hangi parçalarının alınacağı daha konuşulmadı.
 - **Neden:** Her şeyi yalnız hikâyeyle ya da yalnız parayla açmak elendi. "Arabalar kilitli başlar" kararıyla uyumlu.
 - **Etkisi:** `docs/gdd.md` (AS22 daraldı, AS23 eklendi); G4 (#19), G5 (#25), E2 (#20)
+
+## 2026-12-27 · Bully'den alınanlar
+- **Kim:** Batu; seçimi Claude önerdi, Batu onayladı ve genişletti
+- **Karar:** Beceri veren dersler, esnek ders programı, öğrenci kulüpleri, güvenlik ve şakalar alınır. Ders sayısı artacak, çok sayıda kulüp eklenecek, güvenlik ve şakalar çoğalacak. Gece yasağı ve kavga alınmaz.
+- **Neden:** Üniversitede yurda dönme zorunluluğu tuhaf durur ve geceye özel şeyleri boşa çıkarır. Kavga ayrı bir dövüş sistemi ister, gerçek bir okulun adıyla da risklidir.
+- **Etkisi:** `docs/gdd.md` (AS23 daraldı, AS24-AS26 eklendi); G4 (#19), G5 (#25)
