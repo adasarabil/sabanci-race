@@ -25,7 +25,8 @@ flowchart LR
   G4[G4 karakterler, hikâye] --> G5
   K1 --> G5
   Z4 --> G5
-  C9[C9 ana menü] --> CX[Y4, O2, Z5, B6]
+  C9[C9 ana menü] --> CX[Y4, Z5, B6]
+  C9 --> O2[O2 mini oyun kataloğu] --> OX[O3, O4]
   C9 --> G7[G7 açılış sahnesi]
   G4 --> G7
   S1[S1 ses listesi] --> S2[S2 sesler]
@@ -50,12 +51,14 @@ Herkesin üstüne kuracağı işler. Bunlar bitmeden kalan görevlerin çoğu ba
 | C9 [#117](https://github.com/kutluhangok/sabanci-race/issues/117) | **Kritik.** Ana menü: dört mod ve karakter | belirli | yok | Y4, O2, Z5, G7, B6 |
 | K4 [#118](https://github.com/kutluhangok/sabanci-race/issues/118) | Modlara ayrı kayıt | belirli | yok | - |
 | Y4 [#119](https://github.com/kutluhangok/sabanci-race/issues/119) | Yarış kataloğu, araba ve plaka seçimi | belirli | C9 | - |
-| O2 [#120](https://github.com/kutluhangok/sabanci-race/issues/120) | Mini oyun kataloğu | belirli | C9 | - |
+| O2 [#120](https://github.com/kutluhangok/sabanci-race/issues/120) | Mini oyun kataloğu, başlangıç ve skor ekranı | belirli | C9 | O3, O4 |
+| O3 [#125](https://github.com/kutluhangok/sabanci-race/issues/125) | Basketbol ve Yer kapma: arkadaşa karşı | belirli | O2 | - |
+| O4 [#126](https://github.com/kutluhangok/sabanci-race/issues/126) | Sekiz oyunda skor yarışı | belirli | O2 | - |
 | Z5 [#121](https://github.com/kutluhangok/sabanci-race/issues/121) | Sandbox başlangıcı: araba, plaka, doğulacak yer | belirli | C9 | - |
 | G7 [#122](https://github.com/kutluhangok/sabanci-race/issues/122) | Kampüs hayatının açılış sahnesi | belirli | C9, G4 | - |
 | B6 [#123](https://github.com/kutluhangok/sabanci-race/issues/123) | Menüde oda: kim aktif, kim hazır | belirli | C9 | - |
 
-Mod ve menü işleri şu sırayla yapılır: C9, K4, Y4, O2, Z5, G7, B6.
+Mod ve menü işleri şu sırayla yapılır: C9, K4, Y4, O2, O3, O4, Z5, G7, B6.
 
 ## Sprint 2 · Oynanan döngü
 
@@ -171,4 +174,4 @@ Birbirini beklemezler ama aynı dosyaya yazarlar. Sırayla yapılır ya da tek k
 
 ## Batu'dan cevap bekleyenler
 
-Şu görevlerde "Açık soru" var, başlamadan sorulur: G4, S2, C8, C3, C7, Y2, E6, B2, A3, C9, K4, Y4, O2, Z5, G7, B6.
+Şu görevlerde "Açık soru" var, başlamadan sorulur: G4, S2, C8, C3, C7, Y2, E6, B2, A3, C9, K4, Y4, O2, O3, O4, Z5, G7, B6.

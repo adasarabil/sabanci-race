@@ -360,4 +360,4 @@ Görev planında yazmayan her karar buraya girer. Yeni kayıt **en alta** ekleni
 - **Karar:** Kaz kaçışı, Derse yetişme, Kuryelik, Drift ve Kampüs yarışı katalogda yoktur. Skor ekranında harf notu ve GNO görünmez.
 - **Açık:** üç ya da dört kişinin iki kişilik oyunu nasıl oynayacağı.
 - **Neden:** Yalnız mini oyun oynamak isteyen, kampüste gezmeden oynayabilsin.
-- **Etkisi:** O2 (#120), `docs/gdd.md` "Mini oyunlar modu"
+- **Etkisi:** O2 (#120), O3 (#125), O4 (#126); Sprint 1'de sıra C9, K4, Y4, O2, O3, O4, Z5, G7, B6. `docs/gdd.md` "Mini oyunlar modu"
