@@ -1,0 +1,5 @@
+/* takip edilen görev: üst ortada, süreli işlerin göstergesiyle (#gor) aynı yerde; ikisi birlikte görünmez */
+#grv{position:absolute;left:50%;top:18px;transform:translateX(-50%);max-width:min(480px,56vw);padding:7px 16px 9px;border-radius:8px;background:rgba(12,15,18,.74);text-align:center;text-shadow:none;pointer-events:none}
+#grv small{display:block;font-size:14px;font-weight:600;line-height:1.2;color:#ffd84a}#grv b{display:block;font:700 20px/1.2 var(--f);font-variant-numeric:tabular-nums}
+#grv .bar{height:5px;margin-top:6px;border-radius:3px;background:rgba(255,255,255,.2);overflow:hidden}#grv .bar i{display:block;height:100%;background:var(--blue)}#grv .bar i.az{background:#e0402c}
+.tel #grv{top:calc(var(--t) + 4px);padding:4px 12px 6px;max-width:44vw}.tel #grv small{font-size:12px}.tel #grv b{font-size:15px}

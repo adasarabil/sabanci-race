@@ -237,6 +237,14 @@ Görev planında yazmayan her karar buraya girer. Yeni kayıt **en alta** ekleni
 - **Neden:** Bina görevleri aynı anda yürüyecek, tek ortak dosya her PR'da çakışırdı.
 - **Etkisi:** N1 (#64), N2-N26; `blender/README.md`, `docs/raporlar/64-blender-aktarma.md`
 
+## 2026-12-27 · Görev motorunun kuralları
+- **Kim:** Claude, onaysız
+- **Karar:** Birden çok görev açık olabilir ama yalnız takip edilen ilerler, öbürleri ve süreleri bekler. Kuryelik gibi eski işler sürerken de görev bekler.
+- **Karar:** Süre ayrı bir tür değil, `git`, `konus` ve `tasi` adımlarına eklenen bir özelliktir. Süre dolunca görev kaybedilmez, adım ya da `olmazsa` ile gösterilen önceki adım baştan yapılır. Süreli adımda ışınlanmak da aynı sonucu verir; süresiz adımda ışınlanmak serbesttir.
+- **Karar:** Yarış adımında istenen sıraya giremeyen yeniden dener. Odada yarış adımı E ile başlatılamaz, kurucunun başlattığı yarış sayılır.
+- **Karar:** Adımlar kayda sıra numarasıyla değil `id` ile yazılır, listeye sonradan adım eklenince eski kayıt kaymaz.
+- **Karar:** İki deneme görevi yalnız `?dev` ile başlatılır, oyuncu görmez. Telefondaki Görevler uygulamasına yalnız sade kartlar eklendi, asıl defter G3'te.
+- **Etkisi:** G1 (#12), `src/gorev/`, `docs/gorevler.md`; G2, G3, G5 ve G6 bunun üstüne kurulur
 ## 2026-12-27 · Oyuna özel bina değişiklikleri aktarırken korunur
 - **Kim:** Farkların kendisi eski kararlar (FMAN'ın terası, Üniversite Merkezi'nin sundurması, çatılı yol sütunları); saklama biçimi Claude, onaysız
 - **Karar:** Oyunda bilerek gerçeğinden farklı duran beş yapının farkı `blender/oyun/<ad>.z` dosyasında durur ve her `npm run bina` komutunda uygulanır. Blender dosyaları gerçekteki gibi kalır.
