@@ -1,7 +1,7 @@
 // Arabadan çıkan parçacıklar: neyin ne zaman çıktığı (npm test çağırır; tek başına: node tools/test-parcacik.mjs)
 import {pathToFileURL} from 'node:url';
 import {butce,hasarNokta,surtmeHizi,tekerden,vurusAdet} from '../src/goruntu/parcacik-kural.js';
-export function parcacikTest(ok){
+export async function parcacikTest(ok,{Car,Colliders,SPECS,carVsCar}){
   console.log('Parçacıklar');
   const T=o=>Object.fromEntries(tekerden({m:0,slip:0,hiz:15,islak:0,hava:false,arka:true,...o}).map(([t,n,y])=>[t,{n,y}]));
   ok(!T({slip:.75}).duman&&T({slip:.76}).duman&&T({m:1,slip:.76}).duman,'duman eşiği','asfalt ve kaldırımda kayma 0,75');
@@ -19,5 +19,16 @@ export function parcacikTest(ok){
   ok(hasarNokta(S,V(0))[0]>0&&hasarNokta(S,V(5))[0]<0&&hasarNokta(S,V(2))[1]<0&&hasarNokta(S,V(3))[1]>0&&hasarNokta(V(0),V(0))===null,'arkadaşın hasar bölgesi','ön önde, arka arkada, sol solda; artış yoksa yok');
   const B=[0,1,2].map(k=>[butce(k,false),butce(k,true)]);
   ok(B.every(([a,b])=>b.yumusak<a.yumusak&&b.sert<a.sert&&b.oran<a.oran)&&B[0][0].yumusak<B[1][0].yumusak&&B[1][0].yumusak<B[2][0].yumusak,'bütçe','kaliteyle artar, telefonda az');
+  // çarpma noktası: fizik yalnız haber verir, sürüşü değiştirmez
+  const H=1/240,DUZ={surface:(x,z,h,o)=>{o.y=0;o.m=0;return o}},duvar=()=>{const c=new Colliders();c.seg(10,-200,10,200);return c};
+  const sur=(col,x,psi,v,sn,gaz,dinle=true)=>{const c=new Car(SPECS.sahmeran,DUZ),L=[];c.place(x,0,psi);c.vx=v;c.gear=v>8?3:1;for(let i=0;i<240*sn;i++){c.in.thr=gaz;c.step(H);col.resolve(c,dinle?(car,x,z,vn,vt)=>L.push({t:i*H,car,x,z,vn,vt}):undefined)}return{c,L,iz:[c.x,c.z,c.psi,c.vx,c.vy,c.r].join()}};
+  const dik=sur(duvar(),0,0,15,1,0),en=(L,k)=>L.reduce((a,q)=>q[k]>a[k]?q:a,L[0]||{vn:0,vt:0,x:99});
+  ok(en(dik.L,'vn').vn>10&&Math.abs(en(dik.L,'vn').x-10)<.1&&dik.L[0].car===dik.c,'duvara dik çarpma',`${en(dik.L,'vn').vn.toFixed(1)} m/sn, nokta duvarda`);
+  const egik=sur(duvar(),7,Math.PI/2-.17,20,1.5,0);ok(en(egik.L,'vt').vt>15,'duvara sürtünme',`en çok ${en(egik.L,'vt').vt.toFixed(1)} m/sn`);
+  const daya=sur(duvar(),8,0,0,3,1),son=daya.L.filter(q=>q.t>2);ok(son.length>0&&son.every(q=>!vurusAdet(q.vn)&&!surtmeHizi(q.vt)),'duvara dayanıp gaz','kıvılcım çıkmaz');
+  const agac=()=>{const c=new Colliders();c.circle(10,0,.4,{k:'cinar'});c.onTree=o=>{o.f={}};return c};ok(sur(agac(),0,0,15,1,0).L.length===0,'ağaca çarpma','kıvılcım noktası bildirilmez');
+  ok([[duvar,0,0,15,1,0],[duvar,7,Math.PI/2-.17,20,1.5,0],[duvar,8,0,0,3,1]].every(([k,...a])=>sur(k(),...a).iz===sur(k(),...a,false).iz),'sürüş','çarpma dinlenince bire bir aynı');
+  const iki=dinle=>{const a=new Car(SPECS.sahmeran,DUZ),b=new Car(SPECS.i20,DUZ),L=[];a.place(0,0,0);b.place(8,.3,0);a.vx=14;for(let i=0;i<240;i++){a.step(H);b.step(H);carVsCar(a,b,dinle?(car,x,z,vn,vt)=>L.push({car,x,z,vn,vt}):undefined)}return{a,b,L,iz:[a.x,a.z,a.psi,a.vx,b.x,b.z,b.psi,b.vx].join()}},cc=iki(true);
+  ok(cc.L.length>0&&en(cc.L,'vn').vn>8&&cc.L.every(q=>q.car===cc.a&&Number.isFinite(q.vt))&&cc.iz===iki(false).iz,'araca çarpma',`${en(cc.L,'vn').vn?.toFixed(1)} m/sn, sürüş aynı`);
 }
-if(import.meta.url===pathToFileURL(process.argv[1]).href){let h=0;await parcacikTest((c,a,n)=>{console.log((c?'  tamam  ':'  HATA   ')+a+': '+n);if(!c)h++});process.exit(h?1:0)}
+if(import.meta.url===pathToFileURL(process.argv[1]).href){let h=0;const F=await import('../src/car/physics.js');await parcacikTest((c,a,n)=>{console.log((c?'  tamam  ':'  HATA   ')+a+': '+n);if(!c)h++},F);process.exit(h?1:0)}

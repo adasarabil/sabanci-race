@@ -118,7 +118,8 @@ export class Colliders{
       const nx=p.x-px,nz=p.z-pz,d=Math.hypot(nx,nz),pen=R+r-d;if(pen>0&&d>1e-4){p.x+=nx/d*pen;p.z+=nz/d*pen}}}}
   /** a'dan b'ye giden doğrunun duvara çarptığı oran (0..1) */
   ray(ax,az,bx,bz,y){let t=1;const seen=new Set(),n=Math.ceil(Math.hypot(bx-ax,bz-az)/5)+1;for(let k=0;k<=n;k++){const X=Math.floor((ax+(bx-ax)*k/n)/this.C),Z=Math.floor((az+(bz-az)*k/n)/this.C);for(const o of this.h.get(X*7919+Z)||[]){if(!o.s||o.car||o.low||seen.has(o)||o.y1!==undefined&&(y>(o.yk??o.y1)||y<o.y0))continue;seen.add(o);const rx=bx-ax,rz=bz-az,sx=o.c-o.a,sz=o.d-o.b,q=rx*sz-rz*sx;if(Math.abs(q)<1e-9)continue;const u=((o.a-ax)*sz-(o.b-az)*sx)/q,v=((o.a-ax)*rz-(o.b-az)*rx)/q;if(u>0&&u<t&&v>=0&&v<=1)t=u}}return t}
-  resolve(car){let hit=0;const c=Math.cos(car.psi),s=Math.sin(car.psi);
+  /** temas(car,x,z,vn,vt): ağaç dışındaki her çarpmanın yeri, yüzeye dik ve yüzey boyunca hızı. Sürüşü değiştirmez */
+  resolve(car,temas){let hit=0;const c=Math.cos(car.psi),s=Math.sin(car.psi);
     for(const lx of[1.42,.1,-1.32]){const R=.93,x=car.x+c*lx,z=car.z+s*lx,seen=new Set();for(let i=-1;i<2;i++)for(let j=-1;j<2;j++)for(const o of this.h.get(Math.floor(x/this.C+i)*7919+Math.floor(z/this.C+j))||[]){if(seen.has(o))continue;seen.add(o);let px,pz,r=0;
       if(o.s){const dx=o.c-o.a,dz=o.d-o.b,t=clamp(((x-o.a)*dx+(z-o.b)*dz)/(dx*dx+dz*dz||1),0,1);px=o.a+dx*t;pz=o.b+dz*t}else{px=o.x;pz=o.z;r=o.r}
       if(o.tree&&o.tree.f||o.ped||o.y1!==undefined&&(car.y>o.y1||car.y+1.2<o.y0))continue;let nx=x-px,nz=z-pz;const d=Math.hypot(nx,nz),pen=R+r-d;if(pen<=0||d<1e-4)continue;
@@ -126,11 +127,11 @@ export class Colliders{
       if(o.park&&this.onPark?.(o.park,car))continue;
       // ağaç: kırılıp devrilir, araç yalnızca hafif yavaşlar
       if(o.tree&&car.speed>1.6){const b=o.tree.k==='bush',k=b?.985:.90,side=(-s*nx+c*nz)>0?-1:1;const wx=car.wvx,wz=car.wvz;this.onTree?.(o.tree,car,wx,wz,side,b);car.setW(wx*k,wz*k);car.r+=side*(b?.02:.10);if(!b){car.hit=Math.max(car.hit,.35);darbe(car,o.x,o.z,car.speed*.32)}continue}nx/=d;nz/=d;car.x+=nx*pen;car.z+=nz*pen;
-      const qx=x-nx*R,qz=z-nz*R,vx=car.wvx-car.r*(qz-car.z),vz=car.wvz+car.r*(qx-car.x),vn=vx*nx+vz*nz;if(vn<0){const vt=-vx*nz+vz*nx,m=car.sp.m*.72,jn=-vn*1.22*m,jt=clamp(-vt*m*.5,-jn*.32,jn*.32);car.impulse(qx,qz,nx,nz,jn,jt);hit=Math.max(hit,-vn);if(vn<-1.8)darbe(car,qx,qz,-vn)}}}
+      const qx=x-nx*R,qz=z-nz*R,vx=car.wvx-car.r*(qz-car.z),vz=car.wvz+car.r*(qx-car.x),vn=vx*nx+vz*nz;if(vn<0){const vt=-vx*nz+vz*nx,m=car.sp.m*.72,jn=-vn*1.22*m,jt=clamp(-vt*m*.5,-jn*.32,jn*.32);car.impulse(qx,qz,nx,nz,jn,jt);hit=Math.max(hit,-vn);temas?.(car,qx,qz,-vn,Math.abs(vt));if(vn<-1.8)darbe(car,qx,qz,-vn)}}}
     if(hit>1)car.hit=Math.max(car.hit,Math.min(1,hit/12));return hit}
 }
-export function carVsCar(A,B){
+export function carVsCar(A,B,temas){
   if((A.x-B.x)**2+(A.z-B.z)**2>30||Math.abs(A.y-B.y)>2.4)return 0;let hit=0;for(const la of[1.35,0,-1.3])for(const lb of[1.35,0,-1.3]){const ax=A.x+Math.cos(A.psi)*la,az=A.z+Math.sin(A.psi)*la,bx=B.x+Math.cos(B.psi)*lb,bz=B.z+Math.sin(B.psi)*lb;let nx=ax-bx,nz=az-bz;const d=Math.hypot(nx,nz),pen=1.88-d;if(pen<=0||d<1e-4)continue;nx/=d;nz/=d;A.x+=nx*pen*.5;A.z+=nz*pen*.5;B.x-=nx*pen*.5;B.z-=nz*pen*.5;
     // itme sayılması için gaz ya da gerçek hareket gerekir; zincirde zayıflayarak yayılır. Yoksa yokuşta birbirine dayanıp duranlar hiç kilitlenmez, yavaşça kayar
-    const it=A.zor||B.zor?.12:Math.max(A.itil,B.itil)-.01;if(it>0){A.itil=Math.max(A.itil,it);B.itil=Math.max(B.itil,it)}const px=(ax+bx)/2,pz=(az+bz)/2,rv=((A.wvx-A.r*(pz-A.z))-(B.wvx-B.r*(pz-B.z)))*nx+((A.wvz+A.r*(px-A.x))-(B.wvz+B.r*(px-B.x)))*nz;if(rv<0){const j=-rv*1.2/(1/A.sp.m+1/B.sp.m)*.62;A.impulse(px,pz,nx,nz,j,0,B);B.impulse(px,pz,-nx,-nz,j,0,A);hit=Math.max(hit,-rv);if(rv<-1.8){darbe(A,px,pz,-rv);darbe(B,px,pz,-rv)}}}
+    const it=A.zor||B.zor?.12:Math.max(A.itil,B.itil)-.01;if(it>0){A.itil=Math.max(A.itil,it);B.itil=Math.max(B.itil,it)}const px=(ax+bx)/2,pz=(az+bz)/2,ux=(A.wvx-A.r*(pz-A.z))-(B.wvx-B.r*(pz-B.z)),uz=(A.wvz+A.r*(px-A.x))-(B.wvz+B.r*(px-B.x)),rv=ux*nx+uz*nz;if(rv<0){temas?.(A,px,pz,-rv,Math.abs(uz*nx-ux*nz));const j=-rv*1.2/(1/A.sp.m+1/B.sp.m)*.62;A.impulse(px,pz,nx,nz,j,0,B);B.impulse(px,pz,-nx,-nz,j,0,A);hit=Math.max(hit,-rv);if(rv<-1.8){darbe(A,px,pz,-rv);darbe(B,px,pz,-rv)}}}
   if(hit>1){A.hit=Math.max(A.hit,Math.min(1,hit/10));B.hit=Math.max(B.hit,Math.min(1,hit/10))}return hit}
