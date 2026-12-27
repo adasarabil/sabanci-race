@@ -109,9 +109,11 @@ export class Car{
 export class Colliders{
   constructor(){this.h=new Map();this.C=10}
   put(x,z,o){const k=Math.floor(x/this.C)*7919+Math.floor(z/this.C);let l=this.h.get(k);if(!l)this.h.set(k,l=[]);if(!l.includes(o))l.push(o)}
-  seg(a,b,c,d,x){const o={s:1,a,b,c,d,...x},n=Math.ceil(Math.hypot(c-a,d-b)/4)+1;for(let i=0;i<=n;i++)this.put(a+(c-a)*i/n,b+(d-b)*i/n,o)}
+  seg(a,b,c,d,x){const o={s:1,a,b,c,d,...x},n=Math.ceil(Math.hypot(c-a,d-b)/4)+1;for(let i=0;i<=n;i++)this.put(a+(c-a)*i/n,b+(d-b)*i/n,o);return o}
   circle(x,z,r,tree,q){const o={x,z,r,tree,...q};this.put(x,z,o);return o}
-  sil(o){const k=Math.floor(o.x/this.C)*7919+Math.floor(o.z/this.C),l=this.h.get(k),i=l?l.indexOf(o):-1;if(i>=0)l.splice(i,1)}
+  sil(o){const c=l=>{const i=l?l.indexOf(o):-1;if(i>=0)l.splice(i,1)};if(o.s)this.h.forEach(c);else c(this.h.get(Math.floor(o.x/this.C)*7919+Math.floor(o.z/this.C)))}
+  /** silinen engeli yerine koy */
+  geri(o){if(!o.s){this.put(o.x,o.z,o);return}const n=Math.ceil(Math.hypot(o.c-o.a,o.d-o.b)/4)+1;for(let i=0;i<=n;i++)this.put(o.a+(o.c-o.a)*i/n,o.b+(o.d-o.b)*i/n,o)}
   /** yürüyen kişi: yarıçapı R olan daire */
   walk(p,R=.3){for(let k=0;k<2;k++){const X=Math.floor(p.x/this.C),Z=Math.floor(p.z/this.C);for(let i=-1;i<2;i++)for(let j=-1;j<2;j++)for(const o of this.h.get((X+i)*7919+Z+j)||[]){if(o.car||o.cars||o.tree&&(o.tree.f||o.tree.k==='bush')||o.y1!==undefined&&(p.y>o.y1||p.y+1.5<o.y0))continue;let px,pz,r=0;
       if(o.s){const dx=o.c-o.a,dz=o.d-o.b,t=clamp(((p.x-o.a)*dx+(p.z-o.b)*dz)/(dx*dx+dz*dz||1),0,1);px=o.a+dx*t;pz=o.b+dz*t}else{px=o.x;pz=o.z;r=o.r*(o.tree?.6:1)}
@@ -124,6 +126,8 @@ export class Colliders{
       if(o.tree&&o.tree.f||o.ped||o.y1!==undefined&&(car.y>o.y1||car.y+1.2<o.y0))continue;let nx=x-px,nz=z-pz;const d=Math.hypot(nx,nz),pen=R+r-d;if(pen<=0||d<1e-4)continue;
       // park etmiş araç: ilk temasta sabit engel olmaktan çıkar, sonrası carVsCar'ın işi
       if(o.park&&this.onPark?.(o.park,car))continue;
+      // direk, levha, bariyer: yeterince sert vurulunca yıkılır (yikim.js)
+      if(o.yik&&this.onYik?.(o.yik,car,nx/d,nz/d,x,z))continue;
       // ağaç: kırılıp devrilir, araç yalnızca hafif yavaşlar
       if(o.tree&&car.speed>1.6){const b=o.tree.k==='bush',k=b?.985:.90,side=(-s*nx+c*nz)>0?-1:1;const wx=car.wvx,wz=car.wvz;this.onTree?.(o.tree,car,wx,wz,side,b);car.setW(wx*k,wz*k);car.r+=side*(b?.02:.10);if(!b){car.hit=Math.max(car.hit,.35);darbe(car,o.x,o.z,car.speed*.32)}continue}nx/=d;nz/=d;car.x+=nx*pen;car.z+=nz*pen;
       const qx=x-nx*R,qz=z-nz*R,vx=car.wvx-car.r*(qz-car.z),vz=car.wvz+car.r*(qx-car.x),vn=vx*nx+vz*nz;if(vn<0){const vt=-vx*nz+vz*nx,m=car.sp.m*.72,jn=-vn*1.22*m,jt=clamp(-vt*m*.5,-jn*.32,jn*.32);car.impulse(qx,qz,nx,nz,jn,jt);hit=Math.max(hit,-vn);if(vn<-1.8)darbe(car,qx,qz,-vn)}}}
