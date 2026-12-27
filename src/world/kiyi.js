@@ -31,7 +31,7 @@ export function buildKiyi(scene,G){const r=rng(9),adet={kaya:0,kamis:0,nilufer:0
       const n=Math.max(1,Math.round(d/1.1));for(let j=0;j<n;j++){const t=j/n*d,[cx,cz]=at(t,0),en=.7+1.5*gur(cx,cz,7);[-.55,.05,.5*en,en].forEach((o,k)=>{const[x,z]=at(t,o);SP.push(x,Math.max(l.y-.10,G.h(x,z))+[.02,.035,.035,.012][k],z);SN.push(0,1,0);SA.push([.0,.35,.62,1][k],l.y)});son++}
       // kayalar: öbek öbek, araları seyrek
       for(let t=0;t<d;){const[cx,cz]=at(t,0),s0=gur(cx,cz,11);t+=s0>.62?.55+r()*.9:1.9+r()*3.4;const s=(.24+r()*r()*.70)*(s0>.62?1.2:.85),en=s*(1+r()*.5),o=Math.max(r()*1.7-1.15,en-.48),[x,z]=at(Math.min(t,d),o); // suya en çok .6 m uzanır: jetski kıyıya 1.15 m'den çok yaklaşmaz
-        if(bos(x,z)||inPoly(x,z,P)&&polyDist(x,z,P)+en>.6)continue;Y.push([x,Math.max(l.y-.22,G.h(x,z)-.04)+s*.16,z,en,s*(.7+r()*.5),s,r()*6.28,l.y,r()])}
+        if(bos(x,z)||inPoly(x,z,P)&&polyDist(x,z,P)+en>.6)continue;Y.push([x,Math.max(l.y-.22,G.h(x,z)-.04)+s*.16,z,en,s*(.55+r()*.4),s,r()*6.28,l.y,r()])}
       // kamış: suyun içinde ve kenarında, kümeler hâlinde
       for(let t=0;t<d;t+=.42){const[cx,cz]=at(t,0);if(gur(cx+40,cz-17,9)<.70||bos(cx,cz)||r()<.25)continue;const o=.35-r()*r()*2.3,[x,z]=at(t,o);K.push([x,Math.max(l.y-.35,G.h(x,z)-.05),z,.75+r()*.45,r()*6.28,r()])}
       yol+=d}
@@ -42,7 +42,9 @@ export function buildKiyi(scene,G){const r=rng(9),adet={kaya:0,kamis:0,nilufer:0
   const ortak='#include <common>\nvarying vec3 vK; varying float vR; attribute float aR;',fo='#include <common>\nvarying vec3 vK; varying float vR; uniform sampler2D tNoise;';
   // kaya: gri taş, üstü yosunlu, suya değen yeri koyu ve parlak
   {const g=kaya(),w=say(Y.length);Y.forEach((q,i)=>{w.array[i]=q[7]});g.setAttribute('aW',w);kur(g,patch(new THREE.MeshStandardMaterial({roughness:.9}),{key:'kiyiKaya',v:[['#include <common>',ortak+' attribute float aW; varying vec3 vN2; varying float vW2;'],['#include <begin_vertex>','#include <begin_vertex>\nvK=(modelMatrix*instanceMatrix*vec4(position,1.)).xyz;vN2=normalize(mat3(instanceMatrix)*normal);vR=aR;vW2=vK.y-aW;']],
-    f:[['#include <common>',fo+' varying vec3 vN2; varying float vW2; float gI;'],['#include <map_fragment>',`{float n=texture2D(tNoise,vK.xz*.9+vK.y*.7).r,k=texture2D(tNoise,vK.zy*2.7+vK.x).g; vec3 c=mix(vec3(.20,.19,.17),vec3(.36,.345,.31),vR)*(.62+.45*n+.42*k); float ys=smoothstep(.45,.85,vN2.y+(n-.5)*.9)*smoothstep(.10,.32,vW2)*smoothstep(.25,.6,fract(vR*7.3)+.2);
+    f:[['#include <common>',fo+' varying vec3 vN2; varying float vW2; float gI;'],['#include <map_fragment>',`{/* üç yönden giydirilir: yan yüzde doku çekilmez */ vec3 w3=pow(abs(vN2),vec3(4.));w3/=w3.x+w3.y+w3.z; vec3 q3=vK+vR*17.;
+      #define UC(f,h) dot(w3,vec3(texture2D(tNoise,q3.zy*f).h,texture2D(tNoise,q3.xz*f).h,texture2D(tNoise,q3.xy*f).h))
+      float n=UC(.27,r); q3+=n*.9; float k=UC(.61,g),d3=UC(1.37,b); vec3 c=mix(vec3(.165,.148,.120),vec3(.300,.275,.225),vR)*(.45+.45*n+.45*k+.35*d3); float ys=smoothstep(.45,.85,vN2.y+(n-.5)*.9)*smoothstep(.10,.32,vW2)*smoothstep(.25,.6,fract(vR*7.3)+.2);
       c=mix(c,vec3(.085,.125,.035)*(.6+.9*k),ys*.85); gI=1.-smoothstep(.02,.16,vW2+(n-.5)*.07); diffuseColor.rgb=c*mix(1.,.42,gI);}`],['#include <roughnessmap_fragment>','float roughnessFactor=mix(.92,.28,gI);']]}),Y,q=>{M.compose(V(q[0],q[1],q[2]),Q.setFromEuler(E.set(Math.sin(q[6]*3)*.22,q[6],Math.cos(q[6]*5)*.22)),V(q[3],q[4],q[5]))},{castShadow:true,name:'kiyiKaya'})}
   // bant: çamurdan çakıla, dışta çime karışır
   {const g=G2(SP,SN,SI,{aT:SA});const me=new THREE.Mesh(g,patch(new THREE.MeshStandardMaterial({roughness:.95,transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2,side:THREE.DoubleSide}),{key:'kiyiBant',v:[['#include <common>','#include <common>\nvarying vec3 vK; varying vec2 vT; attribute vec2 aT;'],['#include <begin_vertex>','#include <begin_vertex>\nvK=position;vT=aT;']],
