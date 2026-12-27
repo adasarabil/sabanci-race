@@ -1,9 +1,9 @@
 // Üç göğün sayıları ve gök resminin hazırlanması. Yalnız hesap: hem oyunda hem arka plan işçisinde (gokisci.js) çalışır, three.js çağırmaz
-/** u, el: güneşin yönü. gri: yağmur bulutu, damla: damla parlaklığı, duman: lastik dumanı, far: far ışığı, garaj: garaj lambası, warm: sıcak renk */
+/** u, el: güneşin yönü. gri: yağmur bulutu, damla: damla parlaklığı, duman: lastik dumanı, far: far ışığı, garaj: garaj lambası, warm: sıcak renk, ort: dağınık ışığın rengi (gölgeler bununla maviye döner; parlaklığı 1 kalmalı) */
 export const SKIES={
-  day:{file:'sky/day.webp',u:.59497,el:47.9,sun:[1,.8796,.7157],int:3.6,env:.95,bg:.95,ground:[.21,.23,.15],fog:[.60,.72,.88],dens:.00042,haze:.00073,glow:[.22,.18,.1],exp:1.12,lit:0,gri:[.43,.47,.51],damla:.85,duman:[.62,.64,.68],far:0,garaj:0,warm:0},
-  sunset:{file:'sky/sunset.webp',u:.59985,el:9.5,sun:[1,.3813,.1070],int:3.9,env:.95,bg:.85,ground:[.20,.165,.12],fog:[.80,.62,.52],dens:.00062,haze:.0009,glow:[1.5,.62,.18],exp:.95,lit:1,gri:[.36,.31,.30],damla:.62,duman:[.50,.44,.40],far:260,garaj:16,warm:1},
-  night:{gen:1,u:.62,el:38,sun:[.3968,.5395,1],int:.62,env:1,bg:1,ground:[.030,.034,.042],fog:[.030,.042,.075],dens:.00055,haze:.0008,glow:[.02,.03,.05],exp:1.5,lit:1,gri:[.020,.024,.034],damla:.16,duman:[.10,.11,.14],far:420,garaj:32,warm:0},
+  day:{file:'sky/day.webp',u:.59497,el:47.9,sun:[1,.866,.672],ort:[.90,1.00,1.27],int:3.6,env:.95,bg:.95,ground:[.21,.23,.15],fog:[.60,.72,.88],dens:.00042,haze:.00073,glow:[.22,.18,.1],exp:1.12,lit:0,gri:[.43,.47,.51],damla:.85,duman:[.62,.64,.68],far:0,garaj:0,warm:0},
+  sunset:{file:'sky/sunset.webp',u:.59985,el:9.5,sun:[1,.3813,.1070],ort:[.95,.99,1.22],int:3.9,env:.95,bg:.85,ground:[.20,.165,.12],fog:[.80,.62,.52],dens:.00062,haze:.0009,glow:[1.5,.62,.18],exp:.95,lit:1,gri:[.36,.31,.30],damla:.62,duman:[.50,.44,.40],far:260,garaj:16,warm:1},
+  night:{gen:1,u:.62,el:38,sun:[.3968,.5395,1],ort:[1,1,1],int:.62,env:1,bg:1,ground:[.030,.034,.042],fog:[.030,.042,.075],dens:.00055,haze:.0008,glow:[.02,.03,.05],exp:1.5,lit:1,gri:[.020,.024,.034],damla:.16,duman:[.10,.11,.14],far:420,garaj:32,warm:0},
 };
 const rng=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
 const f32=new Float32Array(1),i32=new Int32Array(f32.buffer);
