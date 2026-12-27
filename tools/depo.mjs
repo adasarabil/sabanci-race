@@ -2,7 +2,9 @@
 import {mkdir,readFile,rename,writeFile} from 'node:fs/promises';
 import {dirname} from 'node:path';
 /** {oku(): nesne ya da null, yaz(nesne)}. Yazmalar sıraya girer, art arda gelenler tek yazmada birleşir; bek: birleştirme süresi (ms) */
-export function depo({dosya,ad,url=process.env.UPSTASH_REDIS_REST_URL,jeton=process.env.UPSTASH_REDIS_REST_TOKEN,bek=2000}={}){
+/* panele yapıştırırken kalan tırnak, boşluk ve satır sonu atılır */
+const temiz=s=>(s||'').trim().replace(/^["']|["']$/g,'').trim();
+export function depo({dosya,ad,url=temiz(process.env.UPSTASH_REDIS_REST_URL),jeton=temiz(process.env.UPSTASH_REDIS_REST_TOKEN),bek=2000}={}){
   const uzak=!!(url&&jeton),iste=async k=>{const r=await fetch(url,{method:'POST',headers:{authorization:'Bearer '+jeton,'content-type':'application/json'},body:JSON.stringify(k),signal:AbortSignal.timeout(8000)}),j=await r.json().catch(()=>({}));if(!r.ok||j.error)throw new Error(j.error||'depo '+r.status);return j.result};
   let son=null,zm=null,sira=Promise.resolve();
   // dosyada önce yan dosyaya yazılır: yarım kalan yazma kaydı bozmaz

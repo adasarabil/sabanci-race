@@ -206,6 +206,7 @@ console.log('Garaj kamerası');
   ok(yakin>2.9&&sicra<.05,'uzaklık',`en yakın ${yakin.toFixed(2)} m, derecenin onda birinde en çok ${(sicra*100).toFixed(1)} cm değişir`)}
 
 console.log('Fakülteler ligi');
+{const gor=new Set(),paket=[],gez=f=>{if(gor.has(f))return;gor.add(f);for(const[,m]of readFileSync(f,'utf8').matchAll(/(?:^|;) *(?:import|export)(?: *|[\w\s{},*$]*?\bfrom *)['"]([^'"\n]+)['"]/gm))if(m.startsWith('.'))gez(f.replace(/[^/]*$/,'')+m);else if(!m.startsWith('node:'))paket.push(f+': '+m)};gez('tools/oda.mjs');ok(!paket.length&&[...gor].some(f=>f.endsWith('hafta.js')),'internet sunucusu paketsiz açılır',paket.join(', ')||'Render\'da node_modules yok')}
 {const {YEREL}=await import('../src/net.js');ok(['localhost','192.168.1.5','172.20.0.2','a-b.trycloudflare.com'].every(YEREL)&&!['kutluhangok.github.io','172.40.0.1','localhost.ornek.test'].some(h=>YEREL(h)),'internet sunucusu','Wi‑Fi ve tünelden açılan oyun kendi bilgisayarındaki odayı kullanır')}
 {const {EN_AZ,GUNLUK,HAFTA_PUAN,durum,gunNo,isle:lisle,sirala,topla}=await import('../src/lig.js'),{cevir,ekle:lekle,ligServisi}=await import('./lig.mjs'),{depo}=await import('./depo.mjs'),{odaSunucu}=await import('./oda.mjs'),{hafta:haf}=await import('../src/hafta.js');
   const h=haf(Date.UTC(2027,0,6,12)),t=h.bas+2*864e5+36e5,k=c=>c.repeat(24);let e=null,o=0;for(let i=0;i<9;i++){const[y,p]=lisle(e,1,false,t);e=y;o+=p}
