@@ -201,6 +201,10 @@ console.log('İtme ve hasar');
   const h=hasarKur(arac('sahmeran',0));darbe(h,2.2,0,1.5);const az2=hasarTop(h.has);darbe(h,2.2,-.7,9);const s=hasarYaz(h.has);ok(az2===0&&h.has[0]>h.has[1]&&h.has[4]===0&&h.has[5]===0&&/^\d{6}$/.test(s)&&hasarYaz(hasarOku(s))===s,'hasar bölgesi',`ön sola 32 km/s: ${s}, 5 km/s iz bırakmaz`);
   const o=h.has[0];darbe(h,2.2,-.7,9);const ayni=h.has[0]===o;hasarSoguma(h,1);darbe(h,2.2,-.7,9);ok(ayni&&h.has[0]>o,'aynı çarpışma','bir kez sayılır, ikincisi üstüne biner')}
 
+console.log('Honda City');
+{const S=SPECS.city||{},c=new Car({...SPECS.i20,...S},DUZ);c.place(0,0,0);c.in.thr=1;let t=0;for(let i=1;i<=240*60;i++){c.step(H);if(!t&&c.vx>100/3.6)t=i*H}const v=c.vx*3.6;
+  ok(S.hp===121&&S.tq===145,'güç ve tork','121 bg, 145 Nm');ok(t>9&&t<11,'0-100',t.toFixed(1)+' sn, gerçeği 10,2-10,6');ok(v>188&&v<202,'son hız',v.toFixed(0)+' km/s, gerçeği 196-198')}
+
 console.log('Haftanın yarışı ve RadyoSU');
 {const A=Object.keys(SPECS),R=camp.routes.map(r=>({...r,len:r.len??3000})),t=Date.UTC(2026,11,25,12),h=hafta(t),sn=Date.UTC(2026,11,27,20,59,59);
   ok(tarih(h)==='21-27 Aralık'&&hafta(sn).no===h.no&&hafta(sn+1000).no===h.no+1&&tarih(hafta(sn+1000))==='28 Aralık - 3 Ocak','hafta sınırı','pazartesi 00.00, Türkiye saati');ok(kalanH(h,t)==='2 gün kaldı'&&kalanH(h,h.bit-5*36e5)==='5 saat kaldı'&&kalanH(h,h.bit-1)==='1 dakika kaldı','kalan süre','gün, saat, dakika');

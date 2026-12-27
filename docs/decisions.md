@@ -567,3 +567,12 @@ Görev planında yazmayan her karar buraya girer. Yeni kayıt **en alta** ekleni
 - **Karar:** Işık gerçek ışık kaynağı değil, yüklenirken hazırlanan tek haritadır. Lamba sayısı kare süresini belirgin artırmaz, Hızlı ayarında ve telefonda da çalışır.
 - **Karar:** Lamba ışığı yerden 3,5 metreden sonra azalır; ağaçların tepesi daha koyu kalır.
 - **Etkisi:** D4 (#30); `src/world/lamba.js`, `src/world/props.js`, `src/core.js`, `docs/raporlar/30-gece.md`
+
+## 2026-12-27 · Honda City
+- **Kim:** İşi Çağdaş tanımladı (Y7, #152), Batu ya da Kutlu onayladı (Çağdaş iletti). Görünüşü ve rengi Çağdaş seçti; kalanı Claude, onaysız
+- **Karar:** 2023 model, makyaj öncesi sedan; fabrika rengi meteor gri. Türkiye'de 2023'te satılanın hangi yüz olduğunu kaynaklar yazmıyor.
+- **Karar:** Güç ve tork gerçek araçtaki gibidir (121 bg, 145 Nm). Ağırlık kaynaklara göre 1.107-1.189 kg arasında, 1.150 alındı. CVT yerine altı vites var, oyunda CVT yok. 0-100 gerçeğinden yaklaşık bir saniye kısa; öbür günlük arabalarla aynı ölçüde.
+- **Karar:** Kilitler gelince (E2) City kilitli başlar. Baştan açık kalanlar yine Kalos, i20 ve Vitara'dır.
+- **Karar:** Hazır model kullanılmadı, öbür günlük arabalar gibi ölçüden üretildi. Farların arasındaki krom bant için boyaya krom eklendi; yalnız City'de açık, öbür arabaların görüntüsü değişmedi. Marka amblemi çizilmedi.
+- **Yan etkisi:** Haftanın yarışındaki araba sırası değişir, site hafta ortasında güncellenmemeli. 308'in rakiplerinde Vitara'nın, Corsa'nınkilerde BMW 320'nin yerini City alır.
+- **Etkisi:** Y7 (#152), Y2 (#44), Y6 (#151), E2 (#20); `src/car/physics.js`, `src/car/model.js`, `src/ses/motor-ses.js`

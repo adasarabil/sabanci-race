@@ -180,6 +180,7 @@ Para değiştiren her yer `islem()` kullanır, hareketler telefondaki Banka'da g
 | Suzuki Vitara | 128 | 1.330 kg | Arazi aracı. İlk arabalardan (**karar**) |
 | Volkswagen Jetta | 125 | 1.345 kg | Sedan |
 | BMW 216i | 122 | 1.420 kg | Gran Coupé |
+| Honda City | 121 | 1.150 kg | Sedan |
 | Hyundai i20 | 100 | 1.165 kg | Hatchback. İlk arabalardan (**karar**) |
 | Chevrolet Kalos | 94 | 1.080 kg | Sedan. İlk arabalardan (**karar**) |
 
