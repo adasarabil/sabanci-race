@@ -16,6 +16,17 @@ const Y0=PHONE?16:196,Y1=PHONE?200:441,YU=PHONE?500:1156,YE=PHONE?1600:3600,Y2=P
 export const HELD=FL.CUP|FL.CAN|FL.SAND|FL.PIZZA|FL.SIMIT|FL.BURGER|FL.PAD|FL.BAGP;
 /** iki elle oyun kolu tutuşu: omuz ileri, omuz yana, dirsek, ön kol içe, ön kol burulma, bilek */
 const OYUN=[.27,-.04,1.06,.41,.04,.45];
+const GOVDE=[[.86,.128,.176],[.90,.142,.190],[1.0,.140,.186],[1.12,.136,.184],[1.24,.140,.188],[1.33,.140,.194],[1.40,.124,.176],[1.45,.096,.136],[1.485,.066,.082],[1.50,.056,.064]],
+  UST=[[1.13,.044,.044,0,.232],[1.20,.053,.052,0,.228],[1.30,.056,.053,0,.216],[1.38,.058,.052,0,.193],[1.43,.048,.044,0,.170],[1.465,.022,.024,0,.140]];
+/** halka dizisine yaklaşık uzaklık (içi eksi) */
+const uzak=(R,x,y,z)=>{const n=R.length-1,Y=Math.min(R[n][0],Math.max(R[0][0],y));let i=0;while(i<n-1&&Y>R[i+1][0])i++;const a=R[i],b=R[i+1],t=(Y-a[0])/(b[0]-a[0]),l=k=>(a[k]||0)+((b[k]||0)-(a[k]||0))*t,rx=l(1),rz=l(2),d=(Math.hypot((x-l(3))/rx,(z-l(4))/rz)-1)*Math.min(rx,rz),h=Math.abs(y-Y);return h?Math.hypot(Math.max(d,0),h):d};
+/** gövde ile iki üst kolun yumuşak birleşimi: ek yeri çukur kalmaz */
+const birlesik=(x,y,z)=>{const a=uzak(GOVDE,x,y,z),b=uzak(UST,x,y,Math.abs(z)),k=.055,h=clamp(.5+.5*(b-a)/k,0,1);return b+(a-b)*h-k*h*(1-h)};
+/** omuzları gövdeye kaynatır: önce noktaları ortak yüzeye iter, N verilirse yönleri o yüzeyden okur. L: [baş, son, yan] */
+function kaynak(P,L,N){const e=.004;for(const[a,b,yan]of L)for(let i=a;i<b;i+=3){const x=P[i],y=P[i+1],z=P[i+2],w=clamp((y-1.17)/.06,0,1);if(!w||y>1.482)continue;
+  let gx=birlesik(x+e,y,z)-birlesik(x-e,y,z),gy=birlesik(x,y+e,z)-birlesik(x,y-e,z),gz=birlesik(x,y,z+e)-birlesik(x,y,z-e);const m=Math.hypot(gx,gy,gz)||1;gx/=m;gy/=m;gz/=m;
+  if(N){const u=[N[i]*(1-w)+gx*w,N[i+1]*(1-w)+gy*w,N[i+2]*(1-w)+gz*w],n=Math.hypot(...u)||1;for(let k=0;k<3;k++)N[i+k]=u[k]/n}
+  else{const o=yan?uzak(GOVDE,x,y,z):uzak(UST,x,y,Math.abs(z));if(o<-.012)continue;const d=Math.min(.016,Math.max(0,-birlesik(x,y,z)))*w;P[i]+=gx*d;P[i+1]+=gy*d;P[i+2]+=gz*d}}}
 export function personGeo(q){
   const P=[],B=[],I=[],seg=q?7:14;
   const loft=(R,bone,mat,grp=0,o={})=>{ // R: [y,rx,rz,cx,cz]
@@ -30,14 +41,14 @@ export function personGeo(q){
   const dik=(R,mat,grp,o)=>{const k=P.length/3;loft(R.map(([h,a,z])=>[h,a,a,-.850,z]),6,mat,grp,o);for(let i=k*3;i<P.length;i+=3){const x=P[i];P[i]=P[i+1];P[i+1]=-x}};
   const T=L=>q?L.filter((_,i)=>i%(q+1)===0||i===L.length-1):L;
   // gövde: bol kesim üst
-  loft(T([[.86,.128,.176],[.90,.142,.190],[1.0,.140,.186],[1.12,.136,.184],[1.24,.140,.188],[1.33,.140,.194],[1.40,.124,.176],[1.45,.096,.136],[1.485,.066,.082],[1.50,.056,.064]]),1,1);
+  loft(T(GOVDE),1,1);const ust=P.length;if(!q)loft([[1.484,.063,.071,.001],[1.497,.064,.070,.002],[1.509,.060,.064,.004],[1.512,.050,.052,.006]],1,1,0,{seg:14}); // yaka
   loft([[1.44,.052,.054,.004],[1.50,.050,.050,.010],[1.57,.050,.050,.016]],2,0,0,{seg:q?5:10});
   // baş
   loft(T([[1.525,.030,.030,.040],[1.540,.055,.044,.030],[1.565,.076,.058,.020],[1.60,.088,.068,.012],[1.645,.096,.075,.004],[1.69,.098,.078,0],[1.73,.090,.073,-.004],[1.765,.064,.054,-.006],[1.782,.030,.026,-.006]]),2,0);
   if(!q){loft([[1.612,.010,.012,.100],[1.622,.020,.015,.100],[1.650,.012,.008,.097],[1.668,.006,.006,.092]],2,0,0,{seg:6});for(const s of[1,-1])loft([[1.615,.012,.006,.0,s*.076],[1.640,.020,.010,-.002,s*.080],[1.668,.018,.008,-.004,s*.080],[1.676,.006,.004,-.004,s*.078]],2,0,0,{seg:6})}
   // saç
   const cap=(g,m,k,lo)=>loft(T([[lo,.080*k,.074*k,-.024],[1.645,.094*k,.081*k,-.022],[1.69,.103*k,.085*k,-.010],[1.735,.101*k,.082*k,-.004],[1.772,.078*k,.064*k,-.004],[1.80,.036*k,.032*k,-.004]]),2,m,g);
-  cap(1,3,1.0,1.60);cap(2,3,1.04,1.58);cap(11,3,1.0,1.60);
+  const gen=q?1.055:1;cap(1,3,gen,1.60);cap(2,3,1.04,1.58);cap(11,3,gen,1.60); // sade modelde köşe az: kafa saçın içinden çıkmasın
   loft(T([[1.34,.030,.070,-.105],[1.42,.040,.092,-.098],[1.52,.046,.094,-.070],[1.62,.056,.094,-.046],[1.70,.060,.088,-.030],[1.74,.050,.070,-.028]]),2,3,2);
   loft([[1.745,.028,.028,-.088],[1.775,.046,.046,-.092],[1.81,.044,.044,-.088],[1.835,.020,.020,-.084]],2,3,11,{seg:q?5:9});
   // şapka
@@ -47,8 +58,9 @@ export function personGeo(q){
   // kulaklık
   if(!q)for(const s of[1,-1])loft([[1.605,.024,.016,-.002,s*.086],[1.645,.038,.022,-.002,s*.090],[1.685,.024,.016,-.002,s*.086]],2,5,9,{seg:8});loft([[1.690,.017,.100,-.004],[1.755,.018,.098,-.004],[1.800,.018,.078,-.004],[1.818,.017,.046,-.004]],2,5,9,{seg:8});
   // kollar
+  const omuz=[[0,ust,0]];
   for(const s of[-1,1]){const b=s<0?3:5;
-    loft(T([[1.13,.044,.044,0,s*.232],[1.20,.053,.052,0,s*.228],[1.30,.056,.053,0,s*.216],[1.38,.058,.052,0,s*.193],[1.43,.048,.044,0,s*.170],[1.465,.022,.024,0,s*.140]]),b,1,0,{seg:q?5:10});
+    const k0=P.length;loft(T(UST.map(([y,a,c,x,z])=>[y,a,c,x,s*z])),b,1,0,{seg:q?5:10});omuz.push([k0,P.length,s]);
     loft([[.905,.034,.034,.004,s*.240],[.95,.041,.041,.004,s*.239],[1.06,.044,.045,.002,s*.236],[1.15,.047,.047,0,s*.232],[1.175,.030,.030,0,s*.232]],b+1,7,0,{seg:q?5:10});
     if(q)loft([[.805,.014,.010,.018,s*.238],[.83,.030,.017,.014,s*.239],[.87,.036,.020,.010,s*.240],[.91,.028,.025,.006,s*.240]],b+1,0,0,{seg:4});
     else{loft([[.838,.030,.012,.009,s*.239],[.850,.034,.015,.009,s*.239],[.872,.034,.017,.008,s*.240],[.912,.026,.022,.006,s*.240]],b+1,0,0,{seg:8}); // avuç; parmaklar 27, başparmak 26: tutarken kapanır
@@ -79,13 +91,23 @@ export function personGeo(q){
     loft(T([[.475,.062,.062,0,z*1.06],[.56,.071,.072,0,z*1.05],[.70,.082,.082,0,z*1.03],[.84,.092,.086,0,z],[.93,.088,.078,0,z]]),b,2,0,{seg:q?6:12});
     loft(T([[.075,.064,.062,-.004,z*1.12],[.12,.066,.064,-.004,z*1.12],[.25,.062,.062,-.006,z*1.1],[.38,.064,.063,-.004,z*1.08],[.50,.064,.064,0,z*1.06],[.535,.044,.046,0,z*1.06]]),b+1,2,0,{seg:q?6:12});
     loft([[.0,.142,.052,.046,z*1.14],[.030,.148,.055,.046,z*1.14],[.062,.130,.053,.036,z*1.14],[.095,.086,.050,.006,z*1.13],[.125,.058,.046,-.010,z*1.12]],b+1,4,0,{seg:q?6:12,pw:.8})}
-  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(P,3));g.setAttribute('aB',new THREE.Float32BufferAttribute(B,3));g.setIndex(I);g.computeVertexNormals();return g;
+  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(P,3));g.setAttribute('aB',new THREE.Float32BufferAttribute(B,3));g.setIndex(I);kaynak(P,omuz);g.computeVertexNormals();kaynak(P,omuz,g.attributes.normal.array);return g;
 }
 export const COMMON=`attribute vec3 aB; attribute vec4 aS,aC; uniform float uTime,uBeat; varying vec3 vP; varying vec4 vS; flat varying vec4 vCol; flat varying float vM;
  /* kadın bedeni: dar omuz ve bel, belirgin kalça, ince kol */
  /* aS.w kesri: 0 saça göre, .2 erkek, .4 kadın; üstüne .03, .06, .09: şapka ve çanta siyah, beyaz, kırmızı */
 float eZ=0.; // kadında ön kol ve el bu kadar içeride
  void fem(inout vec3 p){int g=int(aS.z);float cn=fract(aS.w+.001);if(cn>.1?cn<.3:(g>>2&1)==0&&(g>>11&1)==0)return;float b=aB.x;if(b<1.5||b>6.5&&p.y>.92){float y=p.y,w=smoothstep(.94,1.10,y)*(1.-smoothstep(1.10,1.28,y));p.z*=mix(1.05,.91,smoothstep(.95,1.12,y))*(1.-.08*w);p.x*=1.-.07*w;p.x+=.018*smoothstep(1.20,1.27,y)*(1.-smoothstep(1.27,1.36,y))*step(.02,p.x);}else if(b>6.5){float w=smoothstep(.78,.92,p.y);p.z*=mix(1.,1.05,w);} else if(b>2.5&&b<6.5){float s=b<4.5?-1.:1.,o=p.z*s;if(b<4.5&&b>3.5||b>5.5){eZ=.0216;bool el=p.y<.912||aB.z>5.5;p.z=s*(el?o-eZ:.2184+(o-.24)*.80);}else p.z=s*(.212+(o-.232)*.80);}}
+ /* kısa kollu: kol ağzı dirseğin üstünde biter, ten onun içinden başlar */
+ void kisa(inout vec3 p){ if((int(aS.z)>>13&1)==1||aB.z>.5||aB.x<2.5||aB.x>6.5)return; float s=aB.x<4.5?-1.:1.,k=1.; if(aB.y<1.5&&aB.y>.5&&p.y<1.16){p.y=1.196;k=1.16;} else if(aB.y>6.5&&aB.y<7.5&&p.y>1.16){p.y=1.225;k=1.42;} p.x*=k;p.z=s*.231+(p.z-s*.231)*k; }
+ /* saç: kişinin sayısına göre biçim. Kısa saç: kırpık, yana taranmış, kıvırcık, öne düşen. Uzun saçın boyu ve dalgası değişir */
+ void sac(inout vec3 p,inout vec3 n){ if(aB.y<2.5||aB.y>3.5)return; float h=fract(aS.y*61.7),k=fract(aS.y*17.3)<.5?-1.:1.,on=smoothstep(-.03,.07,p.x),ust=smoothstep(1.665,1.76,p.y); int g=int(aB.z+.5);
+  if((int(aS.z)&520)!=0){if(g!=2||p.y>1.60)return;}
+  if(g==1){ if(h<.30){p.x=mix(p.x,p.x*.985,1.-ust);p.z*=mix(.985,1.,ust);p.y-=.008*ust;}
+   else if(h<.58){float t=smoothstep(-.06,.06,p.z*k);p.y+=ust*(.003+.013*t);p.x+=ust*on*.016;p.z+=k*.010*ust*t;p.y-=(1.-ust)*on*.020*t;}
+   else if(h<.78){float b=sin(p.x*71.+h*40.)*sin(p.y*83.+1.)*sin(p.z*67.+h*90.);p+=n*(.011+.011*b)*smoothstep(1.60,1.66,p.y);}
+   else {p.x+=on*(1.-ust)*.010*smoothstep(1.655,1.685,p.y);p.y+=.006*ust;} }
+  else if(g==2){ if(p.y<1.60&&p.x<-.02){float u=1.60-p.y;p.y=1.60-u*(h<.30?.42:h<.70?1.:1.28);if(fract(h*9.7)>.5){p.z+=.008*sin(p.y*58.);p.x-=.006*cos(p.y*58.);}} } }
  vec2 rt(vec2 v,float a){float c=cos(a),s=sin(a);return vec2(v.x*c-v.y*s,v.x*s+v.y*c);}
  bool has(float g){return g<.5||g>23.5||(int(aS.z)>>int(g+.5)&1)==1;}
  void jz(inout vec3 p,inout vec3 n,vec3 o,float a){p-=o;p.xy=rt(p.xy,a);p+=o;n.xy=rt(n.xy,a);}
@@ -121,7 +143,7 @@ float eZ=0.; // kadında ön kol ve el bu kadar içeride
   vec3 WL=vec3(0.),WR=vec3(0.); // ön kol içe, burulma, bilek
   vec3 T0=T,AL0=AL,AR0=AR,RO0=RO; vec2 H0=H;
   float talk=smoothstep(.1,.7,sin(t*.43+ph*20.));
-  if(an<.5){AL=vec3(-.05,.14,.9);AR=mix(vec3(.05,.12,.3),vec3(.45+.15*s3,.18,1.35+.35*s3),talk);LR=vec2(.05,-.10);}
+  if(an<.5){float yn=fract(ph*6.13)<.5?-1.:1.;AL=fract(ph*8.9)<.35?vec3(-.05,.10,.9):vec3(.02+.02*s1,.05,.20);AR=mix(vec3(.03,.05,.24),vec3(.45+.15*s3,.14,1.35+.35*s3),talk);T.z+=.035*yn;RO.y+=.022*yn;H.y+=.06*yn;if(yn<0.)LR=vec2(.16,-.30);else LL=vec2(.16,-.30);}
   else if(an<1.5){float sip=smoothstep(.75,.95,sin(t*.31+ph*11.));AR=mix(vec3(.50,.10,1.35),vec3(1.05,.18,2.05),sip);AL=vec3(.1,.12,.35+.6*talk*(.6+.4*s3));LL=vec2(.05,-.10);}
   else if(an<3.5){RO.y=0.;RO.x=-.44;LL=vec2(1.42,-1.42);LR=vec2(1.42+.05*s1,-1.42);T.x=-.10+.10*talk;AL=vec3(.55,.08,.75);AR=vec3(.55+.3*talk,.10,.75+.5*talk*(.6+.4*s3));if(an>2.5){float sip=smoothstep(.7,.95,sin(t*.33+ph*11.));AR=mix(vec3(.75,.06,.85),vec3(1.05,.16,2.05),sip);}}
   else if(an<4.5){RO.x=-.055*hb*big;RO.y=.05*sb;RO.z=.16*sb;T=vec3(.10+.10*hb,-.22*sb,.05*sb);H=vec2(.12-.26*hb,.12*sb);AL=vec3(.55+.35*sb,.28,1.35+.4*hb);AR=vec3(.55-.35*sb,.28,1.35+.4*hb);LL=vec2(.26*hb*big+.12*max(0.,sb),-.52*hb*big-.3*max(0.,sb));LR=vec2(.26*hb*big+.12*max(0.,-sb),-.52*hb*big-.3*max(0.,-sb));}
@@ -193,20 +215,20 @@ float eZ=0.; // kadında ön kol ve el bu kadar içeride
 export const YEMEK=`if(mt>8.5){float nz=texture2D(tNoise,vP.xz*19.+vP.y*23.).b;c=mt<9.5?mix(vec3(.42,.19,.055),vec3(.62,.36,.13),nz)*(1.+.5*step(.86,nz)):mt<10.5?mix(vec3(.55,.05,.02),vec3(.80,.48,.10),step(.42,nz)):mt<11.5?(abs(vP.x-.007)<.022?vec3(.72,.05,.05):abs(vP.x-.007)<.046?vec3(.02,.08,.38):vec3(.62,.64,.68)):mt<12.5?vec3(.78,.76,.70)*(.8+.3*nz):mt<13.5?vec3(.03,.032,.04):mt<14.5?vec3(.12,.34,.07):mix(vec3(.10,.24,.62),vec3(.62,.72,.85),step(.5,fract((vP.y-.762)*36.))*step(-.018,vP.x)*step(vP.x,.030));gRo=mt>10.5&&mt<11.5||mt>14.5?.25:.6;}`;
 export const unpack=`vec3 up3(float f){vec3 c=floor(mod(vec3(f/65536.,f/256.,f),256.))/255.;return c*c*(c*.305306+.682171)+c*.012523;}`;
 // takılmayan parça (şapka, çanta...) için duruş hiç hesaplanmaz
-export const BODY=`vec3 pP=position,pN=PN; if(has(aB.z)){fem(pP); pose(pP,pN);}else pP=vec3(0.,-9.,0.);`;
+export const BODY=`vec3 pP=position,pN=PN; if(has(aB.z)){kisa(pP); fem(pP); sac(pP,pN); pose(pP,pN);}else pP=vec3(0.,-9.,0.);`;
 function material(){
   return patch(new THREE.MeshStandardMaterial({roughness:.85}),{key:'person',
     v:[['#include <common>','#include <common>\n'+COMMON],
        ['#include <beginnormal_vertex>',BODY.replace('PN','normal')+'\nvec3 objectNormal=pN; vP=position; vS=aS; vS.y=fract(aS.y); vCol=aC; vM=aB.y+aB.x*16.;'],['#include <begin_vertex>','vec3 transformed=pP;']],
-    f:[['#include <common>','#include <common>\nvarying vec3 vP; varying vec4 vS; flat varying vec4 vCol; flat varying float vM; uniform sampler2D tNoise; uniform float uBeat,uLit; float gRo; '+unpack],
+    f:[['#include <common>','#include <common>\nvarying vec3 vP; varying vec4 vS; flat varying vec4 vCol; flat varying float vM; uniform sampler2D tNoise; uniform float uBeat,uLit; float gRo,gSac=0.,gKat=0.; vec2 kv2=vec2(0.); '+unpack],
      ['#include <map_fragment>',`float bone=floor(vM/16.+.01),mt=vM-bone*16.; int fl=int(vS.z+.5); float sd=vS.y;
       vec3 top=up3(vCol.x),bot=up3(vCol.y),hair=up3(vCol.z),skin=up3(vCol.w),c; gRo=.86;
       float w=texture2D(tNoise,vP.xy*3.1+vP.z*2.3+sd).r,w2=texture2D(tNoise,vP.zy*vec2(6.,2.2)+sd*3.).g;
       bool sl=(fl>>13&1)==1; if(mt>6.5&&mt<7.5) mt=sl?1.:0.;
       ${YEMEK}
-      else if(mt<.5){c=skin;gRo=.55; if(bone>1.5&&bone<2.5&&vP.x>.03){ vec2 f=vec2(abs(vP.z),vP.y); float cn=fract(vS.w+.001),eye=1.-smoothstep(.0075,.0105,length((f-vec2(.032,1.660))*vec2(.72,1.3))); float iris=1.-smoothstep(.0045,.0062,length(f-vec2(.032,1.660)));
-         float brow=(1.-smoothstep(.0028,.0050,abs(f.y-1.683+(f.x-.03)*.14)))*step(.014,f.x)*step(f.x,.052); float mo=(1.-smoothstep(.003,.0062,abs(f.y-1.587-f.x*.12)))*step(f.x,.024);
-         c=mix(c,vec3(.72),eye);c=mix(c,vec3(.03,.018,.01),iris);c=mix(c,hair*.6,brow*.85);c=mix(c,skin*vec3(.62,.32,.30),mo*.9);c*=1.-.18*smoothstep(.02,.0,f.x)*smoothstep(1.612,1.604,f.y)*step(1.592,f.y);
+      else if(mt<.5){c=skin;gRo=.55; if(bone>1.5&&bone<2.5&&vP.x>.03){ vec2 f=vec2(abs(vP.z),vP.y); float cn=fract(vS.w+.001),eye=1.-smoothstep(.0075,.0105,length((f-vec2(.032,1.660))*vec2(.72,1.3))); float iris=1.-smoothstep(.0052,.0068,length(f-vec2(.0315,1.6605)));
+         float brow=(1.-smoothstep(.0028,.0050,abs(f.y-1.684+(f.x-.03)*.05+max(0.,f.x-.040)*.35)))*step(.014,f.x)*step(f.x,.052); float mo=(1.-smoothstep(.003,.0062,abs(f.y-1.587-f.x*.12)))*step(f.x,.024);
+         float kp=(1.-smoothstep(.0010,.0030,abs(f.y-1.6655+pow((f.x-.032)*7.5,2.))))*step(abs(f.x-.032),.0145);c*=1.-.16*smoothstep(.022,.006,length((f-vec2(.032,1.664))*vec2(.8,1.2)));c=mix(c,skin*vec3(1.05,.72,.66),.22*smoothstep(.026,.006,length(f-vec2(.045,1.622))));c=mix(c,vec3(.66,.61,.56),eye);c=mix(c,vec3(.03,.018,.01),iris);c=mix(c,vec3(.035,.022,.018),kp*.9);c=mix(c,hair*.6,brow*.85);c=mix(c,skin*vec3(.62,.32,.30),mo*.9);c*=1.-.18*smoothstep(.02,.0,f.x)*smoothstep(1.612,1.604,f.y)*step(1.592,f.y);
          float bd=step(.72,fract(sd*17.))*(cn>.1?step(cn,.3):step(float(fl>>2&1),.5)*step(float(fl>>11&1),.5)); c=mix(c,hair*.8,bd*.72*smoothstep(1.605,1.585,f.y+f.x*-.35)*step(.5,1.-mo)); } }
       else if(mt<1.5){c=top; if((fl>>15&1)==1&&bone<6.5) c=mix(c,vec3(.8,.79,.75),step(.5,fract(vP.y*11.)));
         if((fl>>14&1)==1&&bone<1.5&&vP.x>.02){vec2 q=vec2(vP.z,vP.y-1.26)/vec2(.085,.062); float k=fract(sd*29.); float m=k<.33?step(length(q),1.)*step(.55,length(q)):k<.66?step(abs(q.y),.42)*step(abs(q.x),1.1)*step(.28,fract(q.x*2.6+q.y*.4)):step(abs(q.x)+abs(q.y),1.)*step(.3,abs(q.x+q.y)); vec3 pc=dot(top,vec3(.33))>.25?vec3(.02):vec3(.85); if(fract(sd*51.)>.6)pc=vec3(.75,.05,.04); c=mix(c,pc,m);}
@@ -215,11 +237,21 @@ function material(){
         if((fl>>12&1)==1){c*=.72+.42*smoothstep(.0,.35,abs(fract(vP.y*9.2)-.5)*2.);gRo=.5;}
         c*=.70+.30*smoothstep(.2,.7,w)+.12*(w2-.5);}
       else if(mt<2.5){c=bot*(.74+.34*w)*(.9+.2*w2); if(abs(vP.z)>.155&&fract(sd*13.)>.7&&bone>6.5)c=mix(c,vec3(.8),.8*step(abs(fract((abs(vP.z))*60.)-.5),.25));}
-      else if(mt<3.5){c=hair*(.55+.9*texture2D(tNoise,vec2(atan(vP.z,vP.x+.05)*2.2,vP.y*1.3)).g);gRo=.5;}
+      else if(mt<3.5){float a=atan(vP.z,vP.x+.05),h=fract(sd*61.7),k=fract(sd*17.3)<.5?-1.:1.,az=abs(vP.z);bool ks=(fl>>1&1)==1,kv=ks&&h>.58&&h<.78;
+       gSac=kv?texture2D(tNoise,vP.xy*vec2(5.3,6.1)+vP.z*vec2(4.7,-3.9)).g-.5:texture2D(tNoise,vec2(a*2.9,vP.y*1.6)).g-.5;
+       c=hair*(1.+1.5*gSac)*mix(.62,1.12,smoothstep(1.62,1.77,vP.y)); gRo=.62; if(ks&&h<.30)c=mix(c,skin*.55,.62*smoothstep(1.695,1.625,vP.y));
+       if((fl>>3&1)==0&&vP.x>.02){ // alın çizgisi boyanır: çizginin altı ten
+        float cz=!ks?((fl>>11&1)==1?1.738-3.2*vP.z*vP.z:h>.70?1.696:1.746-1.02*abs(vP.z-k*.016)):h<.30?1.727-2.*vP.z*vP.z:h<.58?1.728+k*.20*vP.z-2.6*vP.z*vP.z:kv?1.722-3.*vP.z*vP.z:1.703+k*.10*vP.z; if(ks)cz-=.075*smoothstep(.040,.068,az);
+        float al=(1.-smoothstep(-.004,.003,vP.y-cz-gSac*(kv?.030:.020)))*smoothstep(.02,.045,vP.x)*(1.-smoothstep(.066,.074,az)); c=mix(c,skin*mix(.72,1.,smoothstep(0.,.022,cz-vP.y)),al); gSac*=1.-al; gRo=mix(gRo,.55,al);}}
       else if(mt<4.5){float wh=step(.45,fract(sd*23.));c=mix(vec3(.02),vec3(.72,.71,.68),wh); if(vP.y>.05&&fract(sd*37.)>.55)c=mix(c,fract(sd*41.)>.5?vec3(.55,.03,.03):vec3(.03,.12,.35),step(.45,fract(vP.x*9.)));if(vP.y<.028)c=vec3(.74);gRo=.6;}
       else if(mt<5.5){c=vec3(.012);gRo=.25;} else if(mt<6.5){c=vec3(.78,.77,.73);if(abs(vP.x-.008)<.022)c=vec3(.02,.20,.12);gRo=.5;} else {float cz=fract(vS.w+.001),bc=cz>.1?(floor((cz-(cz>.35?.4:.2))/.03+.4)-1.)*.4+.1:fract(sd*19.);c=bc<.4?vec3(.015):bc<.6?vec3(.7):cz>.1?vec3(.55,.03,.03):bot.gbr*.8+.02;}
+      bool yakin=fwidth(vP.y)+fwidth(vP.x)<.016; // kumaş kıvrımı yalnız yakından seçilir
+      // yakın temas gölgesi: çene altı, koltuk altı, bacak arası, kazak eteğinin altı
+      if(mt<9.){float z=abs(vP.z),y=vP.y,g=1.; if(bone>1.5&&bone<2.5){if(mt<.5)g=mix(.58,1.,smoothstep(1.515,1.572,y+vP.x*.10));} else if(bone<1.5)g=mt<2.5&&mt>1.5?1.:1.-.26*smoothstep(.125,.185,z)*smoothstep(1.40,1.30,y)*smoothstep(.92,1.08,y);
+       else if(bone<6.5)g=1.-.24*smoothstep(.235,.185,z)*smoothstep(1.385,1.29,y); else g=(1.-.34*smoothstep(.055,.015,z)*smoothstep(.45,.80,y))*(1.-.30*smoothstep(.80,.88,y)); c*=g; if(mt>.5&&mt<2.5){vec2 u=vec2(z*1.3+vP.x*.9,y*1.1)+sd*7.;if(yakin){gKat=1.;kv2=vec2(textureLod(tNoise,u,3.).r,textureLod(tNoise,u.yx*1.4,3.).g)-.5;}}}
       diffuseColor.rgb=c;`],
      ['#include <roughnessmap_fragment>','float roughnessFactor=gRo;'],
+     ['#include <normal_fragment_maps>','#include <normal_fragment_maps>\n if(gKat>0.)normal=normalize(normal+vec3(kv2,0.)*.32); else if(gSac!=0.)normal=normalize(normal+vec3(gSac,gSac*.4,0.)*.9);'],
      ['#include <emissivemap_fragment>','if(vS.w>1.5) totalEmissiveRadiance+=diffuseColor.rgb*mix(.10,.62,uLit); else if(vS.w>.5){float bb=floor(uBeat/4.); vec3 lc=clamp(abs(fract(bb*.13+vec3(0.,.667,.333))*6.-3.)-1.,0.,1.); totalEmissiveRadiance+=diffuseColor.rgb*mix(lc,vec3(1.),.25)*(.4+1.4*exp(-fract(uBeat)*3.))*mix(.05,.55,uLit);}']]});
 }
 export const depth=(ortak=COMMON,ek={},ad='personD')=>{const m=new THREE.MeshDepthMaterial();m.onBeforeCompile=s=>{for(const k in U)s.uniforms[k]=U[k];Object.assign(s.uniforms,ek);s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\n'+ortak).replace('#include <begin_vertex>',BODY.replace('PN','vec3(0.,1.,0.)')+'\nvec3 transformed=pP; vP=position; vS=aS; vCol=aC; vM=0.;')};m.customProgramCacheKey=()=>ad;return m};
