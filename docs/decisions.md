@@ -574,5 +574,6 @@ Görev planında yazmayan her karar buraya girer. Yeni kayıt **en alta** ekleni
 - **Karar:** Oyun kolu ve dokunmatikte çubuğun değeri değişmez, yalnız ani hareket 0,12 saniyeye yayılır.
 - **Karar:** Sekiz araba yalnız oyuncu sürerken önden çeker. Rakipler ve trafik arkadan itmeye devam eder, yarış dengesi bozulmasın.
 - **Karar:** Önden çekişte dışarı açılmayı abartan yapay kuvvet eklenmedi.
-- **Açık:** Yüksek hızda tam kırmada dönüşün dalgalanması bu işte düzeltilmedi. Eski rekorların kalıp kalmayacağına Batu ya da Kutlu karar verir.
+- **Karar:** Yüksek hızda tam kırmada dönüşün dalgalanması bu görevden çıktı, ayrı görev olacak (Çağdaş).
+- **Açık:** Eski rekorların kalıp kalmayacağına Batu ya da Kutlu karar verir.
 - **Etkisi:** Y6 (#151); `src/car/girdi.js`, `src/car/physics.js` (`on`, `oyuncuCekisi`), `docs/raporlar/151-dengeli-surus.md`

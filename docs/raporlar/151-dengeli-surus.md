@@ -45,6 +45,8 @@ i20, Kalos, Seal U ve Qashqai ile beş rotada tur süresi en çok %1 değişti (
 
 **Duran sorun:** 130 km/s'de tam kırmada dönüş hâlâ dalgalanıyor (i20 saniyede 32 dereceden 5'e düşüyor). Nedeni çekiş değil, kayma yardımı.
 
+Klavye yumuşatması bunu azalttı ama bitirmedi. Tuşa basılı tutunca 140 km/s'de en düşük dönüş, tepe değerinin arabaya göre %21-39'u. Poyraz ve Vitara'da ön tekerlek kısa süre ters yöne dönüyor. Ayrı görevde ele alınacak.
+
 ## Oyunda deneme
 
 Tarayıcıda, taklit edilen tuş ve dokunma olaylarıyla; yönü yapay zekâ seçti, süre oyun süresidir.
