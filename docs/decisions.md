@@ -448,3 +448,11 @@ Görev planında yazmayan her karar buraya girer. Yeni kayıt **en alta** ekleni
 - **Karar:** Kimse göz önünde belirmez ya da kaybolmaz. Yarışta ve menüde kalabalık eskisi gibi.
 - **Karar:** En dolu hâl önceki kalabalık; yalnız ders arasında yürüyenler 26'dan 150'ye çıkar ("Hızlı" ayarında 60, telefonda 40). Zaman akışı "Sabit" ise gündüz ders vakti, akşam 19.00, gece 22.30 sayılır.
 - **Etkisi:** C6 (#51); `src/saat.js`, `src/world/people.js`, `src/game/zaman.js`; ölçümler [raporda](raporlar/51-saate-gore-kalabalik.md)
+
+## 2026-12-27 · Tepsi taşıma: zorluk yolda artar, kap düşmeden uyarır
+- **Kim:** İşi Batu tanımladı (O1, #34); oyunu seçen ve ayarlayan Claude, onaysız
+- **Karar:** Cilalanan oyun tepsi taşıma. Orta tepkili sanal oyuncunun %3'ü geçiyordu, şimdi %69'u geçiyor; acemi yine çoğunlukla kalıyor.
+- **Karar:** Denge yolun başında kolay, sonunda zor. Sınırı aşan kap yarım saniye kayar, o sürede kurtarılabilir.
+- **Karar:** Puanın hesabı değişmedi, eski rekorlar geçerli.
+- **Karar:** Kurallar ekrandan ayrıldı (`tepsi-kural.js`), `npm test` zorluğu sanal oyuncularla dener. Ayar değiştiren önce `node tools/test-tepsi.mjs` çalıştırır.
+- **Etkisi:** O1 (#34), O4 (kolay, orta, zor aynı `AYAR`'dan çıkabilir); `src/oyun/tepsi.js`, `src/oyun/tepsi-kural.js`, `src/ses/sesler.js`, `tools/test-tepsi.mjs`; ölçümler [raporda](raporlar/34-tepsi.md)
