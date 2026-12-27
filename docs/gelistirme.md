@@ -44,6 +44,7 @@ Sıradaki işler: [roadmap.md](roadmap.md).
 | `src/game/` | Oyun akışı: ortak durum (`state.js`), yarış, gezinti, kamera, girdi, kalite, Wi‑Fi, garaj |
 | `src/car/` | Araç fiziği, modeli ve yapay zekâ sürücüsü |
 | `src/car/arac-ici.js`, `src/car/direksiyon.js` | Direksiyon kamerasında araç içi; simidin tekerleği izlemesi. Yeni gövde `ICLI` listesine eklenir, ölçüleri gövdeden türer. Çerçeve gövdenin kendisidir: `uIc` açıkken `model.js` camları çizmez ([rapor](raporlar/149-arac-ici.md)) |
+| `src/car/teker.js` | Hızlanınca jant kollarının yerine beliren bulanık disk. Ölçüleri `model.js` içindeki `wheelGeo` ile aynı tutulur |
 | `src/car/park.js`, `src/car/hasar.js` | Park etmiş araçların itilmesi; görsel hasarın hesabı (çizimi `model.js` içinde) |
 | `src/world/` | Zemin, binalar, iç mekânlar, ağaçlar, insanlar, gökyüzü, özel noktalar |
 | `src/kayit.js` | Oyuncunun tek kaydı: okuma, yazma, eski kaydı taşıma ([aşağıda](#kayıt)) |
