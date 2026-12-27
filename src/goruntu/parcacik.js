@@ -1,4 +1,4 @@
-// Arabadan çıkan parçacıkların çizimi: yumuşaklar (duman, toz, su, buhar) ve sertler (ot, yaprak, kıvılcım) iki ayrı havuzda.
+// Arabadan çıkan parçacıkların çizimi: yumuşaklar (duman, toz, su) ve sertler (ot, yaprak, kıvılcım) ayrı havuzlarda. Buharın (jetski, yıkama köpüğü, kaput dumanı) havuzu da ayrı ve hep 320: yıkama saniyede 720 köpük atar, görünüşü yeninin eskiyi silmesine bağlı.
 // Neyin ne kadar çıkacağı parcacik-kural.js'te. Alfa kanalına yazılmaz: isik.js yansımayı oradan okur
 import * as THREE from 'three';
 import {U} from '../core.js';
@@ -56,17 +56,17 @@ class Havuz{
 }
 export class Parcacik{
   constructor(scene,b={yumusak:320,sert:80}){this.c={value:new THREE.Color(1,1,1)};this.h={value:720};const o={c:this.c,h:this.h};
-    this.yumusak=new Havuz(scene,YUMUSAK,{...o,tNoise:U.tNoise},5,b.yumusak);this.sert=new Havuz(scene,KESKIN,{...o,uTime:U.uTime},6,b.sert)}
+    this.yumusak=new Havuz(scene,YUMUSAK,{...o,tNoise:U.tNoise},5,b.yumusak);this.buhar=new Havuz(scene,YUMUSAK,{...o,tNoise:U.tNoise},5,320);this.sert=new Havuz(scene,KESKIN,{...o,uTime:U.uTime},6,b.sert)}
   /** kalite değişince havuzlar yeniden boyutlanır, yaşayan parçalar söner */
   kur(b){this.yumusak.boy(b.yumusak);this.sert.boy(b.sert)}
   /** göğün duman rengi (gok.js) */
   renk(r,g,b){this.c.value.setRGB(r,g,b)}
   /** hız m/sn, yoğunluk 0-1, zem: altındaki zeminin yüksekliği */
-  at(tur,x,y,z,vx,vy,vz,yogunluk,zem=y-.15){(SERT.has(tur)?this.sert:this.yumusak).at(tur,x,y,z,vx,vy,vz,yogunluk,zem)}
-  /** jetskinin serpintisi ve yıkamanın köpüğü */
+  at(tur,x,y,z,vx,vy,vz,yogunluk,zem=y-.15){(SERT.has(tur)?this.sert:tur==='buhar'?this.buhar:this.yumusak).at(tur,x,y,z,vx,vy,vz,yogunluk,zem)}
+  /** jetskinin serpintisi, yıkamanın köpüğü, göçmüş kaputun dumanı */
   emit(x,y,z,vx,vz,dens){this.at('buhar',x,y+.12,z,vx*.25+(Math.random()-.5)*1.4,.5+Math.random()*.7,vz*.25+(Math.random()-.5)*1.4,dens)}
-  update(dt,h){this.h.value=h;this.yumusak.adim(dt);this.sert.adim(dt)}
+  update(dt,h){this.h.value=h;this.yumusak.adim(dt);this.buhar.adim(dt);this.sert.adim(dt)}
   /** ışınlanınca ve yeni yarışta eski yerin dumanı kalmasın */
-  sil(){this.yumusak.sil();this.sert.sil()}
-  sayi(){return{yumusak:this.yumusak.canli,sert:this.sert.canli}}
+  sil(){this.yumusak.sil();this.buhar.sil();this.sert.sil()}
+  sayi(){return{yumusak:this.yumusak.canli+this.buhar.canli,sert:this.sert.canli}}
 }

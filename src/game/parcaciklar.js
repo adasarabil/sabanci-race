@@ -17,7 +17,7 @@ const SAC={
 /** bir aracın tekerleri ve fena göçmüşse kaputu */
 export function aracParcacik(p,dt){const vx=p.wvx,vz=p.wvz,hiz=Math.hypot(vx,vz),k=oran()*dt;
   for(let i=0;i<4;i++){const q=p.q[i];for(const[tur,n,y]of tekerden({m:q.m,slip:p.slip[i],hiz,islak:U.uWet.value,hava:p.air,arka:i>1}))for(let a=kac(n*k);a>0;a--)SAC[tur](q,vx,vz,y)}
-  if(p.has&&p.has[0]+p.has[1]>1.35)for(let a=kac(5*dt);a>0;a--){const c=Math.cos(p.psi),s=Math.sin(p.psi),v=r(.4);smoke.at('duman',p.x+c*1.55-s*v,p.y+.74,p.z+s*1.55+c*v,vx*.5+r(.4),ara(.5,1),vz*.5+r(.4),.09,p.y)}}
+  if(p.has&&p.has[0]+p.has[1]>1.35)for(let a=kac(9*dt);a>0;a--){const c=Math.cos(p.psi),s=Math.sin(p.psi),v=r(.4);smoke.emit(p.x+c*1.55-s*v,p.y+.62,p.z+s*1.55+c*v,vx*2.2,vz*2.2,.13)}}
 /** (x,z) noktasından n kıvılcım: vurulan yüzeyden arabaya doğru ve yanlara saçılır, arabanın hızının bir bölümünü alır. yan: yüzey boyunca saçılma, m/sn */
 function kivilcim(n,c,x,z,yan){const l=Math.hypot(c.x-x,c.z-z)||1,nx=(c.x-x)/l,nz=(c.z-z)/l;
   for(;n>0;n--){const k=ara(.3,.85),d=ara(.4,2.6),t=r(yan);smoke.at('kivilcim',x+nx*.1+r(.05),c.y+ara(.25,.65),z+nz*.1+r(.05),c.wvx*k+nx*d-nz*t,ara(.6,3.8),c.wvz*k+nz*d+nx*t,1)}}

@@ -67,7 +67,8 @@ Oyunda gündüz, gün batımı ve gecede; drift, çim, toprak, ıslak yol (50 ve
 
 - Düz kareler zemini ve kaportayı kesince düz bir çizgi görünüyordu. Parça artık yarıçapı kadar kameraya çekilir ve zemine değen yeri söner.
 - Haritanın görünmez sınırı, göl kıyısı ve güney yolunun çit bitkisi kıvılcım çıkarmaz (`yumusak`).
-- Jetskinin ve yıkamanın köpüğü eski kodla yan yana hesaplandı: yer, boy ve saydamlık aynı (fark en çok %0,3).
+- Jetski, yıkama köpüğü ve göçmüş kaputun dumanı ayrı, hep 320'lik bir havuzda durur. Yıkama saniyede 720 köpük atar, görünüşü yeninin eskiyi silmesine bağlıdır; ortak havuzda "Dengeli"de 5 kat büyük, telefonda cılız çıkıyordu (bağımsız inceleme buldu). Şimdi her kalitede 320 parça, en büyüğü 1,7 m; tek parçanın yeri, boyu ve saydamlığı da eskisiyle aynı (fark en çok %0,3).
+- Noktaların ekrandaki boyu artık gerçekten çizilen çözünürlüğe göredir. Eskiden akıllı çözünürlük küçülünce duman ve köpük olduğundan büyük çiziliyordu.
 - Işınlanınca, yola dönünce ve yeni yarışta havadaki parçalar silinir.
 - Arkadaşın arabası kaydedilmiş bir sürüş ağdan gelmiş gibi oynatılarak denendi. İki ayrı bilgisayarla denenmedi.
 

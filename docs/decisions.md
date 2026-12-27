@@ -658,5 +658,7 @@ Görev planında yazmayan her karar buraya girer. Yeni kayıt **en alta** ekleni
 - **Karar:** Dumanın eşiği değişmedi, yalnız belirgin kaymada çıkar. Ölçümde tam gaz kalkış ve tam fren hiçbir arabada duman çıkarmadı; kalkış dumanı ve egzoz alevi eklenmedi.
 - **Karar:** Arkadaşın çarpması ağdan ayrıca gönderilmez, artan hasarından anlaşılır. Hasar ayarı kapalıysa arkadaşta kıvılcım görünmez.
 - **Karar:** "Hızlı"da ve telefonda daha az parça çıkar. Haritanın görünmez sınırı, göl kıyısı ve çit bitkisi kıvılcım çıkarmaz.
+- **Karar:** Jetski, yıkama köpüğü ve göçmüş kaputun dumanı eskisi gibi kalır, kendi havuzunda durur. Tek fark: akıllı çözünürlük küçülünce parçacıklar artık olduğundan büyük çizilmez.
+- **Karar:** Duman, su ve toz oyuna bakılarak plandaki ilk değerlerden koyu yapıldı; ilk hâli oyun kamerasından seçilmiyordu.
 - **Neden:** Çim ile toprak aynı görünüyor, çarpmanın görüntüsü yoktu. Dokulu duman daha ayrıntılı olurdu, ama indirme ve çizim yükü getirirdi.
 - **Etkisi:** Y11 (#164); `src/goruntu/parcacik.js`, `parcacik-kural.js`, `src/game/parcaciklar.js` (yeni), `src/goruntu/fx.js`, `src/car/physics.js` (sürüş aynı), `src/game/sim.js`, `multi.js`, `src/world/props.js`, `index.js`, `south.js`, `tools/test-parcacik.mjs`. Ölçüm: `raporlar/164-parcaciklar.md`
