@@ -409,3 +409,10 @@ Görev planında yazmayan her karar buraya girer. Yeni kayıt **en alta** ekleni
 - **Karar:** Yeni duruşlar 32'den başlar ve her birine `durus.js`'teki `YEDEK`'te en yakın eski duruş yazılır. O duruşu tanımayan sürüm ve uzaktan çizilen sade model bunu gösterir. Böylece aynı odada eski ve yeni sürüm sorunsuz buluşur, kimseye oda kapanmaz.
 - **Karar:** Durum dizisinde alan silinmez, yeri değişmez; yenisi sona eklenir (en çok 40).
 - **Etkisi:** Z4 (bisiklet, kaykay) ve sonraki bütün animasyonlar; `src/world/durus.js`, `src/net.js`, `src/game/multi.js`, `src/world/people.js`
+
+## 2026-12-27 · Eski işler görev motorunda, davranışı aynı
+- **Kim:** İşi Batu tanımladı (G2, #17); ayrıntılar Claude, onaysız
+- **Karar:** Kuryelik, derse yetişme ve drift motorun içinde "kısa iş" olarak yürür: aynı anda bir tane, süreli, bitince transkripte not. Görev sayılmazlar çünkü rastgele kurulurlar, süre dolunca baştan başlamak yerine sıradakine geçerler. Kaz kaçışı da aynı kodda olduğu için birlikte taşındı.
+- **Karar:** Telefondan gelen yarış ve fotoğraf işi motorda "arka plan görevi" oldu: ekranda görünmez, takip edilen görevle yan yana sürer. Görev defterinde görünüp görünmeyeceği G3'ün (#18) kararı.
+- **Karar:** Yarım kalan işin kayıttaki biçimi değişmedi, eski kayıtlar sürer.
+- **Etkisi:** G2 (#17), G3 (#18), G6 (#26); `src/gorev/`, `src/game/mesaj.js`, `docs/gorevler.md`; `src/oyun/gorev.js` kalktı

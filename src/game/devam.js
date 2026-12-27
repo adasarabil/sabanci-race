@@ -10,7 +10,7 @@ import {full} from '../touch.js';
 import {PLACES} from '../world/landmarks.js';
 import {sync} from './cars.js';
 import {begin} from './flow.js';
-import {gorev} from './minigames.js';
+import {motor} from '../gorev/calisan.js';
 import {lock} from './onfoot.js';
 import {fits,footSpot,onRoad,yerinde} from './places.js';
 import {applySky,derle} from './quality.js';
@@ -24,9 +24,9 @@ const oku=()=>devamOku(store.get('devam',null),Object.keys(SPECS));
 const olur=()=>(!D.mod||D.mod==='hayat')&&S.state==='race'&&opt.mode==='free'&&!net.play&&!D.hafta&&S.me;
 let bek=0,izi='';
 export function devamYaz(){if(!olur())return;const p=S.me.p,g=S.gps;bek=0;
-  store.set('devam',{car:opt.car,araba:[y2(p.x),y2(p.z),y2(p.psi)],yaya:foot.on?[y2(foot.x),y2(foot.z),y2(foot.air?G.foot(foot.x,foot.z,foot.y,O):foot.y),y2(foot.yaw)]:null,saat:y2(zaman().s),gok:opt.sky,hedef:g&&!g.q?{n:g.n,x:y2(g.x),y:y2(g.y)}:null,is:gorev.sakla()})}
+  store.set('devam',{car:opt.car,araba:[y2(p.x),y2(p.z),y2(p.psi)],yaya:foot.on?[y2(foot.x),y2(foot.z),y2(foot.air?G.foot(foot.x,foot.z,foot.y,O):foot.y),y2(foot.yaw)]:null,saat:y2(zaman().s),gok:opt.sky,hedef:g&&!g.q?{n:g.n,x:y2(g.x),y:y2(g.y)}:null,is:motor.isSakla()})}
 /** iş başlayınca, ilerleyince ve bitince beklemeden yazılır: biten iş yenileyince geri gelip ikinci kez para vermez */
-export function devamAdim(dt){const i=(gorev.on||'')+gorev.n;if((bek+=dt)<SIK&&i===izi)return;izi=i;devamYaz()}
+export function devamAdim(dt){const i=motor.is?motor.is.g.id+motor.is.n:'';if((bek+=dt)<SIK&&i===izi)return;izi=i;devamYaz()}
 for(const n of['pagehide','visibilitychange'])(n==='pagehide'?window:document).addEventListener(n,()=>{if(n==='pagehide'||document.hidden)devamYaz()});
 
 const el=(t,c,x)=>{const q=document.createElement(t);if(c)q.className=c;if(x!==undefined)q.textContent=x;return q};
@@ -44,4 +44,4 @@ export function devamKoy(d){const p=S.me.p,[x,z,a]=d.araba;let uzak=0;if(!harita
   if(d.yaya){const[X,Z,h,yaw]=haritada(d.yaya[0],d.yaya[1])?d.yaya:[p.x,p.z,1e4,p.psi],y=yerinde(X,Z,h),q=y===null?footSpot(X,-Z):[X,Z,y,0];if(q){uzak=y===null?Math.hypot(q[0]-d.yaya[0],q[1]-d.yaya[1]):0;Object.assign(foot,{on:true,x:q[0],z:q[1],y:q[2],vx:0,vz:0,vy:0,a:yaw,yaw,pitch:.12,em:0,look:9,cy:undefined,d:undefined,air:0});foot.put();lock()}}else uzak=Math.hypot(p.x-x,p.z-z);
   camD.set(Math.cos(p.psi),0,Math.sin(p.psi));S.cy=undefined;sync(S.me,0);post.first=true;w.forest.last=null;w.crowd.last=null;
   const h=d.hedef;if(h){const i=PLACES.findIndex(q=>q[0]===h.n);i<0?gpsTo(null,h.x,h.y):gpsTo(i)}
-  const is=gorev.yukle(d.is);if(!is)ui.msg(uzak>4?'En yakın uygun yerdesin':'Kaldığın yerdesin',uzak>4?'Kaldığın noktada durulamıyordu':'',2.4);devamYaz()}
+  const is=motor.isYukle(d.is);if(!is)ui.msg(uzak>4?'En yakın uygun yerdesin':'Kaldığın yerdesin',uzak>4?'Kaldığın noktada durulamıyordu':'',2.4);devamYaz()}
