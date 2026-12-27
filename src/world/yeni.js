@@ -8,7 +8,7 @@ import {MALZEME as M,coz} from './bina-oku.js';
 export const PARCA={yurt:true,akademik:true,merkez:true,gecit:true,kendi:true,arac:true,bitki:true,yol:true};
 const SEC=new URLSearchParams(globalThis.location?.search||'').get('harita');
 export const acik=p=>SEC==='eski'?false:SEC==='yeni'||!!PARCA[p];
-/** kenarı (interiors.js edge) duvara dik d metre içeri alır; t ölçüsü aynı kalır */
+/** kenarı (ic/ortak.js edge) duvara dik d metre içeri alır; t ölçüsü aynı kalır */
 export const icerde=(e,d)=>{const a=e.at(0,d),b=e.at(e.l,d);return{...e,a,b,at:(t,v=0)=>e.at(t,v+d)}};
 /** bina sırası -> kur({W,G,gh}), dönüşü tabelanın asılacağı duvar üstü (yoksa undefined). gecit: binalar arası sütunlu çatılar [{kur,sutun}], ek: haritada olmayan yapılar [{kur,P,c}] */
 let sozu=null,B=null;

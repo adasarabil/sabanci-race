@@ -1,4 +1,5 @@
 // Araçlar: oluşturma, dizilme, modeli fiziğe uydurma
+import {icKur} from '../car/arac-ici.js';
 import {hasarKur} from '../car/hasar.js';
 import {buildCar,hasarCiz} from '../car/model.js';
 import {Car,SPECS} from '../car/physics.js';
@@ -8,7 +9,7 @@ import {scene,store,G,QUAL,opt,D,E,S,park} from './state.js';
 
 export function drop(e){e.v.group.traverse(o=>{if(o.isMesh&&o.geometry&&o.geometry.type!=='BufferGeometry')o.geometry.dispose()});scene.remove(e.v.group)}
 export const tuneOf=k=>decode(store.get('tune_'+k,''));
-export function entry(key,color,plate,name,hero,tune=hero?tuneOf(key):null){const phys=new Car(tune?spec(SPECS[key],tune):SPECS[key],G),v=buildCar({kind:SPECS[key].kind||'coupe',color:SPECS[key].kind?SPECS[key].color:color,plateText:plate,hero,tune});v.u.uCubeOn.value=hero&&QUAL[opt.quality].cube?1:0;v.group.userData.dyn=1;v.group.traverse(o=>o.userData.dyn=1);scene.add(v.group);if(opt.hasar)hasarKur(phys);phys.oyuncu=hero?1:0;return{p:phys,v,name,key,hero,color,plate,laps:0,prog:0,lapT:0,times:[],done:false,cp:0}}
+export function entry(key,color,plate,name,hero,tune=hero?tuneOf(key):null){const phys=new Car(tune?spec(SPECS[key],tune):SPECS[key],G),v=buildCar({kind:SPECS[key].kind||'coupe',color:SPECS[key].kind?SPECS[key].color:color,plateText:plate,hero,tune});if(hero)icKur(v,SPECS[key].kind||'coupe',SPECS[key]);v.u.uCubeOn.value=hero&&QUAL[opt.quality].cube?1:0;v.group.userData.dyn=1;v.group.traverse(o=>o.userData.dyn=1);scene.add(v.group);if(opt.hasar)hasarKur(phys);phys.oyuncu=hero?1:0;return{p:phys,v,name,key,hero,color,plate,laps:0,prog:0,lapT:0,times:[],done:false,cp:0}}
 export function gridPos(e,i){const p=D.T.pos(START-6.6-i*8,i%2?1.7:-1.7);e.p.T=D.T;e.p.hint=-1;e.p.place(p.x,p.z,Math.atan2(p.tz,p.tx));e.s=START-6.6-i*8;e.prog=-6.6-i*8;e.laps=0;e.times=[];e.lapT=0;e.done=false;e.cp=0;e.wrong=0}
 /** "Görsel hasar" ayarı değişti */
 export function hasarAyar(){park.hasar=!!opt.hasar;for(const e of S.cars){if(opt.hasar)hasarKur(e.p,e.hero&&opt.mode==='free'?store.get('hasar_'+e.key,''):'');else{e.p.has=null;e.p.hasN++}sync(e,0)}if(!opt.hasar)for(const l of park.L)if(l.has){l.has=null;if(l.p)l.p.has=null;scene.userData.parked.tazele(l)}}

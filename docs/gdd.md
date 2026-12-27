@@ -144,10 +144,9 @@ Para değiştiren her yer `islem()` kullanır, hareketler telefondaki Banka'da g
 
 - **Yarış:** üç rakibe karşı, dördüncü sıradan başlanır. 1, 3, 5 ya da 10 tur; rakipler Kolay, Orta ya da Zor.
 - **Süreli tur:** kendi rekorunun ya da sıralamadan birinin hayaletine karşı.
+- **Eleme:** Yarış'ın "Kural" ayarı. Yol, araç sayısının bir eksiği kadar kapıya bölünür; her kapıda sona kalan elenir. Dört araçta üç kapı vardır, son kalan kazanır. Odada üç ya da dört kişiyle oynanır.
 - **Haftanın yarışı:** rota, araba, saat, hava, tur ve zorluk tarihten seçilir, herkeste aynıdır. Araba fabrika ayarındadır.
 - **Kampüs sıralaması:** rota başına en iyi turlar. Paylaşım kapalı başlar; ortak tablo sunucu ister, bugün yayında yok.
-
-**Planlı:** yeni bir yarış türü ya da rota (Y1).
 
 ### Rakipler (var)
 
@@ -162,7 +161,7 @@ Para değiştiren her yer `islem()` kullanır, hareketler telefondaki Banka'da g
 - Arcade ile gerçekçi arası. El freniyle başlayan drift gazla sürer.
 - Zemin ve hava tutuşu değiştirir. Islak yolda tutuş en çok %20 azalır.
 - Hasar yalnız görüntüdür, sürüşü değiştirmez. Yarışa herkes sağlam başlar.
-- Üç kamera: arkadan, direksiyondan, tampondan.
+- Üç kamera: arkadan, direksiyondan, tampondan. Direksiyon kamerasında arabanın içi görünür (şimdilik Şahmeran, Poyraz ve Karaca).
 - **Stil puanı:** drift, kıl payı geçiş, yüksek hız ve uçuş bir zincirde toplanır; çarpınca zincir yanar. Çarpan en çok x6. Yarış sıralamasını etkilemez.
 - **Drift bölgeleri ve hız kameraları:** gezintide beş bölge ve dört kamera, her birinde üç ok.
 

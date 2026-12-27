@@ -37,15 +37,18 @@ export function cepAc(v){if(aMod){if(S.map||S.pz||D.paused)return;if(v)boy(false
   if(v){S.map=3;unlock();foot.cep=foot.on&&!S.pas;foot.vx=foot.vz=0;kur();ic=icC;kok.classList.toggle('araba',arabada());bildirimKapat();if(typeof v==='string')ac(UYG.find(u=>u.ad===v));else ev();kok.hidden=false;snd.cal('acil');zam=setInterval(tik,500);if(!PHONE)ic.querySelector('button')?.focus({preventScroll:true})}
   else{S.map=false;cepKapat();if(foot.on&&!S.pas)lock()}
   if(foot.on)foot.put()}
+/** direksiyon kamerasında ekran ön paneli kapatmasın diye küçük açılır; orada büyütülürse oyun kapanana kadar öyle kalır, asıl seçim değişmez */
+let icte=false,icKucuk=true;
+function icBak(){const v=!!opt.arac&&!S.pas&&!!S.me?.v.ic?.g.visible;if(v===icte)return;icte=v;const k=v?icKucuk:!!store.get('aracKucuk',false);if(k===kucuk)return;kucuk=k;crp.classList.toggle('kucuk',k);tikA()}
 /** araç ekranını küçült ya da aç; seçim saklanır */
-function boy(v){if(v===kucuk)return;kucuk=v;store.set('aracKucuk',v);crp.classList.toggle('kucuk',v);tikA();if(v&&crp.contains(document.activeElement))document.activeElement.blur()}
+function boy(v){if(v===kucuk)return;kucuk=v;if(icte)icKucuk=v;else store.set('aracKucuk',v);crp.classList.toggle('kucuk',v);tikA();if(v&&crp.contains(document.activeElement))document.activeElement.blur()}
 /** X tuşu ve dokunmatikteki telefon düğmesi. Arabada ekranı yalnız hız ve devire indirir, tekrar basınca kaldığı yerden açar */
 export const cepTus=()=>{if(!aMod)cepAc(S.map!==3);else if(!S.map&&!S.pz&&!D.paused)boy(!kucuk)};
 /** oyun baştan kurulunca ekranı kaldırır */
 export function cepKapat(){aracKapat();clearInterval(zam);foot.cep=false;tikler=[];canli=[];sohbet=resim=null;birak();if(S.foto)fotoTemiz();if(kok)kok.hidden=true}
 /** her karede: arabaya binince ekranı açar, inince göstergeleri eski yerine koyar; açık haritayı çizer */
 export function arabaEkran(){const v=!PHONE&&arabada()&&(S.state==='race'||S.state==='count')&&!S.tune&&!S.wash&&!D.MG&&!D.S_ex;if(v!==aMod){if(v){kurA();aMod=true;ic=icA;ekr.prepend(ui.q('.br'));pano();zamA=setInterval(tikA,500)}else aracKapat()}
-  if(aMod){if(crp.hidden!==!!S.map)crp.hidden=!!S.map;if(boyu!==opt.arac)boyut()}if(canli.length&&(aMod?!kucuk&&!crp.hidden:S.map===3))for(const f of canli)f()}
+  if(aMod){if(crp.hidden!==!!S.map)crp.hidden=!!S.map;if(boyu!==opt.arac)boyut();icBak()}if(canli.length&&(aMod?!kucuk&&!crp.hidden:S.map===3))for(const f of canli)f()}
 function aracKapat(){if(!aMod)return;aMod=false;clearInterval(zamA);tikler=[];canli=[];acikU=sohbet=resim=null;birak();crp.hidden=true;ui.q('#hud').append(ui.q('.br'));icA.replaceChildren()}
 function tikA(){yaz(ipu.firstChild,isTus('KeyX'));yaz(ipu.lastChild,kucuk?'Ekranı aç':'Yalnız hız ve devir');if(kucuk)return;yaz(saA,saat());for(const b of dk.querySelectorAll('.rz')){const n=b.u.rozet();b.hidden=!n;yaz(b,String(n))}for(const f of tikler)f()}
 /** oyuncunun seçtiği boy (opt.arac: 1 büyük, 2 küçük, 0 henüz sorulmadı), pencereye göre ölçeklenir */
