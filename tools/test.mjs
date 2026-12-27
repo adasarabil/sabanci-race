@@ -30,6 +30,7 @@ import {odaSunucu} from './oda.mjs';
 import {blenderBul,oku,ozet} from './bina.mjs';
 import {binaNode} from './binalar.mjs';
 import {elenen,kapi} from '../src/eleme.js';
+import {GAR,KAPI,garUzak} from '../src/world/garaj-yer.js';
 import {ROTA,ekle,kisa as kisaS,temiz} from './skor.mjs';
 const run=promisify(execFile),root=new URL('..',import.meta.url),bad=[];
 const ok=(c,ad,ne)=>{console.log((c?'  tamam  ':'  HATA   ')+ad+': '+ne);if(!c)bad.push(ad)};
@@ -166,6 +167,16 @@ console.log('Stil puanı, sesler ve rehber');
     const t=new Rehber(null),a=t.simdi(gez);let n=0;while(!t.ilerle(a,0,1)&&n<99)n++;ok(sira.join()===ADIM.map(q=>q.id).join()&&r2.simdi(gez)===null&&yar.join()==='gaz,don,kay'&&n<60,'ilk adımlar','sırayla, ikinci girişte yok, yarışta yalnız sürüş, kimse takılmaz');
     const g=[];for(let i=0;i<60*600;i++){const q=r2.ipucu(1/60,()=>true);if(q)g.push([q.id,i/60])}ok(g.length===IPUCU.length&&g.every((q,i)=>!i||q[1]-g[i-1][1]>59),'ipuçları','her biri bir kez, en az bir dakika arayla')}}
 direksiyonTest(ok);
+
+console.log('Garaj kamerası');
+// modifiye ekranında kamera arabanın çevresinde döner: hangi açıda olursa olsun arabayla arasına duvar girmemeli, açı değişince de sıçramamalı
+{const PAY=.12+.1,hw=GAR.w/2,p=(o,r)=>[-.7-Math.sin(o)*r,.9-Math.cos(o)*r];let duvar=[],sicra=0,yakin=9,son;
+  for(let i=0;i<=3600;i++){const o=i/3600*Math.PI*2;for(const R of[4.6,4.75,5.6]){const r=garUzak(o,R),[u,v]=p(o,r);yakin=Math.min(yakin,r);
+      // ön duvar kapıda açık: ışın duvarın iki yüzünü de açıklıkta geçmeli
+      const acik=[GAR.v0+PAY,GAR.v0-PAY].every(q=>{if(v>q)return true;const x=-.7+(u+.7)*(.9-q)/(.9-v);return x>KAPI[0]+.1&&x<KAPI[1]-.1});
+      if(v>GAR.v1-PAY||Math.abs(u)>hw-PAY||!acik)duvar.push(o.toFixed(2)+'/'+R);if(R===4.75){if(son)sicra=Math.max(sicra,Math.abs(r-son));son=r}}}
+  ok(!duvar.length,'duvar',duvar.length?duvar.length+' açıda duvarda: '+duvar.slice(0,4).join(' '):'her açıda odanın içinde ya da açık kapının önünde');
+  ok(yakin>2.9&&sicra<.05,'uzaklık',`en yakın ${yakin.toFixed(2)} m, derecenin onda birinde en çok ${(sicra*100).toFixed(1)} cm değişir`)}
 
 // aşağıdaki dosyalar three.js'i de çağırır: tarayıcı olmadığı için boş bir tuval verilir
 globalThis.document={createElement:()=>({getContext:()=>new Proxy({},{get:()=>()=>{},set:()=>true})})};

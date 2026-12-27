@@ -567,3 +567,11 @@ Görev planında yazmayan her karar buraya girer. Yeni kayıt **en alta** ekleni
 - **Karar:** Işık gerçek ışık kaynağı değil, yüklenirken hazırlanan tek haritadır. Lamba sayısı kare süresini belirgin artırmaz, Hızlı ayarında ve telefonda da çalışır.
 - **Karar:** Lamba ışığı yerden 3,5 metreden sonra azalır; ağaçların tepesi daha koyu kalır.
 - **Etkisi:** D4 (#30); `src/world/lamba.js`, `src/world/props.js`, `src/core.js`, `docs/raporlar/30-gece.md`
+
+## 2026-12-27 · Garaj kamerası duvara girmez
+- **Kim:** Hata Honda City (Y7, #152) denenirken görüldü; görevin başlaması onaylandı (Çağdaş iletti), ayrıntılar Claude, onaysız
+- **Karar:** Modifiye ekranında kamera duvarda durur, araç aynı boyda kalsın diye görüş açısı genişler. Yalnız açık kapıdan dışarı çıkabilir. Garajın ölçüsü ve arabanın yeri değişmedi.
+- **Karar:** Spoyler tam arkadan değil, sol arka köşeden gösterilir: arabanın arkasında duvara yalnız 1,4 metre var.
+- **Karar:** Tezgâhtaki usta bilgisayarın yanına geçti, eski yerinde kanadın önünü kesiyordu.
+- **Karar:** 700 pikselden dar pencerede modifiye paneli alta iner; yanda durunca arabayı bütünüyle örtüyordu. Telefon düzeni aynı.
+- **Etkisi:** Y9 (#157); `src/world/garaj-yer.js`, `src/world/garage.js`, `src/game/camera.js`, `src/css/style.css`
