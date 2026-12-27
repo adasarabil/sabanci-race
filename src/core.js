@@ -28,6 +28,8 @@ export const U={
 U.tBulut.value=U.tNoise.value;
 /** bu karede göl çizildi mi: yansıma geçişi yalnız gerekince çalışır */
 export const SUDA={v:false};
+/** düzlemsel yansıma (goruntu/ayna.js): doku, derinliği, dünyadan dokuya ve geri dönüşüm, aynalanan suyun yüksekliği */
+export const AYNA={t:{value:null},d:{value:null},m:{value:new THREE.Matrix4()},i:{value:new THREE.Matrix4()},y:{value:-1e9}};
 /** Su yüzeyi, eğim olarak (dx,dz). Göl malzemesi ve isik.js aynı dalgayı görsün diye ortak. L: kameraya uzaklık; kısa dalgalar uzakta söner, yoksa titrer */
 export const DALGA=`
  vec2 dal(vec2 w,float t,float L,vec2 d,float b,float a){float k=6.2832/b;return d*(a*k*cos(dot(d,w)*k-sqrt(9.81*k)*t)*exp(-L/(b*26.)));}
