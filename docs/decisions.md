@@ -851,3 +851,9 @@ Görev planında yazmayan her karar buraya girer. Yeni kayıt **en alta** ekleni
 - **Karar:** Sandbox'ta Mete yarışa çağırmaz, Onat ve Alper iş vermez; üçü de yalnız gidilmemiş yerleri önerir. Kuryelik, Derse yetişme ve Drift isteyen oynasın diye açık kalır.
 - **Neden:** #121'in notu "para, hikâye ve görev yok" diyor, para sınırsızken "birinciye 200 ₺" teklifi boşa düşüyordu.
 - **Etkisi:** Z5 (#121), A7 (#180); `src/game/modkayit.js` (`havaMod`), `src/game/galeri.js`, `src/game/mesaj.js`, `src/gorev/defter.js`, `src/game/state.js`, `src/kayit.js`, `src/game/anamenu-html.js`, `tools/acilis.mjs`
+
+## 2026-12-28 · Oyunun adı Sureal
+
+- **Karar:** Oyunun adı Sureal oldu (Kutlu). Ana palet Kehribar, arayüz yazısı Helvetica Neue, slogan yok. Kurallar `docs/marka.md`'de.
+- **Neden:** Yeni ad ve onaylanan marka panosu. Depo adı, site ve sunucu adresleri, kayıt anahtarları eski adla kaldı; değiştirmek bağlantıları ve oyuncu kayıtlarını bozardı.
+- **Etkisi:** `src/marka.js`, `src/css/`, `index.html`, `public/simge*`, menü, yükleme ekranı, pist köprüsü.
