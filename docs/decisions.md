@@ -577,6 +577,7 @@ Görev planında yazmayan her karar buraya girer. Yeni kayıt **en alta** ekleni
 - **Karar:** Yüksek hızda tam kırmada dönüşün dalgalanması bu görevden çıktı, ayrı görev olacak (Çağdaş).
 - **Açık:** Eski rekorların kalıp kalmayacağına Batu ya da Kutlu karar verir.
 - **Etkisi:** Y6 (#151); `src/car/girdi.js`, `src/car/physics.js` (`on`, `oyuncuCekisi`), `docs/raporlar/151-dengeli-surus.md`
+
 ## 2026-12-27 · Dönen teker ve ağaç kenarında hareket bulanıklığı
 - **Kim:** İşi Çağdaş tanımladı (Y8, #154); ayrıntılar Claude, onaysız
 - **Karar:** Hızlanan tekerin kolları, jantın renginde dönmeyen bir diske karışır. Yaklaşık 20 km/s'te belirmeye başlar, 45 km/s'ten sonra kollar seçilmez (5 kollu jantta iki katı hızda). Kaliper görünür kalır; el freninde arka teker durduğu için orada disk çıkmaz.
