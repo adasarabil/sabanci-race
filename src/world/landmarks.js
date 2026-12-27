@@ -172,9 +172,8 @@ export function basamaklar({W,ground,m}){const C1=[.74,.72,.67,PL],C2=[.62,.60,.
     let dz=p.at(-1)[2]-p[0][2],K=null;{EN=[-.1,0,.1];/* ortası: yana eğimli yerde basamağın bir ucu yamaca girer */let fark=0;const Z=[];for(let t=0;t<=T;t+=.25){const y=yuz(t,t);Z.push(y);fark=Math.max(fark,y-at(t)[2])}
       // yarım metreden çok gömülen merdivenin kotu zeminden yeniden çıkar: basamaklar eşit yükseklikte, düz uçlarda basamak yok
       if(fark>.5){dz=Z.at(-1)-Z[0];if(dz<0)Z.reverse();for(let i=1;i<Z.length;i++)Z[i]=Math.max(Z[i],Z[i-1]);const n=Math.max(3,Math.round(Math.abs(dz)/.16)),A=Z[0]+.03,B=Z.at(-1)-.03;K=[];for(let i=0,j=0;i<=n;i++){const y=A+(B-A)*i/n;while(j<Z.length-1&&Z[j]<y)j++;const q=j?j-1+(y-Z[j-1])/(Z[j]-Z[j-1]||1):0;K.push(Math.min(T,q*.25))}if(dz<0)K=K.map(t=>T-t).reverse()}else EN=[-.48,-.24,0,.24,.48]}
-    const n=K?K.length-1:d?1:Math.max(3,Math.round(Math.abs(dz)/.16))/* d: sahanlık */,up=dz>0?1:0;
-    for(let i=0;i<n;i++){const t0=K?K[i]:i*T/n,t1=K?K[i+1]:(i+1)*T/n,a=at(t0),b=at(t1),l=Math.hypot(b[0]-a[0],b[1]-a[1]);if(l<.05)continue;const x=(a[0]+b[0])/2,y=(a[1]+b[1])/2,h=Math.max(K?-1e9:(up?b:a)[2]+.05,yuz(t0,t1)+.015),A=Math.atan2(b[1]-a[1],b[0]-a[0]),c=Math.cos(A),q=Math.sin(A);W.box(x,h-.3,-y,l+.02,.6,w,A,C1);
-      const u=(up?-1:1)*(l/2-.04);W.box(x+c*u,h+.004,-(y+q*u),.07,.012,w,A,C2);const r=l/2+w/2;L.push({b:[x-r,x+r,y-r,y+r],in:(X,Y)=>Math.abs((X-x)*c+(Y-y)*q)<=l/2+.01&&Math.abs((Y-y)*c-(X-x)*q)<=w/2,y:()=>h})}}}
+    const n=K?K.length-1:d?1:Math.max(3,Math.round(Math.abs(dz)/.16))/* d: sahanlık, 2 meydanın taşı */,up=dz>0?1:0;
+    for(let i=0;i<n;i++){const t0=K?K[i]:i*T/n,t1=K?K[i+1]:(i+1)*T/n,a=at(t0),b=at(t1),l=Math.hypot(b[0]-a[0],b[1]-a[1]);if(l<.05)continue;const x=(a[0]+b[0])/2,y=(a[1]+b[1])/2,h=Math.max(K?-1e9:(up?b:a)[2]+.05,yuz(t0,t1)+.015),A=Math.atan2(b[1]-a[1],b[0]-a[0]),c=Math.cos(A),q=Math.sin(A);const u=(up?-1:1)*(l/2-.04);if(d!==2/* ağızdaki düz taşı ground.js çizer */){W.box(x,h-.3,-y,l+.02,.6,w,A,C1);W.box(x+c*u,h+.004,-(y+q*u),.07,.012,w,A,C2)}const r=l/2+w/2;L.push({b:[x-r,x+r,y-r,y+r],in:(X,Y)=>Math.abs((X-x)*c+(Y-y)*q)<=l/2+.01&&Math.abs((Y-y)*c-(X-x)*q)<=w/2,y:()=>h})}}}
 export function extras({W,G,V,signs,col,ground,R,scene,m,gecit}){
   basamaklar({W,ground,m});renkliMerdiven({W,ground,col,m});
   const gy=(x,y)=>ground.h(x,-y),sf=(x,y)=>ground.surface(x,-y,0,{}).y;

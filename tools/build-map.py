@@ -382,19 +382,23 @@ def umKot():
     global H,STAIR;o=np.array([86.32,23.65]);d_=np.array([45.03,2.93]);d_/=np.hypot(*d_);UST,ALT=32.35,28.2
     u=(gx-o[0])*d_[0]+(gy-o[1])*d_[1];v=-(gx-o[0])*d_[1]+(gy-o[1])*d_[0];sm=lambda t:(lambda q:q*q*(3-2*q))(np.clip(t,0,1))
     U0,U1,U2,U3=14.3,21.6,22.8,25;Z1=ALT+(UST-ALT)*20/26 # alt kol 20, üst kol 6 basamak, arada sahanlık
-    # merdivenin altı basamakların 12 cm altında; dibinde batı meydanı 28,2, güneye doğru bugünkü kota karışır
-    z=np.interp(u,[U0-.4,U1,U2,U3],[ALT,Z1-.12,Z1-.12,UST-.12]);z=np.where(u>U3+.6,UST,z)
-    k=sm((u-U0+9)/8)*sm((v+17+6*(u>U3))/5)*sm((9-v)/6)*sm((74-u)/14);k=np.where(u<U0,k*sm((v+15)/12),k)
-    # güneyde kubbeli bölümün duvarı: Starbucks kapısının önü (x 146) bugünkü kotunda kalır
-    k*=1-sm((u-46)/8)*sm((-17-v)/7)
+    # batı meydanı: x 84'teki yolun kotundan merdivenin dibine (28,2) ve kubbeli bölümün batı duvarına tek düz yüzey iner. Güneyde duvar boyunca ana girişin kotuna çıkar
+    yol=np.array([np.interp(84,gx[j],H[j]) for j in range(NY)])[:,None];wx=np.where(gy>9.5,101.3,101.9-(9.8-gy)*.514);wz=np.interp(gy,[-7,-3,8,11],[29.08,28.94,28.3,ALT])
+    bk=sm((gx-82)/2)*sm((wx+5-gx)/3)*sm((gy+11)/5)*sm((30-gy)/4);H=H+(yol+(wz-yol)*np.clip((gx-84)/(wx-84),0,1)-H)*np.where(u<U0+.2,bk,0)
+    # merdivenin altı basamakların altında kalır, dibinde bir hücre boyunca düz durur: ızgara 2 m'lik, yoksa yokuş meydana taşar
+    z=np.interp(u,[U0+1.6,U1,U2,U3],[ALT,Z1-.12,Z1-.12,UST-.12]);z=np.where(u>U3+.6,UST,z)
+    k=np.where(u<U0+.2,0,1)*sm((v+17+6*(u>U3))/5)*sm((9-v)/6)*sm((74-u)/14)
+    # doğuda tenteli kapının önü meydanla aynı düzlükte; Starbucks kapısının önü (x 147) kendi kotunda kalır
+    k*=1-sm((u-46)/8)*sm((-17-v)/7);k=np.maximum(k,sm(1-shapely.distance(Polygon([(126,14),(126,4),(136,3),(138,-3),(143.6,-2.5),(144.4,3),(146,6),(146,14)]),shapely.points(gx,gy))/4.5))
     ym=np.full(NY*NX,99.);ym[np.flatnonzero(ok)]=e;k*=np.clip((ym.reshape(NY,NX)-1.2)/5,0,1);f=(z-H)*k;H=H+f
     log('Üniversite Merkezi üst meydanı: %d hücre, en çok %.2f m'%((np.abs(f)>.05).sum(),np.abs(f).max()))
     P2=lambda a,b,h:[round(float(o[0]+d_[0]*a-d_[1]*b),2),round(float(o[1]+d_[1]*a+d_[0]*b),2),round(h,2)]
     STAIR=[s for s in STAIR if not(94<s['p'][0][0]<108 and 9<s['p'][0][1]<17)] # yokuşun eski üç basamağı
-    # güney kenarı (g) kubbeli bölümün eğik duvarını izler: parça parça daralır, yoksa basamaklar içerideki koridora taşar. Sondaki düz taş 2 m'lik arazi ızgarasının yuvarladığı ağzı örter
+    # güney kenarı (g) kubbeli bölümün eğik duvarını izler: parça parça daralır, yoksa basamaklar içerideki koridora taşar.
+    # Sondaki parça (d 2) basamak değil: 2 m'lik arazi ızgarasının yuvarladığı ağzı meydanın kendi taşıyla örter (src/world/ground.js duzTas)
     UA=U0+(U1-U0)*.6;ZA=ALT+(Z1-ALT)*.6
-    for a,b,za,zb,g in((U0,UA,ALT,ZA,-14.5),(UA,U1,ZA,Z1,-13.6),(U1,U2,Z1,Z1,-13.35),(U2,U3,Z1,UST,-12.85),(U3,U3+2.4,UST-.04,UST-.04,-12.3)):
-        m=(g-.2)/2;STAIR.append({'w':round(-.2-g,2),**({'d':1} if za==zb else {}),'p':[P2(a,m,za),P2(b,m,zb)]})
+    for a,b,za,zb,g in((U0,UA,ALT,ZA,-14.5),(UA,U1,ZA,Z1,-13.6),(U1,U2,Z1,Z1,-13.35),(U2,U3,Z1,UST,-12.85),(U3,U3+2.8,UST,UST,-12.3)):
+        m=(g-.2)/2;STAIR.append({'w':round(-.2-g,2),**({'d':2 if a==U3 else 1} if za==zb else {}),'p':[P2(a,m,za),P2(b,m,zb)]})
 def zemOrt(bolge,koru,izler):
     """Zemini ölçülen çizgilere oturtur: izler [(x0,y0,z0,x1,y1,z1)] boyunca kot verilir, arası gergin bir örtü gibi dolar.
     Bölgenin dışı ve `koru` (yol, otopark, komşu bina) olduğu yerde kalır; değişim kenarda eğimiyle birlikte sıfıra iner."""
@@ -479,10 +483,9 @@ def enineDuz(p,kot,w,pay=5,serbest=()):
     for v in np.linspace(-w/2-.4,w/2+.4,5):a=q+n*v;L+=[(*a[i],z[i],*a[i+1],z[i+1]) for i in range(len(a)-1)]
     f=zemOrt(LineString(q).buffer(w/2+pay,cap_style='flat'),unary_union([A.buffer(1.4)]+[b['g'].buffer(.3) for b in blds if b['i'] not in serbest and b['t']['building']!='roof']+[k.buffer(.6) for k in parks]),L);log('enine düz yol (%d,%d): %d hücre, %.2f..%.2f m'%(*q[0],(np.abs(f)>.05).sum(),f.min(),f.max()))
 def yolDuz():
-    """Yana yatan yollar (#23): B12 ile B2'nin ucundan geçen yol iki düzlüğün arasında kalmıştı, öbürleri ona inen patika ve Üniversite Merkezi'nin meydanından inen kısa yol."""
+    """Yana yatan yollar (#23): B12 ile B2'nin ucundan geçen yol iki düzlüğün arasında kalmıştı, öbürü ona inen patika."""
     enineDuz([(165.49,19.25),(164.28,58.25)],[(18,32.77),(22,32.55),(26,31.9),(30,31.1),(34,30.35),(36.5,30)],2,3)
     enineDuz([(137.63,28.77),(164.28,58.25),(181.05,76.78),(203.02,101.08)],[(0,32.35),(3,32.2),(12,31.45),(18,31.35),(25,30.9),(31,30.4),(37,30),(43,29.75),(48,29.8),(52,30.15),(58,30.75),(64,31.2),(70,31.3),(80,31.3),(84,31.7),(89,33.1),(95,34.75)],4.6,5,(339374529,339374530,1420944145))
-    enineDuz([(134.81,11.01),(140.46,6.39),(142.16,1.14)],[(0,32.35),(2,32.3),(10,31.65),(12.8,31.55)],3,3)
 STAIR=yayaKot();otoparkKot();fmanKot();umKot();yurtKot();rekKot();slKot();yolDuz()
 for s in STAIR:
     if abs(s['p'][0][0]-59.1)<.5 and abs(s['p'][0][1]+30.3)<.5:s['r']=1 # çimdeki renkli merdiven, src/world/renkli.js çizer

@@ -83,6 +83,9 @@ export class Ground{
   isWood(x,z){return this.c(x,z)&4?1:0}
   verts(e){if(e.length===2)return e;const[o,n,oi,ni]=e;return[new Float32Array(this.bin,o,n),new Uint32Array(this.bin,oi,ni)]}
 
+  /** merdivenin ağzındaki düz taş (campus.json "stair", d 2): arazi 2 m'lik ızgarada keskin kenar yapamaz, meydan basamağın dibine kadar kendi deseniyle uzar */
+  duzTas(mat,tur,scene){for(const{w,p:[a,b],d}of this.m.stair||[]){if(d!==2)continue;const l=Math.hypot(b[0]-a[0],b[1]-a[1]),nx=-(b[1]-a[1])/l*w/2,ny=(b[0]-a[0])/l*w/2,V=[[a[0]-nx,a[1]-ny],[b[0]-nx,b[1]-ny],[b[0]+nx,b[1]+ny],[a[0]+nx,a[1]+ny]],y=a[2]+.045,g=new THREE.BufferGeometry();
+    g.setAttribute('position',new THREE.Float32BufferAttribute(V.flatMap(q=>[q[0],y,-q[1]]),3));g.setAttribute('normal',new THREE.Float32BufferAttribute([0,1,0,0,1,0,0,1,0,0,1,0],3));if(tur)g.setAttribute('aW',new THREE.Float32BufferAttribute(V.flatMap(q=>tur(...q)),2));g.setIndex([0,1,2,0,2,3]);const me=new THREE.Mesh(g,mat);me.receiveShadow=true;me.matrixAutoUpdate=false;scene.add(me)}}
   /** önceden üçgenlenmiş düz örgüyü araziye oturtur */
   drape(list,mat,lift,scene,shadow=true,fine=0,tur=null,tas=false){
     const g=new THREE.Group();for(const e of list){let[v,I]=this.verts(e);if(fine)[v,I]=refine(v,I,fine);const n=v.length/2,P=new Float32Array(n*3),N=new Float32Array(n*3);
@@ -202,7 +205,7 @@ export class Ground{
           vec3 ot=mix(mix(vec3(.53,.94,.26)*gl*1.40,vec3(.88,.95,.40)*gl*1.36,smoothstep(.50,.92,m1*.6+m2*.5)),g0,.14)*(.72+.5*m2); float ct=smoothstep(1.45,1.55,t); p=mix(p,ot,ct); gNk*=1.-ct;}`}
         diffuseColor.rgb=p*(1.-.34*uWet); gYan=uWet*.32${red?'':'*(1.-step(1.5,vA.y))'};`],
        ['#include <roughnessmap_fragment>','float roughnessFactor=mix(.85,.40,uWet);'],nf,YANSI]});
-    const tur=this.tur=this.yayaTuru();this.drape(m.mesh.asphalt,this.roadMat,0,scene);this.drape(m.mesh.walk,pav('walk','1.9',false),CURB,scene,true,0,tur.walk);this.drape([...m.mesh.pave,...this.tas],pav('pave','2.4',true),.04,scene,true,0,tur.pave,true);
+    const tur=this.tur=this.yayaTuru();this.drape(m.mesh.asphalt,this.roadMat,0,scene);this.drape(m.mesh.walk,pav('walk','1.9',false),CURB,scene,true,0,tur.walk);{const tasM=pav('pave','2.4',true);this.drape([...m.mesh.pave,...this.tas],tasM,.04,scene,true,0,tur.pave,true);this.duzTas(tasM,tur.pave,scene)}
     this.pitchMat=patch(new THREE.MeshStandardMaterial({roughness:.95}),{key:'pitch',v:vs,f:[['#include <common>','#include <common>\nvarying vec3 vW; uniform sampler2D tNoise;'],['#include <map_fragment>',`vec2 w=mat2(.978,.208,-.208,.978)*vW.xz; float s=smoothstep(-.05,.05,sin(w.y*3.14159/5.)); float n=texture2D(tNoise,vW.xz*1.7).b,n2=texture2D(tNoise,vW.xz/19.).r;
         diffuseColor.rgb=mix(vec3(.045,.16,.05),vec3(.07,.22,.065),s)*(.75+.5*n)*(.8+.4*n2);`]]});
     this.drape(m.mesh.pitch,this.pitchMat,.07,scene,true,3);
