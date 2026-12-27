@@ -635,3 +635,33 @@ Görev planında yazmayan her karar buraya girer. Yeni kayıt **en alta** ekleni
 - **Karar:** Yansıma biraz yumuşak ve dikeyde uzatılmış okunur. Çağdaş suyu fazla hareketli buldu; keskin hâli kamera yürürken kıpırdıyordu.
 - **Neden:** Ekran uzayı yansıma ekran dışındaki ağacı ve kuleyi gösteremiyordu. Küp yansıma suda yanlış yere düşer.
 - **Etkisi:** `src/goruntu/ayna.js` (yeni), `src/world/ground.js`, `src/goruntu/isik.js`, `src/game/quality.js`, `tools/test-ayna.mjs`. Harita dosyaları değişmedi. Görev numarası yok
+## 2026-12-27 · Her modun kaydı ayrı, arkadaşın odasında ayrı öğrencilik (#118)
+- **Kim:** Batu; Claude önerdi, Batu değiştirip onayladı
+- **Karar:** Para, garaj ve ilerleme her modda ayrıdır; ad, plaka, karakter ve ayarlar ortaktır. Transkript ve mezuniyet Kampüs hayatı'nındır.
+- **Karar:** Eski kaydın parası, garajı ve transkripti Kampüs hayatı'na, yarış rekorları Yarış'a, mini oyun rekorları Mini oyunlar'a geçer. Takılı parçalar öbür modlara kopyalanmaz, orada arabalar fabrika çıkışı başlar.
+- **Karar:** Sandbox'ta para sınırsızdır. Önceki "Sandbox'ta para yok" kararının yerine geçer.
+- **Karar:** Arkadaşın odasında Kampüs hayatı oynanınca o odanın ayrı kaydı olur, tek başına oynanana karışmaz. Odada Sandbox gezilirse Sandbox'a, oradan açılan yarış Yarış'a yazılır.
+- **Etkisi:** K4 (#118), E2 (#20), B6 (#123); `src/kayit.js`, `src/game/modkayit.js`, `docs/gdd.md` (AS3 ve AS12 cevaplandı)
+
+## 2026-12-27 · Mod kayıtlarında Claude'un verdiği küçük kararlar (#118)
+- **Kim:** Claude, onaysız
+- **Karar:** Oda ekranına "Sandbox / Kampüs hayatı" seçimi kondu, varsayılan Sandbox. Herkes kendi kaydını seçer; B6 (#123) bunu değiştirebilir.
+- **Karar:** Oda kodu her açılışta değiştiği için kayıt kurucunun kalıcı, rastgele kimliğine bağlanır. Başka arkadaş kurarsa ayrı kayıt olur. Eski sürümle kurulan odaların kimliği yoktur, hepsi tek kaydı paylaşır.
+- **Karar:** Kampüs hayatı içinden (Mete'nin daveti ya da odada Kampüs hayatı seçiliyken) açılan yarış o kayda sayılır, yoksa zorunlu RACE 210 geçilemez. Yarış modunda transkripte not yazılmaz.
+- **Karar:** İlk adımlar rehberi bütün modlarda ortaktır, her modda yeniden başlamaz (AS18 açık kalır).
+- **Karar:** `npm run test:acilis` süre sınırı 150'den 240 saniyeye çıktı: yeni denemeyle 147 saniye sürüyordu. İki parçaya bölüp aynı anda koşturmak denendi, bilgisayarı boğup boşuna hata verdiği için bırakıldı.
+- **Etkisi:** B6 (#123), G4 (#19); `tools/mp.mjs`, `src/net.js`, `tools/acilis.mjs`
+
+## 2026-12-27 · Elemede kapı kararı geçiş saatine göre
+- **Kim:** Hata üç oyunculu denemede görüldü (Y1, #33); ayrıntılar Claude, onaysız
+- **Karar:** Odada elenen, kapıdan geçiş saatine göre belli olur. Önceden kurucunun ekranında görünen yere bakılıyordu; arkadaşın aracı orada biraz geriden geldiği için finali konuk önce bitirse de kurucu kazanmış sayılıyordu.
+- **Karar:** Son iki kişiden biri geçince karar yarım saniye bekler, yavaş bağlantıda biraz daha. O arada gelen bitiş haberi hesaba girer.
+- **Karar:** Odada elemenin finalinde çizgide "BİTİŞ" yazar, "KAZANDIN!" ya da "2. OLDUN" karar gelince çıkar. Yazı ile tablo artık ayrı şey söylemez.
+- **Karar:** Bilgisayara karşı eleme ve odadaki Klasik yarış değişmedi.
+- **Etkisi:** Y1 (#33); `src/eleme.js` (`hakemKarar`), `src/game/race.js`, `src/net.js` (`GECIKME`)
+
+## 2026-12-27 · Araçların altında temas gölgesi
+- **Kim:** Çağdaş istedi (arabalar uçuyormuş gibi duruyordu); ayrıntılar Claude, onaysız
+- **Karar:** Sürülen, trafikteki, park etmiş ve NPC araçların altına, tekerlerin dibinde koyulaşan yumuşak bir karartı kondu. Her kalitede ve telefonda açıktır, ayarı yoktur. Araç havalanınca yerde kalır ve söner, uzakta (60-110 m) kaybolur. Bisiklet ve skuterde yoktur.
+- **Neden:** Güneş gölgesi vardı ama yana düşüyor; akşam, gölgede ve kapalı havada aracın altı aydınlık kalıyordu. Köşe gölgesi "Hızlı"da ve telefonda kapalı, açıkken de yetmiyordu. Otopark sahnesinde 10 kadar ek çizim, kare süresinde ölçülebilir artış yok ("Dengeli").
+- **Etkisi:** `src/car/temas.js` (yeni), `src/car/model.js`, `src/game/cars.js`, `src/world/parca.js`. Görev numarası yok
