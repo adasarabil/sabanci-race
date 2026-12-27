@@ -643,3 +643,11 @@ Görev planında yazmayan her karar buraya girer. Yeni kayıt **en alta** ekleni
 - **Karar:** İlk adımlar rehberi bütün modlarda ortaktır, her modda yeniden başlamaz (AS18 açık kalır).
 - **Karar:** `npm run test:acilis` süre sınırı 150'den 240 saniyeye çıktı: yeni denemeyle 147 saniye sürüyordu. İki parçaya bölüp aynı anda koşturmak denendi, bilgisayarı boğup boşuna hata verdiği için bırakıldı.
 - **Etkisi:** B6 (#123), G4 (#19); `tools/mp.mjs`, `src/net.js`, `tools/acilis.mjs`
+
+## 2026-12-27 · Elemede kapı kararı geçiş saatine göre
+- **Kim:** Hata üç oyunculu denemede görüldü (Y1, #33); ayrıntılar Claude, onaysız
+- **Karar:** Odada elenen, kapıdan geçiş saatine göre belli olur. Önceden kurucunun ekranında görünen yere bakılıyordu; arkadaşın aracı orada biraz geriden geldiği için finali konuk önce bitirse de kurucu kazanmış sayılıyordu.
+- **Karar:** Son iki kişiden biri geçince karar yarım saniye bekler, yavaş bağlantıda biraz daha. O arada gelen bitiş haberi hesaba girer.
+- **Karar:** Odada elemenin finalinde çizgide "BİTİŞ" yazar, "KAZANDIN!" ya da "2. OLDUN" karar gelince çıkar. Yazı ile tablo artık ayrı şey söylemez.
+- **Karar:** Bilgisayara karşı eleme ve odadaki Klasik yarış değişmedi.
+- **Etkisi:** Y1 (#33); `src/eleme.js` (`hakemKarar`), `src/game/race.js`, `src/net.js` (`GECIKME`)
