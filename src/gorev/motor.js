@@ -2,6 +2,7 @@
 // Üç şey yürür: takip edilen görev, arka plan görevleri (arka: olayla biter, öbürleriyle yan yana durur) ve süreli kısa iş (is.js). Kısa iş sürerken görev bekler.
 // Yalnız hesap: ekran, harita ve tuş yok (src/gorev/oyunda.js bağlar), tools/test.mjs de bunu dener. Kayıt: store 'gorev'
 import {ara} from '../devam.js';
+import {tekrarla} from '../denge.js';
 import {islem} from '../para.js';
 import {KazNobeti,TUR} from './is.js';
 export const TIP=['git','konus','tasi','yaris','foto'],ARKA=['yaris','foto'];
@@ -54,7 +55,7 @@ export class Gorevler{
     const y=g.adim[g.adim.indexOf(a)+1];if(y){this.koy(y);this.olay('adim',{g,a:y,once:a});return}
     this.bitir(g)}
   /** ödül ve bittiği aynı anda yazılır: sayfa yenilenince görev geri gelip ikinci kez para vermez */
-  bitir(g){const id=g.id,para=g.odul?.para||0,{v}=this.K.L[id];this.sil(id);this.K.B[id]=(this.K.B[id]||0)+1;if(para)islem(this.store,g.ad,para);this.kaydet();this.olay('bitti',{g,para,v})}
+  bitir(g){const id=g.id,para=g.odul?.para||0,{v}=this.K.L[id];this.sil(id);this.K.B[id]=(this.K.B[id]||0)+1;if(para){islem(this.store,g.ad,para);tekrarla(this.store,id)}this.kaydet();this.olay('bitti',{g,para,v})}
   /** süre doldu ya da ışınlandı: adımda yazan yere (olmazsa), yoksa aynı adımın başına dön */
   olmadi(neden='sure'){const g=this.gorev,a=this.adim;if(!a)return;this.koy(g.adim.find(q=>q.id===a.olmazsa)||a);this.olay('olmadi',{g,a:this.adim,neden})}
   sus(){if(this.n<0)return;this.n=-1;this.olay('sustu')}
@@ -78,7 +79,7 @@ export class Gorevler{
   isKapat(k){const q=this.is;this.is=null;q.kapan();if(q.g.ara)this.nobet.bek=q.g.ara[k];return q}
   /** neden: ekrana yazılacak sebep; yoksa sessizce bırakılır */
   isBirak(neden){if(!this.is)return false;this.olay('isBirakildi',{is:this.isKapat(0),neden});return true}
-  isBitti(puan){const q=this.isKapat(1),k=this.not(q.g.id,puan);if(q.para)islem(this.store,q.g.ad,q.para);this.olay('isBitti',{is:q,puan,k})}
+  isBitti(puan){const q=this.isKapat(1),k=this.not(q.g.id,puan);if(q.para){islem(this.store,q.g.ad,q.para);tekrarla(this.store,q.g.id)}this.olay('isBitti',{is:q,puan,k})}
   isStep(dt){if(this.nobet.bek>0)this.nobet.bek-=dt;if(this.is)this.is.step(dt);else if(this.nobet.step(dt,this.dunya))this.isBasla('kaz')}
   isSakla(){return this.is?.sakla()??null}
   /** kayıttaki işi kaldığı adımdan sürdür; bozuksa ya da artık olmayan bir yere aitse false */

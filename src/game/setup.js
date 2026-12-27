@@ -13,11 +13,12 @@ import {onRoad} from './places.js';
 import {mkGhost} from './race.js';
 import {useRoute,rk,route} from './route.js';
 import {trafikKur} from './trafik.js';
+import {guvenlikSifir} from './guvenlik.js';
 import {D,S,park,yikim,ui,lec,foot,ski,raid,net,scene,skids,smoke,w,opt,store,isFree,NAMES,LIV,Q,camD,camP,post} from './state.js';
 
 /** giriş ekranı: araç hep göl kıyısında, kamera hep açık tarafta durur */
 export const HERO=[-253,-319,-2.95],HCAM=2.38;
-export function setup(menu){if(D.S_ex)examEnd();oyun.close(true);motor.isBirak();if(S.tune){S.tune=null;ui.tune(null)}S.pas=null;lec.stop();study(null);useRoute();if(foot.on)foot.leave();ski.reset();raid.reset();foot.look2(net.play?net.slot:0,karakter());foot.p.hide=true;
+export function setup(menu){if(D.S_ex)examEnd();oyun.close(true);motor.isBirak();if(S.tune){S.tune=null;ui.tune(null)}S.pas=null;lec.stop();study(null);useRoute();if(foot.on)foot.leave();ski.reset();raid.reset();guvenlikSifir();foot.look2(net.play?net.slot:0,karakter());foot.p.hide=true;
   S.cars.forEach(drop);if(S.ghost)scene.remove(S.ghost.v.group);skids.clear();smoke.sil();w.rooms.reset();S.cars=[];S.ghost=null;w.forest.reset();park.hasar=!!opt.hasar;park.sifirla();yikim.sifirla();
   const me=entry(opt.car,net.play?COLORS[net.slot]:SPECS[opt.car].color,store.get('plate','34 SU 1999'),net.play?net.name:'Sen',true,D.hafta?null:tuneOf(opt.car));S.me=me;const race=opt.mode==='race',free=isFree();me.p.easy=free;me.dirt=store.get('dirt_'+opt.car,0);if(opt.hasar&&(free||menu&&opt.mode==='free'))hasarKur(me.p,store.get('hasar_'+opt.car,'')); // yarışa herkes sağlam başlar
   S.gps=null;S.wash=null;S.near=null;
@@ -32,6 +33,6 @@ const HUYLAR=[HUY.alper,HUY.mete,HUY.onat];
 /** araba seçilen yerin en yakın yolunda başlar; odada aynı yeri seçenler yan yana değil arka arkaya durur */
 function freeStart(e){e.p.T=null;e.p.hint=-1;e.s=0;e.prog=0;e.laps=0;e.times=[];const[,x,y,a]=dogma(opt.yer),psi=opt.yer?null:a,P=[...(net.play?net.peers.values():[])].map(p=>net.sample(p)).filter(Boolean),n=net.play?net.slot:0;
   // sıra oyuncu numarasından çıkar: arkadaşın konumu henüz gelmemiş olsa da arabalar üst üste binmez
-  onRoad(e,x,y,psi);const o={x:e.p.x,z:e.p.z,c:Math.cos(e.p.psi),s:Math.sin(e.p.psi)};
+  const ev=D.davet&&P.length?P[0]:null;D.davet=0;ev?onRoad(e,ev.x,-ev.z,ev.psi):onRoad(e,x,y,psi);const o={x:e.p.x,z:e.p.z,c:Math.cos(e.p.psi),s:Math.sin(e.p.psi)};
   for(let k=0,i=0;k<24;k++){const m=(k+1>>1)*(k&1?-8:8);if(k)onRoad(e,o.x+o.c*m,-o.z-o.s*m,psi);const q={x:e.p.x,z:e.p.z};if(P.some(h=>Math.hypot(h.x-q.x,h.z-q.z)<7))continue;if(i++>=n)break;P.push(q)}}
 function freeBots(){['poyraz','karaca','sahmeran'].forEach((k,i)=>{const r=route([1,0,2][i]),e=entry(k,LIV[i],['06 KMP 14','35 FEN 77','34 FSS 08'][i],NAMES[i],false);e.p.T=r.T;e.p.hint=-1;const p=r.T.pos(r.T.L*[.3,.55,.8][i],1.2);e.p.place(p.x,p.z,Math.atan2(p.tz,p.tx));e.ai=new Driver(e.p,r.T,r.line,[.62,.70,.58][i],i+3,HUYLAR[i]);e.ai.v=e.ai.v.map(v=>Math.min(v,21));e.s=0;e.prog=0;e.times=[];S.cars.push(e)});S.kuruluyor=1;trafikKur();S.kuruluyor=0}

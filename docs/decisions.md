@@ -675,6 +675,7 @@ Görev planında yazmayan her karar buraya girer. Yeni kayıt **en alta** ekleni
 - **Karar:** Yarış'tan çıkınca dört mod değil katalog açılır.
 - **Karar (Claude, onaysız):** En iyi tur, hangi arabayla olursa olsun en hızlısıdır ve arabanın adı yanında yazar. Katalogda kart seçmeden Enter'a basınca son seçilen rotanın hazırlığı açılır.
 - **Etkisi:** Y4 (#119), O2 (#120), E2 (#20), B6 (#123); `src/game/katalog.js`, `src/game/anamenu.js`, `src/game/anamenu-html.js`, `src/css/katalog.css`
+
 ## 2026-12-27 · Direk, levha, bariyer ve yol eşyası yıkılır
 - **Kim:** Çağdaş (yarışta çarpılan her şey mantıklı yıkılsın, 2-3 dakikada düzelsin); ayrıntılar Claude, onaysız
 - **Karar:** Lambalar, viraj levhaları, su bariyerleri, tel çit, bank, çöp kutusu, hız kamerası, bölge levhaları ve ana kapının gövdesi, babası, DUR levhası yıkılır. Sokak lambası 20 km/s'nin altında arabayı durdurur, 20-38 arasında eğilir, üstünde kopar. Küçük eşya daha yavaşta savrulur. Ağır eşya arabayı daha çok yavaşlatır: 60 km/s ile lambaya vuran araç yaklaşık 44 ile sürer.
@@ -715,6 +716,15 @@ Görev planında yazmayan her karar buraya girer. Yeni kayıt **en alta** ekleni
 - **Neden:** Ekran uzayı yansıma ekran dışındaki ağacı ve kuleyi gösteremiyordu. Küp yansıma suda yanlış yere düşer.
 - **Etkisi:** D8 (#170); `src/goruntu/ayna.js` (yeni), `src/world/ground.js`, `src/goruntu/isik.js`, `src/game/quality.js`, `tools/test-ayna.mjs`. Harita dosyaları değişmedi.
 
+## 2026-12-27 · Rektörlük dıştan gerçeğine göre yenilendi
+- **Kim:** Claude, onaysız (N11, #78)
+- **Karar:** Bina Street View ve uydu görüntüsünden ölçülerek baştan çizildi. Kuzeye üç bölmeli cam kule, dışa açılan geniş saçak ve giriş sundurması; güneye derin revak ve ortasında iki kat yüksek cam giriş geldi.
+- **Karar:** Çatıdaki küçük fener kalktı, uydu görüntüsünde yok. Yerine güneş panelleri kondu.
+- **Karar:** Oyunun zemini kuzeyde gerçeğinden yüksek, güneybatıda alçak. Kirişin altı 21,2 m'ye kondu ki iki yanda da iki sıra pencere sığsın. Kuzeydeki bodrum pencereleri ve cam kulenin bir bandı bu yüzden yok.
+- **Karar:** Revağın altına Diller Okulu'ndaki yöntemle taş serildi (`TAS`). Harita dosyaları ve arazinin yüksekliği değişmedi.
+- **Karar:** `TAS` listesindeki geçitlerin altına sokak lambası konmaz.
+- **Etkisi:** N11 (#78); `blender/rektorluk.blend`, `public/m/bina/rektorluk.z`, `src/world/ground.js`, `src/world/lamba.js`, `docs/raporlar/78-rektorluk.md`
+
 ## 2026-12-27 · Arabadan çıkan parçacıklar türlere ayrıldı
 - **Kim:** İsteyen ve görünüşü onaylayan Çağdaş; Batu ve Kutlu başlanmasını onayladı (Çağdaş iletti). Ayrıntılar Claude, onaysız
 - **Karar:** Tek yuvarlak duman yerine zemine göre ayrı parçacıklar: asfaltta duman, çimde ot, toprakta toz, ıslakta su. Çarpınca ve sürtününce kıvılcım, ağaçta yaprak. Doku indirilmez, hepsi kodla çizilir.
@@ -726,6 +736,15 @@ Görev planında yazmayan her karar buraya girer. Yeni kayıt **en alta** ekleni
 - **Neden:** Çim ile toprak aynı görünüyor, çarpmanın görüntüsü yoktu. Dokulu duman daha ayrıntılı olurdu, ama indirme ve çizim yükü getirirdi.
 - **Etkisi:** Y11 (#164); `src/goruntu/parcacik.js`, `parcacik-kural.js`, `src/game/parcaciklar.js` (yeni), `src/goruntu/fx.js`, `src/car/physics.js` (sürüş aynı), `src/game/sim.js`, `multi.js`, `yikim.js` (tozu yeni türe bağlandı), `src/world/props.js`, `index.js`, `south.js`, `tools/test-parcacik.mjs`. Ölçüm: `raporlar/164-parcaciklar.md`
 
+## 2026-12-27 · Ekonomi: fiyatlar, araba kilidi ve ödüller
+- **Kim:** Ada istedi, ekiple konuşulduğunu ve sayıları seçme yetkisi verdiğini söyledi. Sayılar oynanarak denenmedi
+- **Karar:** Bütün fiyat ve ödüller `src/denge.js`'te. İlk satın alma 10 dakikanın altında, Şahmeran tek başına 4 saat, bütün arabalar 18 saat civarı hedeflendi.
+- **Karar:** Sıradan yarış yola, sıraya ve zorluğa göre öder. Rota başına üç madalya bir kez para verir. Haftanın yarışı 1.500, 900, 500 ₺ oldu; eskisi sıradan yarışın altında kalıyordu.
+- **Karar:** Aynı işi art arda yapınca ödül %40'a kadar iner, başka iş yapınca düzelir.
+- **Karar:** Eski oyuncu, o modda kullandığı arabaları korur. Haftanın yarışının arabası ödünçtür. Odada bütün arabalar herkese açıktır ki arkadaş çağırmak kilide takılmasın.
+- **Karar:** Kampüs hayatı şimdilik Kalos ile başlar: ilk arabanın 2. sınıfta gelmesi sınıf sistemini bekliyor.
+- **Karar:** Kampüs hayatında dersler de para verir, yoksa araba almak yalnız kuryeliğe kalıyordu.
+- **Etkisi:** E1 (#13), E2 (#20), E4 (#22), AS7 ve AS8 kapandı; `src/denge.js`, `src/galeri.js`, `src/game/galeri.js` (yeni), `docs/raporlar/13-ekonomi.md`
 ## 2026-12-27 · Bina görevlerinde "zemine dokunma" kuralı kalktı
 - **Kim:** Batu
 - **Karar:** Binayı yapan, oturduğu ve çevresindeki zemini, taban şeklini, taş ve yaya yollarını aynı görevde düzeltir. Ayrı görev açılmaz, izin beklenmez. Açık 22 bina görevinin notu değişti.
@@ -748,3 +767,64 @@ Görev planında yazmayan her karar buraya girer. Yeni kayıt **en alta** ekleni
 - **Karar:** Sandbox'ta altı başlangıç yeri kalır, saat ve hava da başta seçilir.
 - **Karar:** Mezunların bağışı için menüye "Destek ol" düğmesi, kampüse iki üç pano konur; ikisi de PayPal'ı açar. Yazı oyunun ekibi adınadır, üniversite adına değil.
 - **Etkisi:** C10 (#178), C11 (#179), A7 (#180), O2 (#120), Z5 (#121), A1 (#36)
+## 2026-12-27 · Tek internet sunucusu, davet bağlantısı ve fakülteler ligi
+- **Kim:** Ada istedi, sunucuyu kendisi açacak. Lig kuralını (haftanın yarışı fazla puan, günlük sınır, kişi başına ortalama) Ada seçti; puan sayıları onaysız
+- **Karar:** Oda, skor ve lig aynı ücretsiz sunucuda çalışır, kart gerekmez. Kayıt Upstash'te durur çünkü ücretsiz Render diski siliyor.
+- **Karar:** Davet bağlantısını açan düğmeye basmadan odaya girer ve odadakilerden birinin yanında başlar.
+- **Karar:** Beş oyuncusu olmayan fakültenin toplamı beşe bölünür, tek kişi ligi kazanamaz. Sunucuya ad gitmez.
+- **Karar:** Derlenmiş oyun Wi‑Fi'dan ya da bu bilgisayardan açılırsa internet sunucusunu kullanmaz, Wi‑Fi odası eskisi gibi kalır.
+- **Etkisi:** B4 (#55); `src/lig.js`, `src/game/lig.js`, `tools/lig.mjs`, `tools/depo.mjs`, `tools/istek.mjs` (yeni), `tools/skor.mjs`, `tools/oda.mjs`, `tools/mp.mjs`, `src/net.js`, `src/main.js`, `render.yaml`, `docs/sunucu.md`
+
+## 2026-12-27 · Güvenlik peşine düşer, tutanak telefona mail olarak gelir
+- **Kim:** Ada istedi: hız yapınca ve güvenliğe çarpınca kovalasın, ekranda orta boy bir uyarı çıksın, tutanak telefona mail gelsin, kaçmak hafif zor olsun. Drift ve korna sebepleri, ceza tutarları ve hız sınırı (50) Claude'un önerisi, onaysız
+- **Karar:** Güvenlik yalnız gördüğüne kızar: devriye aracı 42 m içinde ve arada duvar yokken, kapıdaki kulübe 24 m içinde. Önce uyarı çıkar, sürerse kovalar.
+- **Karar:** Kaçana para verilmez, en uzun kaçış kaydedilir. Bir tutanak 300 ₺'yi geçmez, bakiye eksiye düşmez, Sandbox'ta para kesilmez.
+- **Karar:** Yarışta, işte, sınavda ve mini oyunda hız, drift ve korna suç sayılmaz.
+- **Neden:** Her hız yapana ceza gelse oyunun en eğlenceli yanı cezalandırılırdı.
+- **Etkisi:** G8 (#187), AS25'in güvenlik kısmı; `src/tutanak.js`, `src/game/guvenlik.js`, `src/game/posta.js`, `src/css/guvenlik.css` (yeni), `src/world/raid.js`, `src/game/phone.js`, `src/game/mesaj.js`, `src/denge.js`
+
+## 2026-12-27 · Öğrenci Birliği'nde duvara yaslanan karakter
+- **Kim:** Arda istedi; yerini, kıyafetini, elindekileri ve yanına gidilip konuşulmasını kendisi seçti. Sözleri Claude yazdı, onaysız
+- **Karar:** Arda siyah duvara yaslanır, sigara içer, elinde beyaz güller vardır. Saate bağlı değildir, hep oradadır. Görev vermez, yalnız sohbet eder.
+- **Karar:** Oyunda adı yazmaz, isimsizdir: düğmede "Konuş" çıkar, altyazıda yalnız sözü görünür. Dosyalarda `arda` diye geçer.
+- **Karar:** Kalabalıktan ayrı, oyuncuların ayrıntılı modeliyle çizilir. Görünüşü için karakter ekranına üç seçenek eklendi: Krem renk, Sarmaşık desen, Siyah kısa çorap. Bunları herkes kullanabilir.
+- **Etkisi:** `src/world/arda.js` (yeni), `src/ui.js` (adsız altyazı), `src/world/durus.js` (32 numaralı duruş), `src/world/hero.js`, `src/karakter/karakter.js`, `src/world/ic/uc-ogrenci-birligi.js`
+## 2026-12-27 · Yurtların önündeki yokuş iki düzlüğe ve iki merdivene ayrıldı
+- **Kim:** Zemine geçmeyi alpergun44 istedi, Batu serbest bıraktı; ayrıntılar Claude, onaysız
+- **Karar:** B2 ile B12'nin çevresi 28 m'de, B5'in önü 33 m'de düzleşti. Fark B2'nin ve B5'in güneydoğu ucundaki merdivenlerle çıkılır. Zemin en çok 5 m alçaldı. Yolların, otoparkların ve komşu binaların altı değişmedi.
+- **Karar:** Sokak 18'in 20 basamağı sokağın ortasından ucuna alındı ve dikleşti, gerçekte orada. Arabayla yine çıkılıyor.
+- **Karar:** B2'nin içindeki döşeme artık zeminden hesaplanmaz, bina modelindeki döşemeyle aynı kottadır (28,36 m).
+- **Karar:** F'nin tabanı 14,1 m'ye daraltıldı. `npm run bina`, haritadaki tabanı değişen binada köşeleri yeni tabandan alır.
+- **Neden:** Yükseklik verisi 25 m aralıklı, setleri yokuşa çeviriyor. B2 ile B12'nin alt iki katı bir uçta toprağın içindeydi.
+- **Etkisi:** N9 (#76), M5 (#43); `tools/build-map.py` (`zemOrt`, `yurtKot`), `tools/bina.mjs`, `tools/test.mjs`, `src/world/spots.js`, `src/world/ic/b2-yurdu.js`, harita dosyaları, `blender/yurt-b2`, `yurt-b12`, `yurt-b5`, `yurt-f`, `docs/raporlar/76-duz-yurtlar.md`
+
+## 2026-12-27 · Rektörlük'ün güneyi düzleşti, kuzey avlusu bir kat aşağı indi
+- **Kim:** Zemine geçmeyi alpergun44 istedi, Batu serbest bıraktı; ayrıntılar Claude, onaysız
+- **Karar:** Güney çimi ve revak 13,05 m'de, kuzey avlusu 9,35 m'de düz. Fark batıda dış merdivenle, revağın içinde doğu ucundaki merdivenle çıkılır. Zemin en çok 3,2 m değişti. Yolların, otoparkların ve göbeğin altı değişmedi.
+- **Karar:** Kuzey girişinin önü taş kaplandı. Revağın önü, kuzey duvarının dibi ve yamaçlar çim oldu, gerçekte öyle.
+- **Karar:** Ana nesnesinde `zemin` özelliği olan binada `npm run bina` köşe kotlarını dosyadaki araziden yeniden alır. Öteki binalar eskisi gibi kalır.
+- **Neden:** Yükseklik verisi 25 m aralıklı, setleri yokuşa çeviriyor. Kuzeyde bodrum pencereleri toprağın içindeydi.
+- **Etkisi:** N11 (#78); `tools/build-map.py` (`rekKot`), `tools/bina.py`, `tools/bina.mjs`, harita dosyaları, `blender/rektorluk`, `docs/raporlar/78-rektorluk.md`
+
+## 2026-12-27 · Diller Okulu'nun revağı düzleşti, doğu ucuna merdiven geldi
+- **Kim:** Zemine geçmeyi alpergun44 istedi, Batu serbest bıraktı; ayrıntılar Claude, onaysız
+- **Karar:** Güney çimi, revak, batı geçidi ve avlu 14,97 m'de düz. Doğudaki yola revağın ucundaki iki kol merdivenle çıkılır (5 m). Zemin en çok 4,1 m değişti. Yolların ve otoparkların altı değişmedi.
+- **Karar:** Revağın önü çim oldu, gerçekte öyle. Festival sahnesi zeminle birlikte 60 cm alçaldı.
+- **Neden:** Yükseklik verisi 25 m aralıklı, setleri yokuşa çeviriyor. Doğuya gidince sütunlar kısalıyor, alt pencereler toprağa giriyordu.
+- **Etkisi:** N10 (#77); `tools/build-map.py` (`slKot`), harita dosyaları, `blender/sl`, `docs/raporlar/77-diller-okulu.md`
+
+## 2026-12-27 · Yana yatan yaya yolları düzeldi, test artık bunu yakalıyor
+- **Kim:** Claude, alpergun44'ün görevinde (#23), onaysız
+- **Karar:** Yurtların önündeki yol, ona inen patika ve Üniversite Merkezi'nin meydanından inen kısa yol enine düz. Yurt yolundaki yatıklık aynı gün giren yurt zemininden (#189) gelmişti.
+- **Karar:** Helikopter pistinin batı eteği 6 m kısaldı ve dikleşti. Etek göl koşu yoluna biniyor, yolu yana yatırıyordu. Pistin yüksekliği ve doğudaki araba yolu değişmedi.
+- **Karar:** Koşu yolunun başında kaldırım çim değil taş görünür: yol, araba yoluna çimden geçmeden bağlanır.
+- **Karar:** `npm test`, yaya yolu %20'den çok yana yatarsa hata verir. Bina içi, merdiven ve havuz kıyısı sayılmaz.
+- **Neden:** Yürüme denemesi basamağa bakıyor, yana yatmayı görmüyor.
+- **Etkisi:** D1 (#23), N9 (#76); `tools/build-map.py` (`enineDuz`, `yolDuz`), `tools/test.mjs`, `src/world/ground.js`, `public/map.bin`, `public/m/map.z`
+
+## 2026-12-28 · Kampüs hayatı yayında kilitli
+- **Kim:** Kilidi Batu istedi (#178), ayrıntılar Claude, onaysız
+- **Karar:** Kilit derlemeye bağlı: derlenmiş sürümde (site ve `npm run wifi`) kapalı, `npm start` ile açık. Tek yerden, `src/kilit.js` içinden kalkar.
+- **Karar:** Odadaki "Kampüs hayatı" seçeneği gizlenmez, "yakında" yazıp basılmaz. Onu seçmiş oyuncu Sandbox'a döner, kilit kalkınca kendisi yeniden seçer.
+- **Neden:** Adres satırına yazılan bir ayarla açılsaydı oyuncular da açabilirdi.
+- **Etkisi:** C10 (#178), A7 (#180); `src/kilit.js` (yeni), `src/game/anamenu.js`, `src/game/anamenu-html.js`, `src/game/state.js`, `src/css/anamenu.css`, `tools/acilis.mjs`

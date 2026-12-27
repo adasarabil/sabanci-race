@@ -4,9 +4,10 @@ import {prism} from '../landmarks.js';
 import {clean} from '../buildings.js';
 import {nearEdge} from './ortak.js';
 import {A} from '../people.js';
+import {yeniBilgi} from '../yeni.js';
 
 export function plan(m,G,{door,cut,fin}){
-  const P=clean(m.buildings.find(b=>b.s==='dorm'&&b.o.some(p=>Math.hypot(p[0]-130.4,p[1]-124.2)<3)).o),e=nearEdge(P,135,129.4),R={name:'B2 Yurdu',H:2.75,shop:1};const hs=P.map(p=>G.h(p[0],-p[1])),mn=Math.min(...hs),mx=Math.max(...hs);door(R,e,e.l/2,2.2,2.4,{main:1,ramp:5});R.y=Math.min(R.y+.75,mn+(mx-mn)*.6-.2-3.05+.06);R.front=[[e,e.l/2-1.5,e.l/2+1.5]];R.P=[e.at(.3,.3),e.at(e.l-.3,.3),e.at(e.l-.3,26.6),e.at(.3,26.6)];cut(R,e,e.l/2-1.5,e.l/2+1.5,2.65,-1.2);R.e=e;fin('b2',R)
+  const bi=m.buildings.findIndex(b=>b.s==='dorm'&&b.o.some(p=>Math.hypot(p[0]-130.4,p[1]-124.2)<3)),P=clean(m.buildings[bi].o),e=nearEdge(P,135,129.4),R={name:'B2 Yurdu',H:2.75,shop:1};const hs=P.map(p=>G.h(p[0],-p[1])),mn=Math.min(...hs),mx=Math.max(...hs);door(R,e,e.l/2,2.2,2.4,{main:1,ramp:5});R.y=yeniBilgi(bi)?28.36/* zemin kat döşemesi, blender/yurt-b2.blend */:Math.min(R.y+.75,mn+(mx-mn)*.6-.2-3.05+.06);R.front=[[e,e.l/2-1.5,e.l/2+1.5]];R.P=[e.at(.3,.3),e.at(e.l-.3,.3),e.at(e.l-.3,26.6),e.at(.3,26.6)];cut(R,e,e.l/2-1.5,e.l/2+1.5,2.65,-1.2);R.e=e;fin('b2',R)
 }
 
 export function insa(E,rooms,K){

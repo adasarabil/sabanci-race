@@ -5,7 +5,7 @@ const G=9.81;
 /** hava: yolun tutuşu (1 kuru). Yağmur src/world/hava.js içinden değiştirir */
 export const HAVA={mu:1};
 export const SPECS={
-  sahmeran:{name:'Şahmeran',desc:'Dengeli. İlk yarış için en doğru seçim.',color:0xa50d12,m:1390,hp:395,tq:470,mu:1.17,front:.52,drag:.40,red:7400,gears:[3.35,2.25,1.66,1.29,1.03,.84],fd:3.55,bal:0},
+  sahmeran:{name:'Şahmeran',desc:'Dengeli ve güçlü. Galerinin en üst rafı.',color:0xa50d12,m:1390,hp:395,tq:470,mu:1.17,front:.52,drag:.40,red:7400,gears:[3.35,2.25,1.66,1.29,1.03,.84],fd:3.55,bal:0},
   poyraz:{name:'Poyraz',desc:'Düzlükte çok hızlı, virajda ağır.',color:0x0b3f9c,m:1510,hp:470,tq:590,mu:1.15,front:.54,drag:.37,red:6900,gears:[3.1,2.1,1.56,1.21,.97,.79],fd:3.45,bal:-.02},
   karaca:{name:'Karaca',desc:'Hafif ve çevik. Virajda kazanır.',color:0xd98a00,m:1230,hp:335,tq:390,mu:1.215,front:.50,drag:.42,red:8200,gears:[3.5,2.4,1.8,1.42,1.15,.95],fd:3.75,bal:.015},
   // kampüste görülen günlük araçlar: ölçüler ve güçler fabrika verilerine yakın tutuldu. on: önden çekişli
@@ -31,6 +31,8 @@ export class Car{
   constructor(spec,ground){this.sp=spec;this.g=ground;this.x=this.z=this.y=0;this.psi=0;this.speed=0;this.beta=0;this.vx=this.vy=this.r=0;this.vv=0;this.steer=0;this.thr=0;this.brk=0;this.hb=0;this.in={thr:0,brk:0,steer:0,hb:0};
     this.gear=1;this.rpm=1000;this.shift=0;this.ax=this.ay=0;this.pitch=this.roll=0;this.pv=this.rv=0;this.gp=this.gr=0;this.hint=-1;this.load=1;this.sv=0;this.slip=[0,0,0,0];this.surf=[0,0,0,0];this.spin=0;this.fspin=0;this.assist=true;this.easy=false;this.kay=0;/* drift gösterisinde arka tutuş gevşer */this.onden=false;/* çekiş önde: oyuncuCekisi */this.denge=false;/* yüksek hızda savrulmayı sönümler, yalnız oyuncuda */this.destek=false;this.kd=0;/* el freniyle başlayan kaymada aynı kolaylık: driftDestek */this.hit=0;this.air=false;
     this.itil=0;/* başka araç iterken saniye: durma kilidi açılır */this.has=null;this.hasN=0;/* görsel hasar, src/car/hasar.js */this.a=WB*(1-spec.front);this.b=WB*spec.front;this.Iz=spec.m*1.62;this.q=[{},{},{},{}];this.c={};this.t={s:0,d:0,i:-1};this.T=null;this.tcAct=0}
+  /** aynı yerde başka araba: garajda değiştirince */
+  donat(spec){this.sp=spec;this.a=WB*(1-spec.front);this.b=WB*spec.front;this.Iz=spec.m*1.62;this.gear=1}
   track(){if(!this.T)return;const t=this.T.find(this.x,this.z,this.hint,this.t);this.hint=t?t.i:-1;if(!t)this.t.i=-1}
   place(x,z,psi){this.x=x;this.z=z;this.psi=psi;this.vx=this.vy=this.r=this.vv=this.sv=this.steer=0;this.lm=undefined;this.load=1;this.air=false;this.gear=1;this.kd=0;const o=this.g.surface(x,z,-1,this.c);this.track();this.y=o.y;this.gp=this.gr=0;this.pitch=this.roll=this.pv=this.rv=0;for(let i=0;i<4;i++)this.wheelY(i)}
   wheelY(i){const c=Math.cos(this.psi),s=Math.sin(this.psi),lx=i<2?this.a:-this.b,lz=i%2?TR/2:-TR/2,x=this.x+c*lx-s*lz,z=this.z+s*lx+c*lz;const q=this.g.surface(x,z,this.hint,this.q[i]);q.x=x;q.z=z;return q}
