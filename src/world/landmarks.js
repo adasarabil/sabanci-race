@@ -1,5 +1,5 @@
 // Kampüsün ve çevresinin tanınan yapıları. Konumlar uydu görünümünden ölçüldü, cepheler sokak görünümüne bakılarak modellendi.
-import {parcaVar} from './parca.js';
+import {parcaVar} from './parca.js';import {renkliMerdiven} from './renkli.js';
 import * as THREE from 'three';import {AMP,ampY,PAD} from './ground.js';
 import {canvasTex,lerp,rng,patch,U} from '../core.js';
 const ST=0,BR=1,PL=2,RF=3,FL=4;
@@ -165,12 +165,12 @@ export function POST(c){const{b,P,wall,W,G,base,top,signs,ground,cx,cy,col,R}=c,
 /** Binaya bağlı olmayan yapılar */
 /** Gerçek basamaklı merdivenler (m.stair: Blender haritasından yol boyu kot). Yaya basamağa basar, araç alttaki rampayı izler. */
 export function basamaklar({W,ground,m}){const C1=[.74,.72,.67,PL],C2=[.62,.60,.56,PL],L=ground.basamak=[];
-  for(const{w,p}of m.stair||[]){const s=[0];for(let i=1;i<p.length;i++)s.push(s[i-1]+Math.hypot(p[i][0]-p[i-1][0],p[i][1]-p[i-1][1]));const T=s.at(-1),dz=p.at(-1)[2]-p[0][2],n=Math.max(3,Math.round(Math.abs(dz)/.16)),up=dz>0?1:0;
+  for(const{w,p,d,r:ozel}of m.stair||[]){if(ozel)continue;const s=[0];for(let i=1;i<p.length;i++)s.push(s[i-1]+Math.hypot(p[i][0]-p[i-1][0],p[i][1]-p[i-1][1]));const T=s.at(-1),dz=p.at(-1)[2]-p[0][2],n=d?1:Math.max(3,Math.round(Math.abs(dz)/.16))/* d: sahanlık */,up=dz>0?1:0;
     const at=t=>{t=Math.min(Math.max(t,0),T);let i=1;while(i<s.length-1&&s[i]<t)i++;const k=(t-s[i-1])/(s[i]-s[i-1]||1),a=p[i-1],b=p[i];return[a[0]+(b[0]-a[0])*k,a[1]+(b[1]-a[1])*k,a[2]+(b[2]-a[2])*k]};
     for(let i=0;i<n;i++){const a=at(i*T/n),b=at((i+1)*T/n),l=Math.hypot(b[0]-a[0],b[1]-a[1]);if(l<.05)continue;const x=(a[0]+b[0])/2,y=(a[1]+b[1])/2,h=(up?b:a)[2]+.05,A=Math.atan2(b[1]-a[1],b[0]-a[0]),c=Math.cos(A),q=Math.sin(A);W.box(x,h-.3,-y,l+.02,.6,w,A,C1);
       const u=(up?-1:1)*(l/2-.04);W.box(x+c*u,h+.004,-(y+q*u),.07,.012,w,A,C2);const r=l/2+w/2;L.push({b:[x-r,x+r,y-r,y+r],in:(X,Y)=>Math.abs((X-x)*c+(Y-y)*q)<=l/2+.01&&Math.abs((Y-y)*c-(X-x)*q)<=w/2,y:()=>h})}}}
 export function extras({W,G,V,signs,col,ground,R,scene,m,gecit}){
-  basamaklar({W,ground,m});
+  basamaklar({W,ground,m});renkliMerdiven({W,ground,col,m});
   const gy=(x,y)=>ground.h(x,-y),sf=(x,y)=>ground.surface(x,-y,0,{}).y;
   // fakülteler arasında üst geçit yok, yalnız sütunlu çatı var (Blender haritası); else satırı eski haritanın geçitleri
   if(gecit)for(const q of gecit){q.kur({W,G,gh:p=>gy(p[0],p[1])});for(const[x,y]of q.sutun)col.circle(x,-y,.25)}else
