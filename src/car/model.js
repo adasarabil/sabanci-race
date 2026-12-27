@@ -2,6 +2,7 @@
 import * as THREE from 'three';
 import {VIEW,U,patch,Geo,clamp,lerp,smooth,canvasTex,yukle} from '../core.js';
 import {COLORS,RIMS,dress,plain} from './tune.js';
+import {diskKur} from './teker.js';
 import {PHONE} from '../device.js';
 
 // Doğal kübik eğri
@@ -261,7 +262,7 @@ const still=m=>patch(m,{key:'still',f:[['#include <opaque_fragment>','gl_FragCol
 export function buildCar({kind='coupe',color=0xb01116,plateText='34 SU 001',ghost=false,hero=false,tune=null}={}){if(tune&&COLORS[tune.c][1]!==null)color=COLORS[tune.c][1];
   const B=body(kind,ghost),D=B.D,g=new THREE.Group(),chassis=new THREE.Group();g.add(chassis);PM??=partMat();
   const paint=paintMaterial(D,B.mask,color,{ghost});const shellM=new THREE.Mesh(B.geo,paint);chassis.add(shellM);
-  const wheels=[];
+  const wheels=[];let cal;
   if(!ghost){
     const P=new Geo,bk=[.012,.012,.013,.0],car=[.02,.02,.022,.35];
     // alt tabla ve davlumbazlar
@@ -279,12 +280,12 @@ export function buildCar({kind='coupe',color=0xb01116,plateText='34 SU 001',ghos
     if(D.ty==='suv'){const q=new Geo,k=[.022,.022,.024,.12];suvTrim(q,D,B.f,k,kind);const m=new THREE.Mesh(q.build(),PH);m.castShadow=hero;chassis.add(m)}
     // plakalar
     const pt=still(new THREE.MeshStandardMaterial({map:plate(plateText),roughness:.45}));for(const s of[1,-1]){const m=new THREE.Mesh(new THREE.PlaneGeometry(.50,.108),pt);m.position.set(s>0?D.front+.066:D.rear-.066,s>0?(D.ty==='suv'?.44:.345):kind==='coupe'?.655:D.st?D.st.low+(kind==='vitara'?.10:.30):.55,kind==='vitara'&&s<0?.42:0);m.rotation.y=s*Math.PI/2;chassis.add(m)}
-    const cal=still(new THREE.MeshStandardMaterial({color:D.st?0x55585c:hero?0xd8b400:0xaa1515,roughness:.4}));
+    cal=still(new THREE.MeshStandardMaterial({color:D.st?0x55585c:hero?0xd8b400:0xaa1515,roughness:.4}));
     for(const[a,s]of[[D.fa,-1],[D.fa,1],[D.ra,-1],[D.ra,1]]){const st=new THREE.Group(),sp=new THREE.Mesh(tune?.r?rimGeo(kind,D,tune.r):B.wheel,PM);sp.castShadow=true;if(s<0)st.scale.z=-1;st.add(sp);st.position.set(a,D.wr,s*D.track);const c=new THREE.Mesh(new THREE.BoxGeometry(.11,.17,.055),cal);c.position.set(a>0?-.13:.13,.045,.045);st.add(c);g.add(st);wheels.push({st,sp,side:s,x:a})}
   }
   shellM.castShadow=!ghost;shellM.receiveShadow=!ghost;
   // z: sağ = +z ; g yerel x ileri
-  const out={group:g,chassis,wheels,paint,u:paint.userData.u,D,low:0};return tune&&!ghost&&!plain(tune)?dress(out,B,tune,{hero}):out;
+  const out={group:g,chassis,wheels,paint,u:paint.userData.u,D,low:0};if(!ghost)diskKur(out,tune?.r?RIMS[tune.r][1]:null,cal);return tune&&!ghost&&!plain(tune)?dress(out,B,tune,{hero}):out;
 }
 
 /** hasarı araca işle; yalnız sayı değişince çağrılır. Plaka, egzoz gibi ayrı parçalar göçen tamponla birlikte kayar */
