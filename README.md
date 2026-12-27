@@ -36,7 +36,7 @@ Aynı Wi‑Fi'da en çok dört kişi.
 npm run wifi
 ```
 
-Terminalde çıkan adresi arkadaşların tarayıcıda açar, menüden **Wi‑Fi** ve **Katıl**'ı seçer. Kod sorulursa ekrandaki dört harfi yazar.
+Terminalde çıkan adresi arkadaşların tarayıcıda açar, menüden **Arkadaşlarınla oyna** ve **Katıl**'ı seçer. Kod sorulursa ekrandaki dört harfi yazar.
 
 - macOS gelen bağlantılara izin sorarsa izin ver.
 - Sunucu Ctrl+C ile kapanır, internete açılmaz.

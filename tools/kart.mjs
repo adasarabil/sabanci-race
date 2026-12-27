@@ -21,7 +21,7 @@ const D=join(KOK,'src/css/menu');mkdirSync(D,{recursive:true});
 const cek=async(ad,kur,ms,[x,y,width]=[0,0,1280])=>{await js(`(async()=>{${kur}})()`);await W(ms);writeFileSync(join(D,ad+'.webp'),Buffer.from((await c('Page.captureScreenshot',{format:'webp',quality:80,clip:{x,y,width,height:width*9/16,scale:640/width}},S)).data,'base64'));console.log(ad)};
 const gez=(yer,yaya)=>`G.menu();Object.assign(G.opt,{mode:'free',yer:${yer},yaya:${yaya}});await G.start()`;
 try{await js("document.querySelector('#ui').style.visibility='hidden'");
-  await cek('yaris',"Object.assign(G.opt,{mode:'race',route:0,cam:0});await G.start()",2500);
+  await cek('yaris',"Object.assign(G.opt,{mode:'race',route:0,cam:0,hava:0});await G.start()",2500);
   await cek('hayat',gez(5,1),3000);
   await cek('sandbox',"G.menu();G.opt.sky='sunset';await G.ui.on.change('sky');"+gez(4,0),3500);
   await cek('mini',"document.querySelector('#ui').style.visibility='';G.oyun.open('tavla')",2500,[20,62,1000]);await son(0)}catch(e){console.error(e);await son(1)}
