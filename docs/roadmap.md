@@ -48,6 +48,7 @@ Herkesin üstüne kuracağı işler. Bunlar bitmeden kalan görevlerin çoğu ba
 | S1 [#66](https://github.com/kutluhangok/sabanci-race/issues/66) | Ses listesi ve tek ses kodu | belirli | yok | S2, C4 |
 | G4 [#19](https://github.com/kutluhangok/sabanci-race/issues/19) | Görev karakterleri ve ana hikâye | ucu açık | yok | G5, G7 |
 | A1 [#36](https://github.com/kutluhangok/sabanci-race/issues/36) | Gerçek telefonda deneme | belirli | yok | - |
+| A6 [#143](https://github.com/kutluhangok/sabanci-race/issues/143) | Oyun içi hata bildirme düğmesi | belirli | yok | - |
 | C9 [#117](https://github.com/kutluhangok/sabanci-race/issues/117) | **Kritik.** Ana menü: dört mod ve karakter | belirli | yok | Y4, O2, Z5, G7, B6 |
 | K4 [#118](https://github.com/kutluhangok/sabanci-race/issues/118) | Modlara ayrı kayıt | belirli | yok | - |
 | Y4 [#119](https://github.com/kutluhangok/sabanci-race/issues/119) | Yarış kataloğu, araba ve plaka seçimi | belirli | C9 | - |
