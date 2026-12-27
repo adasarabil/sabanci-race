@@ -667,6 +667,15 @@ Görev planında yazmayan her karar buraya girer. Yeni kayıt **en alta** ekleni
 - **Karar:** Bilgisayara karşı eleme ve odadaki Klasik yarış değişmedi.
 - **Etkisi:** Y1 (#33); `src/eleme.js` (`hakemKarar`), `src/game/race.js`, `src/net.js` (`GECIKME`)
 
+## 2026-12-27 · Yarış kataloğu ve hazırlık ekranı (#119)
+- **Kim:** Claude önerdi, Batu onayladı
+- **Karar:** Haftanın yarışı katalogda en üstte geniş karttır ve doğrudan yarışa girer. Süreli tur ayrı kart değildir, rota seçilince "Rakiplerle / Süreli tur" diye sorulur.
+- **Karar:** Rota kartında harita, ad, uzunluk ve oyuncunun en iyi turu yazar. Ödül yalnız haftanın yarışında yazar, öbürleri para vermez.
+- **Karar:** Tur sayısı, rakip seviyesi ve saat, araba ve plakayla aynı ekranda seçilir. Son seçilenler hazır gelir.
+- **Karar:** Yarış'tan çıkınca dört mod değil katalog açılır.
+- **Karar (Claude, onaysız):** En iyi tur, hangi arabayla olursa olsun en hızlısıdır ve arabanın adı yanında yazar. Katalogda kart seçmeden Enter'a basınca son seçilen rotanın hazırlığı açılır.
+- **Etkisi:** Y4 (#119), O2 (#120), E2 (#20), B6 (#123); `src/game/katalog.js`, `src/game/anamenu.js`, `src/game/anamenu-html.js`, `src/css/katalog.css`
+
 ## 2026-12-27 · Direk, levha, bariyer ve yol eşyası yıkılır
 - **Kim:** Çağdaş (yarışta çarpılan her şey mantıklı yıkılsın, 2-3 dakikada düzelsin); ayrıntılar Claude, onaysız
 - **Karar:** Lambalar, viraj levhaları, su bariyerleri, tel çit, bank, çöp kutusu, hız kamerası, bölge levhaları ve ana kapının gövdesi, babası, DUR levhası yıkılır. Sokak lambası 20 km/s'nin altında arabayı durdurur, 20-38 arasında eğilir, üstünde kopar. Küçük eşya daha yavaşta savrulur. Ağır eşya arabayı daha çok yavaşlatır: 60 km/s ile lambaya vuran araç yaklaşık 44 ile sürer.
@@ -726,3 +735,12 @@ Görev planında yazmayan her karar buraya girer. Yeni kayıt **en alta** ekleni
 - **Karar:** Duman, su ve toz oyuna bakılarak plandaki ilk değerlerden koyu yapıldı; ilk hâli oyun kamerasından seçilmiyordu.
 - **Neden:** Çim ile toprak aynı görünüyor, çarpmanın görüntüsü yoktu. Dokulu duman daha ayrıntılı olurdu, ama indirme ve çizim yükü getirirdi.
 - **Etkisi:** Y11 (#164); `src/goruntu/parcacik.js`, `parcacik-kural.js`, `src/game/parcaciklar.js` (yeni), `src/goruntu/fx.js`, `src/car/physics.js` (sürüş aynı), `src/game/sim.js`, `multi.js`, `yikim.js` (tozu yeni türe bağlandı), `src/world/props.js`, `index.js`, `south.js`, `tools/test-parcacik.mjs`. Ölçüm: `raporlar/164-parcaciklar.md`
+
+## 2026-12-27 · Düz yurtlar fotoğrafa göre yeniden çizildi
+- **Kim:** Yurtlara geçmeyi alpergun44 istedi; ayrıntılar Claude, onaysız
+- **Karar:** B2'nin döşemeleri kapının açıldığı kata indirildi, saçağı 3,6 m alçaldı. Aynı ölçüyle B12 2,7 m, B5 2,6 m, G 0,8 m, F 0,5 m alçaldı.
+- **Karar:** Dış duvarlar haritadaki tabanda kaldı. Gerçekte geride duran bölümler (B2 ile B12'nin ucu, F ile G'nin ortası) tabanın içine çekildi, çarpışma çizgisi `Carpisma` ile onları izler.
+- **Karar:** B2-B5 ve B5-D1 bağlantıları eklendi. İkisi de tabanın dışına yalnız baş yüksekliğinin üstünde taşar, altları açıktır.
+- **Karar:** Fotoğrafı bulunamayan cepheler komşu cepheye göre çizildi, listesi raporda.
+- **Neden:** Eski modelde B2'nin kapısı 4,7 m'lik tuğla kaidenin içindeydi, fotoğrafta zemin katta. Beş yurt da aynı düz cepheydi, balkon, kule, burun ve bağlantı yoktu.
+- **Etkisi:** N9 (#76), M5 (#43), N16-N19 aynı parçaları kullanabilir; `blender/yurt-b2.blend`, `yurt-b12`, `yurt-b5`, `yurt-f`, `yurt-g` ve oyuna giden dosyaları, `docs/raporlar/76-duz-yurtlar.md`
