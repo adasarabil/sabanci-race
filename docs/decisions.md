@@ -520,3 +520,14 @@ Görev planında yazmayan her karar buraya girer. Yeni kayıt **en alta** ekleni
 - **Karar:** Harita dosyaları değişmedi, yerler kıyı çizgisinden türer. Hiçbiri engel değildir: jetski eskisi gibi kıyıda her yerde iner.
 - **Karar:** Kıyı ayrıntısı 280 metreden (telefonda 160) uzakta çizilmez.
 - **Etkisi:** D3 (#29); `src/world/kiyi.js`, `src/world/ground.js` (`yakin`), `src/world/landmarks.js`
+
+## 2026-12-27 · Direksiyon kamerasında araç içi
+- **Kim:** İşi Çağdaş tanımladı (Y5, #149). İlk üç maddeyi Batu onayladı (Çağdaş iletti); kalanı Claude, onaysız
+- **Karar:** Bütün arabalarda ortak iç mekân kullanılır, ölçüsü gövdeden türer. Cam çerçevesi ve direkler gövdenin kendisidir, bu yüzden her araba yine farklı görünür.
+- **Karar:** Sürücünün elleri görünmez. Ön camda damla ve silecek ayrı görevdir.
+- **Karar:** Önce Şahmeran'da bitirilir. Poyraz ve Karaca aynı gövdeyi kullandığı için onlarda da açıldı; öbür arabalarda bu kamera eski yerinde kalır.
+- **Karar:** Göz, arabanın ortasından sürücü koltuğuna geçti. Geriye bakınca iki koltuğun arasına kayar, yoksa kafalık arkayı kapatır.
+- **Karar:** Simit tam kırışta 149 derece döner. Gerçekteki iki tura yakın dönüş, tuşla sürerken göze çılgınca gelir.
+- **Karar:** Araç ekranı bu kamerada küçük açılır, X ile büyür. Oyuncunun öbür kameralardaki seçimi değişmez.
+- **Karar:** Aynalar yansıma göstermez: ikinci kez sahne çizmek "Hızlı" ayarda pahalıdır.
+- **Etkisi:** Y5 (#149), Y2 (#44), E6 (#45); `src/car/arac-ici.js`, `src/car/direksiyon.js`, `src/car/model.js` (`uIc`), `src/game/camera.js`, `src/game/phone.js`

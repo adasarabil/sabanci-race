@@ -3,6 +3,7 @@
 import {tavlaTest} from './test-tavla.mjs';
 import {gorevTest} from './test-gorev.mjs';
 import {tepsiTest} from './test-tepsi.mjs';
+import {direksiyonTest} from './test-direksiyon.mjs';
 import {execFile} from 'node:child_process';
 import {existsSync,readFileSync,readdirSync} from 'node:fs';
 import {gunzipSync} from 'node:zlib';
@@ -147,6 +148,7 @@ console.log('Stil puanı, sesler ve rehber');
     const r2=new Rehber(JSON.parse(k.at(-1))),y=new Rehber(null);const yar=[];for(let a;a=y.simdi({gez:false,yaya:false});){yar.push(a.id);y.ilerle(a,99)}
     const t=new Rehber(null),a=t.simdi(gez);let n=0;while(!t.ilerle(a,0,1)&&n<99)n++;ok(sira.join()===ADIM.map(q=>q.id).join()&&r2.simdi(gez)===null&&yar.join()==='gaz,don,kay'&&n<60,'ilk adımlar','sırayla, ikinci girişte yok, yarışta yalnız sürüş, kimse takılmaz');
     const g=[];for(let i=0;i<60*600;i++){const q=r2.ipucu(1/60,()=>true);if(q)g.push([q.id,i/60])}ok(g.length===IPUCU.length&&g.every((q,i)=>!i||q[1]-g[i-1][1]>59),'ipuçları','her biri bir kez, en az bir dakika arayla')}}
+direksiyonTest(ok);
 
 // aşağıdaki dosyalar three.js'i de çağırır: tarayıcı olmadığı için boş bir tuval verilir
 globalThis.document={createElement:()=>({getContext:()=>new Proxy({},{get:()=>()=>{},set:()=>true})})};
