@@ -9,7 +9,7 @@ import * as THREE from 'three';
 export const dyn=PHONE?{ok:false,scale:1,reset(){},begin(){},end(){}}:new DynRes(ren);
 export const AD={f:0,s:1,t:0}; // uyarlanabilir çözünürlük: denemeden önceki kare süresi ve ölçek
 export function fit(){const q=QUAL[opt.quality],p=Math.min(devicePixelRatio,q.px,Math.sqrt((PHONE?q.mx:q.mp*1e6)/(innerWidth*innerHeight)))*(dyn.ok?1:D.scale); // mp: en çok kaç milyon piksel çizilir
-  D.RW=Math.max(320,Math.round(innerWidth*p));D.RH=Math.max(200,Math.round(innerHeight*p));ren.setSize(D.RW,D.RH,false);post.samples=q.ms;post.setSize(Math.round(D.RW*dyn.scale),Math.round(D.RH*dyn.scale),D.RW,D.RH);dyn.reset();cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix()}
+  D.RW=Math.max(320,Math.round(innerWidth*p));D.RH=Math.max(200,Math.round(innerHeight*p));ren.setSize(D.RW,D.RH,false);post.samples=q.ms;post.komsu=opt.quality>0;post.setSize(Math.round(D.RW*dyn.scale),Math.round(D.RH*dyn.scale),D.RW,D.RH);dyn.reset();cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix()}
 addEventListener('resize',fit);
 
 /** ışık efektleri: hüzme, lens çizgisi, yansıma */
