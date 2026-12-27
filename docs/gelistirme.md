@@ -81,6 +81,7 @@ Sıradaki işler: [roadmap.md](roadmap.md).
 | `src/game/telefonum.js`, `public/duvar/` | Telefonum uygulaması: duvar kağıdı, bildirim ve zil sesi seçimi; hazır resimler |
 | `src/world/garaj-yer.js` | Garajın yeri, ölçüleri ve modifiye kamerasının duvara girmeden gidebileceği uzaklık (`garUzak`). Çizimi `garage.js`'te. Rafların ya da duvarın yeri değişirse buradaki sınırlar da değişir |
 | `src/world/kiyi.js` | Göl kıyısı: kayalar, çakıl bandı, kamış, nilüfer |
+| `src/world/kale.js` | Kaleler: direkler, taşıyıcılar, file; top girince filenin şişmesi (`fileVur`) |
 | `src/ses/sesler.js`, `src/ses/motor-ses.js` | Kısa seslerin tek listesi ([sesler.md](sesler.md)); motor ve lastik sesinin üretimi |
 | `src/rehber.js`, `src/game/rehber.js` | İlk iki dakikanın adımları ve bir kez çıkan ipuçları; ekranı ve ölçümü |
 | `src/game/korna.js` | Korna: kim çalıyor, trafiğin karşılığı (sesi `src/ses/audio.js` içinde) |
