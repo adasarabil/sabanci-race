@@ -626,7 +626,6 @@ Görev planında yazmayan her karar buraya girer. Yeni kayıt **en alta** ekleni
 - **Karar:** Direk, kurtarış ve dışarı giden top da kendi sesini ve yolunu aldı. Atışın zorluğu ve kurtarış kuralı değişmedi.
 - **Karar:** Bilgisayarda hareketi azaltma ayarı açıksa sarsıntı ve yakınlaşma olmaz.
 - **Etkisi:** B1 (#35); `src/world/ground.js` (`sahaDuz`), `src/world/kale.js`, `src/world/props.js`, `src/oyun/penalti.js`, `src/ses/sesler.js`, `tools/test-sim.mjs` (`saha`)
-
 ## 2026-12-27 · Her modun kaydı ayrı, arkadaşın odasında ayrı öğrencilik (#118)
 - **Kim:** Batu; Claude önerdi, Batu değiştirip onayladı
 - **Karar:** Para, garaj ve ilerleme her modda ayrıdır; ad, plaka, karakter ve ayarlar ortaktır. Transkript ve mezuniyet Kampüs hayatı'nındır.
@@ -652,6 +651,37 @@ Görev planında yazmayan her karar buraya girer. Yeni kayıt **en alta** ekleni
 - **Karar:** Bilgisayara karşı eleme ve odadaki Klasik yarış değişmedi.
 - **Etkisi:** Y1 (#33); `src/eleme.js` (`hakemKarar`), `src/game/race.js`, `src/net.js` (`GECIKME`)
 
+## 2026-12-27 · Direk, levha, bariyer ve yol eşyası yıkılır
+- **Kim:** Çağdaş (yarışta çarpılan her şey mantıklı yıkılsın, 2-3 dakikada düzelsin); ayrıntılar Claude, onaysız
+- **Karar:** Lambalar, viraj levhaları, su bariyerleri, tel çit, bank, çöp kutusu, hız kamerası, bölge levhaları ve ana kapının gövdesi, babası, DUR levhası yıkılır. Sokak lambası 20 km/s'nin altında arabayı durdurur, 20-38 arasında eğilir, üstünde kopar. Küçük eşya daha yavaşta savrulur. Ağır eşya arabayı daha çok yavaşlatır: 60 km/s ile lambaya vuran araç yaklaşık 44 ile sürer.
+- **Karar:** Binalar, otoyol korkulukları, başlangıç köprüsü, benzinlik ve viyadük ayakları, kaleler, stadyum direkleri ve insanların oturduğu masalar sağlam kalır.
+- **Karar:** Kopan lamba titreyip söner, yerdeki ışığı da gider. Yıkılan eşya yolu kapatmaz, araba değince yeniden sürüklenir.
+- **Karar:** Eşya 2,5 dakika sonra kimse bakmıyorken, en geç 3 dakikada yerine gelir. 25 m yakınında araç varsa bekler. Yeni oyunda hepsi yerindedir. Aynı anda en çok 90 eşya yıkık durur, fazlasında en eskisi düzelir.
+- **Karar:** Çiti yıkıp uzun kestirme yapmak kazandırmaz: yarış sayacı pistten 40 m uzaklaşınca ya da 70 m'den çok atlayınca ilerleme yazmaz. Bu kural önceden vardı, değişmedi.
+- **Etkisi:** `src/car/yikim.js`, `src/game/yikim.js`, `tools/test-yikim.mjs` (yeni); `physics.js`, `lamba.js`, `props.js`, `spots.js`, `stil-efekt.js`, `sesler.js`. Yeni oda iletisi `yik` (`tools/mp.mjs`): oda sunucusu güncellenene kadar internet odalarında herkes yalnız kendi yıktığını görür. Yeni kayıt anahtarı yok. Görev numarası yok
+
+## 2026-12-27 · Diller Okulu dıştan gerçeğine göre yenilendi
+- **Kim:** Claude, onaysız (N10, #77)
+- **Karar:** Bina Street View ve uydu görüntüsünden ölçülerek baştan çizildi. Batıdaki sütunlu geçit, kuzeybatıdaki geçit ağzı, avludaki cam giriş, çatıdaki yüksek bölüm ve iki cam kule eklendi.
+- **Karar:** Batı geçidi ve güney revağı açık: altından yürünür. Batı kapısı geçidin iç duvarına, güneydoğu kapısı revağın arka duvarına alındı. Güneybatıdaki kapı kalktı, gerçekte yerinde geçit var.
+- **Karar:** Parapet 24,2 yerine 24,6 m. Fotoğrafta zeminden parapete 10,2 m ölçüldü.
+- **Karar:** Geçitlerin altı haritada çim. Harita dosyaları tek elde olduğu için taş zemin oyun açılırken serilir (`TAS`). Harita yeniden üretilirse bu adım aynen çalışır.
+- **Etkisi:** N10 (#77); `blender/sl.blend`, `public/m/bina/sl.z`, `public/m/yaya.z` (beş nokta), `src/world/ground.js`, `tools/test-sim.mjs`, `docs/raporlar/77-diller-okulu.md`
+
+## 2026-12-27 · Araçların altında temas gölgesi
+- **Kim:** Çağdaş istedi (arabalar uçuyormuş gibi duruyordu); ayrıntılar Claude, onaysız
+- **Karar:** Sürülen, trafikteki, park etmiş ve NPC araçların altına, tekerlerin dibinde koyulaşan yumuşak bir karartı kondu. Her kalitede ve telefonda açıktır, ayarı yoktur. Araç havalanınca yerde kalır ve söner, uzakta (60-110 m) kaybolur. Bisiklet ve skuterde yoktur.
+- **Neden:** Güneş gölgesi vardı ama yana düşüyor; akşam, gölgede ve kapalı havada aracın altı aydınlık kalıyordu. Köşe gölgesi "Hızlı"da ve telefonda kapalı, açıkken de yetmiyordu. Otopark sahnesinde 10 kadar ek çizim, kare süresinde ölçülebilir artış yok ("Dengeli").
+- **Etkisi:** `src/car/temas.js` (yeni), `src/car/model.js`, `src/game/cars.js`, `src/world/parca.js`. Görev numarası yok
+
+## 2026-12-27 · Yüksek hızda dönüş dalgalanmaz
+- **Kim:** İşi Çağdaş tanımladı (Y10, #158), görevin alınmasını Batu ya da Kutlu onayladı (Çağdaş iletti). Sayılar ve ayrıntılar Claude, onaysız
+- **Karar:** Araba yolun tutabildiğinden hızlı dönünce yalnız fazlası sönümlenir. Asıl neden kayma yardımı değil bu savrulmaydı; yardım kapatılınca da dalgalanma sürüyordu.
+- **Karar:** Kayma yardımının eşiği yalnız oyuncu viraja kırarken yükselir. Her durumda yükseltmek denendi ve bırakıldı: darbeden sonra araba daha geç toparlanıyordu.
+- **Karar:** Sönüm 65 km/s'in altında çalışmaz, yavaş virajda arkadan itişli arabaların gazla kayması kalır.
+- **Yan etkisi:** Yüksek hızda yalnız tuşa basılı tutarak drift puanı alınamaz, el freniyle alınır.
+- **Etkisi:** Y10 (#158), Y6 (#151); `src/car/physics.js` (`DENGE`, `denge`), `src/game/setup.js`, `docs/raporlar/158-donus-dalgalanmasi.md`
+
 ## 2026-12-27 · Arabadan çıkan parçacıklar türlere ayrıldı
 - **Kim:** İsteyen ve görünüşü onaylayan Çağdaş; Batu ve Kutlu başlanmasını onayladı (Çağdaş iletti). Ayrıntılar Claude, onaysız
 - **Karar:** Tek yuvarlak duman yerine zemine göre ayrı parçacıklar: asfaltta duman, çimde ot, toprakta toz, ıslakta su. Çarpınca ve sürtününce kıvılcım, ağaçta yaprak. Doku indirilmez, hepsi kodla çizilir.
@@ -661,4 +691,4 @@ Görev planında yazmayan her karar buraya girer. Yeni kayıt **en alta** ekleni
 - **Karar:** Jetski, yıkama köpüğü ve göçmüş kaputun dumanı eskisi gibi kalır, kendi havuzunda durur. Tek fark: akıllı çözünürlük küçülünce parçacıklar artık olduğundan büyük çizilmez.
 - **Karar:** Duman, su ve toz oyuna bakılarak plandaki ilk değerlerden koyu yapıldı; ilk hâli oyun kamerasından seçilmiyordu.
 - **Neden:** Çim ile toprak aynı görünüyor, çarpmanın görüntüsü yoktu. Dokulu duman daha ayrıntılı olurdu, ama indirme ve çizim yükü getirirdi.
-- **Etkisi:** Y11 (#164); `src/goruntu/parcacik.js`, `parcacik-kural.js`, `src/game/parcaciklar.js` (yeni), `src/goruntu/fx.js`, `src/car/physics.js` (sürüş aynı), `src/game/sim.js`, `multi.js`, `src/world/props.js`, `index.js`, `south.js`, `tools/test-parcacik.mjs`. Ölçüm: `raporlar/164-parcaciklar.md`
+- **Etkisi:** Y11 (#164); `src/goruntu/parcacik.js`, `parcacik-kural.js`, `src/game/parcaciklar.js` (yeni), `src/goruntu/fx.js`, `src/car/physics.js` (sürüş aynı), `src/game/sim.js`, `multi.js`, `yikim.js` (tozu yeni türe bağlandı), `src/world/props.js`, `index.js`, `south.js`, `tools/test-parcacik.mjs`. Ölçüm: `raporlar/164-parcaciklar.md`

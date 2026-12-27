@@ -23,8 +23,8 @@ export async function derle(){post.first=true;ren.setRenderTarget(post.rt);const
 /** göğe bağlı öbür sayılar: farlar, sıcak renk, duman, festivalin gece hâli */
 let gn;export function gokSayi(){const K=w.sky.K,n=w.sky.name==='night';lamp.intensity=K.far;post.fin.uniforms.warm.value=K.warm;smoke.renk(...K.duman);if(gn!==n){gn=n;w.spots.night?.(n)}}
 export async function applySky(){if(w.sky.name!==opt.sky||w.sky.B)await w.sky.set(opt.sky);gokSayi();const im=n=>performance.mark('acilis:'+n);if(!PHONE){im('gölgelendirici');await derle()}im('uzak gölge');D.shadowsDirty=false;w.sky.bakeFar(w.forest);w.crowd.last=null}
-/** "Hızlı"da sabit gölgeler hazır haritadan gelir: itilen araç ya da devrilen ağaç durunca harita bir kez yenilenir */
-let gk='0|0';export function golgeYenile(){if(PHONE||!w.lite.sb||w.sky.dilim)return;const p=scene.userData.parked.park,k=p.yer+'|'+w.forest.down.length;if(k===gk||p.A.length||p.H.length||w.forest.moving)return;gk=k;w.sky.bakeFar(w.forest)}
+/** "Hızlı"da sabit gölgeler hazır haritadan gelir: itilen araç, devrilen ağaç ya da yıkılan eşya durunca harita bir kez, en sık 3 saniyede bir yenilenir */
+let gt=0,gk='0|0|0';export function golgeYenile(){if(PHONE||!w.lite.sb||w.sky.dilim)return;const p=scene.userData.parked.park,y=scene.userData.yikim,k=p.yer+'|'+w.forest.down.length+'|'+y.yer;if(k===gk||D.time-gt<3||y.oynak||p.A.length||p.H.length||w.forest.moving)return;gk=k;gt=D.time;w.sky.bakeFar(w.forest)}
 /** telefon: 30 karenin altına inince önce çözünürlük, sonra çim ve uzaktaki ayrıntılar azalır */
 export function adapt(real){if(real>.25)return;/* mod değişince ve tek tük takılmalarda acele etme */if(S.ast!==S.state){S.ast=S.state;S.adj=-2.5;D.frameAvg=Math.min(D.frameAvg,22)}D.frameAvg+=(Math.min(real,.07)*1000-D.frameAvg)*.04;if((S.adj=(S.adj||0)+real)<1.8)return;const q=QUAL[opt.quality];
   if(D.frameAvg>28){if(D.scale>.66){D.scale=Math.max(.64,D.scale*.87);fit()}else if(D.tier<3){D.tier++;w.grass.mesh.geometry.instanceCount=D.tier>1?0:13000*q.grass|0;w.lite.far*=.78;if(D.tier>1)w.sky.sun.shadow.camera.far=18;if(D.tier>2){post.samples=0;post.setSize(D.RW,D.RH)}}else return;D.lowered=D.time;S.adj=0}

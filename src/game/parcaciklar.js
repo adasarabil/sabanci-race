@@ -32,3 +32,5 @@ export function temasParcacik(dt){if(!T.size)return;for(const[c,t]of T){const n=
 export function hasarParcacik(p,n){if(!n||uzak(p.x,p.z)||D.time-son.get(p)<.6)return;son.set(p,D.time);const c=Math.cos(p.psi),s=Math.sin(p.psi);kivilcim(kac(10*oran()),p,p.x+c*n[0]-s*n[1],p.z+s*n[0]+c*n[1],4)}
 /** kırılan ağacın ve çalının yaprakları */
 export function agacParcacik(it,vx,vz,cali){for(let n=Math.max(2,Math.round((cali?5:12)*oran()));n>0;n--)smoke.at('yaprak',it.x+r(.9),it.y+ara(.3,cali?1.3:2.9),it.z+r(.9),vx*.22+r(1.4),ara(.2,2),vz*.22+r(1.4),1)}
+/** devrilen ya da kopan eşyanın dibinden kalkan tek toz (yikim.js). y: zemine yakın yükseklik */
+export function tozKaldir(x,y,z,vx,vz,yog){smoke.at('toz',x,y+.12,z,vx*.25+r(.7),ara(.5,1.2),vz*.25+r(.7),yog,y-.1)}

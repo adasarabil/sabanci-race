@@ -44,10 +44,13 @@ Sıradaki işler: [roadmap.md](roadmap.md).
 | `src/game/` | Oyun akışı: ortak durum (`state.js`), yarış, gezinti, kamera, girdi, kalite, Wi‑Fi, garaj |
 | `src/car/` | Araç fiziği, modeli ve yapay zekâ sürücüsü |
 | `src/car/girdi.js` | Oyuncunun direksiyonu: klavye, oyun kolu ve dokunmatiğin yumuşatılması (`raporlar/151-dengeli-surus.md`) |
+| `src/car/physics.js` içinde `DENGE` | Yalnız oyuncunun arabasında yüksek hız dengesi: savrulmanın sönümü ve kayma yardımının eşiği (`raporlar/158-donus-dalgalanmasi.md`) |
 | `src/car/arac-ici.js`, `src/car/direksiyon.js` | Direksiyon kamerasında araç içi; simidin tekerleği izlemesi. Yeni gövde `ICLI` listesine eklenir, ölçüleri gövdeden türer. Çerçeve gövdenin kendisidir: `uIc` açıkken `model.js` camları çizmez ([rapor](raporlar/149-arac-ici.md)) |
 | `src/car/model.js` içinde `BODIES` | Araba gövdeleri; günlük arabalar gerçek ölçüden `mkBody` ile türer. Yüzleri `st` alanında, metre cinsinden çokgenlerdir: `g` ortadaki, `k` iki yandaki siyah parça, `l` far, `d` far çizgisi, `o` yuvarlak lamba (`oy` boyu), `r` stop, `rd` stop çizgisi, `c` krom, `lc` far camının parlaklığı, `pl` ön ve arka plakanın yüksekliği. Krom maskede kırmızı ile yeşilin birlikte olduğu yerdir ve yalnız `c` yazan gövdede açılır |
 | `src/car/teker.js` | Hızlanınca jant kollarının yerine beliren bulanık disk. Ölçüleri `model.js` içindeki `wheelGeo` ile aynı tutulur |
+| `src/car/temas.js` | Aracın altındaki yumuşak temas gölgesi (güneşinkinden ayrı). Ölçüleri gövdeden türer; yeni bir araç türü eklenirse buna da bağlanır |
 | `src/car/park.js`, `src/car/hasar.js` | Park etmiş araçların itilmesi; görsel hasarın hesabı (çizimi `model.js` içinde) |
+| `src/car/yikim.js`, `src/game/yikim.js` | Yıkılan eşyalar. İlki hesap: `TUR` tablosu her türün kaç jul ile koptuğunu ve kütlesini tutar, eşya kendi örneğiyle çizilir, ayaktayken maliyeti yoktur. İkincisi oyundaki karşılığı: ses, kıvılcım, sönen lamba, ağ iletisi (`yik`), yerine dönüş. Yeni eşya: `scene.userData.yikim.ekle({tur,x,y,z,a,P:[[örgü,sıra]],c:çarpışma})` |
 | `src/world/` | Zemin, binalar, iç mekânlar, ağaçlar, insanlar, gökyüzü, özel noktalar |
 | `src/kayit.js` | Oyuncunun tek kaydı: okuma, yazma, eski kaydı taşıma ([aşağıda](#kayıt)) |
 | `src/game/anamenu.js`, `src/game/anamenu-html.js` | Ana menü: dört mod, modların ilk ekranı ve oda ekranı; iskeleti. Öğenin hangi ekranlarda görüneceği `data-m`'de yazar. `opt.mode` eski değerleriyle kalır (`race`, `time`, `free`, `net`), oynanan mod `D.mod`'dadır (`yaris`, `hayat`, `sandbox`, `oda`) |
