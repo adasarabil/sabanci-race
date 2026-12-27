@@ -1,6 +1,7 @@
 // Ana menünün iskeleti: açılışta dört mod, mod seçilince sol panel (seçimler) ve sağ panel (araba).
 // data-m: öğe hangi ekranlarda görünür (anamenu.js açar, kapatır). ui.js kurulurken okuduğu için oyunun başka dosyasını import etmez
 import {PHONE} from '../device.js';
+import {HAYAT} from '../kilit.js';
 export const KAYNAK='Harita: © OpenStreetMap katkıcıları (ODbL). Gökyüzünün kaynağı: Poly Haven (CC0). Yükseklik: EU-DEM, OpenTopoData. Ders sesi: Allan Adams, MIT OpenCourseWare 8.04 (CC BY-NC-SA). Bazı apartmanlar ve uzak yapılar temsilîdir.';
 /** [ekran, ad, karttaki cümle] */
 export const MODLAR=[
@@ -11,7 +12,7 @@ export const MODLAR=[
 export const menuHtml=(seg,keys)=>`<section id="menu" data-e="ana" hidden>
 <div id="ana" data-m="ana"><header><div><h1>SABANCI RACE</h1><p class="sub">Tuzla kampüsü ve çevresi, gerçek ölçülerle.</p></div></header>
  <div id="oner" class="panel" hidden></div>
- <div id="mK">${MODLAR.map(([k,n,t])=>`<button class="kart" data-git="${k}"><i class="g-${k}"></i><b>${n}</b><span>${t}</span></button>`).join('')}</div>
+ <div id="mK">${MODLAR.map(([k,n,t])=>`<button class="kart" data-git="${k}"${k==='hayat'&&!HAYAT?' disabled':''}><i class="g-${k}"></i><b>${n}</b><span>${k==='hayat'&&!HAYAT?'Yakında':t}</span></button>`).join('')}</div>
  <button id="krE">Karakteri düzenle</button>
  <nav id="kose"><button data-git="oda" id="odA">Arkadaşlarınla oyna</button><button data-a="ayarlar" id="ayA">Ayarlar</button>${PHONE?'<div id="tel1"></div>':''}</nav></div>
 <div id="kat" data-m="yaris"><div class="mb"><button data-geri>Geri</button><h2>Yarış</h2><button data-a="siralama">Sıralama</button></div><p id="ktG"></p><aside id="hft"></aside><aside id="lig"></aside><div id="ktL"></div></div>
@@ -20,7 +21,7 @@ export const menuHtml=(seg,keys)=>`<section id="menu" data-e="ana" hidden>
  <div id="mO" data-m="mini"></div>
  <div data-m="hazirlik">${seg('mode',[['race','Rakiplerle'],['time','Süreli tur']])}</div>
  <div data-m="hazirlik sandbox oda"><p class="hint" id="modeH"></p></div>
- <div data-m="oda"><label>Ne oynuyorsun?</label>${seg('odaKayit',[[0,'Sandbox'],[1,'Kampüs hayatı']])}<p class="hint" id="okH"></p></div>
+ <div data-m="oda"><label>Ne oynuyorsun?</label>${HAYAT?seg('odaKayit',[[0,'Sandbox'],[1,'Kampüs hayatı']]):seg('odaKayit',[[0,'Sandbox'],[1,'Kampüs hayatı: yakında']]).replace('data-v="1"','data-v="1" disabled')}<p class="hint" id="okH"></p></div>
  <div id="netW"><label for="nm">Adın</label><input id="nm" maxlength="14" autocomplete="off" spellcheck="false"><label>Oyuncular</label><ul id="pl"></ul><div id="lnk"></div></div>
  <div id="rtW"><canvas id="rm" width="696" height="230"></canvas><p class="hint" id="rd"></p></div>
  <div data-m="sandbox oda"><div id="ygW"><label>Başlangıç yeri</label><div class="carsel"><button data-y="-1" aria-label="Önceki yer">‹</button><div><b id="yn"></b><span id="yd"></span></div><button data-y="1" aria-label="Sonraki yer">›</button></div>${seg('yaya',[[0,'Arabayla'],[1,'Yaya']])}</div></div>

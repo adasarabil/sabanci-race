@@ -52,10 +52,18 @@ const camp=JSON.parse(readFileSync(new URL('public/campus.json',root)));
 // map.z içinde yükseklikler satır ve sütun farkı olarak durur (src/world/index.js heights ile aynı)
 const topla=(b,m)=>{const[o,n]=m.H,nx=m.box[2]/m.cell+1,p=b.slice(o,o+n*2),h=new Int16Array(n);for(let i=0;i<n;i++)h[i]=p[i]|p[n+i]<<8;for(let i=nx;i<n;i++)h[i]+=h[i-nx];for(let i=0;i<n;i++)if(i%nx)h[i]+=h[i-1];b.set(new Uint8Array(h.buffer),o);return b};
 for(const n of['map','guney']){const z=readFileSync(new URL(`public/m/${n}.z`,root)),b=readFileSync(new URL(`public/${n}.bin`,root));const u=Buffer.from(gunzipSync(z));if(n==='map')topla(u,camp);ok(u.equals(b),n+'.z',u.equals(b)?'güncel':'eski kalmış, çalıştır: python3 tools/build-mobile.py')}
+// Yaya yolu yana yatmaz (#23): zemin düzeltilirken yolun iki kenarı farklı düzlüklere bağlanabiliyor. Bina içi, merdiven ve havuz kıyısı sayılmaz
+{const b=readFileSync(new URL('public/map.bin',root)),[o,n]=camp.H,[X0,Y0,GX,GY]=camp.box,C=camp.cell,NX=GX/C+1,H=new Int16Array(b.buffer.slice(b.byteOffset+o,b.byteOffset+o+n*2));
+  const h=(x,y)=>{const u=(x-X0)/C,v=(Y0+GY-y)/C,i=u|0,j=v|0,a=u-i,c=v-j,k=j*NX+i;return((H[k]*(1-a)+H[k+1]*a)*(1-c)+(H[k+NX]*(1-a)+H[k+NX+1]*a)*c)/500},ic=(x,y,P)=>{let c=false;for(let i=0,j=P.length-1;i<P.length;j=i++)if((P[i][1]>y)!==(P[j][1]>y)&&x<(P[j][0]-P[i][0])*(y-P[i][1])/(P[j][1]-P[i][1])+P[i][0])c=!c;return c};
+  const uz=(x,y,P)=>Math.min(...P.slice(1).map((q,i)=>{const r=P[i],u=q[0]-r[0],v=q[1]-r[1],t=Math.max(0,Math.min(1,((x-r[0])*u+(y-r[1])*v)/(u*u+v*v||1)));return Math.hypot(r[0]+u*t-x,r[1]+v*t-y)})),BM=[110,18]/* büyük merdivenin altı ve yanı: yol çizgisi basamakları enine keser */,yatik=[];let say=0;
+  for(const[i,f]of camp.foot.entries())if(f.k!=='steps')for(let k=1;k<f.p.length;k++){const[a,c]=[f.p[k-1],f.p[k]],l=Math.hypot(c[0]-a[0],c[1]-a[1]);if(l<1)continue;const u=(c[0]-a[0])/l,v=(c[1]-a[1])/l,w=f.w*.45;
+    for(let t=.5;t<l;t++){const x=a[0]+u*t,y=a[1]+v*t,e=Math.abs(h(x-v*w,y+u*w)-h(x+v*w,y-u*w))/(2*w);say++;if(e>.2&&Math.hypot(x-BM[0],y-BM[1])>9&&!camp.buildings.some(q=>ic(x,y,q.o))&&!camp.stair.some(q=>uz(x,y,q.p)<2.5)&&!camp.water.some(q=>uz(x,y,q.p)<w+2))yatik.push([e,i,x,y])}}
+  yatik.sort((a,c)=>c[0]-a[0]);const y=yatik[0];ok(say>5000&&!y,'yaya yolları',y?`yana yatıyor: ${yatik.length} m, en çok %${(y[0]*100).toFixed(0)}, yol ${y[1]}, yeri ${y[2].toFixed(0)},${y[3].toFixed(0)}`:'yana yatan yok')}
 // Blender'dan gelen binalar campus.json'daki sıraya bağlıdır: bina eklenip çıkarılırsa cephe yanlış binaya oturur
 const bas=f=>{const b=gunzipSync(readFileSync(new URL('public/m/'+f,root)));return JSON.parse(b.subarray(4,4+b.readUInt32LE(0)))};
 const yerinde=q=>{const o=camp.buildings[q.b]?.o;return!!o&&q.P.every(p=>o.some((r,i)=>{const e=o[(i+1)%o.length],u=e[0]-r[0],v=e[1]-r[1],t=Math.max(0,Math.min(1,((p[0]-r[0])*u+(p[1]-r[1])*v)/(u*u+v*v||1)));return Math.hypot(r[0]+u*t-p[0],r[1]+v*t-p[1])<.2}))};
-{const L=bas('bina.z').b.filter(q=>q.b>=0),kayik=L.filter(q=>!yerinde(q));ok(L.length>0&&!kayik.length,'bina.z',kayik.length?`${kayik.length} bina yerinde değil: ${kayik.map(q=>q.b)}`:L.length+' bina yerinde')}
+// kendi dosyası olan bina aşağıda denetlenir: oyunda onunki bina.z'dekinin yerine geçer, tabanı da onunla değişebilir
+{const K=new URL('public/m/bina/',root),kendi=new Set(existsSync(K)?readdirSync(K).filter(f=>f.endsWith('.z')).map(f=>oku(new URL(f,K)).J.b[0].b):[]),L=bas('bina.z').b.filter(q=>q.b>=0),kayik=L.filter(q=>!kendi.has(q.b)&&!yerinde(q));ok(L.length>0&&!kayik.length,'bina.z',kayik.length?`${kayik.length} bina yerinde değil: ${kayik.map(q=>q.b)}`:L.length+' bina yerinde')}
 // Kendi dosyası olan binalar (npm run bina <ad>): .blend değişip aktarma unutulursa oyun eskisini gösterir
 {const K=new URL('public/m/bina/',root),D=existsSync(K)?readdirSync(K).filter(f=>f.endsWith('.z')).map(f=>f.slice(0,-2)):[],sira=new Map,kotu=[];
   for(const ad of D)try{const{J,V,F,bas}=oku(new URL(ad+'.z',K)),b=J.b[0],y=existsSync(new URL(`blender/${ad}.blend`,root));if(!y)kotu.push(`${ad}: blender/${ad}.blend yok`);else if(J.kaynak!==ozet(ad))kotu.push(`${ad}: .blend değişmiş, çalıştır: npm run bina ${ad}`);
@@ -205,7 +213,18 @@ console.log('Garaj kamerası');
   ok(!duvar.length,'duvar',duvar.length?duvar.length+' açıda duvarda: '+duvar.slice(0,4).join(' '):'her açıda odanın içinde ya da açık kapının önünde');
   ok(yakin>2.9&&sicra<.05,'uzaklık',`en yakın ${yakin.toFixed(2)} m, derecenin onda birinde en çok ${(sicra*100).toFixed(1)} cm değişir`)}
 
+console.log('Güvenlik ve tutanak');
+{const{Sinir,Kovalama,cezaKes,postaOku,SUC}=await import('../src/tutanak.js'),{CEZA}=await import('../src/denge.js'),sur=(g,n=12)=>{const s=new Sinir,L=[];for(let t=0;t<n;t+=.05){const r=s.adim(.05,g);if(r)L.push([r,t]);if(r&&r!=='uyari')break}return L};
+  const h=sur({gor:1,hiz:80});ok(h[0]?.[0]==='uyari'&&h[1]?.[0]==='hiz'&&h[1][1]-h[0][1]>.6,'hız','önce uyarı, sonra kovalamaca',JSON.stringify(h));
+  ok(!sur({gor:0,hiz:150,drift:1,korna:1}).length,'görmeyen güvenlik','kızmaz');ok(!sur({gor:1,hiz:50}).length,'sınırda giden','ceza yemez');ok(sur({gor:1,hiz:30,drift:1}).at(-1)[0]==='drift'&&sur({gor:1,hiz:0,korna:1}).at(-1)[0]==='korna','drift ve korna','kendi suçuyla yazılır');
+  {const s=new Sinir;for(let i=0;i<14;i++)s.adim(.05,{gor:1,hiz:80});const v=s.v;for(let i=0;i<200;i++)s.adim(.05,{gor:1,hiz:40});ok(v>.3&&s.v===0&&!s.uyardi,'yavaşlayınca','siniri geçer')}
+  const kov=(g,n=130)=>{const k=new Kovalama;for(let t=0;t<n;t+=.05){const r=k.adim(.05,g(t));if(r)return[r,t]}return[null,n]};
+  const dur=kov(()=>({d:6,hiz:0,gor:1})),yav=kov(()=>({d:7,hiz:8,gor:1})),uz=kov(()=>({d:140,hiz:35,gor:0})),orta=kov(()=>({d:40,hiz:20,gor:1}),50);
+  ok(dur[0]==='yakaladi'&&dur[1]<1.6,'duran','hemen yakalanır');ok(yav[0]==='yakaladi'&&yav[1]>3,'yanında yavaş giden','birkaç saniyede yakalanır');ok(uz[0]==='kactin'&&uz[1]>2,'uzaklaşan','kaçar');ok(orta[0]===null,'gözünün önündeki','ne kaçar ne yakalanır');ok(kov(()=>({d:40,hiz:20,gor:1}))[0]==='kactin','uzun kovalamaca','biter');
+  const c=cezaKes(['hiz','hiz','carpma','yok'],90),b=cezaKes(['hiz'],400);ok(c.L.length===2&&c.top<=CEZA.en&&b.top===CEZA.hizEn&&Object.keys(SUC).every(k=>CEZA[k]>0),'ceza','aynı suç bir kez, üst sınır aşılmaz',JSON.stringify(c));
+  const m={no:1,L:[['hiz',100]],top:100,kesilen:40,plaka:'34 SU 1999',yer:'Göl',gun:'1 Ocak',saat:'12:00',not:'x'};ok(postaOku([m,{...m,L:[['uydurma',1]]},null,{no:2}]).length===1&&!postaOku('x').length,'bozuk posta','atılır')}
 console.log('Fakülteler ligi');
+{const gor=new Set(),paket=[],gez=f=>{if(gor.has(f))return;gor.add(f);for(const[,m]of readFileSync(f,'utf8').matchAll(/(?:^|;) *(?:import|export)(?: *|[\w\s{},*$]*?\bfrom *)['"]([^'"\n]+)['"]/gm))if(m.startsWith('.'))gez(f.replace(/[^/]*$/,'')+m);else if(!m.startsWith('node:'))paket.push(f+': '+m)};gez('tools/oda.mjs');ok(!paket.length&&[...gor].some(f=>f.endsWith('hafta.js')),'internet sunucusu paketsiz açılır',paket.join(', ')||'Render\'da node_modules yok')}
 {const {YEREL}=await import('../src/net.js');ok(['localhost','192.168.1.5','172.20.0.2','a-b.trycloudflare.com'].every(YEREL)&&!['kutluhangok.github.io','172.40.0.1','localhost.ornek.test'].some(h=>YEREL(h)),'internet sunucusu','Wi‑Fi ve tünelden açılan oyun kendi bilgisayarındaki odayı kullanır')}
 {const {EN_AZ,GUNLUK,HAFTA_PUAN,durum,gunNo,isle:lisle,sirala,topla}=await import('../src/lig.js'),{cevir,ekle:lekle,ligServisi}=await import('./lig.mjs'),{depo}=await import('./depo.mjs'),{odaSunucu}=await import('./oda.mjs'),{hafta:haf}=await import('../src/hafta.js');
   const h=haf(Date.UTC(2027,0,6,12)),t=h.bas+2*864e5+36e5,k=c=>c.repeat(24);let e=null,o=0;for(let i=0;i<9;i++){const[y,p]=lisle(e,1,false,t);e=y;o+=p}

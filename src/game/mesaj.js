@@ -7,6 +7,7 @@ import {yarisaGit} from '../gorev/oyunda.js';
 import {PLACES} from '../world/landmarks.js';
 import {arabada} from './bakis.js';
 import {cepAc} from './phone.js';
+import {okunmamisPosta} from './posta.js';
 import {gpsTo} from './roam.js';
 import {S,D,M,foot,net,seen,snd,store,ui} from './state.js';
 
@@ -20,10 +21,12 @@ export const kisi=k=>kayit[k],okunmamis=()=>Object.values(kayit).reduce((a,q)=>a
 export const okundu=k=>{if(kayit[k].y){kayit[k].y=0;sakla();rozet()}};
 const ekle=(k,yazi,ben=0)=>{const q=kayit[k];q.L.push([ben,yazi]);if(q.L.length>30)q.L.shift();sakla()};
 let bil=null,bt=0;
-const rozet=()=>document.getElementById('tX')?.classList.toggle('yeni',okunmamis()>0);
-function gelsin(k,yazi){kayit[k].y++;ekle(k,yazi);rozet();if(S.state==='menu')return;snd.cal('mesaj');if(S.map===3)return;
-  if(!bil){bil=document.createElement('button');bil.id='bil';bil.append(document.createElement('b'),document.createElement('span'),document.createElement('small'));bil.onclick=()=>{bil.className='';cepAc('Mesajlar')};document.body.append(bil)}
-  bil.children[0].textContent=KISI[k][0];bil.children[1].textContent=yazi;bil.children[2].textContent=PHONE?'Açmak için dokun':arabada()?'Araç ekranında: Mesajlar':'X: telefon';bil.className='on';clearTimeout(bt);bt=setTimeout(()=>bil.className='',6500)}
+const rozet=()=>document.getElementById('tX')?.classList.toggle('yeni',okunmamis()+okunmamisPosta()>0);
+function gelsin(k,yazi){kayit[k].y++;ekle(k,yazi);bildir(KISI[k][0],yazi,'Mesajlar')}
+/** sağ üstteki bildirim; uyg: dokununca açılan uygulama */
+export function bildir(ad,yazi,uyg){rozet();if(S.state==='menu')return;snd.cal('mesaj');if(S.map===3)return;
+  if(!bil){bil=document.createElement('button');bil.id='bil';bil.append(document.createElement('b'),document.createElement('span'),document.createElement('small'));document.body.append(bil)}bil.onclick=()=>{bil.className='';cepAc(uyg)};
+  bil.children[0].textContent=ad;bil.children[1].textContent=yazi;bil.children[2].textContent=PHONE?'Açmak için dokun':arabada()?'Araç ekranında: '+uyg:'X: telefon';bil.className='on';clearTimeout(bt);bt=setTimeout(()=>bil.className='',6500)}
 export function bildirimKapat(){if(bil)bil.className=''}
 
 function gelen(k){const q=kayit[k],yeni=PLACES.filter(p=>!p[4]&&!seen.has(p[0])&&Math.hypot(p[1],p[2])<700),ipucu=yeni.length&&Math.random()<.4;

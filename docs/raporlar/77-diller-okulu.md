@@ -39,9 +39,31 @@ Yürüme denemeleri oyunun kendi çarpışma kodunu adım adım çalıştıran b
 
 ## Gerçeğinden farklı kalanlar
 
-- Güney tarafında zemin oyunda gerçeğinden yüksek: doğuya gidince sütunlar kısalıyor, alt pencereler basıklaşıp bitiyor. Zemin haritadan geldiği için burada düzeltilmedi.
+- Revaktaki merdiven oyunda 5 m, gerçekte yaklaşık 4,1 m: doğudaki yolun ve otoparkın yüksekliği değiştirilmedi.
 - Doğu çatılı yolu ilk sütunun önüne geliyor, gerçekte iki sütunun arasına.
 - Avlunun iki köşe bloğu ağaçların arkasında, pencereleri tahmin.
+
+## Zemin (ikinci parça)
+
+Solda eski hâli, sağda yenisi: güneybatı köşesi, güney, revağın batı ucu, revağın doğu ucu.
+
+![Dört noktadan eski ve yeni zemin](77-diller-okulu-zemini.webp)
+
+Yükseklik verisi 25 m aralıklı olduğundan revak oyunda baştan sona yokuştu. Gerçekte düz, doğu ucunda merdiven var.
+
+| Yer | Street View | Eskiden oyunda | Şimdi |
+|---|---|---|---|
+| Güney çimi ve revak | [aç](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.891338,29.377074&heading=30&pitch=8&fov=90) | Doğuya doğru yükselen yokuş, sütunlar kısalıyor | 59 m düz (14,97 m), sütunların önü çim, iki sıra pencere tam boy |
+| Revağın doğu ucu | [aç](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.891906,29.378203&heading=280&pitch=2&fov=90) | Yok, düz yokuş | İki kol merdiven, arada sahanlık, ortasında korkuluk, 5 m |
+| Avlu ve batı geçidi | [aç](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.892023,29.377549&heading=180&pitch=8&fov=90) | Eğimli | Revakla aynı kotta düz, geçidin kuzey ağzı otoparka iner |
+
+- Revağın kapısı merdivenin başındaki düzlüğe alındı.
+- Duvarların ve cam girişin altı yeni zemine kadar uzatıldı, yoksa duvar dibinden çim görünüyordu.
+- Yolların ve otoparkların altındaki yükseklik değişmedi. Harita farkı #65'teki gibi işlendi: 1.972 yükseklik noktası (en çok 4,1 m), üç taş karosu, `splat.png` 2.307 piksel.
+- Festival sahnesinin altı da bu düzlüğe girdi: sahne 60 cm alçaldı, altındaki eğim azaldı. Sahne ve seyirciler yere oturuyor.
+- Rektörlük'teki iki merdivenin ucundaki düz taş 4 cm yükseltildi, basamakla aynı hizada.
+- Yürüme denemesi: 16 deneme, hepsi beklenen gibi. Revak merdiveninden inip çıkma ve güneydoğu yamacı eklendi.
+- Oyundaki üçgen 7.949.
 
 ## Denenmeyen
 

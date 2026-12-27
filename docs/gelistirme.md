@@ -52,11 +52,13 @@ Sıradaki işler: [roadmap.md](roadmap.md).
 | `src/car/park.js`, `src/car/hasar.js` | Park etmiş araçların itilmesi; görsel hasarın hesabı (çizimi `model.js` içinde) |
 | `src/car/yikim.js`, `src/game/yikim.js` | Yıkılan eşyalar. İlki hesap: `TUR` tablosu her türün kaç jul ile koptuğunu ve kütlesini tutar, eşya kendi örneğiyle çizilir, ayaktayken maliyeti yoktur. İkincisi oyundaki karşılığı: ses, kıvılcım, sönen lamba, ağ iletisi (`yik`), yerine dönüş. Yeni eşya: `scene.userData.yikim.ekle({tur,x,y,z,a,P:[[örgü,sıra]],c:çarpışma})` |
 | `src/world/` | Zemin, binalar, iç mekânlar, ağaçlar, insanlar, gökyüzü, özel noktalar |
+| `src/tutanak.js`, `src/game/guvenlik.js`, `src/game/posta.js` | Güvenlik: kurallar (`Sinir` neye kızar, `Kovalama` ne zaman yakalar), oyuna bağlanması ve ekrandaki şerit, telefondaki Posta. Yeni suç: `SUC`'a adı, `CEZA`'ya tutarı, başlatan yerde `kovala('ad')`. Kovalayanın hızı `raid.js` içindeki `KOV` (`raporlar/187-guvenlik.md`) |
 | `src/kayit.js` | Oyuncunun tek kaydı: okuma, yazma, eski kaydı taşıma ([aşağıda](#kayıt)) |
 | `src/game/anamenu.js`, `src/game/anamenu-html.js` | Ana menü: dört mod, modların ilk ekranı ve oda ekranı; iskeleti. Öğenin hangi ekranlarda görüneceği `data-m`'de yazar. `opt.mode` eski değerleriyle kalır (`race`, `time`, `free`, `net`), oynanan mod `D.mod`'dadır (`yaris`, `hayat`, `sandbox`, `oda`) |
 | `src/css/menu/`, `tools/kart.mjs` | Mod kartlarının görüntüleri ve onları oyundan çeken araç |
 | `src/yukleme.js`, `src/css/yukleme.css`, `src/css/acilis/`, `tools/yukleme-filmi.mjs` | Yükleme ekranı, arkasındaki film ve filmi oyundan çeken araç. Açılış aşamalarının adı ya da süresi değişince `ASAMA` tablosu da değişir, yoksa çubuk takılır |
 | `src/game/katalog.js` | Yarış kataloğu: haftanın yarışı ve rota kartları. Rota haritasını `ui.js` içindeki `rotaCiz` çizer |
+| `src/kilit.js` | Yayında kapalı duran modlar: Kampüs hayatı derlenmiş sürümde kilitli, `npm start` ile açık. Kilit buradan kalkar |
 | `src/game/modkayit.js` | Hangi modun kaydı açık: menü ekranına, oynanan moda ve odaya göre seçer |
 | `src/karakter/karakter.js` | Karakter seçenekleri ve kayıt biçimi |
 | `src/game/foto.js`, `src/game/mesaj.js` | Telefonun kamerası ve galerisi; Mete, Onat ve Alper'in mesajları ve teklifleri |
@@ -116,6 +118,7 @@ Sıradaki işler: [roadmap.md](roadmap.md).
 - Dokular ve gökler elle değiştirilmez, `tools/boya.py` üretir; üç kalitenin boyu tek asıldan çıkar. Göğün kaynağı depoda yok, önce `python tools/fetch-assets.py`. Yeni doku eklerken rengini GDD'deki paletten al.
 - Harita ya da yol verisi değişince `python3 tools/build-mobile.py` ve `node tools/build-routes.mjs` çalıştır. Masaüstü de sıkıştırılmış haritayı açar.
 - `tools/build-map.py` başka bilgisayarda aynı sonucu vermez: yükseklikler aynı kalır ama 80 kadar yerde zemin çizgisi birkaç piksel, bir binanın köşe sayısı da oynar. Küçük bir değişiklikte aynı bilgisayarda önce ve sonra üretip yalnız aradaki farkı depodaki dosyalara işle (örnek: `docs/raporlar/65-coffy.md`).
+- Bir binanın çevresindeki zemini düzeltmek için `build-map.py` içindeki `zemOrt`'u kullan: ölçülen çizgilere kot verirsin, arası yumuşak dolar, yol, otopark ve komşu bina yerinde kalır (örnek: `yurtKot`, `rekKot`, `slKot`). Yana yatan yaya yolunu `yolDuz` içindeki `enineDuz` düzler, `npm test` %20'den çok yatanı yakalar.
 - Zemin sırası alttan üste çim, toprak, taş, kaldırım, asfalt. Yükseklik için tek kaynak `ground.js` içindeki `kotKur`/`kt`; kaplamaya elle yükseklik ekleme, `surface()` ile çizim ayrışır.
 - Karakterde yeni satır ve yeni seçenek hep sona eklenir, yoksa eski kayıtlar kayar. Eklerken `G.kadro` ile bak (ayrıntı `batu-dev.md`, 4. aşama).
 - `main`'den birleştirirken `main.js`'e eklenmiş satırları ilgili `src/game/` dosyasına taşı.

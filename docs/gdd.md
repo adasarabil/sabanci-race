@@ -62,7 +62,7 @@ Menüde bu dört mod var (**var**). Birlikte oynamak şimdilik ayrı bir ekranda
 
 Birlikte oynanıyorsa odadakiler bu ekranların hepsinde görünür: kim aktif, kim hazır.
 
-**Var:** dört mod, karakter düzenleme ve her modun ilk ekranı (#117). Köşede "Arkadaşlarınla oyna" ve "Ayarlar" durur; "Devam et" Kampüs hayatı'nda, sıralama Yarış'tadır. Yarış kataloğu var (#119). Mini oyun kataloğu, açılış sahnesi ve odadakilerin hazır olduğu daha yok. Oyunun ne zaman başladığı **açık** (AS29), açılış sahnesinin içeriği **açık** (AS30).
+**Var:** dört mod, karakter düzenleme ve her modun ilk ekranı (#117). Köşede "Arkadaşlarınla oyna" ve "Ayarlar" durur; "Devam et" Kampüs hayatı'nda, sıralama Yarış'tadır. Yarış kataloğu var (#119). Kampüs hayatı yayında kilitli, kartında "Yakında" yazar (#178). Mini oyun kataloğu, açılış sahnesi ve odadakilerin hazır olduğu daha yok. Oyunun ne zaman başladığı **açık** (AS29), açılış sahnesinin içeriği **açık** (AS30).
 
 ### Kampüs hayatı ile Sandbox'ın farkı
 
@@ -261,7 +261,7 @@ Yalnız mini oyun oynamak isteyenler içindir, haritada gezilmez. Akış: **kata
 | Dersler | Alınır, geçilen ders beceri verir. Ders sayısı artacak | 18 ders var, beceri vermiyor |
 | Ders programı | Alınır, esnek: kaçan ders ceza değil, kaçan fırsattır | Akan saat var, program yok |
 | Öğrenci grupları | Alınır: öğrenci kulüpleri. Çok sayıda kulüp eklenecek, her biri görev verir | Yok |
-| Peşe düşen görevliler | Alınır: güvenlik daha çok şeye karışacak | Yalnız ana kapıyı kırınca |
+| Peşe düşen görevliler | Alınır: güvenlik daha çok şeye karışacak | Kapıyı kırınca, güvenliğin önünde hız, drift ve kornada, aracına çarpınca (#187) |
 | Şakalar | Alınır, çeşidi artacak | Yok |
 | Gece yasağı | Alınmaz | Yok |
 | Kavga | Alınmaz | Yok |
