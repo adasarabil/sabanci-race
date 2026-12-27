@@ -1,6 +1,6 @@
 // Arabadan çıkan parçacıklar: neyin ne zaman çıktığı (npm test çağırır; tek başına: node tools/test-parcacik.mjs)
 import {pathToFileURL} from 'node:url';
-import {butce,hasarNokta,surtmeHizi,tekerden,vurusAdet} from '../src/goruntu/parcacik-kural.js';
+import {OMUR,butce,hasarNokta,surtmeHizi,tekerden,vurusAdet} from '../src/goruntu/parcacik-kural.js';
 export async function parcacikTest(ok,{Car,Colliders,SPECS,carVsCar}){
   console.log('Parçacıklar');
   const T=o=>Object.fromEntries(tekerden({m:0,slip:0,hiz:15,islak:0,hava:false,arka:true,...o}).map(([t,n,y])=>[t,{n,y}]));
@@ -30,5 +30,11 @@ export async function parcacikTest(ok,{Car,Colliders,SPECS,carVsCar}){
   ok([[duvar,0,0,15,1,0],[duvar,7,Math.PI/2-.17,20,1.5,0],[duvar,8,0,0,3,1]].every(([k,...a])=>sur(k(),...a).iz===sur(k(),...a,false).iz),'sürüş','çarpma dinlenince bire bir aynı');
   const iki=dinle=>{const a=new Car(SPECS.sahmeran,DUZ),b=new Car(SPECS.i20,DUZ),L=[];a.place(0,0,0);b.place(8,.3,0);a.vx=14;for(let i=0;i<240;i++){a.step(H);b.step(H);carVsCar(a,b,dinle?(car,x,z,vn,vt)=>L.push({car,x,z,vn,vt}):undefined)}return{a,b,L,iz:[a.x,a.z,a.psi,a.vx,b.x,b.z,b.psi,b.vx].join()}},cc=iki(true);
   ok(cc.L.length>0&&en(cc.L,'vn').vn>8&&cc.L.every(q=>q.car===cc.a&&Number.isFinite(q.vt))&&cc.iz===iki(false).iz,'araca çarpma',`${en(cc.L,'vn').vn?.toFixed(1)} m/sn, sürüş aynı`);
+  // çizim havuzları: sahne yerine boş nesne yeter
+  const{Parcacik}=await import('../src/goruntu/parcacik.js'),SAHNE={add(){},remove(){}},K=butce(0,false),P=(b=K)=>{const p=new Parcacik(SAHNE);p.kur(b);return p},at=(p,t,n)=>{for(let i=0;i<n;i++)p.at(t,i,0,0,3,1,2,.3)};
+  {const p=P();at(p,'duman',K.yumusak*3);ok(p.sayi().yumusak===K.yumusak,'havuz','bütçeyi aşmaz');at(p,'kivilcim',500);const n=p.sayi();ok(n.yumusak===K.yumusak&&n.sert===K.sert,'kıvılcım yağmuru','dumanı silmez');p.sil();ok(!p.sayi().yumusak&&!p.sayi().sert,'ışınlanma','eski duman kalmaz')}
+  {const kotu=Object.keys(OMUR).filter(t=>{const p=P(),n=()=>p.sayi().yumusak+p.sayi().sert,ilerle=s=>{for(let i=0;i<Math.round(s*60);i++)p.update(1/60,720)};at(p,t,5);ilerle(OMUR[t]-.15);const a=n();ilerle(.25);return a!==5||n()!==0});ok(!kotu.length,'ömür',kotu.length?kotu.join():'her tür süresinde söner')}
+  {const p=P(butce(2,false));at(p,'duman',900);at(p,'ot',200);p.kur(K);p.update(1/60,720);at(p,'duman',900);at(p,'ot',200);p.update(1/60,720);const n=p.sayi(),y=[p.yumusak,p.sert].every(h=>[...h.P,...h.D].every(Number.isFinite));ok(n.yumusak===K.yumusak&&n.sert===K.sert&&y,'kalite değişimi','havuz küçülür, sayılar bozulmaz')}
+  {const p=P();p.emit(1,2,3,4,0,.3,0);const y0=p.yumusak.P[1];for(let i=0;i<30;i++)p.update(1/60,720);ok(Math.abs(y0-2.12)<1e-5&&p.sayi().yumusak===1&&Math.abs(p.yumusak.D[0]-(.5+.425*3.2))<.03,'jetski ve yıkama','boyu ve yeri eskisi gibi')}
 }
 if(import.meta.url===pathToFileURL(process.argv[1]).href){let h=0;const F=await import('../src/car/physics.js');await parcacikTest((c,a,n)=>{console.log((c?'  tamam  ':'  HATA   ')+a+': '+n);if(!c)h++},F);process.exit(h?1:0)}
