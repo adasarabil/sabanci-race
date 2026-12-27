@@ -266,3 +266,98 @@ Görev planında yazmayan her karar buraya girer. Yeni kayıt **en alta** ekleni
 - **Karar:** Oyundaki üçgen büfe ve kulübede en çok 1.500, yurt ve lojmanda 6.000, büyük binada 25.000.
 - **Neden:** M2'de 100 bin üçgen kareyi 0,1-0,2 ms uzatıyor; sınıra kadar dolsalar bile toplam yarım milisaniyeyi geçmez. Telefonda ölçülmedi, orada yavaşlarsa iner.
 - **Etkisi:** N3-N26; `blender/README.md`
+
+## 2026-12-27 · Oyun dört modla açılır, ilerlemeleri ayrıdır
+- **Kim:** Batu
+- **Karar:** Oyuncu başta Yarış, Mini oyunlar, Kampüs hayatı ve Sandbox'tan birini seçer. Her modun ilerlemesi ayrıdır, her mod arkadaşlarla da oynanır.
+- **Neden:** Ortak ilerleme ve yalnız Sandbox'ı ayırmak elendi. Tek bir ana kimlik seçilmedi, dördü de yan yana duruyor.
+- **Etkisi:** `docs/gdd.md`; menü, `src/kayit.js` (sürüm artar), birlikte oyun. Görevleri daha açılmadı
+
+## 2026-12-27 · Ekonomi ve oyun döngüsü sıfırdan tasarlanacak
+- **Kim:** Batu
+- **Karar:** GDD'de yalnız sorular ve bugünkü sayılar durur, içi açık bırakıldı. Kilitli başlangıç arabaları Kalos, i20 ve Vitara'dır. Hikâyenin çatısı ve gerçek marka adları da açık kaldı.
+- **Neden:** Hazır önerilen hızlar (ilk araba 20 dakika, 1 saat ya da 2 saat) seçilmedi, önce döngü tasarlanacak.
+- **Etkisi:** E1 (#13), E2 (#20), E3 (#21), E4 (#22), E5 (#27), G4 (#19), Y2 (#44); `docs/gdd.md` "Açık sorular"
+
+## 2026-12-27 · Sandbox'ta her şey açık, Kampüs hayatında zamanla açılır
+- **Kim:** Batu
+- **Karar:** Sandbox'ta ışınlanma dahil her şey baştan açıktır. Hikâyeli mod olan Kampüs hayatında birçok şey kapalı başlar, zamanla erişilir. Neyin nasıl açılacağı daha kararlaştırılmadı.
+- **Neden:** İki modun farkı belirsizdi, bugün ikisinin yerinde tek "Gezinti" var.
+- **Etkisi:** `docs/gdd.md` (AS1 cevaplandı, AS22 eklendi); ışınlanma, E2 (#20), G5 (#25)
+
+## 2026-12-27 · Kampüs hayatı Bully tipinde, özellikler hikâyeyle açılır
+- **Kim:** Batu; açılma yolunu Claude önerdi, Batu onayladı
+- **Karar:** Kampüs hayatı Rockstar'ın Bully oyunu tipindedir. Özellikler hikâye ilerledikçe açılır, arabalar ve parçalar parayla alınır. Bully'nin hangi parçalarının alınacağı daha konuşulmadı.
+- **Neden:** Her şeyi yalnız hikâyeyle ya da yalnız parayla açmak elendi. "Arabalar kilitli başlar" kararıyla uyumlu.
+- **Etkisi:** `docs/gdd.md` (AS22 daraldı, AS23 eklendi); G4 (#19), G5 (#25), E2 (#20)
+
+## 2026-12-27 · Bully'den alınanlar
+- **Kim:** Batu; seçimi Claude önerdi, Batu onayladı ve genişletti
+- **Karar:** Beceri veren dersler, esnek ders programı, öğrenci kulüpleri, güvenlik ve şakalar alınır. Ders sayısı artacak, çok sayıda kulüp eklenecek, güvenlik ve şakalar çoğalacak. Gece yasağı ve kavga alınmaz.
+- **Neden:** Üniversitede yurda dönme zorunluluğu tuhaf durur ve geceye özel şeyleri boşa çıkarır. Kavga ayrı bir dövüş sistemi ister, gerçek bir okulun adıyla da risklidir.
+- **Etkisi:** `docs/gdd.md` (AS23 daraldı, AS24-AS26 eklendi); G4 (#19), G5 (#25)
+
+## 2026-12-27 · Görsel dil: boyanmış stilize gerçekçilik
+- **Kim:** Batu; dili, paleti ve metni Claude önerdi, Batu onayladı
+- **Karar:** Ölçü, oran ve ışık gerçek kalır, yüzeyler elle boyanmış gibi olur. Fotoğraf dokular kalkar, renkler ortak paletten gelir, üç kalite de aynı dili kullanır. "Yakında gerçekçi, uzakta sade" kuralı "Yakında ayrıntılı, uzakta sade" oldu.
+- **Neden:** Life is Strange ile Firewatch'un karışımı seçildi. Yalnız düz renkli illüstrasyon ve art of rally sadeliği elendi: Batu gerçek görünümün kalmasını, dokuların tekdüze olmamasını istedi. Dokular ve ışık oyunun geçici kopyasında denendi, oyuna daha girmedi.
+- **Etkisi:** `docs/gdd.md` "Görsel dil", `PROJE.md`; bütün dokular, gökyüzü ve ışık. Görevleri daha açılmadı
+
+## 2026-12-27 · Kahraman oyuncunun karakteri, kulüpler mesaj grubuyla çalışır
+- **Kim:** Batu
+- **Karar:** Hikâyeyi herkes kendi yarattığı karakterle yaşar.
+- **Karar:** Oyuncu birden çok kulübe girebilir. Kayıt olunca kulübün mesaj grubuna eklenir; etkinlik, görev ve duyurular oradan bildirim olarak gelir.
+- **Karar:** Hikâye dört bölüm olursa 101 dersleriyle başlar; bölüm sayısı kesinleşmedi. Ders ve kulüp listelerini ekip verecek, şakalara sonra bakılacak.
+- **Neden:** Hazır kahraman elendi: karakter ekranı zaten var ve her mod birlikte oynanacak.
+- **Etkisi:** `docs/gdd.md` (AS26 cevaplandı); G4 (#19), G5 (#25), `src/game/mesaj.js`, `src/game/phone.js`
+
+## 2026-12-27 · Hikâye dört bölüm
+- **Kim:** Batu
+- **Karar:** Hikâye kesin olarak dört bölümdür, bölümler sınıflara (1.-4. sınıf) denk gelir. İlk bölüm 101 dersleriyle başlar.
+- **Neden:** Önceki kayıtta bölüm sayısı kesinleşmemişti. Dersler bölümlere buna göre dağıtılacak.
+- **Etkisi:** `docs/gdd.md` "Hikâye"; G4 (#19), G5 (#25)
+
+## 2026-12-27 · Dört sınıfın içeriği, araba 2. sınıfta, ışınlanma mezuniyette
+- **Kim:** Batu
+- **Karar:** Kampüs hayatının 1. sınıfında yalnız kampüste bulunan kaykay ve bisiklet vardır. İlk araba 2. sınıfta gelir ve kötü bir arabadır, yarış görevleri orada başlar. Bu moda üç arabayla başlama kararının yerine geçer.
+- **Karar:** Işınlanma mezuniyet ödülüdür, oyunun sonunda açılır.
+- **Karar:** Sınıfların içeriği `docs/gdd.md` "Hikâye" tablosundadır. Kulüplerin görev ağaçlarını ekip verecek; düşünülen sayı kulüp ve sınıf başına 2-3 görev.
+- **Neden:** Araç ve özellikler öğrenciliğin ilerlemesiyle büyüsün, mezuniyet özel olsun.
+- **Etkisi:** G4 (#19), G5 (#25), E2 (#20). Z4 (#42) artık G5'ten önce bitmeli, yol haritasında ise bir sprint sonra
+
+## 2026-12-27 · Para iki modda, ortak olan yalnız görünüş
+- **Kim:** Batu; Claude önerdi, Batu onayladı
+- **Karar:** Kampüs hayatı ve Yarış'ta ayrı cüzdan vardır, Mini oyunlar'da yalnız puan ve rekor, Sandbox'ta para yoktur. Modlar arasında yalnız karakterin görünüşü (ayar, ad ve plakayla birlikte) ortaktır.
+- **Neden:** Sandbox'ta her şey zaten açık. Görünüş ayrı olsa oyuncu karakterini dört kez yaratırdı.
+- **Etkisi:** E1 (#13), kayıt biçimi, `docs/gdd.md`
+
+## 2026-12-27 · Araba isteyen dersler ve kaykay ile bisikletin sırası
+- **Kim:** Batu; Claude önerdi, Batu onayladı
+- **Karar:** Drift ve Kampüs yarışı dersleri 2. sınıfta açılır. Kuryelik 1. sınıfta kalır, süreleri bisiklete göre ayarlanır.
+- **Karar:** Yarış modunda Kalos, i20 ve Vitara baştan açıktır, kalanı kilitlidir.
+- **Karar:** Z4 (bisiklet ve kaykay) Sprint 4'ten Sprint 3'e alındı, G5 (hikâyenin ilk bölümü) onu bekler.
+- **Neden:** 1. sınıfta araba yok, ilk bölüm kaykay ve bisiklet olmadan oynanamaz.
+- **Etkisi:** Z4 (#42), G5 (#25), E2 (#20); `docs/roadmap.md`, `docs/gdd.md`
+
+## 2026-12-27 · Açılışta yalnız dört mod ve karakter
+- **Kim:** Batu
+- **Karar:** Açılış ekranında yalnız dört mod ve "Karakteri düzenle" durur. Yarış ve Sandbox'ta araba ve plaka, Sandbox'ta ayrıca doğulacak yer mod seçildikten sonra sorulur.
+- **Karar:** Yarış ve Mini oyunlar birer katalogla açılır, mini oyunun yerine gidilmez. Kampüs hayatı seçim sormadan ekibin belirleyeceği açılış sahnesiyle başlar.
+- **Karar:** Birlikte oynarken odadakilerin aktif ve hazır olduğu menülerde görünür.
+- **Neden:** Bugünkü menü bütün seçimleri tek ekranda gösteriyor.
+- **Etkisi:** `docs/gdd.md` "Açılış ekranları"; görevleri #117-#123, ayrıntılarını Batu verecek
+
+## 2026-12-27 · Mod ve menü işleri Sprint 1'de
+- **Kim:** Batu
+- **Karar:** C9, K4, Y4, O2, Z5, G7 ve B6 Sprint 1'e alındı, bu sırayla yapılır. Her görevden önce plan Batu'ya anlatılır, o onaylayınca başlanır.
+- **Neden:** Claude C9 ile K4'ü Sprint 2'ye, kalanını Sprint 3'e önermişti; Batu hepsini hemen yapacağı için öne aldı.
+- **Etkisi:** #117-#123, `docs/roadmap.md`
+
+## 2026-12-27 · Mini oyunlar modunda harita yok
+- **Kim:** Batu; ayrıntıları Claude önerdi, Batu onayladı
+- **Karar:** Bu modda haritada gezilmez: katalog, oyunun başlangıç ekranı, oyun, skor. Hareket isteyen oyunlarda oyuncu yalnız oyunun alanında hareket eder.
+- **Karar:** Rakipsiz sekiz oyunu herkes aynı anda oynar, skorlar yan yana gelir; yapay zekâ da skor çıkarır. Zorluğu oyuncu seçer.
+- **Karar:** Kaz kaçışı, Derse yetişme, Kuryelik, Drift ve Kampüs yarışı katalogda yoktur. Skor ekranında harf notu ve GNO görünmez.
+- **Açık:** üç ya da dört kişinin iki kişilik oyunu nasıl oynayacağı.
+- **Neden:** Yalnız mini oyun oynamak isteyen, kampüste gezmeden oynayabilsin.
+- **Etkisi:** O2 (#120), O3 (#125), O4 (#126); Sprint 1'de sıra C9, K4, Y4, O2, O3, O4, Z5, G7, B6. `docs/gdd.md` "Mini oyunlar modu"
