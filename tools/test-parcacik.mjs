@@ -26,6 +26,7 @@ export async function parcacikTest(ok,{Car,Colliders,SPECS,carVsCar}){
   ok(en(dik.L,'vn').vn>10&&Math.abs(en(dik.L,'vn').x-10)<.1&&dik.L[0].car===dik.c,'duvara dik çarpma',`${en(dik.L,'vn').vn.toFixed(1)} m/sn, nokta duvarda`);
   const egik=sur(duvar(),7,Math.PI/2-.17,20,1.5,0);ok(en(egik.L,'vt').vt>15,'duvara sürtünme',`en çok ${en(egik.L,'vt').vt.toFixed(1)} m/sn`);
   const daya=sur(duvar(),8,0,0,3,1),son=daya.L.filter(q=>q.t>2);ok(son.length>0&&son.every(q=>!vurusAdet(q.vn)&&!surtmeHizi(q.vt)),'duvara dayanıp gaz','kıvılcım çıkmaz');
+  const sinir=new Colliders();sinir.seg(10,-200,10,200,{yumusak:1});const sn=sur(sinir,0,0,15,1,0);ok(sn.L.length===0&&sn.iz===dik.iz,'görünmez sınır ve çalı','araba durur, kıvılcım çıkmaz');
   const agac=()=>{const c=new Colliders();c.circle(10,0,.4,{k:'cinar'});c.onTree=o=>{o.f={}};return c};ok(sur(agac(),0,0,15,1,0).L.length===0,'ağaca çarpma','kıvılcım noktası bildirilmez');
   ok([[duvar,0,0,15,1,0],[duvar,7,Math.PI/2-.17,20,1.5,0],[duvar,8,0,0,3,1]].every(([k,...a])=>sur(k(),...a).iz===sur(k(),...a,false).iz),'sürüş','çarpma dinlenince bire bir aynı');
   const iki=dinle=>{const a=new Car(SPECS.sahmeran,DUZ),b=new Car(SPECS.i20,DUZ),L=[];a.place(0,0,0);b.place(8,.3,0);a.vx=14;for(let i=0;i<240;i++){a.step(H);b.step(H);carVsCar(a,b,dinle?(car,x,z,vn,vt)=>L.push({car,x,z,vn,vt}):undefined)}return{a,b,L,iz:[a.x,a.z,a.psi,a.vx,b.x,b.z,b.psi,b.vx].join()}},cc=iki(true);

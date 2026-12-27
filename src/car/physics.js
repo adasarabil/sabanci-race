@@ -105,7 +105,7 @@ export class Car{
   /** (px,pz) temas noktasında n yönünde darbe */
   impulse(px,pz,nx,nz,jn,jt=0){const m=this.sp.m;let wx=this.wvx+(nx*jn-nz*jt)/m,wz=this.wvz+(nz*jn+nx*jt)/m;const rx=px-this.x,rz=pz-this.z,fx=nx*jn-nz*jt,fz=nz*jn+nx*jt;this.r=clamp(this.r+(rx*fz-rz*fx)/(this.Iz*1.4),-4,4);this.setW(wx,wz)}
 }
-/** Sabit engeller: doğru parçaları ve daireler. y0-y1: yalnız bu kotlar arasında; yk: kamerayı bu kota kadar keser; low: kamerayı kesmez */
+/** Sabit engeller: doğru parçaları ve daireler. y0-y1: yalnız bu kotlar arasında; yk: kamerayı bu kota kadar keser; low: kamerayı kesmez; yumusak: çarpınca kıvılcım çıkmaz (görünmez sınır, göl kıyısı, çit bitkisi) */
 export class Colliders{
   constructor(){this.h=new Map();this.C=10}
   put(x,z,o){const k=Math.floor(x/this.C)*7919+Math.floor(z/this.C);let l=this.h.get(k);if(!l)this.h.set(k,l=[]);if(!l.includes(o))l.push(o)}
@@ -127,7 +127,7 @@ export class Colliders{
       if(o.park&&this.onPark?.(o.park,car))continue;
       // ağaç: kırılıp devrilir, araç yalnızca hafif yavaşlar
       if(o.tree&&car.speed>1.6){const b=o.tree.k==='bush',k=b?.985:.90,side=(-s*nx+c*nz)>0?-1:1;const wx=car.wvx,wz=car.wvz;this.onTree?.(o.tree,car,wx,wz,side,b);car.setW(wx*k,wz*k);car.r+=side*(b?.02:.10);if(!b){car.hit=Math.max(car.hit,.35);darbe(car,o.x,o.z,car.speed*.32)}continue}nx/=d;nz/=d;car.x+=nx*pen;car.z+=nz*pen;
-      const qx=x-nx*R,qz=z-nz*R,vx=car.wvx-car.r*(qz-car.z),vz=car.wvz+car.r*(qx-car.x),vn=vx*nx+vz*nz;if(vn<0){const vt=-vx*nz+vz*nx,m=car.sp.m*.72,jn=-vn*1.22*m,jt=clamp(-vt*m*.5,-jn*.32,jn*.32);car.impulse(qx,qz,nx,nz,jn,jt);hit=Math.max(hit,-vn);temas?.(car,qx,qz,-vn,Math.abs(vt));if(vn<-1.8)darbe(car,qx,qz,-vn)}}}
+      const qx=x-nx*R,qz=z-nz*R,vx=car.wvx-car.r*(qz-car.z),vz=car.wvz+car.r*(qx-car.x),vn=vx*nx+vz*nz;if(vn<0){const vt=-vx*nz+vz*nx,m=car.sp.m*.72,jn=-vn*1.22*m,jt=clamp(-vt*m*.5,-jn*.32,jn*.32);car.impulse(qx,qz,nx,nz,jn,jt);hit=Math.max(hit,-vn);if(!o.yumusak)temas?.(car,qx,qz,-vn,Math.abs(vt));if(vn<-1.8)darbe(car,qx,qz,-vn)}}}
     if(hit>1)car.hit=Math.max(car.hit,Math.min(1,hit/12));return hit}
 }
 export function carVsCar(A,B,temas){
