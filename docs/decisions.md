@@ -567,3 +567,12 @@ Görev planında yazmayan her karar buraya girer. Yeni kayıt **en alta** ekleni
 - **Karar:** Işık gerçek ışık kaynağı değil, yüklenirken hazırlanan tek haritadır. Lamba sayısı kare süresini belirgin artırmaz, Hızlı ayarında ve telefonda da çalışır.
 - **Karar:** Lamba ışığı yerden 3,5 metreden sonra azalır; ağaçların tepesi daha koyu kalır.
 - **Etkisi:** D4 (#30); `src/world/lamba.js`, `src/world/props.js`, `src/core.js`, `docs/raporlar/30-gece.md`
+
+## 2026-12-27 · Dengeli sürüş: klavye ve önden çekiş
+- **Kim:** İşi Çağdaş tanımladı ve yönü seçti (Y6, #151). Sayılar ve ayrıntılar Claude, onaysız. Batu ya da Kutlu daha bakmadı
+- **Karar:** Klavyede tuş, hızlı giderken kırmanın %40'ına çabuk, kalanına yavaş döner. Baştan sona aynı hızla dönmesi denendi ve bırakıldı: ilk tepki geciktiği için sanal sürücünün turları %3-7 uzadı.
+- **Karar:** Oyun kolu ve dokunmatikte çubuğun değeri değişmez, yalnız ani hareket 0,12 saniyeye yayılır.
+- **Karar:** Sekiz araba yalnız oyuncu sürerken önden çeker. Rakipler ve trafik arkadan itmeye devam eder, yarış dengesi bozulmasın.
+- **Karar:** Önden çekişte dışarı açılmayı abartan yapay kuvvet eklenmedi.
+- **Açık:** Yüksek hızda tam kırmada dönüşün dalgalanması bu işte düzeltilmedi. Eski rekorların kalıp kalmayacağına Batu ya da Kutlu karar verir.
+- **Etkisi:** Y6 (#151); `src/car/girdi.js`, `src/car/physics.js` (`on`, `oyuncuCekisi`), `docs/raporlar/151-dengeli-surus.md`
