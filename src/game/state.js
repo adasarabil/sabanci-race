@@ -17,6 +17,7 @@ import {UI} from '../ui.js';
 import {Walker} from '../karakter/walk.js';
 import {ayarYukle} from '../ayar.js';
 import {store} from '../kayit.js';
+import {HAYAT} from '../kilit.js';
 import {Skor} from '../skor.js';
 import {Hava} from '../world/hava.js';
 import {foodRoutes} from '../world/gidis.js';
@@ -29,6 +30,7 @@ ayarYukle(store);export const skor=new Skor(store);
 export const opt=Object.assign({mode:'race',car:'sahmeran',sky:'day',diff:1,quality:1,haze:1,isik:1,akis:1,hava:2,trafik:1,hasar:1,stil:1,arac:0,cam:0,laps:3,eleme:0,route:0,yer:0,yaya:0,odaKayit:0},store.get('opt',{}));for(const k of['mode','car','sky'])if(Q.has(k))opt[k]=Q.get(k);if(Q.has('route'))opt.route=+Q.get('route');if(Q.has('laps'))opt.laps=+Q.get('laps');if(Q.has('quality'))opt.quality=+Q.get('quality');if(/^#[A-Za-z]{4,5}$/.test(location.hash))opt.mode='net';
 // bozuk ya da eski bir kayıt oyunu açılmaz hâle getirmesin
 if(!SPECS[opt.car])opt.car='sahmeran';if(!['day','sunset','night'].includes(opt.sky))opt.sky='day';if(!['race','time','free','net'].includes(opt.mode))opt.mode='race';if(![0,1,2].includes(opt.quality))opt.quality=1;
+if(!HAYAT)opt.odaKayit=0; // odada Kampüs hayatı'nı seçmiş oyuncu kilit varken Sandbox'a döner
 // oda yalnız davet bağlantısıyla ya da ?mode=net ile kendiliğinden açılır; geçen seferden kalan oda ayarı dört modla başlar
 if(opt.mode==='net'&&Q.get('mode')!=='net'&&!/^#[A-Za-z]{4,5}$/.test(location.hash))opt.mode='free';
 // ar: park etmiş araç tam / sade / en sade gövde sınırları (m), ki: insan ayrıntısı, li: küçük nesnelerin görünme mesafesi, sb: sabit gölgeler yalnız hazır haritadan

@@ -808,3 +808,10 @@ Görev planında yazmayan her karar buraya girer. Yeni kayıt **en alta** ekleni
 - **Karar:** `npm test`, yaya yolu %20'den çok yana yatarsa hata verir. Bina içi, merdiven ve havuz kıyısı sayılmaz.
 - **Neden:** Yürüme denemesi basamağa bakıyor, yana yatmayı görmüyor.
 - **Etkisi:** D1 (#23), N9 (#76); `tools/build-map.py` (`enineDuz`, `yolDuz`), `tools/test.mjs`, `src/world/ground.js`, `public/map.bin`, `public/m/map.z`
+
+## 2026-12-28 · Kampüs hayatı yayında kilitli
+- **Kim:** Kilidi Batu istedi (#178), ayrıntılar Claude, onaysız
+- **Karar:** Kilit derlemeye bağlı: derlenmiş sürümde (site ve `npm run wifi`) kapalı, `npm start` ile açık. Tek yerden, `src/kilit.js` içinden kalkar.
+- **Karar:** Odadaki "Kampüs hayatı" seçeneği gizlenmez, "yakında" yazıp basılmaz. Onu seçmiş oyuncu Sandbox'a döner, kilit kalkınca kendisi yeniden seçer.
+- **Neden:** Adres satırına yazılan bir ayarla açılsaydı oyuncular da açabilirdi.
+- **Etkisi:** C10 (#178), A7 (#180); `src/kilit.js` (yeni), `src/game/anamenu.js`, `src/game/anamenu-html.js`, `src/game/state.js`, `src/css/anamenu.css`, `tools/acilis.mjs`

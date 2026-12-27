@@ -62,7 +62,7 @@ Menüde bu dört mod var (**var**). Birlikte oynamak şimdilik ayrı bir ekranda
 
 Birlikte oynanıyorsa odadakiler bu ekranların hepsinde görünür: kim aktif, kim hazır.
 
-**Var:** dört mod, karakter düzenleme ve her modun ilk ekranı (#117). Köşede "Arkadaşlarınla oyna" ve "Ayarlar" durur; "Devam et" Kampüs hayatı'nda, sıralama Yarış'tadır. Yarış kataloğu var (#119). Mini oyun kataloğu, açılış sahnesi ve odadakilerin hazır olduğu daha yok. Oyunun ne zaman başladığı **açık** (AS29), açılış sahnesinin içeriği **açık** (AS30).
+**Var:** dört mod, karakter düzenleme ve her modun ilk ekranı (#117). Köşede "Arkadaşlarınla oyna" ve "Ayarlar" durur; "Devam et" Kampüs hayatı'nda, sıralama Yarış'tadır. Yarış kataloğu var (#119). Kampüs hayatı yayında kilitli, kartında "Yakında" yazar (#178). Mini oyun kataloğu, açılış sahnesi ve odadakilerin hazır olduğu daha yok. Oyunun ne zaman başladığı **açık** (AS29), açılış sahnesinin içeriği **açık** (AS30).
 
 ### Kampüs hayatı ile Sandbox'ın farkı
 
