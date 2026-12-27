@@ -32,14 +32,14 @@ export function room({log=()=>{},code=newCode(),sakla=20000,degis=()=>{}}={}){le
   let kalan=null; // eleme yarışı: henüz elenmemiş yerler
   /** eleme kararını kim verir: kurucu; o yarıştan çıktıysa yarıştaki en küçük numara */
   const hakem=()=>{const h=host();return h?.yr?h:[...P.values()].filter(p=>p.yr&&!p.uz).sort((a,b)=>a.i-b.i)[0]};
-  const list=()=>{const h=host();all({t:'list',L:[...P.values()].map(p=>({i:p.i,n:p.n,c:p.c,pl:p.pl,m:p.m||'',g:p.g||'',h:p===h?1:0}))})};
+  const list=()=>{const h=host();all({t:'list',L:[...P.values()].map(p=>({i:p.i,n:p.n,c:p.c,pl:p.pl,m:p.m||'',g:p.g||'',o:p.o||'',h:p===h?1:0}))})};
   const drop=p=>{if(P.get(p.i)!==p)return;P.delete(p.i);clearInterval(p.tm);log(`${p.n} ayrıldı (${P.size}/${MAX})`);p.s.destroy();list();degis()};
   // bağlantı koptu: yeri bir süre tutulur, aynı jetonla dönen oyuncu yerini ve kuruculuğunu geri alır
   const kop=(p,s)=>{if(p.s!==s||p.uz)return;if(!p.ok||!sakla)return drop(p);p.uz=Date.now();s.destroy();list()};
   function message(p,m){if(!m||typeof m!=='object')return;
     if(m.t==='s'&&Array.isArray(m.d)&&m.d.length<=40&&m.d.every(Number.isFinite)){p.yr=m.d[22]>0;all({t:'s',i:p.i,d:m.d},p);return} // d[22]: yarışta mı
     if(m.t==='p'){send(p,{t:'p',c:num(m.c,0,1e15),s:Date.now()});return}
-    if(m.t==='hi'){p.n=name(m.n);p.c=String(m.c||'').replace(/[^a-z0-9]/g,'').slice(0,16);p.pl=String(m.pl||'').replace(/[^A-Z0-9 ]/g,'').slice(0,11);p.m=String(m.m||'').replace(/[^0-9a-f]/g,'').slice(0,8);p.g=String(m.g||'').replace(/[^0-9a-z]/g,'').slice(0,40);if(!p.ok){p.ok=1;log(`${p.n} katıldı (${P.size}/${MAX})`)}list();return}
+    if(m.t==='hi'){p.n=name(m.n);p.c=String(m.c||'').replace(/[^a-z0-9]/g,'').slice(0,16);p.pl=String(m.pl||'').replace(/[^A-Z0-9 ]/g,'').slice(0,11);p.m=String(m.m||'').replace(/[^0-9a-f]/g,'').slice(0,8);p.g=String(m.g||'').replace(/[^0-9a-z]/g,'').slice(0,40);p.o=String(m.o||'').replace(/[^0-9a-z]/g,'').slice(0,12);if(!p.ok){p.ok=1;log(`${p.n} katıldı (${P.size}/${MAX})`)}list();return}
     // eleme: yalnız hakem bildirir, yalnız yarıştaki biri bir kez elenir, kaçıncı olduğunu sunucu sayar
     if(m.t==='ele'){const A=kalan?[...kalan].filter(i=>P.get(i)?.yr):[];if(A.length<2||!A.includes(m.i)||p!==hakem())return;kalan.delete(m.i);all({t:'ele',i:m.i,p:A.length});if(A.length===2)kalan=null;return}
     if(m.t==='fin'){all({t:'fin',i:p.i,T:num(m.T,0,1e5),b:num(m.b,0,1e5)});return}
