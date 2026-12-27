@@ -740,3 +740,11 @@ Görev planında yazmayan her karar buraya girer. Yeni kayıt **en alta** ekleni
 - **Karar:** Fotoğrafı bulunamayan cepheler komşu cepheye göre çizildi, listesi raporda.
 - **Neden:** Eski modelde B2'nin kapısı 4,7 m'lik tuğla kaidenin içindeydi, fotoğrafta zemin katta. Beş yurt da aynı düz cepheydi, balkon, kule, burun ve bağlantı yoktu.
 - **Etkisi:** N9 (#76), M5 (#43), N16-N19 aynı parçaları kullanabilir; `blender/yurt-b2.blend`, `yurt-b12`, `yurt-b5`, `yurt-f`, `yurt-g` ve oyuna giden dosyaları, `docs/raporlar/76-duz-yurtlar.md`
+
+## 2026-12-27 · 28 Aralık yayını: üç mod açık, Kampüs hayatı kilitli
+- **Kim:** Batu; ayrıntıları Claude önerdi, Batu onayladı
+- **Karar:** 28 Aralık'ta herkese açık site güncellenir. Yarış, Mini oyunlar ve Sandbox açılır; Kampüs hayatı kartı "Yakında" yazar, odadaki seçeneği de kilitlidir. Geliştirme sürümünde açık kalır, kayıtlar silinmez.
+- **Karar:** Mini oyunlarda 13 oyunun hepsi katalogdan açılır. Tavla, Kafa topu ve Penaltılar arkadaşa karşı da oynanır, ötekiler şimdilik tek kişiliktir. Odada üç dört kişi varsa iki kişi oynar, ötekiler bekler.
+- **Karar:** Sandbox'ta altı başlangıç yeri kalır, saat ve hava da başta seçilir.
+- **Karar:** Mezunların bağışı için menüye "Destek ol" düğmesi, kampüse iki üç pano konur; ikisi de PayPal'ı açar. Yazı oyunun ekibi adınadır, üniversite adına değil.
+- **Etkisi:** C10 (#178), C11 (#179), A7 (#180), O2 (#120), Z5 (#121), A1 (#36)
