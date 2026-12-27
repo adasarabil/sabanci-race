@@ -513,6 +513,13 @@ Görev planında yazmayan her karar buraya girer. Yeni kayıt **en alta** ekleni
 - **Karar:** Bu turda harita dosyalarına dokunulmadı, N4'ün zemin işi onları kullanacak. Haritadan gelen kusurlar #23'te listelendi.
 - **Etkisi:** D1 (#23), N4 (#71); `src/world/landmarks.js` (`basamaklar`), `src/world/ground.js`, `src/world/spots.js`
 
+## 2026-12-27 · Yeni kıyafetler
+- **Kim:** İşi Batu tanımladı (C2, #47); parça seçimi ve ayrıntılar Claude, onaysız
+- **Karar:** 8 üst (bol tişört, şişme yelek, fermuarlı kapüşonlu, boğazlı kazak, hırka, forma, trençkot, kısa üst), 5 alt (yırtık kot, tayt, bol kumaş, kot şort, kargo şort) ve 3 ayakkabı (kalın taban, uzun çizme, sandalet) eklendi. Hepsi bedava; satılması E5'in işi (#27).
+- **Karar:** Kısa üst yalnız kadın karakterde seçilir (elbise ve etekler gibi). Formanın düz hâlinde sırtta 34 yazar, desen seçilirse desen gelir.
+- **Karar:** Eski sürümle oynayan arkadaş yeni kıyafeti tanımaz, varsayılan kapüşonlu ve kotla görür. Uzaktan çizilen sade modelde yeni kıyafet en yakın eski biçimle görünür.
+- **Karar:** Bel çantasının kemeri bütün üstlerde biraz dışarı alındı; eskiden kazağa gömülüyordu.
+- **Etkisi:** C2 (#47), E5 (#27); `src/karakter/karakter.js`, `src/world/hero.js`
 ## 2026-12-27 · Kampüsteki insanların modeli
 - **Kim:** İşi Batu tanımladı (C1, #46); ayrıntılar Claude, onaysız
 - **Karar:** Kalabalık ucuz tek örgülü modelde kalır, uzaktaki dört sade modelin üçgen sayısı değişmez. Yalnız en yakın 44 kişinin modeline yaka eklendi (5.572 yerine 5.684 üçgen).
