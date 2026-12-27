@@ -52,6 +52,7 @@ Sıradaki işler: [roadmap.md](roadmap.md).
 | `src/car/park.js`, `src/car/hasar.js` | Park etmiş araçların itilmesi; görsel hasarın hesabı (çizimi `model.js` içinde) |
 | `src/car/yikim.js`, `src/game/yikim.js` | Yıkılan eşyalar. İlki hesap: `TUR` tablosu her türün kaç jul ile koptuğunu ve kütlesini tutar, eşya kendi örneğiyle çizilir, ayaktayken maliyeti yoktur. İkincisi oyundaki karşılığı: ses, kıvılcım, sönen lamba, ağ iletisi (`yik`), yerine dönüş. Yeni eşya: `scene.userData.yikim.ekle({tur,x,y,z,a,P:[[örgü,sıra]],c:çarpışma})` |
 | `src/world/` | Zemin, binalar, iç mekânlar, ağaçlar, insanlar, gökyüzü, özel noktalar |
+| `src/tutanak.js`, `src/game/guvenlik.js`, `src/game/posta.js` | Güvenlik: kurallar (`Sinir` neye kızar, `Kovalama` ne zaman yakalar), oyuna bağlanması ve ekrandaki şerit, telefondaki Posta. Yeni suç: `SUC`'a adı, `CEZA`'ya tutarı, başlatan yerde `kovala('ad')`. Kovalayanın hızı `raid.js` içindeki `KOV` (`raporlar/187-guvenlik.md`) |
 | `src/kayit.js` | Oyuncunun tek kaydı: okuma, yazma, eski kaydı taşıma ([aşağıda](#kayıt)) |
 | `src/game/anamenu.js`, `src/game/anamenu-html.js` | Ana menü: dört mod, modların ilk ekranı ve oda ekranı; iskeleti. Öğenin hangi ekranlarda görüneceği `data-m`'de yazar. `opt.mode` eski değerleriyle kalır (`race`, `time`, `free`, `net`), oynanan mod `D.mod`'dadır (`yaris`, `hayat`, `sandbox`, `oda`) |
 | `src/css/menu/`, `tools/kart.mjs` | Mod kartlarının görüntüleri ve onları oyundan çeken araç |

@@ -21,6 +21,8 @@ export const MADALYA=[150,300,600],MADALYA_AD=['Bronz','Gümüş','Altın'];
 export const SURE={'kampüsçevresi':[95,77,69.5],'gölturu':[76,63,56.5],'büyükkampüs':[156,132,119.5],'opetkaçamağı':[142,118,108.5],'tekelseferi':[183,155,138.5],'ormanrallisi':[243,206,191.5]};
 /** Kampüs hayatı işleri: kuryelik paket başına [en az, en çok] */
 export const IS={davet:200,foto:150,kurye:[50,150],kutu:500};
+/** güvenliğin cezaları; hız cezası sınırı aşan her km/s ile büyür, bir tutanak en'i geçmez (src/tutanak.js) */
+export const CEZA={hiz:80,hizKm:2,hizEn:180,carpma:200,kapi:200,drift:80,korna:50,kacmak:50,en:300};
 /** Kampüs hayatı'nda ders ve mini oyun: geçer notta puan başına, ve dersi ilk geçişte burs */
 export const DERS_ODUL={puan:.8,burs:250};
 /** aynı işi art arda yapınca ödülün kaçta kaçı kalır; başka bir iş yapınca başa döner */

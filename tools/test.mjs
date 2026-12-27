@@ -205,6 +205,16 @@ console.log('Garaj kamerası');
   ok(!duvar.length,'duvar',duvar.length?duvar.length+' açıda duvarda: '+duvar.slice(0,4).join(' '):'her açıda odanın içinde ya da açık kapının önünde');
   ok(yakin>2.9&&sicra<.05,'uzaklık',`en yakın ${yakin.toFixed(2)} m, derecenin onda birinde en çok ${(sicra*100).toFixed(1)} cm değişir`)}
 
+console.log('Güvenlik ve tutanak');
+{const{Sinir,Kovalama,cezaKes,postaOku,SUC}=await import('../src/tutanak.js'),{CEZA}=await import('../src/denge.js'),sur=(g,n=12)=>{const s=new Sinir,L=[];for(let t=0;t<n;t+=.05){const r=s.adim(.05,g);if(r)L.push([r,t]);if(r&&r!=='uyari')break}return L};
+  const h=sur({gor:1,hiz:80});ok(h[0]?.[0]==='uyari'&&h[1]?.[0]==='hiz'&&h[1][1]-h[0][1]>.6,'hız','önce uyarı, sonra kovalamaca',JSON.stringify(h));
+  ok(!sur({gor:0,hiz:150,drift:1,korna:1}).length,'görmeyen güvenlik','kızmaz');ok(!sur({gor:1,hiz:50}).length,'sınırda giden','ceza yemez');ok(sur({gor:1,hiz:30,drift:1}).at(-1)[0]==='drift'&&sur({gor:1,hiz:0,korna:1}).at(-1)[0]==='korna','drift ve korna','kendi suçuyla yazılır');
+  {const s=new Sinir;for(let i=0;i<14;i++)s.adim(.05,{gor:1,hiz:80});const v=s.v;for(let i=0;i<200;i++)s.adim(.05,{gor:1,hiz:40});ok(v>.3&&s.v===0&&!s.uyardi,'yavaşlayınca','siniri geçer')}
+  const kov=(g,n=130)=>{const k=new Kovalama;for(let t=0;t<n;t+=.05){const r=k.adim(.05,g(t));if(r)return[r,t]}return[null,n]};
+  const dur=kov(()=>({d:6,hiz:0,gor:1})),yav=kov(()=>({d:7,hiz:8,gor:1})),uz=kov(()=>({d:140,hiz:35,gor:0})),orta=kov(()=>({d:40,hiz:20,gor:1}),50);
+  ok(dur[0]==='yakaladi'&&dur[1]<1.6,'duran','hemen yakalanır');ok(yav[0]==='yakaladi'&&yav[1]>3,'yanında yavaş giden','birkaç saniyede yakalanır');ok(uz[0]==='kactin'&&uz[1]>2,'uzaklaşan','kaçar');ok(orta[0]===null,'gözünün önündeki','ne kaçar ne yakalanır');ok(kov(()=>({d:40,hiz:20,gor:1}))[0]==='kactin','uzun kovalamaca','biter');
+  const c=cezaKes(['hiz','hiz','carpma','yok'],90),b=cezaKes(['hiz'],400);ok(c.L.length===2&&c.top<=CEZA.en&&b.top===CEZA.hizEn&&Object.keys(SUC).every(k=>CEZA[k]>0),'ceza','aynı suç bir kez, üst sınır aşılmaz',JSON.stringify(c));
+  const m={no:1,L:[['hiz',100]],top:100,kesilen:40,plaka:'34 SU 1999',yer:'Göl',gun:'1 Ocak',saat:'12:00',not:'x'};ok(postaOku([m,{...m,L:[['uydurma',1]]},null,{no:2}]).length===1&&!postaOku('x').length,'bozuk posta','atılır')}
 console.log('Fakülteler ligi');
 {const gor=new Set(),paket=[],gez=f=>{if(gor.has(f))return;gor.add(f);for(const[,m]of readFileSync(f,'utf8').matchAll(/(?:^|;) *(?:import|export)(?: *|[\w\s{},*$]*?\bfrom *)['"]([^'"\n]+)['"]/gm))if(m.startsWith('.'))gez(f.replace(/[^/]*$/,'')+m);else if(!m.startsWith('node:'))paket.push(f+': '+m)};gez('tools/oda.mjs');ok(!paket.length&&[...gor].some(f=>f.endsWith('hafta.js')),'internet sunucusu paketsiz açılır',paket.join(', ')||'Render\'da node_modules yok')}
 {const {YEREL}=await import('../src/net.js');ok(['localhost','192.168.1.5','172.20.0.2','a-b.trycloudflare.com'].every(YEREL)&&!['kutluhangok.github.io','172.40.0.1','localhost.ornek.test'].some(h=>YEREL(h)),'internet sunucusu','Wi‑Fi ve tünelden açılan oyun kendi bilgisayarındaki odayı kullanır')}
