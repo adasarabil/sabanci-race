@@ -216,8 +216,9 @@ _fm=lambda q:P_([(-5.4+.95292*u-.30314*v,2.8+.30314*u+.95292*v) for u,v in q])  
 apr=unary_union([b['g'].buffer(4.5,join_style='mitre',mitre_limit=1.5) if b['i'] in AKA else b['g'].buffer(1.8,join_style='mitre',mitre_limit=1.5) if b['i'] in YURT else b['g'].buffer(3.2 if b['t']['building'] in('university',) or b['t'].get('name') in('SUSAM 2','D2','D1A') else 1.3) for b in blds if CAMP.contains(b['g'].centroid)])
 apr=apr.difference(_fm([(5,-7),(74.5,-7),(74.5,-.05),(5,-.05)]))
 TARH=[P_([(-343.9,179.5),(-316.4,188),(-312,173),(-339,164.4)]),P_([(-302.8,191.7),(-275,200.6),(-270.9,185.4),(-297.9,177.2)])] # iki salonun arasındaki çitli çim tarhlar (uydu)
-plaza=[obpark,P_([(20.6,-151.2),(27.3,-149.4),(23.2,-134.6),(16.5,-136.4)]),P_([(146,-24),(151,-14),(147,3),(152,6),(166,6),(172,-12),(168,-30),(153,-33)]),P_([(29,-156),(46,-150),(41,-131),(24,-137)]),Point(92,231).buffer(4.2),P_([(-134,-96),(-108,-94),(-108,-113),(-128,-114)]),P_([(-84.2,-108.3),(-93.1,-121.7),(-85.3,-131.7),(-80.3,-142.8),(-71.4,-140.6),(-80.3,-107.2)]),Point(241,27).buffer(24),Point(121.8,-5.7).buffer(34),LineString([(88,19),(131,22),(224,25)]).buffer(4.6),P_([(99,-29),(116,-37),(112,-47),(104,-46),(92,-37)]),P_([(-352,194),(-349,197),(-280,219),(-268,205),(-262,172),(-250,165),(-262,112),(-300,95),(-330,150),(-342,162),(-346,178)]).difference(unary_union(TARH)),P_([(-385,-222),(-362,-203),(-350,-215),(-372,-236)]),P_([(8,-318),(36,-311),(34,-296),(6,-303)]),LineString([(-36,555),(-46,566),(-56,572)]).buffer(1.1)]
-P=unary_union([LineString(f['p']).buffer(f['w']/2,quad_segs=4) for f in foot]+[apr]+plaza).intersection(BOX).difference(A).difference(S).difference(BU).difference(WU).difference(D).buffer(-.05).buffer(.05).simplify(.05)
+plaza=[obpark,P_([(20.6,-151.2),(27.3,-149.4),(23.2,-134.6),(16.5,-136.4)]),P_([(146,-24),(151,-14),(147,3),(152,6),(166,6),(172,-12),(168,-30),(153,-33)]),P_([(29,-156),(46,-150),(41,-131),(24,-137)]),Point(92,231).buffer(4.2),P_([(-134,-96),(-108,-94),(-108,-113),(-128,-114)]),P_([(-84.2,-108.3),(-93.1,-121.7),(-85.3,-131.7),(-80.3,-142.8),(-71.4,-140.6),(-80.3,-107.2)]),Point(241,27).buffer(24),Point(121.8,-5.7).buffer(34),LineString([(88,19),(131,22),(224,25)]).buffer(4.6),P_([(99,-29),(116,-37),(112,-47),(104,-46),(92,-37)]),P_([(-352,194),(-349,197),(-280,219),(-268,205),(-262,172),(-250,165),(-262,112),(-300,95),(-330,150),(-342,162),(-346,178)]).difference(unary_union(TARH)),P_([(-385,-222),(-362,-203),(-350,-215),(-372,-236)]),P_([(8,-318),(36,-311),(34,-296),(6,-303)]),LineString([(-36,555),(-46,566),(-56,572)]).buffer(1.1),P_([(-189.6,37.0),(-191.1,43.9),(-192.4,51.8),(-195.5,64.5),(-168.6,72.3),(-166.9,59.2),(-166.8,51.0),(-165.1,44.1)])] # sonuncusu Rektörlük'ün kuzey avlusu
+REKCIM=unary_union([P_(q) for q in([(-192.7,-0.4),(-191.0,-6.1),(-135.0,10.2),(-136.6,15.9)],[(-204.5,19.2),(-207.8,30.5),(-208.9,36.6),(-190.7,41.9),(-189.6,37.0),(-187.5,35.6),(-204.4,30.6)],[(-169.9,40.7),(-170.4,44.2),(-165.5,46.4),(-166.3,50.0),(-146.2,55.9),(-143.5,46.8),(-148.3,45.4),(-149.7,46.6)])]) # Rektörlük'ün dibinde taş değil çim olan yerler: revağın önü, batı merdiveninin yanı, kuzey duvarının dibi ve otopark yamacı (Street View)
+P=unary_union([LineString(f['p']).buffer(f['w']/2,quad_segs=4) for f in foot]+[apr.difference(REKCIM)]+plaza).intersection(BOX).difference(A).difference(S).difference(BU).difference(WU).difference(D).buffer(-.05).buffer(.05).simplify(.05)
 P=unary_union([g for g in getattr(P,'geoms',[P]) if g.area>2])
 # Katman düzeni (alttan üste): çim, toprak, taş, kaldırım, asfalt. Kampüste iki sert yüzey ya da duvar arasında 1,6 m'den dar çim şeridi ve 30 m²'den küçük çim adası bırakma; sivri uçları törpüle.
 geo=lambda g:[p for p in getattr(g,'geoms',[g]) if p.geom_type=='Polygon']
@@ -433,7 +434,26 @@ def yurtKot():
     STAIR=[s for s in STAIR if not(math.dist(s['p'][0][:2],(181,76.8))<1 or math.dist(s['p'][0][:2],(211.8,51.9))<1)]
     q=np.array([C(u,-2,0)[:2] for u in np.linspace(M2[0]-.4,M2[1]+1,9)]);z=map_coordinates(H,[(q[:,1]-Y0)/CELL,(q[:,0]-X0)/CELL],order=1)+.08*np.sin(np.linspace(0,np.pi,9)) # basamaklar arazinin eğrisine oturur: uçları yolla aynı kotta
     STAIR.append({'w':3,'p':[P2((*a,b)) for a,b in zip(q,z)]})
-STAIR=yayaKot();otoparkKot();fmanKot();umKot();yurtKot()
+def rekKot():
+    """Rektörlük'ün çevresi (Street View, docs/raporlar/78-rektorluk.md): güneyi ve revağı düz, kuzey avlusu 3,7 m aşağıda. Aradaki fark batıda dış merdivenle,
+    revağın içinde doğu ucundaki merdivenle çıkılır. Yükseklik verisi 25 m aralıklı olduğundan burayı tek yokuş yapmıştı. u güney duvarı boyunca (doğuya), v içeri (kuzeye)."""
+    a,b=np.array((-195.21,-1.05)),np.array((-138.33,15.49));d=(b-a)/np.hypot(*(b-a));E=lambda u,v:tuple(a+d*u+np.array([-d[1],d[0]])*v);L=[];iz=lambda *q:[L.append((*E(*p[:2]),p[2],*E(*k[:2]),k[2])) for p,k in zip(q,q[1:])]
+    F,K,D=13.05,9.35,14.95 # güney düzlüğü, kuzey avlusu, revağın doğu ucu (çatılı yolun kotu)
+    for v in(.5,3.5,6.4,8.5,11):iz((-1.5,v,F),(36.6,v,F));iz((37.4,v,F),(41,v,D-.12));iz((41.8,v,D),(59.5,v,D)) # revak ve içindeki merdivenin altı
+    for v in(3,10,17,22):iz((-8,v,F-.05),(-1,v,F))
+    iz((-5.6,-7,F-.1),(-5.6,22.3,F))
+    for u in(-7.9,-5.6,-3.3,-1):iz((u,32.1,K-.04),(u,28,11.06));iz((u,27.8,11.08),(u,26.7,11.08));iz((u,26.4,11.1),(u,22.8,F-.12)) # batıdaki merdivenin altı
+    iz((-5.6,33,K),(-5.6,46,9.5),(-5.6,57,9.75))
+    for v in(30,33,35.5,39,44):iz((-1,v,K),(47,v,K))
+    iz((8,50,9.7),(46,50,9.7));iz((48,34.5,K+.1),(57,34.5,11.3)) # kuzeydoğuda otoparka çıkan yamaç
+    iz((-1,-1.5,F-.1),(36.6,-1.5,F-.1));iz((37.4,-1.5,F),(41,-1.5,D-.1));iz((41.8,-1.5,D),(60,-1.5,D+.1)) # güney
+    iz((-5,-6,F-.25),(36,-6,F-.25));iz((0,-13,12.5),(34,-13,12.6));iz((46,-6,15.3),(60,-6,15.7))
+    f=zemOrt(Polygon([E(*q) for q in((-26,-28),(-27,30),(-22,57),(-8,61),(14,64),(60,64),(71,52),(71,30),(77,8),(73,-14),(50,-38),(0,-42))]),unary_union([A.buffer(1.4)]+[p.buffer(.6) for p in parks]+[g['g'].buffer(2) for g in blds if g['t'].get('name')=='SL']),L)
+    log('Rektörlük çevresi: %d hücre, %.2f..%.2f m'%((np.abs(f)>.05).sum(),f.min(),f.max()));P2=lambda u,v,z:[round(float(q),2) for q in(*E(u,v),z)]
+    for w,q in((4,((-5.6,32,K+.03),(-5.6,28,11.2))),(4,((-5.6,28,11.2),(-5.6,26.6,11.2))),(4,((-5.6,26.6,11.2),(-5.6,22.6,F))),(4,((-5.6,22.6,F-.03),(-5.6,21,F-.03))),(5,((37,3.8,F+.03),(41,3.8,D))),(5,((41,3.8,D-.03),(42.8,3.8,D-.03)))): # sondaki düz taş 2 m'lik arazi ızgarasının yuvarladığı ağzı örter
+        STAIR.append({'w':w,**({'d':1} if q[0][2]==q[1][2] else {}),'p':[P2(*k) for k in q]})
+        g=[(u,v) for u in np.linspace(-1,1,9) for v in np.linspace(0,1,17)];x=np.array([np.array(E(*np.array(q[0][:2])*(1-t)+np.array(q[1][:2])*t))+(d if abs(q[0][0]-q[1][0])<1 else np.array([-d[1],d[0]]))*k*w*.48 for k,t in g]);h=map_coordinates(H,[(x[:,1]-Y0)/CELL,(x[:,0]-X0)/CELL],order=1);e_=h-np.array([q[0][2]*(1-t)+q[1][2]*t for _,t in g]);log('  merdiven: arazi basamak çizgisine göre %.2f..%.2f m'%(e_.min(),e_.max()))
+STAIR=yayaKot();otoparkKot();fmanKot();umKot();yurtKot();rekKot()
 for s in STAIR:
     if abs(s['p'][0][0]-59.1)<.5 and abs(s['p'][0][1]+30.3)<.5:s['r']=1 # çimdeki renkli merdiven, src/world/renkli.js çizer
 Hf=lambda x,y:map_coordinates(H,[(np.asarray(y)-Y0)/CELL,(np.asarray(x)-X0)/CELL],order=1,mode='nearest')

@@ -128,8 +128,8 @@ export function kur(s,ozelle){
   // taban, zemin kotu ve çarpışma: bina oyunda zaten Blender'dansa oradaki bilgi sürer, taban şekli değişmez
   let b;const D=ana.dunya,[a,z]=kutu(D);
   if(eski){const{f,g,...k}=eski.b;b={...k,r:g[0]};
-    // haritadaki taban sonradan değiştiyse (tools/build-map.py) köşeler ve zemin kotu yeni tabandan alınır
-    if(e.oyun&&!b.P.every(p=>kenar(p,e.oyun.o)<.2)){const Q=e.oyun.o.map(p=>[p,yerKotu(s,p)]).filter(q=>q[1]!==undefined);if(Q.length){b.P=Q.map(q=>q[0]);b.y=Q.map(q=>+q[1].toFixed(2))}}}
+    // haritadaki taban ya da zemin sonradan değiştiyse (tools/build-map.py; zeminde ana nesnenin `zemin` özelliği söyler) köşeler ve kotları yeniden alınır
+    if(e.oyun&&(ana.zemin||!b.P.every(p=>kenar(p,e.oyun.o)<.2))){const Q=e.oyun.o.map(p=>[p,yerKotu(s,p)]).filter(q=>q[1]!==undefined);if(Q.length){b.P=Q.map(q=>q[0]);b.y=Q.map(q=>+q[1].toFixed(2))}}}
   else{
     const alt=a[2]+1.5,P=(e.oyun?e.oyun.o:kabuk(D.filter(p=>p[2]<alt))).map(p=>[+p[0].toFixed(2),+p[1].toFixed(2)]),Q=P.map(p=>[p,yerKotu(s,p)]).filter(q=>q[1]!==undefined);
     if(!Q.length)throw new Error('binanın altında "Zemin Arazi" bulunamadı, yüksekliği bilinemiyor');
