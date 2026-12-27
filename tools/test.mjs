@@ -1,6 +1,7 @@
 // Tek komutla bütün görüntüsüz testler: npm test
 // Fizik, 6 rotada yapay zekâ yarışı ve depodaki sıkıştırılmış haritaların güncelliği. Sınır aşılırsa 1 ile çıkar.
 import {tavlaTest} from './test-tavla.mjs';
+import {gorevTest} from './test-gorev.mjs';
 import {execFile} from 'node:child_process';
 import {existsSync,readFileSync,readdirSync} from 'node:fs';
 import {gunzipSync} from 'node:zlib';
@@ -60,6 +61,9 @@ binaNode();const[bufe,yeni]=await Promise.all(['kiosks','yeni'].map(f=>import(`.
 
 console.log('Tavla');
 {const t=tavlaTest();ok(!t.bad.length,'kurallar',t.bad.length?t.bad.join('; '):t.ne)}
+
+console.log('Görev motoru');
+gorevTest(ok);
 
 console.log('Fizik');
 {const[s,i]=await Promise.all([sim('fizik'),sim('fizik','islak')]),a=num(s,/0-100: ([\d.]+)/),f=num(s,/fren: ([\d.]+)/),y=num(s,/ivme: ([\d.]+)/);
