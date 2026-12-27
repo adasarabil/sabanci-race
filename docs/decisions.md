@@ -81,6 +81,7 @@ Görev planında yazmayan her karar buraya girer. Yeni kayıt **en alta** ekleni
 - **Karar:** 1110'daki seyirci kalabalığı kaldırıldı, yalnız sahnedeki konuşmacılar kaldı. Koltuklara oturulabilir. Dersliklerdeki doluluk da azaltıldı (Claude).
 - **Neden:** Kalabalık oyunu kastırıyordu.
 - **Etkisi:** #31, `src/world/fman.js`
+
 ## 2026-12-26 · Işınlanınca araba yerinde kalır
 - **Kim:** Batu
 - **Karar:** Yayayken ışınlanan oyuncu seçtiği noktaya yaya gider, araba yerinde durur. Arabadayken arabayla gider.
@@ -184,6 +185,7 @@ Görev planında yazmayan her karar buraya girer. Yeni kayıt **en alta** ekleni
 - **Karar:** İlk adımlar görev motoru (#12) beklenmeden veri listesi olarak yazıldı (`src/rehber.js`). Motor gelince liste oraya taşınır. Daha önce oynamış kişiye gösterilmez.
 - **Neden:** Beklenen işler bitmeden denenebilsin, sonra yeniden yazılmasın.
 - **Etkisi:** #37, #66, #67; `src/stil.js`, `src/sesler.js`, `src/rehber.js`
+
 ## 2026-12-26 · Işık efektleri, göl ve yağmur bulutları
 - **Kim:** Ada istedi; hangi efektlerin ekleneceğini Claude seçti, Batu ve Kutlu onaylamadı
 - **Karar:** Güneş hüzmesi, lens çizgisi ve ekran uzayı yansıma eklendi. Dengeli ve Yüksek'te açık, "Hızlı"da ve telefonda kapalı; menüye "Işık efektleri" ayarı kondu (`opt.isik`).
@@ -191,6 +193,7 @@ Görev planında yazmayan her karar buraya girer. Yeni kayıt **en alta** ekleni
 - **Karar:** Hacimsel bulut, ışın yürütmeli buhar ve okyanus dalga spektrumu yapılmadı: tümleşik kartta ağır, küçük göl için fazla. Uzak tepeler ve prosedürel şehir de değişmedi: bina görevleriyle (N1-N26) çakışırdı.
 - **Neden:** Sürüşte ve gölde en çok görülen yerler bunlar. Yağmurda yolun güneşli göğü yansıtması hataydı.
 - **Etkisi:** `src/isik.js`, `docs/raporlar/29-isik-ve-su.md`, D3 (#29)
+
 ## 2026-12-26 · El freniyle başlayan drift gazla sürer
 - **Kim:** Drifti kolaylaştırmayı Ada istedi; ölçüler Claude, onaysız
 - **Karar:** El freniyle kayma başlayınca drift görevindeki kolaylık açılır. Gaz ya da direksiyon bırakılınca, ters kırınca ve araba toparlanınca kapanır. Yalnız oyuncunun arabasında çalışır, el freni kullanılmayan sürüş aynıdır.
@@ -227,6 +230,7 @@ Görev planında yazmayan her karar buraya girer. Yeni kayıt **en alta** ekleni
 - **Karar:** Kaydedilen yerde durulamıyorsa en yakın uygun yere, harita dışındaysa seçili başlangıç yerine konur. Jetskideyken kapatan kıyıda, arkadaşının arabasındayken kapatan yaya devam eder.
 - **Karar:** Saat "Gerçek saat" ayarındaysa kayıttaki değil o anki saat kullanılır.
 - **Etkisi:** K2 (#15), `src/game/devam.js`, `src/devam.js`, `src/oyun/gorev.js`
+
 ## 2026-12-27 · Binalar Blender'dan tek komutla, her biri kendi dosyasına aktarılır
 - **Kim:** İşi Batu tanımladı (N1, #64); ayrıntılar Claude, onaysız
 - **Karar:** `npm run bina <ad>` binayı `public/m/bina/<ad>.z` dosyasına yazar. Bu dosya varsa oyun onu, yoksa `bina.z` içindeki eski hâli kullanır. `bina.z` artık yeniden üretilmez.
@@ -245,6 +249,7 @@ Görev planında yazmayan her karar buraya girer. Yeni kayıt **en alta** ekleni
 - **Karar:** Adımlar kayda sıra numarasıyla değil `id` ile yazılır, listeye sonradan adım eklenince eski kayıt kaymaz.
 - **Karar:** İki deneme görevi yalnız `?dev` ile başlatılır, oyuncu görmez. Telefondaki Görevler uygulamasına yalnız sade kartlar eklendi, asıl defter G3'te.
 - **Etkisi:** G1 (#12), `src/gorev/`, `docs/gorevler.md`; G2, G3, G5 ve G6 bunun üstüne kurulur
+
 ## 2026-12-27 · Oyuna özel bina değişiklikleri aktarırken korunur
 - **Kim:** Farkların kendisi eski kararlar (FMAN'ın terası, Üniversite Merkezi'nin sundurması, çatılı yol sütunları); saklama biçimi Claude, onaysız
 - **Karar:** Oyunda bilerek gerçeğinden farklı duran beş yapının farkı `blender/oyun/<ad>.z` dosyasında durur ve her `npm run bina` komutunda uygulanır. Blender dosyaları gerçekteki gibi kalır.
@@ -284,6 +289,7 @@ Görev planında yazmayan her karar buraya girer. Yeni kayıt **en alta** ekleni
 - **Karar:** Ağaç listesi yenilenirken binaların ufukta kapladığı yer hesaplanır, tamamen arkada kalan ağaç atlanır. Yakındakinin gölgesi yine düşer.
 - **Neden:** Bina çevresinde görüş açısındaki ağaçların yaklaşık %80'i arkada kalıyor. GTX 1050 Ti'de kare süresine etkisi ölçülemedi; yenileme başına 0,9 ms kadar işlemci süresi ekliyor. Zayıf ekran kartında da kazanç çıkmazsa kaldırılabilir (`perde.js`).
 - **Etkisi:** D6 (#116); `src/world/perde.js`, `src/world/buildings.js`
+
 ## 2026-12-27 · Oyun dört modla açılır, ilerlemeleri ayrıdır
 - **Kim:** Batu
 - **Karar:** Oyuncu başta Yarış, Mini oyunlar, Kampüs hayatı ve Sandbox'tan birini seçer. Her modun ilerlemesi ayrıdır, her mod arkadaşlarla da oynanır.
@@ -409,6 +415,7 @@ Görev planında yazmayan her karar buraya girer. Yeni kayıt **en alta** ekleni
 - **Karar:** #71 "zemine dokunma, ayrı görev aç" diyordu. Yemekhanenin çevresindeki zemin de bu görevde değişir.
 - **Neden:** Bina, merdiven ve zemin birbirine oturuyor; ayrı görevde yapılırsa duvar dibi ve basamaklar iki kez düzeltilir.
 - **Etkisi:** N4 (#71), M4 (#32), harita dosyaları; `tools/build-map.py`, `blender/universite-merkezi.blend`, `blender/buyuk-merdiven.blend`
+
 ## 2026-12-27 · 31'den büyük duruşlar ağda ayrı alanda gider
 - **Kim:** İşi Batu tanımladı (B5, #68); yöntemi Claude seçti, onaysız
 - **Karar:** Duruşun kendisi durum dizisinin sonuna eklenen 30. alanda gider. 21. alan aynı kaldı: eski sürüm onu okumaya devam eder.
@@ -445,6 +452,7 @@ Görev planında yazmayan her karar buraya girer. Yeni kayıt **en alta** ekleni
 - **Karar:** Merdiveni `blender/buyuk-merdiven.blend` değil `src/world/renkli.js` çizer. Merdivenler oyuna zaten harita listesinden geliyor, `npm run bina` bu dosyayı aktarmıyor. Blender dosyası eski, gri hâliyle kalır.
 - **Karar:** Yan duvarlardan yürüyerek geçilmez; merdivene alttan ya da üstten girilir.
 - **Etkisi:** N4 (#71), D4 (#30); `tools/build-map.py`, `docs/raporlar/71-universite-merkezi.md`
+
 ## 2026-12-27 · Ana giriş fotoğraftan yenilendi
 - **Kim:** İşi Batu tanımladı (N8, #75); ayrıntılar Claude, onaysız
 - **Karar:** Duvarların üstü artık düz. Oyunda kapıdan uca doğru 4,7 metreden 2,7 metreye iniyordu; gerçekte 4,5 metrede düz gidiyor, uca yakın 70 cm'lik tek basamakla alçalıyor. Kulübe 3,9 yerine 4,7 metre.
@@ -458,6 +466,7 @@ Görev planında yazmayan her karar buraya girer. Yeni kayıt **en alta** ekleni
 - **Karar:** Gerçekte binada yalnız "SABANCI ÜNİVERSİTESİ" yazıyor. Oyunda bulunabilsin diye "YEMEKHANE" küçük harflerle saçağın alnında kaldı.
 - **Karar:** Girişteki ayaklar duvarın önüne eklendi, kapı gerçekteki gibi içeri çekilmedi: taban çizgisi ve salon yerinde kalsın diye.
 - **Etkisi:** N4 (#71), M4; `blender/README.md`, `src/world/interiors.js`, `public/m/yaya.z`
+
 ## 2026-12-27 · Birlikte oyunda arkadaşın arabası itilir, "Tekrar" arkadaşa gider
 - **Kim:** İşi Batu tanımladı (B1, #35); ayrıntılar Claude, onaysız
 - **Sorun:** Arkadaşın arabası benim ekranımda duvar gibiydi. Çarpan araç orada durduğu için arkadaşa da "gelip duran bir araba" gidiyordu: 40 km/s ile çarpınca 9 cm oynuyordu.
@@ -520,12 +529,14 @@ Görev planında yazmayan her karar buraya girer. Yeni kayıt **en alta** ekleni
 - **Karar:** Eski sürümle oynayan arkadaş yeni kıyafeti tanımaz, varsayılan kapüşonlu ve kotla görür. Uzaktan çizilen sade modelde yeni kıyafet en yakın eski biçimle görünür.
 - **Karar:** Bel çantasının kemeri bütün üstlerde biraz dışarı alındı; eskiden kazağa gömülüyordu.
 - **Etkisi:** C2 (#47), E5 (#27); `src/karakter/karakter.js`, `src/world/hero.js`
+
 ## 2026-12-27 · Kampüsteki insanların modeli
 - **Kim:** İşi Batu tanımladı (C1, #46); ayrıntılar Claude, onaysız
 - **Karar:** Kalabalık ucuz tek örgülü modelde kalır, uzaktaki dört sade modelin üçgen sayısı değişmez. Yalnız en yakın 44 kişinin modeline yaka eklendi (5.572 yerine 5.684 üçgen).
 - **Karar:** Saç biçimi kişinin kendi sayısından seçilir: kısa saçta kırpık, yana taranmış, kıvırcık ve kâküllü; uzun saçta üç boy, düz ya da dalgalı. Kıyafet, saç rengi ve kişi sayısı eskisiyle aynıdır.
 - **Karar:** Kısa kollu üstlerin kolu dirseğin üstünde biter. Ayakta bekleyen ağırlığını tek bacağına verir, kolları gövdesine yakındır.
 - **Etkisi:** C1 (#46), C6, C7; `src/world/people.js`. Oyuncunun ayrıntılı modeli (`hero.js`) değişmedi.
+
 ## 2026-12-27 · İç mekânlar tek tek dosyalara bölündü
 - **Kim:** İşi Batu tanımladı (M1, #14); ayrıntılar Claude, onaysız
 - **Karar:** Her mekân `src/world/ic/` içinde kendi dosyasında durur, hepsi aynı iki işlevi verir: `plan` ve `insa`. Aynı binadaki dükkânlar da ayrı dosyadadır, adları bina önekiyle başlar (`uc-`, `hangar-`).
@@ -533,6 +544,7 @@ Görev planında yazmayan her karar buraya girer. Yeni kayıt **en alta** ekleni
 - **Karar:** İnşa sırası bölmeden önceki gibi kaldı. Mekânlar tek rastgele diziyi paylaşıyor; sıra değişseydi insanlar ve eşyalar yer değiştirirdi.
 - **Neden:** Her binaya ayrı rastgele dizi vermek daha temiz olurdu ama görünüş değişirdi, bu görev yalnız kod taşır.
 - **Etkisi:** M2-M5; `src/world/interiors.js`, `src/world/ic/`, `PROJE.md`, `docs/gelistirme.md`
+
 ## 2026-12-27 · Eleme yarışı
 - **Kim:** İşi Batu tanımladı (Y1, #33); fikri ve ayrıntıları Claude seçti, onaysız
 - **Karar:** Yeni rota yerine yeni tür: Eleme. Yeni rota haftanın yarışındaki seçimi değiştirirdi.
@@ -541,6 +553,7 @@ Görev planında yazmayan her karar buraya girer. Yeni kayıt **en alta** ekleni
 - **Karar:** Elenen rakip yoldan kalkmaz, yavaşlayıp sağdan gider. Elenen oyuncunun yarışı biter.
 - **Karar:** Odada kimin elendiğine kurucu karar verir, herkes aynı sonucu görür. Kurucu yarıştan çıktıysa kararı yarışta kalan en küçük numaralı oyuncu verir. Bunu oda sunucusu denetler, başkasının bildirdiği eleme sayılmaz. İki kişide Klasik oynanır.
 - **Etkisi:** Y1 (#33); `src/eleme.js`, `src/game/race.js`, `src/game/setup.js`, `src/game/multi.js`, `src/game/hud.js`, `src/ui.js`, `tools/mp.mjs`
+
 ## 2026-12-27 · Göl kıyısı
 - **Kim:** İşi Batu tanımladı (D3, #29); ayrıntılar Claude, onaysız
 - **Karar:** Kıyıdaki beton kutuların yerini kayalar aldı; çakıl ve çamur bandı, kamış kümeleri ve nilüfer eklendi. Suyun kendisi değişmedi.
@@ -603,6 +616,7 @@ Görev planında yazmayan her karar buraya girer. Yeni kayıt **en alta** ekleni
 - **Karar:** Tezgâhtaki usta bilgisayarın yanına geçti, eski yerinde kanadın önünü kesiyordu.
 - **Karar:** 700 pikselden dar pencerede modifiye paneli alta iner; yanda durunca arabayı bütünüyle örtüyordu. Telefon düzeni aynı.
 - **Etkisi:** Y9 (#157); `src/world/garaj-yer.js`, `src/world/garage.js`, `src/game/camera.js`, `src/css/style.css`
+
 ## 2026-12-27 · Yükleme ekranı: gece kampüs filmi
 - **Kim:** Ada istedi ve onayladı; ayrıntılar Claude
 - **Karar:** Siyah yükleme ekranının yerine kampüsün gece ışıklarında üç yerden göründüğü 12,6 saniyelik film gelir. Önce gün batımında kayan araba denendi, bulanık ve yapay durduğu için bırakıldı.
@@ -617,6 +631,7 @@ Görev planında yazmayan her karar buraya girer. Yeni kayıt **en alta** ekleni
 - **Karar:** Rektörlük'ün önündeki kavşağın ortası 2014 Street View görüntülerine göre kuruldu: geniş beton, tuğla kenar, çiçek tarhı, geçitli alçak çit, kısa çim. Arabayı durduran duvar kalktı; çit yalnız yayayı durdurur, yaya geçitlerden girer. Çit, çiçek ve çim araba geçince yatar, 16-24 saniye sonra yavaşça doğrulur. Çit hasar vermez. Gezinti dışındaki modlarda çit daha çok tutar ve göbeğin toprağı yavaşlatır.
 - **Neden:** Kalıcı ezilme seçilmedi, kavşak kısa sürede hep çiğnenmiş görünürdü. Yavaşlatma olmadan göbekten geçmek yarışta yaklaşık 2 saniye kazandırıyordu (içinden 2,6, çevresinden 4,7 sn); şimdi içinden 5,2-5,9, çevresinden 4,6-4,9 sn (Şahmeran ve Karaca, benzetim).
 - **Etkisi:** `src/world/gobek.js` (yeni), `src/world/index.js`, `trees.js`, `ground.js`, `src/game/sim.js`, `quality.js`. Harita dosyaları değişmedi. Görev numarası yok
+
 ## 2026-12-27 · Düz saha, yeni kale ve gol anı
 - **Kim:** İki kişilik denemede görüldü (#35), isteyen alpergun44; ayrıntılar Claude, onaysız
 - **Karar:** Halı saha ve büyük saha teraziye alındı. Halı sahada köşeler arasında 1,15 m, büyük sahada iki kenar arasında 6 m kot farkı vardı. Fark sahanın dışındaki çim şevde kapanır, yanlarındaki asfalt yerinde kalır.
@@ -626,6 +641,7 @@ Görev planında yazmayan her karar buraya girer. Yeni kayıt **en alta** ekleni
 - **Karar:** Direk, kurtarış ve dışarı giden top da kendi sesini ve yolunu aldı. Atışın zorluğu ve kurtarış kuralı değişmedi.
 - **Karar:** Bilgisayarda hareketi azaltma ayarı açıksa sarsıntı ve yakınlaşma olmaz.
 - **Etkisi:** B1 (#35); `src/world/ground.js` (`sahaDuz`), `src/world/kale.js`, `src/world/props.js`, `src/oyun/penalti.js`, `src/ses/sesler.js`, `tools/test-sim.mjs` (`saha`)
+
 ## 2026-12-27 · Her modun kaydı ayrı, arkadaşın odasında ayrı öğrencilik (#118)
 - **Kim:** Batu; Claude önerdi, Batu değiştirip onayladı
 - **Karar:** Para, garaj ve ilerleme her modda ayrıdır; ad, plaka, karakter ve ayarlar ortaktır. Transkript ve mezuniyet Kampüs hayatı'nındır.
@@ -716,3 +732,11 @@ Görev planında yazmayan her karar buraya girer. Yeni kayıt **en alta** ekleni
 - **Neden:** Zemin ayrı göreve kalınca aynı yer iki kez yapılıyordu (#65, #70, #71 ve #78'de kural zaten delinmişti).
 - **Kalan sınır (teknik):** `campus.json`, `map.bin` ve ortak `public/m/` dosyaları elle birleştirilemez. Değiştiren önce açık PR'lara bakar ve işi çabuk gönderir.
 - **Etkisi:** N4-N26 (#71-#93), D1 (#23); `PROJE.md`
+## 2026-12-27 · Düz yurtlar fotoğrafa göre yeniden çizildi
+- **Kim:** Yurtlara geçmeyi alpergun44 istedi; ayrıntılar Claude, onaysız
+- **Karar:** B2'nin döşemeleri kapının açıldığı kata indirildi, saçağı 3,6 m alçaldı. Aynı ölçüyle B12 2,7 m, B5 2,6 m, G 0,8 m, F 0,5 m alçaldı.
+- **Karar:** Dış duvarlar haritadaki tabanda kaldı. Gerçekte geride duran bölümler (B2 ile B12'nin ucu, F ile G'nin ortası) tabanın içine çekildi, çarpışma çizgisi `Carpisma` ile onları izler.
+- **Karar:** B2-B5 ve B5-D1 bağlantıları eklendi. İkisi de tabanın dışına yalnız baş yüksekliğinin üstünde taşar, altları açıktır.
+- **Karar:** Fotoğrafı bulunamayan cepheler komşu cepheye göre çizildi, listesi raporda.
+- **Neden:** Eski modelde B2'nin kapısı 4,7 m'lik tuğla kaidenin içindeydi, fotoğrafta zemin katta. Beş yurt da aynı düz cepheydi, balkon, kule, burun ve bağlantı yoktu.
+- **Etkisi:** N9 (#76), M5 (#43), N16-N19 aynı parçaları kullanabilir; `blender/yurt-b2.blend`, `yurt-b12`, `yurt-b5`, `yurt-f`, `yurt-g` ve oyuna giden dosyaları, `docs/raporlar/76-duz-yurtlar.md`
