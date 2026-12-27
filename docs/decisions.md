@@ -498,6 +498,14 @@ Görev planında yazmayan her karar buraya girer. Yeni kayıt **en alta** ekleni
 - **Karar:** Bildirim sesi telefona gelen mesajda, zil sesi arkadaş oyuna çağırınca çalar. Oda sohbetinin sesi değişmez. Kod sesi yine olayın adıyla ister, seçimi `Sound.secim` uygular.
 - **Etkisi:** C4 (#49), C3; `src/game/telefonum.js`, `src/ses/sesler.js`, `src/kayit.js` (`telefon` anahtarı)
 
+## 2026-12-27 · Hatalar oyunun içinden depoya bildirilir (#143)
+- **Kim:** Batu istedi ve planı onayladı; son iki madde Claude, onaysız
+- **Karar:** Ekranda hep duran "Hata" düğmesi ve K tuşu görüntüyü, modu ve koordinatı `hatalar/` klasörüne yazar. Yalnız `npm start` ile açılan oyunda vardır: yayındaki site depoya yazamaz.
+- **Karar:** `hatalar/` içindeki her klasör açık bir hatadır, düzelten aynı PR'da siler.
+- **Karar:** Görüntüde menü ve yazılar da var; arayüz hataları yalnız sahneden anlaşılmazdı. Tarayıcı bunu vermediği için sayfanın kopyası resme çevrilir, ufak farklar olabilir.
+- **Karar:** Depo herkese açık olduğu için oyuncu adı, sohbet ve plaka rapora yazılmaz. Görüntüde görünebilirler, göndermeden bakılır. Yalnız oyunun açık olduğu bilgisayar yazabilir.
+- **Etkisi:** A6 (#143); `src/hata/`, `tools/hatalar.mjs`, `CLAUDE.md`, `PROJE.md`
+
 ## 2026-12-27 · Eleme yarışı
 - **Kim:** İşi Batu tanımladı (Y1, #33); fikri ve ayrıntıları Claude seçti, onaysız
 - **Karar:** Yeni rota yerine yeni tür: Eleme. Yeni rota haftanın yarışındaki seçimi değiştirirdi.
