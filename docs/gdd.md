@@ -49,6 +49,21 @@ Açık bir yeri kendi başına doldurma: Batu ya da Kutlu ile konuşulur, karar 
 
 Bugünkü menüde Yarış, Süreli, Gezinti ve Birlikte var. "Birlikte" ayrı bir mod olmaktan çıkar, her modun içinde bir seçenek olur.
 
+### Açılış ekranları
+
+**Karar:** Oyun açılınca yalnız dört mod ve **Karakteri düzenle** görünür. Seçimler mod seçildikten sonra gelir.
+
+| Seçilen | Sonraki ekran |
+|---|---|
+| Yarış | Yarış kataloğu, sonra araba ve plaka |
+| Mini oyunlar | Mini oyun kataloğu; oyuncu istediğini seçer |
+| Kampüs hayatı | Seçim yok. Ekibin belirleyeceği açılış sahnesiyle başlar |
+| Sandbox | Araba, plaka ve doğulacak yer |
+
+Birlikte oynanıyorsa odadakiler bu ekranların hepsinde görünür: kim aktif, kim hazır.
+
+Bugün bu seçimlerin hepsi tek menüde yan yana, odadakilerin hazır olduğu görünmüyor. Ayarların, "Devam et"in ve odaya katılmanın yeri **açık** (AS28), oyunun ne zaman başladığı **açık** (AS29), açılış sahnesinin içeriği **açık** (AS30).
+
 ### Kampüs hayatı ile Sandbox'ın farkı
 
 **Karar:** fark, nelerin baştan açık olduğudur.
@@ -203,7 +218,9 @@ Bugün her oyun transkriptte bir derstir: 60 ve üstü puan geçer, harf notuna 
 - 15 zorunlu dersin hepsi geçilince (44 kredi) mezun olunur ve Odeon'daki tören açılır. Seçmeliler ortalamaya girer, mezuniyet için gerekmez.
 - Bugün arkadaşa karşı oynananlar: kafa topu, penaltılar, tavla.
 
-**Açık:** Mini oyunlar modunda oyunlar listeden mi seçilir, yerine gidilerek mi (AS11); transkript bu modun mu, kampüs hayatının mı (AS12); kalan oyunların birlikte nasıl oynanacağı (AS13).
+**Karar:** Mini oyunlar modunda oyun katalogdan seçilir, yerine gidilmez.
+
+**Açık:** transkript bu modun mu, kampüs hayatının mı (AS12); kalan oyunların birlikte nasıl oynanacağı (AS13).
 
 ## 7. Kampüs hayatı
 
@@ -375,7 +392,6 @@ Cevaplanan soru buradan silinir, cevabı ilgili bölüme ve karar defterine yaz�
 | AS8 | Mini oyunlar'da araba kilidi var mı? Odada herkes kendi arabalarıyla mı? | E2 |
 | AS9 | Gerçek marka adları kalacak mı? | Y2 |
 | AS10 | Garaja hangi parçalar eklenecek? | E6 |
-| AS11 | Mini oyunlar modunda oyun listeden mi, yerinden mi başlar? | Mod seçimi |
 | AS12 | Transkript ve mezuniyet hangi modun? | Kayıt, G4 |
 | AS13 | Tek kişilik mini oyunlar birlikte nasıl oynanır: sırayla, aynı anda, puan yarışı? | O1 |
 | AS14 | Bölümler ne kadar sürer, bölüm nasıl biter, yan karakterler kim? | G4, G5 |
@@ -389,5 +405,8 @@ Cevaplanan soru buradan silinir, cevabı ilgili bölüme ve karar defterine yaz�
 | AS23 | Hangi dersler hangi bölümde, hangi beceriyi verir? Listeyi ekip verecek | G4, G5 |
 | AS24 | Hangi kulüpler olur, görev ağaçları ne? Listeyi ekip verecek | G4, G5, C7 |
 | AS25 | Hangi şakalar yapılır, güvenlik nelere karışır, yakalanınca ne olur? | G5 |
+| AS28 | Ayarlar, "Devam et", sıralama ve odaya katılma açılışta nerede durur? | Ana menü |
+| AS29 | Birlikte oynarken herkes hazır olmadan başlanır mı, modu ve oyunu kim seçer? | Menüde oda |
+| AS30 | Kampüs hayatının açılış sahnesinde ne olur? | Açılış sahnesi, G5 |
 
 **Önce cevaplanması gerekenler:** AS5 ve AS6. Bütün ekonomi görevleri (E1-E5) bunlara bağlı.

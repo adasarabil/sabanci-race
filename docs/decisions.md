@@ -338,3 +338,11 @@ Görev planında yazmayan her karar buraya girer. Yeni kayıt **en alta** ekleni
 - **Karar:** Z4 (bisiklet ve kaykay) Sprint 4'ten Sprint 3'e alındı, G5 (hikâyenin ilk bölümü) onu bekler.
 - **Neden:** 1. sınıfta araba yok, ilk bölüm kaykay ve bisiklet olmadan oynanamaz.
 - **Etkisi:** Z4 (#42), G5 (#25), E2 (#20); `docs/roadmap.md`, `docs/gdd.md`
+
+## 2026-12-27 · Açılışta yalnız dört mod ve karakter
+- **Kim:** Batu
+- **Karar:** Açılış ekranında yalnız dört mod ve "Karakteri düzenle" durur. Yarış ve Sandbox'ta araba ve plaka, Sandbox'ta ayrıca doğulacak yer mod seçildikten sonra sorulur.
+- **Karar:** Yarış ve Mini oyunlar birer katalogla açılır, mini oyunun yerine gidilmez. Kampüs hayatı seçim sormadan ekibin belirleyeceği açılış sahnesiyle başlar.
+- **Karar:** Birlikte oynarken odadakilerin aktif ve hazır olduğu menülerde görünür.
+- **Neden:** Bugünkü menü bütün seçimleri tek ekranda gösteriyor.
+- **Etkisi:** `docs/gdd.md` "Açılış ekranları"; görevleri Backlog'da açıldı, ayrıntılarını Batu verecek
