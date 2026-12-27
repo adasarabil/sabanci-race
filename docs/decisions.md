@@ -489,3 +489,11 @@ Görev planında yazmayan her karar buraya girer. Yeni kayıt **en alta** ekleni
 - **Karar:** Puanın hesabı değişmedi, eski rekorlar geçerli.
 - **Karar:** Kurallar ekrandan ayrıldı (`tepsi-kural.js`), `npm test` zorluğu sanal oyuncularla dener. Ayar değiştiren önce `node tools/test-tepsi.mjs` çalıştırır.
 - **Etkisi:** O1 (#34), O4 (kolay, orta, zor aynı `AYAR`'dan çıkabilir); `src/oyun/tepsi.js`, `src/oyun/tepsi-kural.js`, `src/ses/sesler.js`, `tools/test-tepsi.mjs`; ölçümler [raporda](raporlar/34-tepsi.md)
+
+## 2026-12-27 · Gece ışığı ve yol boyu
+- **Kim:** İşi Batu tanımladı (D4, #30); ayrıntılar Claude, onaysız
+- **Karar:** Kampüsün yaya yollarına renkli merdivenin yanındaki gerçek küre lamba dizilir. Aralık en az 16 metredir; iki lamba arası biraz loş kalır.
+- **Karar:** Lamba ve bankların yeri haritada tutulmaz, yüklenirken yaya yollarından hesaplanır. Yol değişince kendiliğinden uyar, harita dosyasına dokunulmaz.
+- **Karar:** Işık gerçek ışık kaynağı değil, yüklenirken hazırlanan tek haritadır. Lamba sayısı kare süresini belirgin artırmaz, Hızlı ayarında ve telefonda da çalışır.
+- **Karar:** Lamba ışığı yerden 3,5 metreden sonra azalır; ağaçların tepesi daha koyu kalır.
+- **Etkisi:** D4 (#30); `src/world/lamba.js`, `src/world/props.js`, `src/core.js`, `docs/raporlar/30-gece.md`

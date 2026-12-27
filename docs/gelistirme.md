@@ -62,6 +62,7 @@ Sıradaki işler: [roadmap.md](roadmap.md).
 | `src/saat.js`, `src/game/zaman.js` | Oyun saati: geçiş saatleri (`GECIS`), günün uzunluğu (`GUN`), yerlerin saate göre doluluğu (`YOGUN`); saatin göğü sürmesi. Hangi oda ve alanın hangi yere sayıldığı `src/world/people.js`'te (`ODA`, `ACIK`) |
 | `src/world/sky.js`, `src/world/gok.js`, `src/world/gokisci.js` | Gökyüzü, güneş, ortam ışığı ve uzak gölge; göklerin renk ayarları ve dosya açma; o işi oyunu dondurmadan arka planda yapan işçi. Gök adını (`opt.sky`) değil, geçişte de doğru olan `w.sky.K` değerlerini kullan |
 | `src/world/parca.js`, `public/m/parca.z` | Blender'da üretilen NPC araçları, bisiklet, skuter, çiçek ve çalılar: kopyalanarak çizilir, uzakta sadeleşir |
+| `src/world/lamba.js` | Gece ışığı ve yol boyu: sokak ve yaya yolu lambaları, otopark direkleri, kapı önleri, bank ve çöp kutuları. Işık yüklenirken tek haritaya işlenir, malzemeler onu `src/core.js` içindeki `LAMBA` ile okur |
 | `src/world/durus.js` | Duruş ve kişi bayrağı sabitleri, hiçbir dosyayı içe aktarmaz. Yeni duruş 32'den devam eder ve `YEDEK`'e en yakın eski duruşu yazılır; kendisi `src/karakter/anim.js`'teki `DURUS` tablosuna eklenir. Unutulursa `npm test` geçmez |
 | `src/game/bakis.js` | Arabadayken etrafa bakma: sağ tuşla sürükleme, dokunmatikte sağ tarafı kaydırma |
 | `src/game/sohbet.js` | Birlikte oynayanların sohbeti: Enter ile yazma, Sohbet uygulamasının listesi |
