@@ -489,3 +489,11 @@ Görev planında yazmayan her karar buraya girer. Yeni kayıt **en alta** ekleni
 - **Karar:** Puanın hesabı değişmedi, eski rekorlar geçerli.
 - **Karar:** Kurallar ekrandan ayrıldı (`tepsi-kural.js`), `npm test` zorluğu sanal oyuncularla dener. Ayar değiştiren önce `node tools/test-tepsi.mjs` çalıştırır.
 - **Etkisi:** O1 (#34), O4 (kolay, orta, zor aynı `AYAR`'dan çıkabilir); `src/oyun/tepsi.js`, `src/oyun/tepsi-kural.js`, `src/ses/sesler.js`, `tools/test-tepsi.mjs`; ölçümler [raporda](raporlar/34-tepsi.md)
+
+## 2026-12-27 · Telefonu özelleştirme
+- **Kim:** İşi ve kapsamını Batu belirledi (C4, #49); ayrıntılar Claude, onaysız
+- **Karar:** Seçimler telefondaki yeni "Telefonum" uygulamasındadır. Galeri'deki fotoğraf açıkken de duvar kağıdı yapılabilir.
+- **Karar:** Hazır resimler oyunun kendi görüntüleridir (`public/duvar/`), altısı toplam 158 KB. Varsayılan bugünkü mavi zemindir.
+- **Karar:** Duvar kağıdı yalnız ana ekranda görünür, uygulamaların zemini koyu kalır. Araç ekranı telefonla aynı resmi kullanır.
+- **Karar:** Bildirim sesi telefona gelen mesajda, zil sesi arkadaş oyuna çağırınca çalar. Oda sohbetinin sesi değişmez. Kod sesi yine olayın adıyla ister, seçimi `Sound.secim` uygular.
+- **Etkisi:** C4 (#49), C3; `src/game/telefonum.js`, `src/ses/sesler.js`, `src/kayit.js` (`telefon` anahtarı)
