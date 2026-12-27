@@ -456,3 +456,11 @@ Görev planında yazmayan her karar buraya girer. Yeni kayıt **en alta** ekleni
 - **Karar:** Ortak renk ayarı bütün kalitelerde ve telefonda çalışır: çiğ renk yumuşar, çim ve yaprak GDD'deki yeşile kayar. Mavimsi yeşiller (tabela, koltuk) kaymaz, yoksa bina içlerinin rengi bozuluyordu.
 - **Karar (Batu):** Görevlerde belirli bir ekran kartı şart koşulmaz. Herkes kendi bilgisayarında dener, oynanıyor olması yeter.
 - **Etkisi:** D7 (#129), D4 (#30); `src/goruntu/post.js`, `src/goruntu/isik.js`, `src/world/gok.js`, `src/world/sky.js`, `src/world/hava.js`, `src/core.js`; ölçümler [raporda](raporlar/129-isik.md)
+
+## 2026-12-27 · Tepsi taşıma: zorluk yolda artar, kap düşmeden uyarır
+- **Kim:** İşi Batu tanımladı (O1, #34); oyunu seçen ve ayarlayan Claude, onaysız
+- **Karar:** Cilalanan oyun tepsi taşıma. Orta tepkili sanal oyuncunun %3'ü geçiyordu, şimdi %69'u geçiyor; acemi yine çoğunlukla kalıyor.
+- **Karar:** Denge yolun başında kolay, sonunda zor. Sınırı aşan kap yarım saniye kayar, o sürede kurtarılabilir.
+- **Karar:** Puanın hesabı değişmedi, eski rekorlar geçerli.
+- **Karar:** Kurallar ekrandan ayrıldı (`tepsi-kural.js`), `npm test` zorluğu sanal oyuncularla dener. Ayar değiştiren önce `node tools/test-tepsi.mjs` çalıştırır.
+- **Etkisi:** O1 (#34), O4 (kolay, orta, zor aynı `AYAR`'dan çıkabilir); `src/oyun/tepsi.js`, `src/oyun/tepsi-kural.js`, `src/ses/sesler.js`, `tools/test-tepsi.mjs`; ölçümler [raporda](raporlar/34-tepsi.md)
