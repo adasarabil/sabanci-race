@@ -45,6 +45,12 @@ export const LISTE={
   // yarış
   sayim:{c:'nefes',v:.31,n:[[0,440,.18,1]],ne:'geri sayım 3-2-1'},
   basla:{c:'nefes',v:.37,n:[[0,880,.55,1]],ne:'yarış başladı'},
+  direkKoptu:{c:'metal',v:.50,ara:.08,n:[[0,98,.90,1],[.012,233,.55,.8],[.05,415,.30,.45],[.11,163,.60,.5]],ne:'direk dibinden koptu'},
+  direkEgildi:{c:'metal',v:.32,ara:.3,n:[[0,131,.50,1],[.03,116,.55,.8]],ne:'direk eğildi ama kopmadı'},
+  sacDustu:{c:'metal',v:.30,ara:.07,n:[[0,277,.30,1],[.035,466,.16,.6],[.09,349,.18,.45]],ne:'yıkılan direk ya da levha yere vurdu'},
+  levhaKoptu:{c:'metal',v:.34,ara:.06,n:[[0,523,.22,1],[.01,784,.14,.6],[.06,392,.26,.5]],ne:'levha, çöp kutusu ya da bariyer gövdesi yerinden söküldü'},
+  esyaVurdu:{c:'tak',v:.85,ara:.07,n:[[0,240,.10,1,110],[.004,900,.05,.45],[.05,170,.12,.6,90]],ne:'bank ya da plastik bariyer savruldu, yere vurdu'},
+  telCit:{c:'tak',v:.42,ara:.1,n:[[0,2300,.22,1,900],[.05,3900,.26,.6,1700],[.13,3100,.30,.45,1200]],ne:'tel çit yattı'},
   // oyun sonucu
   dogru:{c:'cam',v:.24,ara:.04,n:[[0,1047,.12,1],[.06,1568,.22,.8]],ne:'doğru yanıt, tam isabet'},
   olur:{c:'cam',v:.20,ara:.04,n:[[0,831,.14,1]],ne:'fena değil'},

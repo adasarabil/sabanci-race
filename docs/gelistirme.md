@@ -50,6 +50,7 @@ Sıradaki işler: [roadmap.md](roadmap.md).
 | `src/car/teker.js` | Hızlanınca jant kollarının yerine beliren bulanık disk. Ölçüleri `model.js` içindeki `wheelGeo` ile aynı tutulur |
 | `src/car/temas.js` | Aracın altındaki yumuşak temas gölgesi (güneşinkinden ayrı). Ölçüleri gövdeden türer; yeni bir araç türü eklenirse buna da bağlanır |
 | `src/car/park.js`, `src/car/hasar.js` | Park etmiş araçların itilmesi; görsel hasarın hesabı (çizimi `model.js` içinde) |
+| `src/car/yikim.js`, `src/game/yikim.js` | Yıkılan eşyalar. İlki hesap: `TUR` tablosu her türün kaç jul ile koptuğunu ve kütlesini tutar, eşya kendi örneğiyle çizilir, ayaktayken maliyeti yoktur. İkincisi oyundaki karşılığı: ses, kıvılcım, sönen lamba, ağ iletisi (`yik`), yerine dönüş. Yeni eşya: `scene.userData.yikim.ekle({tur,x,y,z,a,P:[[örgü,sıra]],c:çarpışma})` |
 | `src/world/` | Zemin, binalar, iç mekânlar, ağaçlar, insanlar, gökyüzü, özel noktalar |
 | `src/kayit.js` | Oyuncunun tek kaydı: okuma, yazma, eski kaydı taşıma ([aşağıda](#kayıt)) |
 | `src/game/anamenu.js`, `src/game/anamenu-html.js` | Ana menü: dört mod, modların ilk ekranı ve oda ekranı; iskeleti. Öğenin hangi ekranlarda görüneceği `data-m`'de yazar. `opt.mode` eski değerleriyle kalır (`race`, `time`, `free`, `net`), oynanan mod `D.mod`'dadır (`yaris`, `hayat`, `sandbox`, `oda`) |
@@ -97,6 +98,7 @@ Sıradaki işler: [roadmap.md](roadmap.md).
 | `src/world/spor.js` | Spor Merkezi'ndeki potalar ve ağırlıklar, Fasshane'deki tavla masası ([salon-oyunlari.md](salon-oyunlari.md)) |
 | `src/ui.js`, `src/touch.js` | Menü ve göstergeler, dokunmatik kontroller |
 | `src/goruntu/isik.js` | Işık efektleri: köşe gölgesi, güneş hüzmesi, lens çizgisi, gölde ve ıslak yolda yansıma. Yansıyan malzeme bunu alfa kanalıyla söyler (`raporlar/29-isik-ve-su.md`) |
+| `src/goruntu/ayna.js` | Suda düzlemsel yansıma (Dengeli ve Yüksek): her karede en çok yer kaplayan tek su için sahne aynalanmış kameradan yeniden çizilir (`raporlar/170-yansima.md`) |
 | `src/goruntu/post.js`, `src/goruntu/dynres.js`, `src/goruntu/perf.js` | Görüntü sonrası işlemler ve bütün oyunun ortak renk ayarı (`renk()`), akıllı çözünürlük, performans testi. Gölgelerin mavisi `src/world/gok.js`'te (`ort`) (`raporlar/129-isik.md`) |
 | `tools/`, `data/`, `public/` | Haritayı ve dosyaları üretenler, ham veri, oyunun yüklediği dosyalar |
 

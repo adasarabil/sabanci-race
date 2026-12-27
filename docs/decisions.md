@@ -626,7 +626,6 @@ Görev planında yazmayan her karar buraya girer. Yeni kayıt **en alta** ekleni
 - **Karar:** Direk, kurtarış ve dışarı giden top da kendi sesini ve yolunu aldı. Atışın zorluğu ve kurtarış kuralı değişmedi.
 - **Karar:** Bilgisayarda hareketi azaltma ayarı açıksa sarsıntı ve yakınlaşma olmaz.
 - **Etkisi:** B1 (#35); `src/world/ground.js` (`sahaDuz`), `src/world/kale.js`, `src/world/props.js`, `src/oyun/penalti.js`, `src/ses/sesler.js`, `tools/test-sim.mjs` (`saha`)
-
 ## 2026-12-27 · Her modun kaydı ayrı, arkadaşın odasında ayrı öğrencilik (#118)
 - **Kim:** Batu; Claude önerdi, Batu değiştirip onayladı
 - **Karar:** Para, garaj ve ilerleme her modda ayrıdır; ad, plaka, karakter ve ayarlar ortaktır. Transkript ve mezuniyet Kampüs hayatı'nındır.
@@ -651,6 +650,14 @@ Görev planında yazmayan her karar buraya girer. Yeni kayıt **en alta** ekleni
 - **Karar:** Odada elemenin finalinde çizgide "BİTİŞ" yazar, "KAZANDIN!" ya da "2. OLDUN" karar gelince çıkar. Yazı ile tablo artık ayrı şey söylemez.
 - **Karar:** Bilgisayara karşı eleme ve odadaki Klasik yarış değişmedi.
 - **Etkisi:** Y1 (#33); `src/eleme.js` (`hakemKarar`), `src/game/race.js`, `src/net.js` (`GECIKME`)
+## 2026-12-27 · Direk, levha, bariyer ve yol eşyası yıkılır
+- **Kim:** Çağdaş (yarışta çarpılan her şey mantıklı yıkılsın, 2-3 dakikada düzelsin); ayrıntılar Claude, onaysız
+- **Karar:** Lambalar, viraj levhaları, su bariyerleri, tel çit, bank, çöp kutusu, hız kamerası, bölge levhaları ve ana kapının gövdesi, babası, DUR levhası yıkılır. Sokak lambası 20 km/s'nin altında arabayı durdurur, 20-38 arasında eğilir, üstünde kopar. Küçük eşya daha yavaşta savrulur. Ağır eşya arabayı daha çok yavaşlatır: 60 km/s ile lambaya vuran araç yaklaşık 44 ile sürer.
+- **Karar:** Binalar, otoyol korkulukları, başlangıç köprüsü, benzinlik ve viyadük ayakları, kaleler, stadyum direkleri ve insanların oturduğu masalar sağlam kalır.
+- **Karar:** Kopan lamba titreyip söner, yerdeki ışığı da gider. Yıkılan eşya yolu kapatmaz, araba değince yeniden sürüklenir.
+- **Karar:** Eşya 2,5 dakika sonra kimse bakmıyorken, en geç 3 dakikada yerine gelir. 25 m yakınında araç varsa bekler. Yeni oyunda hepsi yerindedir. Aynı anda en çok 90 eşya yıkık durur, fazlasında en eskisi düzelir.
+- **Karar:** Çiti yıkıp uzun kestirme yapmak kazandırmaz: yarış sayacı pistten 40 m uzaklaşınca ya da 70 m'den çok atlayınca ilerleme yazmaz. Bu kural önceden vardı, değişmedi.
+- **Etkisi:** `src/car/yikim.js`, `src/game/yikim.js`, `tools/test-yikim.mjs` (yeni); `physics.js`, `lamba.js`, `props.js`, `spots.js`, `stil-efekt.js`, `sesler.js`. Yeni oda iletisi `yik` (`tools/mp.mjs`): oda sunucusu güncellenene kadar internet odalarında herkes yalnız kendi yıktığını görür. Yeni kayıt anahtarı yok. Görev numarası yok
 
 ## 2026-12-27 · Diller Okulu dıştan gerçeğine göre yenilendi
 - **Kim:** Claude, onaysız (N10, #77)
@@ -673,3 +680,12 @@ Görev planında yazmayan her karar buraya girer. Yeni kayıt **en alta** ekleni
 - **Karar:** Sönüm 65 km/s'in altında çalışmaz, yavaş virajda arkadan itişli arabaların gazla kayması kalır.
 - **Yan etkisi:** Yüksek hızda yalnız tuşa basılı tutarak drift puanı alınamaz, el freniyle alınır.
 - **Etkisi:** Y10 (#158), Y6 (#151); `src/car/physics.js` (`DENGE`, `denge`), `src/game/setup.js`, `docs/raporlar/158-donus-dalgalanmasi.md`
+
+## 2026-12-27 · Suda düzlemsel yansıma
+- **Kim:** Yansımayı ve Dengeli ile Yüksek'te açık olmasını Çağdaş istedi, oyunda deneyip görünümü onayladı; ayrıntılar Claude, onaysız
+- **Karar:** Göl, gölet ve havuzlar gerçek ayna görüntüsü alır. "Hızlı" ve telefon eskisi gibi kalır, "Işık efektleri" ayarı bunu da kapatır.
+- **Karar:** Her karede yalnız görüşte en çok yer kaplayan su aynalanır. Dengeli'de görüntü iki karede bir yenilenir.
+- **Karar:** Yansıma, suyun ışıktaki dalgasından daha az kırılır; tam dalgayla karşı kıyı okunmuyordu.
+- **Karar:** Yansıma biraz yumuşak ve dikeyde uzatılmış okunur. Çağdaş suyu fazla hareketli buldu; keskin hâli kamera yürürken kıpırdıyordu.
+- **Neden:** Ekran uzayı yansıma ekran dışındaki ağacı ve kuleyi gösteremiyordu. Küp yansıma suda yanlış yere düşer.
+- **Etkisi:** D8 (#170); `src/goruntu/ayna.js` (yeni), `src/world/ground.js`, `src/goruntu/isik.js`, `src/game/quality.js`, `tools/test-ayna.mjs`. Harita dosyaları değişmedi.

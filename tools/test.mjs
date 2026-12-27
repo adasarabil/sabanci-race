@@ -6,6 +6,8 @@ import {tepsiTest} from './test-tepsi.mjs';
 import {direksiyonTest} from './test-direksiyon.mjs';
 import {girdiTest} from './test-girdi.mjs';
 import {cekisTest} from './test-cekis.mjs';
+import {aynaTest} from './test-ayna.mjs';
+import {yikimTest} from './test-yikim.mjs';
 import {savrulmaTest} from './test-savrulma.mjs';
 import {execFile} from 'node:child_process';
 import {existsSync,readFileSync,readdirSync} from 'node:fs';
@@ -78,6 +80,7 @@ console.log('Tavla');
 
 console.log('Tepsi');
 tepsiTest(ok);
+aynaTest(ok,camp);
 
 console.log('Görev motoru');
 gorevTest(ok);
@@ -204,7 +207,7 @@ const {Car,Colliders,SPECS,carVsCar,oyuncuCekisi}=await import('../src/car/physi
 const {ODUL,hafta,isle,kalan:kalanH,secim,tarih}=await import('../src/hafta.js'),{konusmalar,serpistir}=await import('../src/ses/music.js');
 const DUZ={surface:(x,z,h,o)=>{o.y=0;o.m=0;return o}},H=1/240,arac=(k,x,z=0,psi=0)=>{const c=new Car(SPECS[k],DUZ);c.place(x,z,psi);return c};
 
-girdiTest(ok,{Car,SPECS});cekisTest(ok,{Car,SPECS,oyuncuCekisi});savrulmaTest(ok,{Car,SPECS,oyuncuCekisi});
+girdiTest(ok,{Car,SPECS});cekisTest(ok,{Car,SPECS,oyuncuCekisi});savrulmaTest(ok,{Car,SPECS,oyuncuCekisi});await yikimTest(ok,{Car,SPECS,Colliders});
 console.log('İtme ve hasar');
 {const it=(x,hb,gaz,v=0)=>{const a=arac('sahmeran',x),b=arac('i20',0);a.vx=v;b.in.hb=hb;for(let i=0;i<960;i++){a.in.thr=gaz;a.step(H);b.step(H);carVsCar(a,b)}return b.x},bos=it(-4.4,0,1),fren=it(-4.4,1,1),az=it(-4.4,0,.25),vur=it(-6,1,0,10);
   ok(bos>15&&fren>10&&fren<bos,'dayanıp itme',`4 sn'de ${bos.toFixed(1)} m, el freniyle ${fren.toFixed(1)} m`);ok(az>2,'hafif gazla itme',az.toFixed(1)+' m');ok(vur>5,'36 km/s çarpma',`el freni çekili araç ${vur.toFixed(1)} m gider`);
@@ -253,8 +256,8 @@ for(const[ad,f,p,en,encok]of[['güçlü kart',2,5,0,0],['sınırda kart',5,13,1,
 console.log('Birlikte oyun: bu bilgisayardan açılan oda');
 {const R=room(),srv=createServer((q,r)=>r.end(R.info(q)));R.bind(srv);await new Promise(r=>srv.listen(0,'127.0.0.1',r));const u=`http://127.0.0.1:${srv.address().port}/`,sor=async h=>JSON.parse(await(await fetch(u,{headers:h})).text()),ev=await sor({}),dis=await sor({'cf-connecting-ip':'203.0.113.9'});
   ok(ev.code===R.code&&!ev.need&&dis.need&&!dis.code,'tünelden gelen','kodu göremez, kod sorulur');
-  {const ac=()=>new Promise((r,no)=>{const w=new WebSocket(u.replace('http','ws')+'mp',{headers:{origin:u.slice(0,-1)}});w.L=[];w.onmessage=e=>w.L.push(JSON.parse(e.data));w.onopen=()=>r(w);w.onerror=no}),bek=t=>new Promise(r=>setTimeout(r,t)),/* sabit süre yoğun bilgisayarda yetmiyordu: gelene kadar bekler, en çok 5 sn */ gelsin=async f=>{const s=Date.now();while(!f()&&Date.now()-s<5e3)await bek(10)},kac=(w,t)=>w.L.filter(m=>m.t===t).length,a=await ac(),b=await ac(),yaz=(w,m)=>w.send(JSON.stringify({t:'yaz',m}));yaz(a,'adsiz');a.send(JSON.stringify({t:'hi',n:'Ali'}));b.send(JSON.stringify({t:'hi',n:'Ece'}));yaz(a,'  mer\u202ehaba\n ');yaz(a,'x'.repeat(400));yaz(a,'   ');for(let i=0;i<9;i++)yaz(a,'s'+i);for(const L of[[[3,1.5,2,.1]],[[1,2,3]],[['x',1,2,3]],[],Array(41).fill([1,1,1,1])])a.send(JSON.stringify({t:'park',L}));await gelsin(()=>kac(a,'yaz')>4&&kac(b,'yaz')>4&&kac(b,'park'));await bek(150)/* fazlası gelmesin */;
-    const Y=b.L.filter(m=>m.t==='yaz');ok(Y[0]?.m==='mer haba'&&Y[1]?.m.length===160&&Y.length===5&&a.L.filter(m=>m.t==='yaz').length===5,'sohbet','temizlenir, 160 harfte kesilir, hız sınırı var');const K=b.L.filter(m=>m.t==='park');ok(K.length===1&&K[0].L[0].join()==='3,1.5,2,0.1'&&!a.L.some(m=>m.t==='park'),'itilen araçlar','diğer oyunculara gider, bozuk ileti gitmez');
+  {const ac=()=>new Promise((r,no)=>{const w=new WebSocket(u.replace('http','ws')+'mp',{headers:{origin:u.slice(0,-1)}});w.L=[];w.onmessage=e=>w.L.push(JSON.parse(e.data));w.onopen=()=>r(w);w.onerror=no}),bek=t=>new Promise(r=>setTimeout(r,t)),/* sabit süre yoğun bilgisayarda yetmiyordu: gelene kadar bekler, en çok 5 sn */ gelsin=async f=>{const s=Date.now();while(!f()&&Date.now()-s<5e3)await bek(10)},kac=(w,t)=>w.L.filter(m=>m.t===t).length,a=await ac(),b=await ac(),yaz=(w,m)=>w.send(JSON.stringify({t:'yaz',m}));yaz(a,'adsiz');a.send(JSON.stringify({t:'hi',n:'Ali'}));b.send(JSON.stringify({t:'hi',n:'Ece'}));yaz(a,'  mer\u202ehaba\n ');yaz(a,'x'.repeat(400));yaz(a,'   ');for(let i=0;i<9;i++)yaz(a,'s'+i);for(const L of[[[3,1.5,2,.1]],[[1,2,3]],[['x',1,2,3]],[],Array(41).fill([1,1,1,1])])a.send(JSON.stringify({t:'park',L}));for(const L of[[[3,1.5,1,0,9,.1]],[[1,2,3,4]],[['x',1,2,3,4,5]],[]])a.send(JSON.stringify({t:'yik',L}));await gelsin(()=>kac(a,'yaz')>4&&kac(b,'yaz')>4&&kac(b,'park')&&kac(b,'yik'));await bek(150)/* fazlası gelmesin */;
+    const Y=b.L.filter(m=>m.t==='yaz');ok(Y[0]?.m==='mer haba'&&Y[1]?.m.length===160&&Y.length===5&&a.L.filter(m=>m.t==='yaz').length===5,'sohbet','temizlenir, 160 harfte kesilir, hız sınırı var');const K=b.L.filter(m=>m.t==='park');ok(K.length===1&&K[0].L[0].join()==='3,1.5,2,0.1'&&!a.L.some(m=>m.t==='park'),'itilen araçlar','diğer oyunculara gider, bozuk ileti gitmez');const YI=b.L.filter(m=>m.t==='yik');ok(YI.length===1&&YI[0].L[0].join()==='3,1.5,1,0,9,0.1'&&!a.L.some(m=>m.t==='yik'),'yıkılan eşyalar','diğer oyunculara gider, bozuk ileti gitmez');
     // duruş: 31'den büyüğü de aynı odadan geçer. Eski sürüm 30. alanı bilmez, 21'deki yakın duruşu gösterir
     globalThis.location??={hash:''};A.DENEME=40;YEDEK[40]=A.CROSS;const coz=async(w,d)=>{const n=w.L.length;(w===a?b:a).send(JSON.stringify({t:'s',d}));await gelsin(()=>w.L.slice(n).some(m=>m.t==='s'));const m=w.L.slice(n).find(m=>m.t==='s'),N=new Net;N.slot=1;N.L=[{i:0,n:'Ali'}];N.msg(m);return{...N.sample(N.peers.get(0)),d:m.d}},
       durum=(an,esya)=>{const d=Array(31).fill(0);d[0]=performance.now();d[16]=1;[d[21],d[30]]=durusYaz(an,esya);return d};
