@@ -190,9 +190,9 @@ export class Ground{
   buildCurbs(scene){
     const cells=new Map(),cell=(x,z)=>{const k=Math.floor(x/160)+','+Math.floor(z/160);let c=cells.get(k);if(!c)cells.set(k,c=new Geo);return c};
     const yat=n=>[n[0]*.75,.66,n[1]*.75];/* yan yüzün normali yukarı yatık: yuvarlak kenar gökyüzünden ışık alır, gölgede kararmaz */const run=([o,n,oi,ni],fn)=>{const v=new Float32Array(this.bin,o,n),O=new Uint32Array(this.bin,oi,ni);for(let l=0;l+1<ni;l++){let s=0;for(let i=O[l];i+1<O[l+1];i++){const ax=v[i*2],az=-v[i*2+1],bx=v[i*2+2],bz=-v[i*2+3],L=Math.hypot(bx-ax,bz-az);if(L<.02)continue;const pr=i>O[l]?i-1:i,nx=i+2<O[l+1]?i+2:i+1;const N=(a,b)=>{const dx=v[b*2]-v[a*2],dz=-(v[b*2+1]-v[a*2+1]),q=Math.hypot(dx,dz)||1;return[-dz/q,dx/q]};fn(ax,az,bx,bz,N(pr,i+1),N(i,nx),s,L);s+=L}}};
-    const g0=[1,1,1,0];
+    const g1=[1,1,1,0],tugla=[1.12,.47,.33,0],q=this.gobek; // göbeğin bordürü tuğladır
     // asfalt solda (kuzey yukarı); dışarı yön: sağ. three'de sağ = (-dz, dx)
-    run(this.m.mesh.curb,(ax,az,bx,bz,na,nb,s,L)=>{const G=cell(ax,az),ya=this.h(ax,az),yb=this.h(bx,bz),w=.22,c=CURB+.012,O=(x,z,n,o,y)=>[x+n[0]*o,y,z+n[1]*o];
+    run(this.m.mesh.curb,(ax,az,bx,bz,na,nb,s,L)=>{const g0=q&&Math.hypot(ax-q.cx,az-q.cz)<23?tugla:g1,G=cell(ax,az),ya=this.h(ax,az),yb=this.h(bx,bz),w=.22,c=CURB+.012,O=(x,z,n,o,y)=>[x+n[0]*o,y,z+n[1]*o];
       const t=yat([-na[0],-na[1]]);G.quad(O(bx,bz,nb,0,yb-.05),O(ax,az,na,0,ya-.05),O(ax,az,na,.02,ya+c),O(bx,bz,nb,.02,yb+c),t,[[s+L,0],[s,0],[s,.18],[s+L,.18]],g0);
       G.quad(O(bx,bz,nb,.02,yb+c),O(ax,az,na,.02,ya+c),O(ax,az,na,w,ya+c),O(bx,bz,nb,w,yb+c),[0,1,0],[[s+L,.2],[s,.2],[s,.4],[s+L,.4]],g0);
       G.quad(O(ax,az,na,w,ya+c),O(ax,az,na,w,ya-.2),O(bx,bz,nb,w,yb-.2),O(bx,bz,nb,w,yb+c),yat(na),[[s,.4],[s,.7],[s+L,.7],[s+L,.4]],g0)});
