@@ -56,18 +56,18 @@ Bugünkü menüde Yarış, Süreli, Gezinti ve Birlikte var. "Birlikte" ayrı bi
 | | Kampüs hayatı | Sandbox |
 |---|---|---|
 | Hikâye | Var | Yok |
-| Işınlanma | Kapalı başlar, sonra açılır | Baştan açık |
-| Arabalar | Kalos, i20 ve Vitara ile başlanır, kalanı parayla alınır | Hepsi baştan açık |
+| Işınlanma | Kapalı, mezuniyet ödülü olarak açılır | Baştan açık |
+| Ulaşım | 1. sınıfta yalnız kaykay ve bisiklet, 2. sınıfta ilk kötü araba, kalanı parayla | Hepsi baştan açık |
 | Öteki özellikler | Birçoğu kapalı başlar, hikâye ilerledikçe açılır | Hepsi baştan açık |
 
-Bugün ışınlanma ve bütün arabalar herkese açık. **Karar:** Kampüs hayatında özellikler hikâyeyle açılır, arabalar ve parçalar parayla alınır. Işınlanma dışında nelerin kapalı başlayacağı ve açılma sırası **açık** (AS22).
+Bugün ışınlanma ve bütün arabalar herkese açık. **Karar:** Kampüs hayatında özellikler hikâyeyle açılır, arabalar ve parçalar parayla alınır. Işınlanma ve arabalar dışında nelerin kapalı başlayacağı ve açılma sırası **açık** (AS22).
 
 ### Bu kararın getirdikleri
 
 - **Kayıt:** bugün tek para, tek garaj, tek transkript var. Ayrı ilerleme için kayıt biçiminin sürümü artar (`src/kayit.js`, `SURUM` ve `GOC`). Eski oyuncunun kaydının hangi moda geçeceği **açık** (AS3).
-- **Ortak kalanlar:** ayarlar, oyuncunun adı ve plakası moda bağlı değildir. Karakterin görünüşünün ortak olup olmadığı **açık** (AS4).
+- **Ortak kalanlar:** ayarlar, oyuncunun adı ve plakası moda bağlı değildir. Karakterin görünüşü de bütün modlarda ortaktır (**karar**).
+- **Ortak olmayan her şey** kendi modunda kalır: bir modda kazanılan para, araba, rekor ve keşif ötekinde görünmez (**karar**).
 - **Birlikte oyun:** bugün odada haftanın yarışı, telefon mesajları ve kaldığın yerin kaydı çalışmıyor; mini oyunların yalnız üçü arkadaşa karşı oynanıyor. Eksiklerin dökümü [9. bölümde](#9-birlikte-oyun).
-- **Açık:** bir modda kazanılanın ötekinde görünüp görünmediği (AS2).
 
 ## 4. Oyun döngüsü ve ekonomi
 
@@ -79,7 +79,6 @@ Bugün ışınlanma ve bütün arabalar herkese açık. **Karar:** Kampüs hayat
 |---|---|---|
 | Ana döngü | Oyuncu her modda dakika dakika ne yapar, neden bir tur daha oynar? | AS5 |
 | Uzun vadeli hedef | Her modda oyuncuyu haftalarca tutan ne? | AS5 |
-| Para | Hangi modlarda para var? Bir tane mi, birkaç çeşit mi? | AS6 |
 | Kazanma | Ne, ne kadar kazandırır? | AS6 |
 | Harcama | Araba, parça, kıyafet, oda ve yiyeceğin payı ne? | AS6 |
 | Hız | İlk araba ve bütün arabalar kaç saatte alınır? | AS7 |
@@ -87,12 +86,13 @@ Bugün ışınlanma ve bütün arabalar herkese açık. **Karar:** Kampüs hayat
 
 ### Önceden verilmiş, geçerli kararlar
 
-- Arabalar kilitli başlar. Başlangıç arabaları **Chevrolet Kalos, Hyundai i20 ve Suzuki Vitara**: oyunun en zayıf günlük araçları arasındalar. Şahmeran, Poyraz ve Karaca sonradan kazanılır.
+- **Para:** Kampüs hayatı ve Yarış'ta var, cüzdanları ayrı. Mini oyunlar'da yalnız puan ve rekor var. Sandbox'ta para yok.
+- Arabalar kilitli başlar. Kampüs hayatında ilk araba 2. sınıfta gelir ve kötü bir arabadır; **Chevrolet Kalos, Hyundai i20 ve Suzuki Vitara** bunun için ayrıldı. Şahmeran, Poyraz ve Karaca uzun vadeli hedeftir.
 - Parça, boya ve kıyafet paralı olur. Alınan parça bir daha para istemez, önizleme ücretsizdir.
 - Oyuncunun önceden taktığı parça elinden alınmaz.
 - Hesap ve bulut kaydı sonraya kaldı.
 
-Kilit Kampüs hayatında var, Sandbox'ta yok. Yarış ve Mini oyunlar modlarında olup olmadığı **açık** (AS8).
+Kilit Kampüs hayatında var, Sandbox'ta yok. Yarış ve Mini oyunlar modlarında olup olmadığı, varsa hangi arabayla başlanacağı **açık** (AS8).
 
 ### Bugünkü durum (var)
 
@@ -163,11 +163,11 @@ Para değiştiren her yer `islem()` kullanır, hareketler telefondaki Banka'da g
 | Nissan Qashqai | 158 | 1.430 kg | SUV |
 | Peugeot 308 GT | 131 | 1.420 kg | Hatchback |
 | Opel Corsa | 130 | 1.230 kg | Hatchback |
-| Suzuki Vitara | 128 | 1.330 kg | Arazi aracı. Başlangıç arabası (**karar**) |
+| Suzuki Vitara | 128 | 1.330 kg | Arazi aracı. İlk arabalardan (**karar**) |
 | Volkswagen Jetta | 125 | 1.345 kg | Sedan |
 | BMW 216i | 122 | 1.420 kg | Gran Coupé |
-| Hyundai i20 | 100 | 1.165 kg | Hatchback. Başlangıç arabası (**karar**) |
-| Chevrolet Kalos | 94 | 1.080 kg | Sedan. Başlangıç arabası (**karar**) |
+| Hyundai i20 | 100 | 1.165 kg | Hatchback. İlk arabalardan (**karar**) |
+| Chevrolet Kalos | 94 | 1.080 kg | Sedan. İlk arabalardan (**karar**) |
 
 Yeni oyuncuda bugün Şahmeran seçili gelir, kilitler gelince bu değişmeli. Gerçek marka adlarının kalıp kalmayacağı **açık** (AS9).
 
@@ -231,6 +231,8 @@ Bugün her oyun transkriptte bir derstir: 60 ve üstü puan geçer, harf notuna 
 1. Oyuncu kulübe kayıt olur. Aynı anda birden çok kulübe girebilir.
 2. Kayıt olunca kulübün telefondaki mesaj grubuna eklenir.
 3. Gruptan bildirim gelir: etkinlikler, görevler ve duyurular.
+4. Her kulübün bir görev ağacı olur, ağaçları ekip verecek. Düşünülen sayı kulüp ve sınıf başına 2-3 görev.
+5. 3. sınıfta kulüp başkanı olma şansı doğar.
 
 Bugün telefonda yalnız üç kişiyle birebir mesajlaşma var, grup yok.
 
@@ -240,9 +242,16 @@ Bugün telefonda yalnız üç kişiyle birebir mesajlaşma var, grup yok.
 
 **Karar:** Hikâyeyi oyuncunun karakter ekranında yarattığı kendi karakteri yaşar. Birlikte oynarken de herkes kendi karakteridir.
 
-**Karar:** Hikâye dört bölümdür, her bölüm bir sınıftır (1.-4. sınıf). İlk bölüm 101 dersleriyle başlar, son bölüm mezuniyetle biter.
+**Karar:** Hikâye dört bölümdür, her bölüm bir sınıftır.
 
-**Açık (AS14):** bölümlerin içeriği, yan karakterler ve geçen süre. G4 görevinde Batu ile konuşulur, sonucu `docs/hikaye.md` dosyasına yazılır. Görev motoru hiçbir karakter adına bağlı değildir.
+| Bölüm | Hikâye ve kulüpler | Dersler | Ulaşım ve yarış |
+|---|---|---|---|
+| 1. sınıf | Kayıt, ilk yurt, arkadaş edinme, etkinliklerle tanışma, kulübe girme, basit kulüp görevleri | 101 dersleri, derslere alışma | Yalnız kampüste bulunan kaykay ve bisiklet |
+| 2. sınıf | Daha büyük kulüp görevleri, arkadaş görevleri | Yoğunlaşır | İlk araba, kötü bir araba. Yarış görevleri başlar |
+| 3. sınıf | Kulüpte başkan olma şansı, diğerleriyle çekişme | Daha da ciddileşir | Yarışlar ciddileşir |
+| 4. sınıf | Kulüp işlerinin son görevleri, mezuniyet | Bitirme projesi | Mezun olunca ışınlanma açılır |
+
+**Açık:** bölümlerin süresi, nasıl bittiği ve yan karakterler (AS14), araba isteyen derslerin yeri (AS27). G4 görevinde Batu ile konuşulur, sonucu `docs/hikaye.md` dosyasına yazılır. Görev motoru hiçbir karakter adına bağlı değildir.
 
 ### Görevler
 
@@ -304,7 +313,7 @@ Bunlar boyanın tonlarıdır; ekrandaki renk güneşe, gölgeye ve saate göre d
 - **Çanta:** 12 göz. Yiyecek ve içecek koşuyu bir süre hızlandırır. Gidilen bazı yerler hatıra bırakır.
 - **Telefon:** mesajlar, sohbet, kamera, galeri, harita, müzik, banka, görevler, SuCourse. Arabada araç ekranına dönüşür.
 
-**Planlı:** daha çok kıyafet (C2), kıyafet ve yurt odası dükkânı (E5), telefonu özelleştirme (C4). Bisiklet ve kaykayın kampüste mi bulunacağı, satın mı alınacağı **açık** (AS16).
+**Planlı:** daha çok kıyafet (C2), kıyafet ve yurt odası dükkânı (E5), telefonu özelleştirme (C4). Bisiklet ve kaykay kampüste bulunur (**karar**, Z4).
 
 ## 9. Birlikte oyun
 
@@ -359,21 +368,18 @@ Cevaplanan soru buradan silinir, cevabı ilgili bölüme ve karar defterine yaz�
 
 | No | Soru | Beklettiği iş |
 |---|---|---|
-| AS2 | Bir modda kazanılan ötekinde hiç görünmez mi (rekor, keşfedilen yer gibi)? | Kayıt |
 | AS3 | Eski oyuncunun parası, transkripti ve garajı hangi moda geçer? | Kayıt, E2 |
-| AS4 | Karakterin görünüşü bütün modlarda ortak mı? | Kayıt, E5 |
 | AS5 | Her modun ana döngüsü ve uzun vadeli hedefi ne? | Ekonomi, G5 |
-| AS6 | Hangi modlarda para var, neyle kazanılır, neye harcanır? | E1, E3, E4, E5 |
+| AS6 | Kampüs hayatında ve Yarış'ta para neyle kazanılır, neye harcanır? | E1, E3, E4, E5 |
 | AS7 | Ekonominin hızı ne, tekrar nasıl sınırlanır? | E1, E4 |
-| AS8 | Araba kilidi Yarış ve Mini oyunlar modlarında da var mı? Odada herkes kendi arabalarıyla mı? | E2 |
+| AS8 | Yarış ve Mini oyunlar modlarında araba kilidi var mı, hangi arabayla başlanır? Odada herkes kendi arabalarıyla mı? | E2 |
 | AS9 | Gerçek marka adları kalacak mı? | Y2 |
 | AS10 | Garaja hangi parçalar eklenecek? | E6 |
 | AS11 | Mini oyunlar modunda oyun listeden mi, yerinden mi başlar? | Mod seçimi |
 | AS12 | Transkript ve mezuniyet hangi modun? | Kayıt, G4 |
 | AS13 | Tek kişilik mini oyunlar birlikte nasıl oynanır: sırayla, aynı anda, puan yarışı? | O1 |
-| AS14 | Dört bölümde ne olur, ne kadar sürer, yan karakterler kim? | G4, G5 |
+| AS14 | Bölümler ne kadar sürer, bölüm nasıl biter, yan karakterler kim? | G4, G5 |
 | AS15 | Kampüste kimlerle, ne konuşulur? | C7 |
-| AS16 | Bisiklet ve kaykay bulunur mu, satın mı alınır? | Z4 |
 | AS17 | Birlikte oynanan görev kimin kaydında ilerler, biri çıkınca ne olur? | G5, G6 |
 | AS18 | Rehber her modda ayrı mı? | A2 |
 | AS19 | Arayüzün genel görünüşü ve örnek ekranı ne? | C8, C3 |
@@ -381,7 +387,8 @@ Cevaplanan soru buradan silinir, cevabı ilgili bölüme ve karar defterine yaz�
 | AS21 | Oyun önce kimin için: Sabancılılar mı, herkes mi? | Rehber, hikâye |
 | AS22 | Kampüs hayatında ışınlanma dışında neler kapalı başlar, hikâyede hangi sırayla açılır? | G4, G5 |
 | AS23 | Hangi dersler hangi bölümde, hangi beceriyi verir? Listeyi ekip verecek | G4, G5 |
-| AS24 | Hangi kulüpler olur? Listeyi ekip verecek | G4, G5, C7 |
+| AS24 | Hangi kulüpler olur, görev ağaçları ne? Listeyi ekip verecek | G4, G5, C7 |
+| AS27 | 1. sınıfta araba yokken araba isteyen dersler (Drift, Kampüs yarışı, Kuryelik) hangi bölüme gider? | G4, G5 |
 | AS25 | Hangi şakalar yapılır, güvenlik nelere karışır, yakalanınca ne olur? | G5 |
 
-**Önce cevaplanması gerekenler:** AS2, AS5 ve AS6. Mod seçimi, kayıt ve bütün ekonomi görevleri (E1-E5) bunlara bağlı.
+**Önce cevaplanması gerekenler:** AS5 ve AS6. Bütün ekonomi görevleri (E1-E5) bunlara bağlı.

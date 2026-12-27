@@ -316,3 +316,17 @@ Görev planında yazmayan her karar buraya girer. Yeni kayıt **en alta** ekleni
 - **Karar:** Hikâye kesin olarak dört bölümdür, bölümler sınıflara (1.-4. sınıf) denk gelir. İlk bölüm 101 dersleriyle başlar.
 - **Neden:** Önceki kayıtta bölüm sayısı kesinleşmemişti. Dersler bölümlere buna göre dağıtılacak.
 - **Etkisi:** `docs/gdd.md` "Hikâye"; G4 (#19), G5 (#25)
+
+## 2026-12-27 · Dört sınıfın içeriği, araba 2. sınıfta, ışınlanma mezuniyette
+- **Kim:** Batu
+- **Karar:** Kampüs hayatının 1. sınıfında yalnız kampüste bulunan kaykay ve bisiklet vardır. İlk araba 2. sınıfta gelir ve kötü bir arabadır, yarış görevleri orada başlar. Bu moda üç arabayla başlama kararının yerine geçer.
+- **Karar:** Işınlanma mezuniyet ödülüdür, oyunun sonunda açılır.
+- **Karar:** Sınıfların içeriği `docs/gdd.md` "Hikâye" tablosundadır. Kulüplerin görev ağaçlarını ekip verecek; düşünülen sayı kulüp ve sınıf başına 2-3 görev.
+- **Neden:** Araç ve özellikler öğrenciliğin ilerlemesiyle büyüsün, mezuniyet özel olsun.
+- **Etkisi:** G4 (#19), G5 (#25), E2 (#20). Z4 (#42) artık G5'ten önce bitmeli, yol haritasında ise bir sprint sonra
+
+## 2026-12-27 · Para iki modda, ortak olan yalnız görünüş
+- **Kim:** Batu; Claude önerdi, Batu onayladı
+- **Karar:** Kampüs hayatı ve Yarış'ta ayrı cüzdan vardır, Mini oyunlar'da yalnız puan ve rekor, Sandbox'ta para yoktur. Modlar arasında yalnız karakterin görünüşü (ayar, ad ve plakayla birlikte) ortaktır.
+- **Neden:** Sandbox'ta her şey zaten açık. Görünüş ayrı olsa oyuncu karakterini dört kez yaratırdı.
+- **Etkisi:** E1 (#13), kayıt biçimi, `docs/gdd.md`
