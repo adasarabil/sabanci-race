@@ -650,6 +650,7 @@ Görev planında yazmayan her karar buraya girer. Yeni kayıt **en alta** ekleni
 - **Karar:** Odada elemenin finalinde çizgide "BİTİŞ" yazar, "KAZANDIN!" ya da "2. OLDUN" karar gelince çıkar. Yazı ile tablo artık ayrı şey söylemez.
 - **Karar:** Bilgisayara karşı eleme ve odadaki Klasik yarış değişmedi.
 - **Etkisi:** Y1 (#33); `src/eleme.js` (`hakemKarar`), `src/game/race.js`, `src/net.js` (`GECIKME`)
+
 ## 2026-12-27 · Direk, levha, bariyer ve yol eşyası yıkılır
 - **Kim:** Çağdaş (yarışta çarpılan her şey mantıklı yıkılsın, 2-3 dakikada düzelsin); ayrıntılar Claude, onaysız
 - **Karar:** Lambalar, viraj levhaları, su bariyerleri, tel çit, bank, çöp kutusu, hız kamerası, bölge levhaları ve ana kapının gövdesi, babası, DUR levhası yıkılır. Sokak lambası 20 km/s'nin altında arabayı durdurur, 20-38 arasında eğilir, üstünde kopar. Küçük eşya daha yavaşta savrulur. Ağır eşya arabayı daha çok yavaşlatır: 60 km/s ile lambaya vuran araç yaklaşık 44 ile sürer.
@@ -689,3 +690,14 @@ Görev planında yazmayan her karar buraya girer. Yeni kayıt **en alta** ekleni
 - **Karar:** Yansıma biraz yumuşak ve dikeyde uzatılmış okunur. Çağdaş suyu fazla hareketli buldu; keskin hâli kamera yürürken kıpırdıyordu.
 - **Neden:** Ekran uzayı yansıma ekran dışındaki ağacı ve kuleyi gösteremiyordu. Küp yansıma suda yanlış yere düşer.
 - **Etkisi:** D8 (#170); `src/goruntu/ayna.js` (yeni), `src/world/ground.js`, `src/goruntu/isik.js`, `src/game/quality.js`, `tools/test-ayna.mjs`. Harita dosyaları değişmedi.
+
+## 2026-12-27 · Arabadan çıkan parçacıklar türlere ayrıldı
+- **Kim:** İsteyen ve görünüşü onaylayan Çağdaş; Batu ve Kutlu başlanmasını onayladı (Çağdaş iletti). Ayrıntılar Claude, onaysız
+- **Karar:** Tek yuvarlak duman yerine zemine göre ayrı parçacıklar: asfaltta duman, çimde ot, toprakta toz, ıslakta su. Çarpınca ve sürtününce kıvılcım, ağaçta yaprak. Doku indirilmez, hepsi kodla çizilir.
+- **Karar:** Dumanın eşiği değişmedi, yalnız belirgin kaymada çıkar. Ölçümde tam gaz kalkış ve tam fren hiçbir arabada duman çıkarmadı; kalkış dumanı ve egzoz alevi eklenmedi.
+- **Karar:** Arkadaşın çarpması ağdan ayrıca gönderilmez, artan hasarından anlaşılır. Hasar ayarı kapalıysa arkadaşta kıvılcım görünmez.
+- **Karar:** "Hızlı"da ve telefonda daha az parça çıkar. Haritanın görünmez sınırı, göl kıyısı ve çit bitkisi kıvılcım çıkarmaz.
+- **Karar:** Jetski, yıkama köpüğü ve göçmüş kaputun dumanı eskisi gibi kalır, kendi havuzunda durur. Tek fark: akıllı çözünürlük küçülünce parçacıklar artık olduğundan büyük çizilmez.
+- **Karar:** Duman, su ve toz oyuna bakılarak plandaki ilk değerlerden koyu yapıldı; ilk hâli oyun kamerasından seçilmiyordu.
+- **Neden:** Çim ile toprak aynı görünüyor, çarpmanın görüntüsü yoktu. Dokulu duman daha ayrıntılı olurdu, ama indirme ve çizim yükü getirirdi.
+- **Etkisi:** Y11 (#164); `src/goruntu/parcacik.js`, `parcacik-kural.js`, `src/game/parcaciklar.js` (yeni), `src/goruntu/fx.js`, `src/car/physics.js` (sürüş aynı), `src/game/sim.js`, `multi.js`, `yikim.js` (tozu yeni türe bağlandı), `src/world/props.js`, `index.js`, `south.js`, `tools/test-parcacik.mjs`. Ölçüm: `raporlar/164-parcaciklar.md`

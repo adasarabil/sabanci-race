@@ -4,6 +4,7 @@ import {PHONE,dosyaBoyu} from '../device.js';
 import {DynRes} from '../goruntu/dynres.js';
 import {ISIK} from '../goruntu/isik.js';
 import {Ayna,AYNAK} from '../goruntu/ayna.js';
+import {butce} from '../goruntu/parcacik-kural.js';
 import {ren,QUAL,opt,D,post,cam,w,scene,lamp,smoke,S,foot,cube,skids} from './state.js';
 import * as THREE from 'three';
 
@@ -17,13 +18,13 @@ addEventListener('resize',fit);
 export const ayna=PHONE?null:new Ayna(ren,w.ground.lakes);
 /** ışık efektleri: hüzme, lens çizgisi, yansıma */
 export const isikAyar=()=>{ayna?.ayar(AYNAK[opt.isik?opt.quality:0]);post.isik.k=ISIK[opt.isik?opt.quality:0];post.isik.derle(post)};
-export function applyQuality(){const q=QUAL[opt.quality];w.sky.setHaze(opt.haze);D.scale=1;dyn.st={i:0};AD.f=AD.t=0;D.lowered=0;w.grass.mesh.geometry.instanceCount=26000*q.grass|0;w.gobek.kalite(q.grass);const sh=w.sky.sun.shadow;if(sh.mapSize.x!==q.sm){sh.mapSize.set(q.sm,q.sm);sh.map?.dispose();sh.map=null}sh.camera.far=q.far;D.tier=0;w.lite.far=q.li;w.lite.sabit(q.sb);w.crowd.k=q.ki*q.ki;w.crowd.last=null;scene.userData.parked.ar=q.ar;scene.userData.parked.update(cam.position,true);fit();isikAyar();w.forest.last=null}
+export function applyQuality(){const q=QUAL[opt.quality];w.sky.setHaze(opt.haze);D.scale=1;dyn.st={i:0};AD.f=AD.t=0;D.lowered=0;w.grass.mesh.geometry.instanceCount=26000*q.grass|0;w.gobek.kalite(q.grass);smoke.kur(butce(opt.quality,PHONE));const sh=w.sky.sun.shadow;if(sh.mapSize.x!==q.sm){sh.mapSize.set(q.sm,q.sm);sh.map?.dispose();sh.map=null}sh.camera.far=q.far;D.tier=0;w.lite.far=q.li;w.lite.sabit(q.sb);w.crowd.k=q.ki*q.ki;w.crowd.last=null;scene.userData.parked.ar=q.ar;scene.userData.parked.update(cam.position,true);fit();isikAyar();w.forest.last=null}
 /** masaüstünde kalite değişti: oyun açık kalır, dokular ve gökyüzü arkada inip yerinde değişir */
 export async function refresh(){if(PHONE)return;const q=opt.quality;dosyaBoyu(q);await Promise.all([w.sky.set(opt.sky),swapTextures(ren,()=>opt.quality===q)]).catch(e=>console.warn('kalite dosyaları inmedi',e))}
 /** bütün gölgelendiriciler yükleme ekranında, tarayıcının izin verdiği kadar paralel derlenir; yoksa ilk saniyeler donar */
 export async function derle(){post.first=true;ren.setRenderTarget(post.rt);const p=ren.compileAsync(scene,cam);ren.setRenderTarget(null);await Promise.race([p,new Promise(r=>setTimeout(r,20000))]).catch(()=>{})}
 /** göğe bağlı öbür sayılar: farlar, sıcak renk, duman, festivalin gece hâli */
-let gn;export function gokSayi(){const K=w.sky.K,n=w.sky.name==='night';lamp.intensity=K.far;post.fin.uniforms.warm.value=K.warm;smoke.m.uniforms.c.value.setRGB(...K.duman);if(gn!==n){gn=n;w.spots.night?.(n)}}
+let gn;export function gokSayi(){const K=w.sky.K,n=w.sky.name==='night';lamp.intensity=K.far;post.fin.uniforms.warm.value=K.warm;smoke.renk(...K.duman);if(gn!==n){gn=n;w.spots.night?.(n)}}
 export async function applySky(){if(w.sky.name!==opt.sky||w.sky.B)await w.sky.set(opt.sky);gokSayi();const im=n=>performance.mark('acilis:'+n);if(!PHONE){im('gölgelendirici');await derle()}im('uzak gölge');D.shadowsDirty=false;w.sky.bakeFar(w.forest);w.crowd.last=null}
 /** "Hızlı"da sabit gölgeler hazır haritadan gelir: itilen araç, devrilen ağaç ya da yıkılan eşya durunca harita bir kez, en sık 3 saniyede bir yenilenir */
 let gt=0,gk='0|0|0';export function golgeYenile(){if(PHONE||!w.lite.sb||w.sky.dilim)return;const p=scene.userData.parked.park,y=scene.userData.yikim,k=p.yer+'|'+w.forest.down.length+'|'+y.yer;if(k===gk||D.time-gt<3||y.oynak||p.A.length||p.H.length||w.forest.moving)return;gk=k;gt=D.time;w.sky.bakeFar(w.forest)}
