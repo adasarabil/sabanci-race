@@ -230,7 +230,7 @@ Bugün her oyun transkriptte bir derstir: 60 ve üstü puan geçer, harf notuna 
 | GYM 101 | Gym (seçmeli) | Spor Merkezi | 2 |
 
 - 15 zorunlu dersin hepsi geçilince (44 kredi) mezun olunur ve Odeon'daki tören açılır. Seçmeliler ortalamaya girer, mezuniyet için gerekmez.
-- Bugün arkadaşa karşı oynananlar: kafa topu, penaltılar, tavla.
+- Bugün arkadaşa karşı oynananlar: kafa topu, penaltılar, tavla, basketbol, Yer kapma. Sekiz oyunda da skor yarışı var ([rapor](raporlar/125-arkadasa-karsi.md)).
 
 ### Mini oyunlar modu (karar)
 
@@ -243,8 +243,8 @@ Yalnız mini oyun oynamak isteyenler içindir, haritada gezilmez. Akış: **kata
 | Oyunlar | Bu modda nasıl oynanır | Bugün |
 |---|---|---|
 | Tavla, Kafa topu, Penaltılar | Yapay zekâya ya da arkadaşa karşı | İkisi de var |
-| Basketbol, Yer kapma | Yapay zekâya ya da arkadaşa karşı | Yalnız yapay zekâya karşı |
-| Final sınavı, Ders kaydı, Barista, Tepsi, Dans, Balık tutma, Grup projesi, Gym | Herkes aynı anda oynar, sonunda skorlar yan yana gelir. Yapay zekâ da skor çıkarır | Tek kişilik, puanlı |
+| Basketbol, Yer kapma | Yapay zekâya ya da arkadaşa karşı. Yer kapma'da dört kişiye kadar | İkisi de var, kampüsteki yerinden |
+| Final sınavı, Ders kaydı, Barista, Tepsi, Dans, Balık tutma, Grup projesi, Gym | Herkes aynı anda oynar, sonunda skorlar yan yana gelir. Yapay zekâ da skor çıkarır | Tek başına ya da 2-4 arkadaşla, kampüsteki yerinden. Yapay zekânın skoru yok |
 | Kaz kaçışı, Derse yetişme, Kuryelik, Drift, Kampüs yarışı | Katalogda yok: haritaya bağlılar. Kampüs yarışı Yarış modunda, ötekiler Kampüs hayatında | Haritada |
 
 **Açık:** üç ya da dört kişi iki kişilik oyunu nasıl oynar (AS31).
@@ -370,7 +370,7 @@ Bunlar boyanın tonlarıdır; ekrandaki renk güneşe, gölgeye ve saate göre d
 |---|---|---|
 | Oda | En çok 4 kişi. Aynı Wi‑Fi'da, ya da bir kişinin bilgisayarından internete açılarak | Kimsenin bilgisayarı açık kalmadan oynamak (B4, "Sonra" sprintinde) |
 | Yarış | Kurucu başlatır, bütün rotalar | Haftanın yarışı, süreli tur |
-| Mini oyunlar | Kafa topu, penaltı, tavla | Basketbol ve Yer kapma'da arkadaşa karşı oyun, sekiz oyunda skor yarışı, üç ve dört kişi (AS31) |
+| Mini oyunlar | Kafa topu, penaltı, tavla, basketbol, Yer kapma, sekiz oyunda skor yarışı | İki kişilik oyunlarda üç ve dört kişi (AS31) |
 | Kampüs hayatı | Yok | Görev ve hikâyenin odada kimin kaydında, nasıl ilerlediği (AS17) |
 | Sandbox | Gezinti, arkadaşın arabasına binme, sohbet, jetski | Trafik; kaldığın yerin kaydı |
 

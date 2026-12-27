@@ -775,6 +775,12 @@ Görev planında yazmayan her karar buraya girer. Yeni kayıt **en alta** ekleni
 - **Karar:** Derlenmiş oyun Wi‑Fi'dan ya da bu bilgisayardan açılırsa internet sunucusunu kullanmaz, Wi‑Fi odası eskisi gibi kalır.
 - **Etkisi:** B4 (#55); `src/lig.js`, `src/game/lig.js`, `tools/lig.mjs`, `tools/depo.mjs`, `tools/istek.mjs` (yeni), `tools/skor.mjs`, `tools/oda.mjs`, `tools/mp.mjs`, `src/net.js`, `src/main.js`, `render.yaml`, `docs/sunucu.md`
 
+## 2026-12-27 · Mini oyunlar arkadaşa karşı: on oyun
+- **Kim:** Ada istedi, Batu mini oyunları Ada'ya bıraktı (Ada söyledi). Aşağıdaki kuralları Claude seçti, oynanarak denenmedi
+- **Karar:** Yer kapma'da arkadaşlar yapay rakiplerin yerine geçer, en çok dört kişi; boş kalan yeri yapay rakip doldurur.
+- **Karar:** Skor yarışında rakibin puanı oyun sürerken görünmez, bitirince görünür. Erken bitiren sonuç ekranında bekler ya da çıkar.
+- **Karar:** Yarışta herkese aynı içerik çıkar. Çağrılan oyuncu oyunun yerine getirilir.
+- **Etkisi:** O3 (#125), O4 (#126); katalogdan açılma ve yapay zekânın zorluğu O2'de (#120). `src/oyun/skor-yaris.js`, `src/oyun/yer-mac.js` (yeni), `src/oyun/basket-mac.js`, `src/oyun/es.js`, `src/game/minigames.js`
 ## 2026-12-27 · Güvenlik peşine düşer, tutanak telefona mail olarak gelir
 - **Kim:** Ada istedi: hız yapınca ve güvenliğe çarpınca kovalasın, ekranda orta boy bir uyarı çıksın, tutanak telefona mail gelsin, kaçmak hafif zor olsun. Drift ve korna sebepleri, ceza tutarları ve hız sınırı (50) Claude'un önerisi, onaysız
 - **Karar:** Güvenlik yalnız gördüğüne kızar: devriye aracı 42 m içinde ve arada duvar yokken, kapıdaki kulübe 24 m içinde. Önce uyarı çıkar, sürerse kovalar.

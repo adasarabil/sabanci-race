@@ -3,8 +3,8 @@
 import {tl} from '../para.js';
 import {PHONE,say} from '../device.js';
 export const el=(t,c,x)=>{const q=document.createElement(t);if(c)q.className=c;if(x!==undefined)q.textContent=x;return q};
-export const mix=a=>a.map(v=>[Math.random(),v]).sort((p,q)=>p[0]-q[0]).map(v=>v[1]);
-export const pick=a=>a[Math.random()*a.length|0];
+export const mix=(a,r=Math.random)=>a.map(v=>[r(),v]).sort((p,q)=>p[0]-q[0]).map(v=>v[1]);
+export const pick=(a,r=Math.random)=>a[r()*a.length|0];
 const G=[[93,'A',4],[86,'A-',3.7],[80,'B+',3.3],[74,'B',3],[67,'B-',2.7],[60,'C',2],[0,'F',0]];
 export const harf=s=>G.find(g=>s>=g[0]);
 /** transkriptteki dersler: kimlik, kod, ad, kredi, bulunmadan önce görünen ipucu, haritadaki yer */
@@ -42,7 +42,7 @@ export class Karne{
 }
 export class Oyun{
   /** c: {ui,snd,store,lock,unlock,...}: oyunların kullandığı her şey */
-  constructor(c){Object.assign(this,c);this.on=false;this.full=false;this.K={};this.karne=new Karne(c.store);this.root=c.ui.q('#mg');this.g=null;this.root.addEventListener('contextmenu',e=>e.preventDefault())}
+  constructor(c){Object.assign(this,c);this.on=false;this.full=false;this.K={};this.karne=new Karne(c.store);this.root=c.ui.q('#mg');this.g=null;/* içeriğin rastgelesi: arkadaşlarla yarışta herkeste aynı (skor-yaris.js) */this.tohum??=()=>Math.random;this.root.addEventListener('contextmenu',e=>e.preventDefault())}
   add(id,C){this.K[id]=C}
   /** oyunu aç; full: oyun ekranı kapladığı için arkadaki kampüs çizilmez */
   open(id,arg){if(this.on)this.close(true);const g=this.g=new this.K[id](this,arg);this.id=id;this.arg=arg;this.on=true;this.res=null;this.full=!!g.full;this.root.hidden=false;this.root.className='g-'+id+(g.full?' full':'')+(g.free?' free':'');this.unlock();this.root.replaceChildren();g.start();return g}
