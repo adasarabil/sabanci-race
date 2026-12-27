@@ -775,3 +775,12 @@ Görev planında yazmayan her karar buraya girer. Yeni kayıt **en alta** ekleni
 - **Karar:** Yarışta, işte, sınavda ve mini oyunda hız, drift ve korna suç sayılmaz.
 - **Neden:** Her hız yapana ceza gelse oyunun en eğlenceli yanı cezalandırılırdı.
 - **Etkisi:** G8 (#187), AS25'in güvenlik kısmı; `src/tutanak.js`, `src/game/guvenlik.js`, `src/game/posta.js`, `src/css/guvenlik.css` (yeni), `src/world/raid.js`, `src/game/phone.js`, `src/game/mesaj.js`, `src/denge.js`
+
+## 2026-12-27 · Yurtların önündeki yokuş iki düzlüğe ve iki merdivene ayrıldı
+- **Kim:** Zemine geçmeyi alpergun44 istedi, Batu serbest bıraktı; ayrıntılar Claude, onaysız
+- **Karar:** B2 ile B12'nin çevresi 28 m'de, B5'in önü 33 m'de düzleşti. Fark B2'nin ve B5'in güneydoğu ucundaki merdivenlerle çıkılır. Zemin en çok 5 m alçaldı. Yolların, otoparkların ve komşu binaların altı değişmedi.
+- **Karar:** Sokak 18'in 20 basamağı sokağın ortasından ucuna alındı ve dikleşti, gerçekte orada. Arabayla yine çıkılıyor.
+- **Karar:** B2'nin içindeki döşeme artık zeminden hesaplanmaz, bina modelindeki döşemeyle aynı kottadır (28,36 m).
+- **Karar:** F'nin tabanı 14,1 m'ye daraltıldı. `npm run bina`, haritadaki tabanı değişen binada köşeleri yeni tabandan alır.
+- **Neden:** Yükseklik verisi 25 m aralıklı, setleri yokuşa çeviriyor. B2 ile B12'nin alt iki katı bir uçta toprağın içindeydi.
+- **Etkisi:** N9 (#76), M5 (#43); `tools/build-map.py` (`zemOrt`, `yurtKot`), `tools/bina.mjs`, `tools/test.mjs`, `src/world/spots.js`, `src/world/ic/b2-yurdu.js`, harita dosyaları, `blender/yurt-b2`, `yurt-b12`, `yurt-b5`, `yurt-f`, `docs/raporlar/76-duz-yurtlar.md`

@@ -172,6 +172,9 @@ for i,b in enumerate(blds):
 # Coffy: kütüphanenin revakının altında 4,2 x 2,1 m'lik büfe (OSM'deki 100 m²'lik taban gerçekte yok). Modeli blender/coffy.blend, ölçüleri src/world/kiosks.js COFFY
 for b in blds:
     if b['t'].get('name')=='Coffy':b['g']=P_([(-90.82,-126.7),(-93.96,-123.91),(-95.35,-125.48),(-92.21,-128.27)])
+# F yurdu: OSM'deki en 18,4-19 m, uyduda çatı saçaklarıyla 15 m (yanındaki G de öyle). İki yandan eşit daraltıldı
+for b in blds:
+    if b['i']==339374538:b['g']=P_([(408.45,-44.77),(419.24,-53.85),(442.47,-25.77),(431.69,-16.69)])
 log('kırpılan bina',kirp)
 BU=unary_union([b['g'] for b in blds if b['t']['building']!='roof'])
 # ---------------------------------------------------------------- alanlar
@@ -391,7 +394,46 @@ def umKot():
     UA=U0+(U1-U0)*.6;ZA=ALT+(Z1-ALT)*.6
     for a,b,za,zb,g in((U0,UA,ALT,ZA,-14.5),(UA,U1,ZA,Z1,-13.6),(U1,U2,Z1,Z1,-13.35),(U2,U3,Z1,UST,-12.85),(U3,U3+2.4,UST-.04,UST-.04,-12.3)):
         m=(g-.2)/2;STAIR.append({'w':round(-.2-g,2),**({'d':1} if za==zb else {}),'p':[P2(a,m,za),P2(b,m,zb)]})
-STAIR=yayaKot();otoparkKot();fmanKot();umKot()
+def zemOrt(bolge,koru,izler):
+    """Zemini ölçülen çizgilere oturtur: izler [(x0,y0,z0,x1,y1,z1)] boyunca kot verilir, arası gergin bir örtü gibi dolar.
+    Bölgenin dışı ve `koru` (yol, otopark, komşu bina) olduğu yerde kalır; değişim kenarda eğimiyle birlikte sıfıra iner."""
+    x0,y0,x1,y1=bolge.bounds;i0,i1=int((x0-X0)/CELL)-2,int((x1-X0)/CELL)+4;j0,j1=int((y0-Y0)/CELL)-2,int((y1-Y0)/CELL)+4;pp=shapely.points(gx[j0:j1,i0:i1],gy[j0:j1,i0:i1])
+    oy=shapely.contains(bolge,pp)&(shapely.distance(koru,pp)>.2);oy[:2]=oy[-2:]=False;oy[:,:2]=oy[:,-2:]=False;ny,nx=oy.shape;no=np.full(oy.shape,-1);no[oy]=np.arange(oy.sum());R=[[],[],[]];b=[];n=0
+    def satir(k,w,d):
+        nonlocal n
+        for (j,i),a in k:
+            if no[j,i]>=0:R[0].append(n);R[1].append(no[j,i]);R[2].append(a*w)
+        b.append(d*w);n+=1
+    for j in range(1,ny-1):
+        for i in range(1,nx-1):
+            if not oy[j-1:j+2,i-1:i+2].any():continue
+            satir([((j,i),-4),((j+1,i),1),((j-1,i),1),((j,i+1),1),((j,i-1),1)],1,0);satir([((j,i),-1),((j,i+1),1)],.35,0);satir([((j,i),-1),((j+1,i),1)],.35,0)
+    h=H[j0:j1,i0:i1]
+    for a,c,za,d,f,zb in izler:
+        for t in np.linspace(0,1,max(2,int(math.hypot(d-a,f-c))+1)):
+            u=(a+(d-a)*t-X0)/CELL-i0;v=(c+(f-c)*t-Y0)/CELL-j0;i,j=int(u),int(v);u-=i;v-=j;k=[((j,i),(1-u)*(1-v)),((j,i+1),u*(1-v)),((j+1,i),(1-u)*v),((j+1,i+1),u*v)];satir(k,9,za+(zb-za)*t-sum(h[q]*w for q,w in k))
+    A_=sparse.csr_matrix((R[2],(R[0],R[1])),shape=(n,int(oy.sum())));f=np.zeros(oy.shape);f[oy]=spsolve((A_.T@A_).tocsc(),A_.T@np.array(b));h+=f;return f
+def yurtKot():
+    """B2, B12 ve B5'in çevresi (Street View, docs/raporlar/76-duz-yurtlar.md). Yükseklik verisi 25 m aralıklı olduğundan burayı düz yokuş yapmıştı:
+    gerçekte iki düzlük var, aradaki fark B2'nin ve B5'in güneydoğu ucundaki iki merdivenle çıkılır.
+    u yurdun güneybatı duvarı boyunca (güneydoğuya), v içeri (kuzeydoğuya); B12 aynı eksende v -18,65 ile -3,35 arasında."""
+    global STAIR
+    def eks(a,b):a,b=np.array(a),np.array(b);d=(b-a)/np.hypot(*(b-a));return lambda u,v,z:(*(a+d*u+np.array([-d[1],d[0]])*v),z)
+    B,C=eks((130.39,124.15),(180.62,78.49)),eks((183.1,77.02),(212.11,52.87));L=[];iz=lambda e,*q:[L.append((*e(*a),*e(*b))) for a,b in zip(q,q[1:])]
+    M1=(58,68.3,28.15,31.5);M2=(28,35.2,33.1,35.95) # merdivenler: başı, sonu, alt ve üst kot. İlkinin basamakları Sokak 18'in (src/world/spots.js), ikincisinin altında arazi 12 cm aşağıda
+    iz(B,(-2,-1.7,27.95),(57,-1.7,M1[2]));iz(B,(M1[0],-1.7,M1[2]),(M1[1],-1.7,M1[3]));iz(B,(68.8,-1.7,M1[3]),(71,-1.2,31.75)) # B2 ile B12'nin arası
+    iz(C,(1,-2,31.95),(13,-2,33),(27.4,-2,M2[2]-.03));iz(C,(M2[0]+.4,-2,M2[2]-.12),(M2[1],-2,M2[3]-.12));iz(C,(35.8,-2,M2[3]),(38,-2,M2[3]));iz(C,(2,-10,32.7),(22,-10,33.2)) # B5 boyu ve önündeki çim
+    iz(B,(-.8,-19.4,28.05),(56,-19.4,28.15),(63,-19.4,28.5),(69,-19.4,29.4));iz(B,(6,-25,27.95),(50,-25,28.05)) # B12'nin güneybatısı
+    iz(B,(-.8,-18,28),(-.8,-4,28));iz(B,(-.8,1,28),(-.8,15,28.2));iz(B,(69,-18.5,29.6),(69,-4,31.4)) # uçlar
+    iz(B,(0,16,28.2),(45,16,28.7),(54,16,29),(68.5,16,31.6));iz(B,(3,22,28.35),(44,22,28.9));iz(B,(68.8,1,31.3),(68.8,15,31.5)) # B2'nin kuzeydoğusu
+    f=zemOrt(Polygon([(96,132),(122,138),(136,152),(160,158),(182,150),(200,102),(206,98),(203,84),(226,62),(217,46),(200,38),(180,40),(160,42),(146,40),(133,50),(124,66)]),
+        unary_union([A.buffer(1.4)]+[p.buffer(.6) for p in parks]+[b['g'].buffer(2) for b in blds if b['g'].distance(Point(170,90))<90 and b['i'] not in(339374529,339374530,1420944145)]),L)
+    log('yurtların önü: %d hücre, %.2f..%.2f m'%((np.abs(f)>.05).sum(),f.min(),f.max()))
+    P2=lambda q:[round(float(v),2) for v in q]
+    STAIR=[s for s in STAIR if not(math.dist(s['p'][0][:2],(181,76.8))<1 or math.dist(s['p'][0][:2],(211.8,51.9))<1)]
+    q=np.array([C(u,-2,0)[:2] for u in np.linspace(M2[0]-.4,M2[1]+1,9)]);z=map_coordinates(H,[(q[:,1]-Y0)/CELL,(q[:,0]-X0)/CELL],order=1)+.08*np.sin(np.linspace(0,np.pi,9)) # basamaklar arazinin eğrisine oturur: uçları yolla aynı kotta
+    STAIR.append({'w':3,'p':[P2((*a,b)) for a,b in zip(q,z)]})
+STAIR=yayaKot();otoparkKot();fmanKot();umKot();yurtKot()
 for s in STAIR:
     if abs(s['p'][0][0]-59.1)<.5 and abs(s['p'][0][1]+30.3)<.5:s['r']=1 # çimdeki renkli merdiven, src/world/renkli.js çizer
 Hf=lambda x,y:map_coordinates(H,[(np.asarray(y)-Y0)/CELL,(np.asarray(x)-X0)/CELL],order=1,mode='nearest')
