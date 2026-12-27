@@ -10,7 +10,7 @@ Kampüsteki 83 yapının Blender modeli, her biri ayrı dosyada ve yalnızca alt
 
 - `Bina`: düzenlenecek koleksiyon. Ana gövde, ona bağlı pencere, kapı ve sütun parçaları.
 - `Zemin (dokunma)`: yalnız görmek için, seçilemez ve oyuna gitmez.
-- Blender 5.2 ile kaydedildi (`coffy`, `bilgi-merkezi` ve `ana-giris` dosyaları 5.3 ile), aynı ya da yeni sürümle aç. Bina ekranda yoksa **Home** tuşuna bas.
+- Blender 5.2 ile kaydedildi (`coffy`, `bilgi-merkezi`, `sl` ve `ana-giris` dosyaları 5.3 ile), aynı ya da yeni sürümle aç. Bina ekranda yoksa **Home** tuşuna bas.
 
 ## Bozulmaması gerekenler
 
@@ -60,11 +60,12 @@ Komut şunları da yazar: oyundaki hâlinden kaç yüz farklı, üçgen sayısı
 | `Carpisma` adlı nesne | Çizilmez. Dik yüzleri çarpışma duvarı olur: en uzun kapalı halka binanın çevresi, ötekiler serbest ayak. Yüzler dışarı bakar. Yoksa oyun haritadaki taban çizgisini kullanır; altından geçilen revak için gerekir |
 | Ana nesnede `tabela` özelliği (metre) | Oyunun astığı tabelanın yüksekliği. Yoksa duvarın üstüne göre bulunur |
 
-Yedi özel durum:
+Sekiz özel durum:
 
 - **Oyunun özel kodla çizdiği yapılar** (`fasshane`, `gozlem-kulesi`, `sabanci-gosteri-merkezi`, `sabanci-simit`, `sera-ve-binasi-2`, `sera-ve-binasi-3`, `sera-ve-binasi-4`, `shuttle-alani-barakalari-5`, `spor-merkezi`, `sucool`): kendi dosyası gelince o kod çalışmaz, tabelası ve önündeki eşya kaybolur. Görevinde bunlar ayrıca taşınır. Bugünkü `gozlem-kulesi` dosyası oyundaki kuleden kısadır; `sucool` ile `sabanci-simit` oyunda haritadakinden farklı bir tabana çizilir, kendi dosyaları gelince haritadaki yerlerinde dururlar.
 - **Oyunda bilerek gerçeğinden farklı duranlar:** `fman` (teras, avluya 4,5 m çıkan üst kat), `universite-merkezi-2` (kapalı sundurma), `catili-yol-fman-sinema`, `catili-yol-sl-fman` (kaldırılan sütun, yükseklik). Blender dosyası gerçekteki gibi kalır, fark `blender/oyun/<ad>.z` içindedir ve her aktarmada kendiliğinden uygulanır. O bölgeyi Blender'da da değiştirdiysen komut uyarır: üst üste binen parça var mı, oyunda bak. Farkı tamamen bırakmak için o dosyayı sil.
 - **`bilgi-merkezi`:** revak ve çerçevenin altından geçilir, çizgisi `Carpisma` nesnesinde. İki kapının yeri ve içerisi `src/world/interiors.js` içindedir. Revakın taşı `tools/build-map.py` içinde (`KREV`), yaya tarifinin çerçeveden geçen iki noktası `public/m/yaya.z` içindedir.
+- **`sl`:** güney revağı ve batı geçidinin altından yürünür, çizgisi `Carpisma` nesnesinde. Bu geçitlerin taş zemini `src/world/ground.js` içindeki `TAS` listesinden gelir, yaya tarifinin kapı önündeki altı noktası `public/m/yaya.z` içindedir. Oyun binayı kendi zeminine oturturken 59 cm yükseltir: kapı eşiği dosyada o kadar alçak durur.
 - **`universite-merkezi`:** girişteki ayak ve sütunların, dış merdiven korkuluğunun ve tentenin çarpışması `Carpisma` nesnesinde. Ana kapının yeri, iki yazı ve içerisi `src/world/interiors.js` içindedir; dış merdiven ve üst meydan `tools/build-map.py` içinde (`umKot`).
 - **`coffy`:** gövde, harfler ve raf Blender'dan gelir. Işık, "COFFY" yazısı, ekran, çalışan, satış yeri, rafın ve bankların çarpışması `src/world/spots.js` içindedir. Büfenin yeri değişirse `src/world/kiosks.js` (`COFFY`), `tools/build-map.py` ve `.blend` birlikte değişir; ilk ikisini `npm test` karşılaştırır.
 - **`ana-giris-3`:** ziyaretçi girişindeki üç mavi tabela ve bank `src/world/spots.js` içindedir. Duvardaki SABANCI ve ÜNİVERSİTESİ harfleri Blender'dadır. Kapıdaki kollu bariyer ve görevliler de oyundadır, kulübe taşınırsa birlikte değişir.
@@ -100,7 +101,7 @@ Dayanağı (N2, MacBook Air M2, "Hızlı"): ekrana giren her 100 bin üçgen kar
 | N7 [#74](https://github.com/kutluhangok/sabanci-race/issues/74) | `fman` | 39.001 |
 | N8 [#75](https://github.com/kutluhangok/sabanci-race/issues/75) | `ana-giris`, `ana-giris-2`, `ana-giris-3` | 786, 2.215, 2.162 |
 | N9 [#76](https://github.com/kutluhangok/sabanci-race/issues/76) | `yurt-b2`, `yurt-b12`, `yurt-b5`, `yurt-f`, `yurt-g` | 15.582, 15.462, 11.038, 10.272, 11.098 |
-| N10 [#77](https://github.com/kutluhangok/sabanci-race/issues/77) | `sl` | 13.847 |
+| N10 [#77](https://github.com/kutluhangok/sabanci-race/issues/77) | `sl` | 8.725 |
 | N11 [#78](https://github.com/kutluhangok/sabanci-race/issues/78) | `rektorluk` | 11.654 |
 | N12 [#79](https://github.com/kutluhangok/sabanci-race/issues/79) | `sunum` | 15.400 |
 | N13 [#80](https://github.com/kutluhangok/sabanci-race/issues/80) | `sabanci-gosteri-merkezi` | 6.904 |

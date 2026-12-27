@@ -86,6 +86,7 @@ console.log('Fizik');
   ok(a>3.8&&a<4.9,'0-100',a+' sn (3,8-4,9)');ok(f>33&&f<42,'fren 100-0',f+' m (33-42)');ok(y>1&&y<1.25,'yanal ivme',y+' g (1,00-1,25)');
   const k=num(i,/fren: ([\d.]+)/),q=num(i,/ivme: ([\d.]+)/);ok(k>f*1.12&&k<f*1.45,'ıslak yolda fren',k+' m (kurudan %12-45 uzun)');ok(q<y*.9&&q>y*.65,'ıslak yolda ivme',q+' g (kurunun %65-90\'ı)')}
 
+{const L=JSON.parse(await sim('tas'));ok(L.length>0&&L.every(q=>q.tas>.93&&!q.ters),'geçit zeminleri',L.length+' yer, taş payı en az %'+(Math.min(...L.map(q=>q.tas))*100).toFixed(0))}
 {const L=JSON.parse(await sim('saha'));ok(L.length===2&&L.every(q=>q.egri<12&&q.yol<4),'spor sahaları',L.map(q=>`en çok ${q.egri.toFixed(0)} cm eğri, yanındaki yol ${q.yol.toFixed(1)} cm oynadı`).join('; '))}
 {const d=JSON.parse(await sim('drift'));ok(d.kisa.sn>4&&d.kisa.mx<60,'el freniyle drift',`gaza basınca ${d.kisa.sn} sn sürer, en çok ${d.kisa.mx}°`);ok(d.uzun.mx<75,'uzun el freni',`spin yok, en çok ${d.uzun.mx}°`);ok(d.birak.son<4&&d.gazsiz.sn<3.5,'driftten çıkış','direksiyonu ya da gazı bırakınca biter');ok(d.ayni,'normal sürüş','drift yardımıyla değişmez')}
 console.log('Rotalar (4 araç)');
