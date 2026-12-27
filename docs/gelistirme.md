@@ -46,6 +46,8 @@ Sıradaki işler: [roadmap.md](roadmap.md).
 | `src/car/park.js`, `src/car/hasar.js` | Park etmiş araçların itilmesi; görsel hasarın hesabı (çizimi `model.js` içinde) |
 | `src/world/` | Zemin, binalar, iç mekânlar, ağaçlar, insanlar, gökyüzü, özel noktalar |
 | `src/kayit.js` | Oyuncunun tek kaydı: okuma, yazma, eski kaydı taşıma ([aşağıda](#kayıt)) |
+| `src/game/anamenu.js`, `src/game/anamenu-html.js` | Ana menü: dört mod, modların ilk ekranı ve oda ekranı; iskeleti. Öğenin hangi ekranlarda görüneceği `data-m`'de yazar. `opt.mode` eski değerleriyle kalır (`race`, `time`, `free`, `net`), oynanan mod `D.mod`'dadır (`yaris`, `hayat`, `sandbox`, `oda`) |
+| `src/css/menu/`, `tools/kart.mjs` | Mod kartlarının görüntüleri ve onları oyundan çeken araç |
 | `src/karakter/karakter.js` | Karakter seçenekleri ve kayıt biçimi |
 | `src/game/foto.js`, `src/game/mesaj.js` | Telefonun kamerası ve galerisi; Mete, Onat ve Alper'in mesajları ve teklifleri |
 | `src/game/phone.js`, `src/para.js` | Oyun içi telefon; bakiye ve hesap hareketleri (para değiştiren her yer `islem()` kullanır) |
@@ -53,6 +55,8 @@ Sıradaki işler: [roadmap.md](roadmap.md).
 | `src/karakter/mocap.js`, `tools/mocap.py` | Yürüme, koşma ve dansların gerçek hareket kayıtları. Üretilen dosya, elle değiştirme. Veri mocap.cs.cmu.edu'dan (NSF EIA-0196217) |
 | `src/world/yeni.js`, `public/m/bina.z` | Blender haritasından gelen binalar ve hangi parçaların açık olduğu (`PARCA`). `?harita=eski` hepsini kapatır |
 | `public/m/bina/`, `tools/bina.mjs`, `tools/bina.py`, `tools/binalar.mjs` | Bina başına dosya, `bina.z` içindeki eski hâlin yerine geçer. `npm run bina <ad>` üretir, elle değiştirme ([blender/README.md](../blender/README.md)). Oyunda bilerek farklı duran beş yapının farkı `blender/oyun/` içinde. Klasörün listesini derleme çıkarır (`virtual:binalar`) |
+| `src/world/agac.json`, `blender/agaclar.blend`, `tools/agac.py` | Ağaç modelleri. Blender'da elle düzelttiysen `blender -b --python tools/agac.py -- aktar`; `aktar` yazmazsan modeller baştan kurulur ve elle yapılan iş silinir |
+| `src/world/perde.js` | Binaların arkasında kalan ağaçları bulur, onlar çizilmez. Yeni bina kendiliğinden girer, revakın altı açık sayılır |
 | `src/world/bina-oku.js` | Bina dosyasının biçimi ve malzeme tablosu: oyun, aktarma ve test aynı kodu kullanır |
 | `src/world/fman.js` | FMAN'ın dört katı, avlusu, merdivenleri ve kazılan zemini. Ölçüler binanın kendi eksenlerinde (u doğu, v kuzey), kotlar mutlak. Çok katlı oda için: `icinde(x,y,h)` kişinin hangi katta olduğunu, `gor(x,y,h)` katın ne zaman çizileceğini söyler; engellere `y0,y1` verilmezse bütün katlara işler |
 | `src/saat.js`, `src/game/zaman.js` | Oyun saati: geçiş saatleri (`GECIS`), günün uzunluğu (`GUN`); saatin göğü sürmesi |
@@ -84,8 +88,9 @@ Sıradaki işler: [roadmap.md](roadmap.md).
 - `src/game/state.js` öbür `game/` dosyalarını import etmez. Oyunun durumu `S`, birden çok dosyanın değiştirdiği değerler `D` nesnesindedir (`D.paused`, `D.time`, `D.music`).
 - `game/` dosyaları birbirini döngüsel import eder: başka dosyanın sabitini en üst düzeyde değil, fonksiyon içinde kullan.
 - Haritada `x` doğu, `y` kuzeydir; sahnede `z = -y` olur.
-- `PHONE` yalnızca cihazı anlatır. Küçük dosya kullanımı ayrıdır: `FILES.small`.
-- Harita, doku ya da yol verisi değişince `python3 tools/build-mobile.py` ve `node tools/build-routes.mjs` çalıştır. Masaüstü de sıkıştırılmış haritayı açar.
+- `PHONE` yalnızca cihazı anlatır. Dosya boyu ayrıdır: `FILES.small` (Hızlı ve telefon), `FILES.orta` (Dengeli).
+- Dokular ve gökler elle değiştirilmez, `tools/boya.py` üretir; üç kalitenin boyu tek asıldan çıkar. Göğün kaynağı depoda yok, önce `python tools/fetch-assets.py`. Yeni doku eklerken rengini GDD'deki paletten al.
+- Harita ya da yol verisi değişince `python3 tools/build-mobile.py` ve `node tools/build-routes.mjs` çalıştır. Masaüstü de sıkıştırılmış haritayı açar.
 - `tools/build-map.py` başka bilgisayarda aynı sonucu vermez: yükseklikler aynı kalır ama 80 kadar yerde zemin çizgisi birkaç piksel, bir binanın köşe sayısı da oynar. Küçük bir değişiklikte aynı bilgisayarda önce ve sonra üretip yalnız aradaki farkı depodaki dosyalara işle (örnek: `docs/raporlar/65-coffy.md`).
 - Zemin sırası alttan üste çim, toprak, taş, kaldırım, asfalt. Yükseklik için tek kaynak `ground.js` içindeki `kotKur`/`kt`; kaplamaya elle yükseklik ekleme, `surface()` ile çizim ayrışır.
 - Karakterde yeni satır ve yeni seçenek hep sona eklenir, yoksa eski kayıtlar kayar. Eklerken `G.kadro` ile bak (ayrıntı `batu-dev.md`, 4. aşama).
@@ -105,7 +110,7 @@ Para, karakter, ilerleme, ayarlar ve rekorlar tarayıcıda tek metindedir: `sr_k
 - **Bozulursa:** türü tutmayan değer yok sayılır. Kayıt hiç açılmazsa son açılıştaki yedek (`sr_kayit_yedek`), o da yoksa eski anahtarlar okunur; bozuk metin `sr_kayit_bozuk`'ta kalır.
 - **Yer kalmazsa** önce yedek, sonra en büyük tur hayaleti silinir. Yine yazılamazsa oyun bellekteki kayıtla sürer ve oyuncuya bir kez söyler.
 - **İki sekme** birbirinin yazdığını silmez, yalnız kendi değiştirdiği anahtarları yazar.
-- **Kaldığın yer** (`devam`): araba, yaya yeri ve katı, saat, hedef ve süren iş. `src/game/devam.js` tek başına gezintide üç saniyede bir, iş ilerleyince, menüye dönünce ve sayfa kapanırken yazar; yarışta ve odada yazmaz. Biçimi ve denetimi `src/devam.js`'te. Yeni bir iş türü saklanacaksa `Gorev.sakla` ve `Gorev.yukle`'ye eklenir.
+- **Kaldığın yer** (`devam`): araba, yaya yeri ve katı, saat, hedef ve süren iş. `src/game/devam.js` tek başına Kampüs hayatı'nda üç saniyede bir, iş ilerleyince, menüye dönünce ve sayfa kapanırken yazar; Sandbox'ta, yarışta ve odada yazmaz. Biçimi ve denetimi `src/devam.js`'te. Yeni bir iş türü saklanacaksa `Gorev.sakla` ve `Gorev.yukle`'ye eklenir.
 - **Testler:** `npm test` modülü tek başına dener. `npm run test:acilis` oyunu tarayıcıda eski, bozuk, boş ve dolu kayıtla açar. `SURUM` artınca eski sürümün kaydı da `tools/acilis.mjs`'teki `kayitlar` listesine eklenir.
 - **Ayrı duranlar:** tur hayaletleri (`sr_ghost_...`, büyük ve yeniden yapılabilir) ve fotoğraflar (IndexedDB `sr_foto`).
 - **Eski `sr_atm` gibi anahtarlar** ilk açılışta taşınır, silinmez; oyun artık onlara yazmaz.

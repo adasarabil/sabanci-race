@@ -104,7 +104,7 @@ Batu ya da Kutlu PR'ı açar, şunlar tamamsa birleştirir:
 
 - Hiçbir yerde emoji yok.
 - Animasyonlar doğal ve düzgün durur, komik ya da abartılı değil.
-- Yakında gerçekçi, uzakta sade. Kazanç getirmeyen performans değişikliği geri alınır.
+- Yakında ayrıntılı, uzakta sade. Kazanç getirmeyen performans değişikliği geri alınır.
 - README bilerek gizemli, oyunun içeriği oraya yazılmaz.
 - Kayıt dosyası indirme ve yükleme düğmesi yok (denendi, kaldırıldı).
 - `map rnd` klasörü ve bina fotoğrafları depoya girmez. Bölünmüş bina dosyaları `blender/` klasöründedir.
