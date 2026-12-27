@@ -682,6 +682,15 @@ Görev planında yazmayan her karar buraya girer. Yeni kayıt **en alta** ekleni
 - **Yan etkisi:** Yüksek hızda yalnız tuşa basılı tutarak drift puanı alınamaz, el freniyle alınır.
 - **Etkisi:** Y10 (#158), Y6 (#151); `src/car/physics.js` (`DENGE`, `denge`), `src/game/setup.js`, `docs/raporlar/158-donus-dalgalanmasi.md`
 
+## 2026-12-27 · Suda düzlemsel yansıma
+- **Kim:** Yansımayı ve Dengeli ile Yüksek'te açık olmasını Çağdaş istedi, oyunda deneyip görünümü onayladı; ayrıntılar Claude, onaysız
+- **Karar:** Göl, gölet ve havuzlar gerçek ayna görüntüsü alır. "Hızlı" ve telefon eskisi gibi kalır, "Işık efektleri" ayarı bunu da kapatır.
+- **Karar:** Her karede yalnız görüşte en çok yer kaplayan su aynalanır. Dengeli'de görüntü iki karede bir yenilenir.
+- **Karar:** Yansıma, suyun ışıktaki dalgasından daha az kırılır; tam dalgayla karşı kıyı okunmuyordu.
+- **Karar:** Yansıma biraz yumuşak ve dikeyde uzatılmış okunur. Çağdaş suyu fazla hareketli buldu; keskin hâli kamera yürürken kıpırdıyordu.
+- **Neden:** Ekran uzayı yansıma ekran dışındaki ağacı ve kuleyi gösteremiyordu. Küp yansıma suda yanlış yere düşer.
+- **Etkisi:** D8 (#170); `src/goruntu/ayna.js` (yeni), `src/world/ground.js`, `src/goruntu/isik.js`, `src/game/quality.js`, `tools/test-ayna.mjs`. Harita dosyaları değişmedi.
+
 ## 2026-12-27 · Arabadan çıkan parçacıklar türlere ayrıldı
 - **Kim:** İsteyen ve görünüşü onaylayan Çağdaş; Batu ve Kutlu başlanmasını onayladı (Çağdaş iletti). Ayrıntılar Claude, onaysız
 - **Karar:** Tek yuvarlak duman yerine zemine göre ayrı parçacıklar: asfaltta duman, çimde ot, toprakta toz, ıslakta su. Çarpınca ve sürtününce kıvılcım, ağaçta yaprak. Doku indirilmez, hepsi kodla çizilir.

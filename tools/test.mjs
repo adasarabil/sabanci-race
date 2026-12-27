@@ -6,6 +6,7 @@ import {tepsiTest} from './test-tepsi.mjs';
 import {direksiyonTest} from './test-direksiyon.mjs';
 import {girdiTest} from './test-girdi.mjs';
 import {cekisTest} from './test-cekis.mjs';
+import {aynaTest} from './test-ayna.mjs';
 import {yikimTest} from './test-yikim.mjs';
 import {savrulmaTest} from './test-savrulma.mjs';
 import {parcacikTest} from './test-parcacik.mjs';
@@ -80,6 +81,7 @@ console.log('Tavla');
 
 console.log('Tepsi');
 tepsiTest(ok);
+aynaTest(ok,camp);
 
 console.log('Görev motoru');
 gorevTest(ok);

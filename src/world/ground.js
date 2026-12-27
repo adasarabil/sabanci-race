@@ -1,6 +1,6 @@
 // Zemin: yükseklik alanı, yüzey türleri, asfalt / kaldırım / taş / çizgi örgüleri, arazi, su
 import * as THREE from 'three';
-import {U,DALGA,SUDA,patch,tex,smooth,lerp,clamp,Geo,segDist,polyDist,inPoly,carve} from '../core.js';
+import {U,DALGA,SUDA,AYNA,patch,tex,smooth,lerp,clamp,Geo,segDist,polyDist,inPoly,carve} from '../core.js';
 import {Outer} from './outer.js';
 import {PHONE} from '../device.js';
 /** haritanın güney kenarı ile oradan çıkan yolların birleştiği dar geçiş */
@@ -27,6 +27,12 @@ function refine(v,I,mx){let V=[...v],T=[...I];for(let p=0;p<9;p++){const N=[],mi
 function gather(g,S){const M=new Map();for(const me of g.children){const c=me.geometry.boundingSphere.center,k=Math.floor(c.x/S)+','+Math.floor(c.z/S);let l=M.get(k);if(!l)M.set(k,l=[]);l.push(me)}
   for(const l of M.values()){if(l.length<2)continue;let n=0,m=0;for(const q of l){n+=q.geometry.attributes.position.count;m+=q.geometry.index.count}const P=new Float32Array(n*3),N=new Float32Array(n*3),I=new Uint32Array(m),W=l[0].geometry.attributes.aW&&new Float32Array(n*2);let a=0,b=0;for(const q of l){const e=q.geometry,J=e.index.array;P.set(e.attributes.position.array,a*3);N.set(e.attributes.normal.array,a*3);W?.set(e.attributes.aW.array,a*2);for(let i=0;i<J.length;i++)I[b+i]=J[i]+a;a+=e.attributes.position.count;b+=J.length;if(q!==l[0])g.remove(q)}
     const e=new THREE.BufferGeometry();e.setAttribute('position',new THREE.BufferAttribute(P,3));e.setAttribute('normal',new THREE.BufferAttribute(N,3));if(W)e.setAttribute('aW',new THREE.BufferAttribute(W,2));e.setIndex(new THREE.BufferAttribute(I,1));e.computeBoundingSphere();l[0].geometry=e}}
+// Düzlemsel yansımayı okur (goruntu/ayna.js). Yansıyan şeyin sudan uzaklığı derinlikten bulunur: yakındaki korkuluk az, karşı kıyı çok dalgalanır
+const AYNAF=`uniform sampler2D tAyna,tAynaD; uniform mat4 uAynaM,uAynaI; uniform float uAyna;
+ vec3 aynada(vec3 P,vec2 e){vec3 V=normalize(P-cameraPosition),R=reflect(V,normalize(vec3(-e.x,1.,-e.y)));R.y=max(R.y,.012);R=normalize(R);
+  vec4 q=uAynaM*vec4(P,1.);vec2 u=q.xy/q.w;for(int i=0;i<2;i++){vec4 w=uAynaI*vec4(u,textureLod(tAynaD,u,0.).r,1.);float d=w.w<=0.?400.:clamp(distance(w.xyz/w.w,P),.2,400.);q=uAynaM*vec4(P+R*d,1.);u=clamp(q.xy/q.w,.002,.998);}
+  // yarım boydaki yapraklar keskin okunursa kamera yürürken kıpırdar: yumuşak ve dikeyde üç noktadan okunur, suda yansıma zaten dikey uzar
+  vec3 c=vec3(0.);for(int i=-1;i<2;i++)c+=min(textureLod(tAyna,vec2(u.x,clamp(u.y+float(i)*.008,.002,.998)),1.5).rgb,vec3(6.));return c/3.;}`;
 export class Ground{
   constructor(m,bin,splat,far,south){
     this.south=south;this.m=m;this.far=far;[X0,,GX,GZ]=m.box;Z0=-(m.box[1]+GZ);CELL=m.cell;NX=GX/CELL+1;NZ=GZ/CELL+1;this.splatImg=splat;
@@ -220,16 +226,17 @@ export class Ground{
     // kıyıya uzaklık (0-1, 9 m'de 1): sığ yerin rengi ve kıyı köpüğü için, göl başına küçük bir doku
     const kiyi=l=>{const n=PHONE?48:96,[a,b,c,d]=l.b,u=new Uint8Array(n*n);for(let j=0;j<n;j++)for(let i=0;i<n;i++)u[j*n+i]=Math.min(1,polyDist(a+(b-a)*(i+.5)/n,c+(d-c)*(j+.5)/n,l.P)/9)*255;const t=new THREE.DataTexture(u,n,n,THREE.RedFormat);t.magFilter=t.minFilter=THREE.LinearFilter;t.unpackAlignment=1;t.needsUpdate=true;return t};
     // Yüzey düz kalır (jetski, kazlar ve kıyı aynı yükseklikte); dalga yalnız ışıkta. Yansıtır, o yüzden saydam değil (isik.js)
-    const su=l=>patch(new THREE.MeshStandardMaterial({color:l.big?0x0c1f22:0x3f8fa8,roughness:.06}),{key:'water',uniforms:{tKiyi:{value:kiyi(l)},uKb:{value:new THREE.Vector4(l.b[0],l.b[2],l.b[1]-l.b[0],l.b[3]-l.b[2])},uBuyuk:{value:l.big?1:0}},
+    const su=l=>patch(new THREE.MeshStandardMaterial({color:l.big?0x0c1f22:0x3f8fa8,roughness:.06}),{key:'water',uniforms:{tKiyi:{value:kiyi(l)},uKb:{value:new THREE.Vector4(l.b[0],l.b[2],l.b[1]-l.b[0],l.b[3]-l.b[2])},uBuyuk:{value:l.big?1:0},...(PHONE?{}:{tAyna:AYNA.t,tAynaD:AYNA.d,uAynaM:AYNA.m,uAynaI:AYNA.i,uAyna:l.ayna={value:0}})},
       v:[['#include <common>','#include <common>\nvarying vec3 vW;'],['#include <begin_vertex>','#include <begin_vertex>\nvW=position;']],
-      f:[['#include <common>','#include <common>\nvarying vec3 vW; uniform float uTime,uBuyuk; uniform sampler2D tNoise,tKiyi; uniform vec4 uKb; float gKop;'+DALGA],
+      f:[['#include <common>','#include <common>\nvarying vec3 vW; uniform float uTime,uBuyuk; uniform sampler2D tNoise,tKiyi; uniform vec4 uKb; float gKop; vec2 gE;'+DALGA+(PHONE?'':AYNAF)],
        ['#include <map_fragment>',`{vec2 w=vW.xz; float s=texture2D(tKiyi,(w-uKb.xy)/uKb.zw).r*9.,n=texture2D(tNoise,w/2.1+uTime*.012).r,m=texture2D(tNoise,w/6.7-uTime*.008).r;
          diffuseColor.rgb=mix(diffuseColor.rgb,mix(vec3(.085,.105,.060),diffuseColor.rgb,.25),uBuyuk*exp(-s*.55));
          float v=sin(s*3.4+uTime*.9+m*7.)*.5+.5; gKop=uBuyuk*(smoothstep(.55,.0,s)*smoothstep(.30,.62,n)*.75+smoothstep(2.6,.5,s)*smoothstep(.80,1.,v)*smoothstep(.46,.68,n)*.5)*exp(-length(vViewPosition)/120.);
          diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.62,.66,.64),gKop);}`],
        ['#include <roughnessmap_fragment>','float roughnessFactor=mix(.05+.10*smoothstep(15.,160.,length(vViewPosition)),.8,gKop);'],
-       ['#include <normal_fragment_maps>',`{float L=length(vViewPosition); vec2 g=dalga(vW.xz,uTime,L)*mix(.6,1.,uBuyuk); if(uYag>.01)g+=halka(vW.xz,uTime,L)*uYag; normal=normalize((viewMatrix*vec4(-g.x,1.,-g.y,0.)).xyz);}`],
+       ['#include <normal_fragment_maps>',`{float L=length(vViewPosition); vec2 g=dalga(vW.xz,uTime,L)*mix(.6,1.,uBuyuk); gE=g*.22; if(uYag>.01){vec2 h=halka(vW.xz,uTime,L)*uYag;g+=h;gE+=h*.7;} normal=normalize((viewMatrix*vec4(-g.x,1.,-g.y,0.)).xyz);}`],
+       ...(PHONE?[]:[['#include <lights_fragment_maps>','#include <lights_fragment_maps>\nif(uAyna>.5)radiance=aynada(vW,gE);']]),
        ['#include <opaque_fragment>','#include <opaque_fragment>\ngl_FragColor.a=3.-min(1.9,gKop*2.);']]});
-    for(const l of this.lakes){const g=new THREE.ShapeGeometry(new THREE.Shape(l.P.map(q=>new THREE.Vector2(q[0],-q[1]))));g.rotateX(-Math.PI/2);g.translate(0,l.y,0);const me=new THREE.Mesh(g,su(l));me.receiveShadow=true;me.onBeforeRender=()=>{SUDA.v=true};scene.add(me)}
+    for(const l of this.lakes){const g=new THREE.ShapeGeometry(new THREE.Shape(l.P.map(q=>new THREE.Vector2(q[0],-q[1]))));g.rotateX(-Math.PI/2);g.translate(0,l.y,0);const me=new THREE.Mesh(g,su(l));me.receiveShadow=true;me.onBeforeRender=()=>{if(!l.ayna?.value)SUDA.v=true};me.renderOrder=1;/* opakların sonuncusu: önü kapalıysa boyanmaz, ayna.js de bunu görür */l.su=me;scene.add(me)}
   }
 }

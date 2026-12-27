@@ -98,6 +98,7 @@ Sıradaki işler: [roadmap.md](roadmap.md).
 | `src/world/spor.js` | Spor Merkezi'ndeki potalar ve ağırlıklar, Fasshane'deki tavla masası ([salon-oyunlari.md](salon-oyunlari.md)) |
 | `src/ui.js`, `src/touch.js` | Menü ve göstergeler, dokunmatik kontroller |
 | `src/goruntu/isik.js` | Işık efektleri: köşe gölgesi, güneş hüzmesi, lens çizgisi, gölde ve ıslak yolda yansıma. Yansıyan malzeme bunu alfa kanalıyla söyler (`raporlar/29-isik-ve-su.md`) |
+| `src/goruntu/ayna.js` | Suda düzlemsel yansıma (Dengeli ve Yüksek): her karede en çok yer kaplayan tek su için sahne aynalanmış kameradan yeniden çizilir (`raporlar/170-yansima.md`) |
 | `src/goruntu/parcacik.js`, `src/goruntu/parcacik-kural.js`, `src/game/parcaciklar.js` | Arabadan çıkan duman, toz, su, ot, yaprak ve kıvılcım: çizimi, neyin ne kadar çıkacağı ve sürüşe bağlanması (`raporlar/164-parcaciklar.md`) |
 | `src/goruntu/post.js`, `src/goruntu/dynres.js`, `src/goruntu/perf.js` | Görüntü sonrası işlemler ve bütün oyunun ortak renk ayarı (`renk()`), akıllı çözünürlük, performans testi. Gölgelerin mavisi `src/world/gok.js`'te (`ort`) (`raporlar/129-isik.md`) |
 | `tools/`, `data/`, `public/` | Haritayı ve dosyaları üretenler, ham veri, oyunun yüklediği dosyalar |
