@@ -464,3 +464,12 @@ Görev planında yazmayan her karar buraya girer. Yeni kayıt **en alta** ekleni
 - **Karar:** Puanın hesabı değişmedi, eski rekorlar geçerli.
 - **Karar:** Kurallar ekrandan ayrıldı (`tepsi-kural.js`), `npm test` zorluğu sanal oyuncularla dener. Ayar değiştiren önce `node tools/test-tepsi.mjs` çalıştırır.
 - **Etkisi:** O1 (#34), O4 (kolay, orta, zor aynı `AYAR`'dan çıkabilir); `src/oyun/tepsi.js`, `src/oyun/tepsi-kural.js`, `src/ses/sesler.js`, `tools/test-tepsi.mjs`; ölçümler [raporda](raporlar/34-tepsi.md)
+
+## 2026-12-27 · Eleme yarışı
+- **Kim:** İşi Batu tanımladı (Y1, #33); fikri ve ayrıntıları Claude seçti, onaysız
+- **Karar:** Yeni rota yerine yeni tür: Eleme. Yeni rota haftanın yarışındaki seçimi değiştirirdi.
+- **Karar:** Kapılar turdan değil toplam yoldan hesaplanır. Böylece tek turlu yemek yarışlarında ve her tur sayısında üç eleme olur.
+- **Karar:** Yarış'ta "Kural" ayarıdır, varsayılan Klasik. Haftanın yarışı ve Süreli tur değişmez. Not ve görevler Klasik'teki gibi sıraya bakar.
+- **Karar:** Elenen rakip yoldan kalkmaz, yavaşlayıp sağdan gider. Elenen oyuncunun yarışı biter.
+- **Karar:** Odada kimin elendiğine kurucu karar verir, herkes aynı sonucu görür. Kurucu yarıştan çıktıysa kararı yarışta kalan en küçük numaralı oyuncu verir. İki kişide Klasik oynanır.
+- **Etkisi:** Y1 (#33); `src/eleme.js`, `src/game/race.js`, `src/game/setup.js`, `src/game/multi.js`, `src/game/hud.js`, `src/ui.js`, `tools/mp.mjs`

@@ -37,6 +37,7 @@ export function room({log=()=>{},code=newCode(),sakla=20000,degis=()=>{}}={}){le
     if(m.t==='s'&&Array.isArray(m.d)&&m.d.length<=40&&m.d.every(Number.isFinite)){all({t:'s',i:p.i,d:m.d},p);return}
     if(m.t==='p'){send(p,{t:'p',c:num(m.c,0,1e15),s:Date.now()});return}
     if(m.t==='hi'){p.n=name(m.n);p.c=String(m.c||'').replace(/[^a-z0-9]/g,'').slice(0,16);p.pl=String(m.pl||'').replace(/[^A-Z0-9 ]/g,'').slice(0,11);p.m=String(m.m||'').replace(/[^0-9a-f]/g,'').slice(0,8);p.g=String(m.g||'').replace(/[^0-9a-z]/g,'').slice(0,40);if(!p.ok){p.ok=1;log(`${p.n} katıldı (${P.size}/${MAX})`)}list();return}
+    if(m.t==='ele'){all({t:'ele',i:num(m.i,0,7)|0,p:num(m.p,2,8)|0});return} // eleme yarışının hakemi: kurucu ya da o çıktıysa yarıştaki bir oyuncu
     if(m.t==='fin'){all({t:'fin',i:p.i,T:num(m.T,0,1e5),b:num(m.b,0,1e5)});return}
     // itilen park araçları: [sıra, x, z, yön] satırları
     if(m.t==='park'){if(Array.isArray(m.L)&&m.L.length&&m.L.length<=40&&m.L.every(q=>Array.isArray(q)&&q.length===4&&q.every(Number.isFinite)))all({t:'park',L:m.L},p);return}
@@ -45,7 +46,7 @@ export function room({log=()=>{},code=newCode(),sakla=20000,degis=()=>{}}={}){le
     // mini oyun iletisi: yalnız hedef oyuncuya gider
     if(m.t==='mg'){const q=P.get(m.to);if(q&&q!==p&&/^[a-z]{1,8}$/.test(m.k)&&Array.isArray(m.d)&&m.d.length<=24&&m.d.every(Number.isFinite))send(q,{t:'mg',i:p.i,k:m.k,d:m.d});return}
     if(p!==host())return; // aşağıdakiler yalnız kurucunun
-    if(m.t==='race')all({t:'race',r:num(m.r,0,50)|0,l:num(m.l,1,10)|0,at:Date.now()+7500,g:[...P.keys()].sort((a,b)=>a-b)});
+    if(m.t==='race')all({t:'race',e:m.e?1:0,r:num(m.r,0,50)|0,l:num(m.l,1,10)|0,at:Date.now()+7500,g:[...P.keys()].sort((a,b)=>a-b)});
     else if(m.t==='raid')all({t:'raid',i:num(m.i,0,1)|0})}
   const same=(a,b)=>{const x=Buffer.from(String(a).toUpperCase().padEnd(8).slice(0,8)),y=Buffer.from(b.padEnd(8));return x.length===y.length&&timingSafeEqual(x,y)};const bad=new Map(); // yanlış kod deneyenler bekletilir
   const bind=server=>server.on('upgrade',(q,s)=>{let u;try{u=new URL(q.url,'http://x')}catch{s.destroy();return}if(u.pathname!==PATH)return;

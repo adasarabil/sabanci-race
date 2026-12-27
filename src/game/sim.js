@@ -8,7 +8,7 @@ import {titre} from './kol.js';
 import {netPeer} from './multi.js';
 import {yieldTo} from './onfoot.js';
 import {respawn} from './places.js';
-import {progress} from './race.js';
+import {elemeAdim,progress} from './race.js';
 import {freeStep} from './roam.js';
 import {stilCarp} from './stil.js';
 import {col,w,S,cam,smoke,snd,D,foot,keys,opt,raid,ui,net,who,skids,park} from './state.js';
@@ -19,7 +19,7 @@ export function step(dt){const go=S.state!=='count'&&S.state!=='menu',ps=S.pcars
     if(!go){const u=e.p.vx;e.p.step(dt);e.p.vx=e.p.vy=e.p.r=0;if(e.hero&&S.state==='count'){const th=keys.up||tc?.gas?1:0;e.p.thr=th;e.p.rpm+=((th?5200+Math.sin(D.time*31)*160:950)-e.p.rpm)*dt*7}continue}e.p.step(dt)}
   if(!go)return;park.adim(dt);for(const e of S.cars){if(e.net){if(e.it>=0){col.resolve(e.p);D.rcol.resolve(e.p)}continue}hasarSoguma(e.p,dt);const h=Math.max(col.resolve(e.p),D.rcol.resolve(e.p));if(e.hero&&h>1.5){snd.hit(h/14,1);stilCarp(h);if(h>4)w.crowd.tepki(2,e.p.x,e.p.z,18,e.p.y);titre(h/12,160);D.shake=Math.min(1,D.shake+h*.06)}}
   for(let a=0;a<ps.length;a++)for(let b=a+1;b<ps.length;b++){const h=carVsCar(ps[a],ps[b]);if(h>1.2&&(ps[a]===S.me.p||ps[b]===S.me.p)){snd.hit(h/12,1);stilCarp(h);titre(h/11,150);D.shake=Math.min(1,D.shake+h*.05)}}
-  S.raceT+=dt;{const p=S.me.p,n=p.surf.filter(q=>q>1).length;S.me.dirt=clamp((S.me.dirt||0)+dt*Math.min(p.speed,22)*(n*.00045+.000008),0,1)}if(opt.mode==='free')freeStep(dt);else for(const e of S.cars)if(!e.net)progress(e,dt)}
+  S.raceT+=dt;{const p=S.me.p,n=p.surf.filter(q=>q>1).length;S.me.dirt=clamp((S.me.dirt||0)+dt*Math.min(p.speed,22)*(n*.00045+.000008),0,1)}if(opt.mode==='free')freeStep(dt);else{for(const e of S.cars)if(!e.net)progress(e,dt);elemeAdim()}}
 const pcars=()=>{const L=S.cars.map(e=>e.p);if(raid.on)L.push(raid.p);for(const l of park.A)L.push(l.p);return L};
 // uyanan park aracı aynı adımda çarpışmaya katılsın
 park.uyandi=p=>{S.pcars?.push(p)};

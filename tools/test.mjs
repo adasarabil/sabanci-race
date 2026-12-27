@@ -26,6 +26,7 @@ import {A,YEDEK} from '../src/world/durus.js';
 import {odaSunucu} from './oda.mjs';
 import {blenderBul,oku,ozet} from './bina.mjs';
 import {binaNode} from './binalar.mjs';
+import {elenen,kapi} from '../src/eleme.js';
 import {ROTA,ekle,kisa as kisaS,temiz} from './skor.mjs';
 const run=promisify(execFile),root=new URL('..',import.meta.url),bad=[];
 const ok=(c,ad,ne)=>{console.log((c?'  tamam  ':'  HATA   ')+ad+': '+ne);if(!c)bad.push(ad)};
@@ -83,6 +84,12 @@ const n=camp.routes.length;
 const TEMAS=35; // en çok temas
 for(const[i,s]of(await Promise.all([...[...Array(n).keys()].map(i=>sim(i)),sim(4,'islak')])).entries()){const ad=s.slice(0,16).trim()+(i===n?' (ıslak)':''),ilk=s.match(/ilk tur (.*?) \|/)?.[1]??'',t=num(s,/temas (\d+)/),r=num(s,/sıfırlama (\d+)/),c=num(s,/çimde %([\d.]+)/),mx=TEMAS;
   ok(/^[\d. ]+$/.test(ilk)&&t<=mx&&r<=2&&c<=4,ad,`tur ${ilk||'?'} | temas ${t}/${mx} | sıfırlama ${r}/2 | çimde %${c}/4`)}
+
+console.log('Eleme yarışı');
+{const A=(...p)=>p.map((prog,i)=>({prog,i})),k=(L,n=4,yol=3000)=>elenen(L,n,yol)?.i??null;
+  ok(kapi(1,4,3000)===1000&&kapi(3,4,3000)===3000&&kapi(1,3,1300)===650,'kapılar','yol, araç sayısının bir eksiğine bölünür');
+  ok(k(A(1200,1100,1050,999))===3&&k(A(1200,1100,999,998))===null&&k(A(2500,2001,1999))===2&&k(A(3000,2900))===1&&k(A(3100))===null,'sona kalan','kapıyı tek geçemeyen elenir, son kalan kazanır');
+  ok(k(A(1001,1000,1003,1002))===1&&k(A(1200,1100,1050,NaN))===3&&k(A(900,800),2)===null,'sınır hâlleri','aynı anda geçişte en geri olan; iki kişide eleme yok')}
 
 console.log('Skor tablosu ve ayarlar');
 {const R=ROTA(),r=kisa(camp.routes[0].n),t0=R.get(r)+20,g=o=>temiz({r,n:'Deneme',c:'sahmeran',m:'',t:t0,k:'a'.repeat(24),h:'',...o},R);
