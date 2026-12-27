@@ -189,11 +189,11 @@ const HASAR=`
 /** göçen gövdenin gölgesi de göçsün: yoksa ezik yer, eski biçimin gölgesinde kapkara kalır */
 const golge=u=>{const m=new THREE.MeshDepthMaterial();m.onBeforeCompile=s=>{for(const k in U)s.uniforms[k]=U[k];s.uniforms.uFR=u.uFR;s.uniforms.uHa=u.uHa;s.uniforms.uHb=u.uHb;s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\n'+HASAR).replace('#include <begin_vertex>','#include <begin_vertex>\nez(transformed);')};m.customProgramCacheKey=()=>'hasD';return m};
 export function paintMaterial(D,mask,color,{ghost=false,flake=1}={}){
-  const u={tM:{value:mask},uA:{value:new THREE.Vector4(D.fa,D.ra,D.wr,D.ar)},uFR:{value:new THREE.Vector2(D.front,D.rear)},uBrake:{value:0},uHead:{value:1},uCubeOn:{value:0},uRev:{value:0},uDirt:{value:.0},uOpen:{value:0},uLH:{value:new THREE.Vector2(...(D.lh||[.74,.93]))},uStripe:{value:new THREE.Vector4(0,0,0,0)},uHa:{value:new THREE.Vector3()},uHb:{value:new THREE.Vector3()}};
+  const u={tM:{value:mask},uA:{value:new THREE.Vector4(D.fa,D.ra,D.wr,D.ar)},uFR:{value:new THREE.Vector2(D.front,D.rear)},uBrake:{value:0},uHead:{value:1},uCubeOn:{value:0},uRev:{value:0},uDirt:{value:.0},uOpen:{value:0},uIc:{value:0},uLH:{value:new THREE.Vector2(...(D.lh||[.74,.93]))},uStripe:{value:new THREE.Vector4(0,0,0,0)},uHa:{value:new THREE.Vector3()},uHb:{value:new THREE.Vector3()}};
   const m=patch(new THREE.MeshPhysicalMaterial({color,metalness:.55,roughness:.38,clearcoat:1,clearcoatRoughness:.03,envMapIntensity:1,side:THREE.DoubleSide}),{key:'paint'+(ghost?'g':''),uniforms:u,
     v:[['#include <common>','#include <common>\nvarying vec3 vO,vON; varying float vHs;'+HASAR],['#include <begin_vertex>','#include <begin_vertex>\nvO=position; vON=normal; vHs=ez(transformed);']],
     f:[['#include <common>',`#include <common>
-      varying vec3 vO,vON; varying float vHs; float gHs=0.; vec3 gFn; uniform sampler2D tM,tNoise; uniform vec4 uA; uniform vec2 uFR,uLH; uniform float uOpen; uniform float uBrake,uHead,uRev,uDirt; uniform vec4 uStripe; ${cube} float gGlass,gTrim,gDirt; vec3 gEm;`],
+      varying vec3 vO,vON; varying float vHs; float gHs=0.; vec3 gFn; uniform sampler2D tM,tNoise; uniform vec4 uA; uniform vec2 uFR,uLH; uniform float uOpen,uIc; uniform float uBrake,uHead,uRev,uDirt; uniform vec4 uStripe; ${cube} float gGlass,gTrim,gDirt; vec3 gEm;`],
      ['#include <map_fragment>',`
       { float r1=length(vec2(vO.x-uA.x,vO.y-uA.z)),r2=length(vec2(vO.x-uA.y,vO.y-uA.z)); if(min(r1,r2)<uA.w&&abs(vO.z)>.5&&vO.y<uA.z+uA.w) discard;
         if(uOpen>.5&&vO.x<-1.60&&vO.y>.60&&vO.y<1.33&&abs(vO.z)<.655-max(0.,vO.y-1.)*.25) discard;
@@ -201,7 +201,7 @@ export function paintMaterial(D,mask,color,{ghost=false,flake=1}={}){
         vec4 mS=texture2D(tM,us),mT=texture2D(tM,ut); vec4 mk=vec4(0.); float lampF=0.,lampR=0.;
         float topw=step(an.z,an.y*.98); bool house=vO.y>.80;
         float endF=smoothstep(uFR.x-.62,uFR.x-.50,vO.x),endR=1.-smoothstep(uFR.y+.20,uFR.y+.30,vO.x);
-        mk=mix(mS,mT,smoothstep(-.12,.12,an.y-an.z*.92));
+        mk=mix(mS,mT,smoothstep(-.12,.12,an.y-an.z*.92)); if(uIc>.5&&mk.r>.5) discard; // içeriden bakılıyor: ön, yan ve arka cam açık, far camı kapalı (arac-ici.js)
         vec4 mF=texture2D(tM,vec2((vO.z+1.05)/4.2,(vO.y)/4.2+.002)),mR=texture2D(tM,vec2(.5+(vO.z+1.05)/4.2,(vO.y)/4.2+.002));
         if(endF>.5&&vO.y<uLH.x){mk.rg=max(mk.rg*step(an.y,.8)*vec2(0.,1.)+mT.rg*vec2(0.,1.)*step(.55,an.y),mF.rg);lampF=mF.b;}
         if(endR>.5&&vO.y<uLH.y&&an.x>.3){mk.rg=max(mT.rg*vec2(0.,1.)*step(.6,an.y),mR.rg);lampR=mR.b;}
@@ -217,7 +217,7 @@ export function paintMaterial(D,mask,color,{ghost=false,flake=1}={}){
         gFn=cross(dFdx(vViewPosition),dFdy(vViewPosition)); if(vHs>.04){ // sıyrık, çıplak sac, kırık far
           float h1=texture2D(tNoise,vec2(vO.x*.16+vO.z*.16,vO.y*2.3)).r,h2=texture2D(tNoise,vec2(vO.x*.9+vO.z*.9,vO.y*7.)).b,h3=texture2D(tNoise,vO.xz*.45+vO.y*.6).g; gHs=smoothstep(.0,.10,h1*.6+h3*.5-(1.-vHs*.60))*(.55+.45*h2)*(1.-gGlass);
           diffuseColor.rgb*=1.-.28*vHs*h3; diffuseColor.rgb=mix(diffuseColor.rgb,mix(vec3(.05),vec3(.23,.23,.24),step(.62,h2)),gHs*.85); float kir=smoothstep(.38,.46,vHs); gEm*=1.-kir; diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.02),kir*max(lampF,lampR)*.8);}
-        if(!gl_FrontFacing) {diffuseColor.rgb=vec3(.008);gGlass=0.;gTrim=1.;gEm=vec3(0.);} }`],
+        if(!gl_FrontFacing) {diffuseColor.rgb=mix(vec3(.008),vec3(.17,.148,.122),uIc);gGlass=0.;gTrim=1.;gEm=vec3(0.);} }`],
      ['#include <roughnessmap_fragment>','float roughnessFactor=mix(mix(mix(mix(roughness,.04,gGlass),.62,gTrim),.95,gDirt),.66,gHs);'],
      ['#include <normal_fragment_maps>','if(vHs>.03){vec3 fn=normalize(gFn);fn*=dot(fn,normal)<0.?-1.:1.;vec2 eq=vO.xz*vec2(.17,.22)+vO.y*.19,ek=texture2D(tNoise,eq).rg-texture2D(tNoise,eq+.017).rg;float eg=vHs*sqrt(vHs)*(1.-gGlass);normal=normalize(mix(normal,fn,eg*.35)+vec3(ek*eg*3.4,0.));}'],['#include <clearcoat_normal_fragment_begin>','#include <clearcoat_normal_fragment_begin>\nif(vHs>.03)clearcoatNormal=normal;'],
      ['#include <metalnessmap_fragment>','float metalnessFactor=metalness*(1.-gGlass)*(1.-gTrim)*(1.-gDirt);'],
@@ -227,7 +227,7 @@ export function paintMaterial(D,mask,color,{ghost=false,flake=1}={}){
       #ifdef USE_CLEARCOAT
        if(uCubeOn>.5){ vec3 rw=inverseTransformDirection(reflect(-geometryViewDir,geometryClearcoatNormal),viewMatrix); vec4 cr=textureLod(tCube,rw,.6); clearcoatRadiance=cr.rgb; radiance=mix(radiance,textureLod(tCube,inverseTransformDirection(reflect(-geometryViewDir,geometryNormal),viewMatrix),3.2).rgb,.6);}
       #endif`],
-     ['#include <opaque_fragment>',ghost?'gl_FragColor=vec4(vec3(.25,.65,1.)*(.25+2.2*pow(1.-abs(dot(normal,normalize(vViewPosition))),2.)),.34);':'gl_FragColor=vec4(outgoingLight,uCubeOn>.5?0.:.45);']]});
+     ['#include <opaque_fragment>',ghost?'gl_FragColor=vec4(vec3(.25,.65,1.)*(.25+2.2*pow(1.-abs(dot(normal,normalize(vViewPosition))),2.)),.34);':'gl_FragColor=vec4(outgoingLight,uCubeOn+uIc>.5?0.:.45);']]});
   if(ghost){m.transparent=true;m.depthWrite=false}
   m.userData.u=u;return m;
 }
@@ -248,7 +248,7 @@ function wheelGeo(D,spokes=10,lo=false,rim=null){const RM=rim||[.62,.63,.65,1],R
   // ikisini birleştir
   const k=dark.count;dark.p.push(...met.p);dark.n.push(...met.n);dark.u.push(...met.u);dark.c.push(...met.c);dark.i.push(...met.i.map(i=>i+k));return dark.build();
 }
-const partMat=u=>patch(new THREE.MeshStandardMaterial({roughness:.5,side:THREE.DoubleSide}),{key:u?'partH':'part',uniforms:u?{uHa:u.uHa,uHb:u.uHb,uFR:u.uFR}:{},v:[['#include <common>','#include <common>\nattribute vec4 color; varying vec4 vC;'+(u?HASAR:'')],['#include <begin_vertex>','#include <begin_vertex>\nvC=color;'+(u?'ez(transformed);':'')]],f:[['#include <common>','#include <common>\nvarying vec4 vC;'],['#include <map_fragment>','diffuseColor.rgb=vC.rgb;'],['#include <roughnessmap_fragment>','float roughnessFactor=mix(.82,.28,vC.a);'],['#include <metalnessmap_fragment>','float metalnessFactor=vC.a*.9;'],['#include <opaque_fragment>','gl_FragColor=vec4(outgoingLight,.1);']]});
+export const partMat=u=>patch(new THREE.MeshStandardMaterial({roughness:.5,side:THREE.DoubleSide}),{key:u?'partH':'part',uniforms:u?{uHa:u.uHa,uHb:u.uHb,uFR:u.uFR}:{},v:[['#include <common>','#include <common>\nattribute vec4 color; varying vec4 vC;'+(u?HASAR:'')],['#include <begin_vertex>','#include <begin_vertex>\nvC=color;'+(u?'ez(transformed);':'')]],f:[['#include <common>','#include <common>\nvarying vec4 vC;'],['#include <map_fragment>','diffuseColor.rgb=vC.rgb;'],['#include <roughnessmap_fragment>','float roughnessFactor=mix(.82,.28,vC.a);'],['#include <metalnessmap_fragment>','float metalnessFactor=vC.a*.9;'],['#include <opaque_fragment>','gl_FragColor=vec4(outgoingLight,.1);']]});
 
 const cacheM={};let PM;
 export function body(kind,lo=false){const k=kind+lo;if(cacheM[k])return cacheM[k];const D=BODIES[kind],s=shell(D,lo?(kind==='super'?(PHONE?40:72):34):PHONE?64:110,lo?(kind==='super'?(PHONE?18:26):14):PHONE?26:44),mask=cacheM[kind+(!lo)]?.mask||maskTex(D,s.f,kind);return cacheM[k]={D,geo:s.g,f:s.f,mask,wheel:wheelGeo(D,D.sp||10,lo)}}

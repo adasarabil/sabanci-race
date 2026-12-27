@@ -43,6 +43,7 @@ Sıradaki işler: [roadmap.md](roadmap.md).
 | `src/` kökü | Birçok yerin kullandığı dosyalar: `core`, `device`, `ui`, `ayar`, `keys`, `touch`, `nav`, `net`, `para`, `canta`, `saat` gibi. Yeni dosya önce bir klasöre konur |
 | `src/game/` | Oyun akışı: ortak durum (`state.js`), yarış, gezinti, kamera, girdi, kalite, Wi‑Fi, garaj |
 | `src/car/` | Araç fiziği, modeli ve yapay zekâ sürücüsü |
+| `src/car/arac-ici.js`, `src/car/direksiyon.js` | Direksiyon kamerasında araç içi; simidin tekerleği izlemesi. Yeni gövde `ICLI` listesine eklenir, ölçüleri gövdeden türer. Çerçeve gövdenin kendisidir: `uIc` açıkken `model.js` camları çizmez ([rapor](raporlar/149-arac-ici.md)) |
 | `src/car/park.js`, `src/car/hasar.js` | Park etmiş araçların itilmesi; görsel hasarın hesabı (çizimi `model.js` içinde) |
 | `src/world/` | Zemin, binalar, iç mekânlar, ağaçlar, insanlar, gökyüzü, özel noktalar |
 | `src/kayit.js` | Oyuncunun tek kaydı: okuma, yazma, eski kaydı taşıma ([aşağıda](#kayıt)) |
@@ -58,7 +59,8 @@ Sıradaki işler: [roadmap.md](roadmap.md).
 | `src/world/agac.json`, `blender/agaclar.blend`, `tools/agac.py` | Ağaç modelleri. Blender'da elle düzelttiysen `blender -b --python tools/agac.py -- aktar`; `aktar` yazmazsan modeller baştan kurulur ve elle yapılan iş silinir |
 | `src/world/perde.js` | Binaların arkasında kalan ağaçları bulur, onlar çizilmez. Yeni bina kendiliğinden girer, revakın altı açık sayılır |
 | `src/world/bina-oku.js` | Bina dosyasının biçimi ve malzeme tablosu: oyun, aktarma ve test aynı kodu kullanır |
-| `src/world/fman.js` | FMAN'ın dört katı, avlusu, merdivenleri ve kazılan zemini. Ölçüler binanın kendi eksenlerinde (u doğu, v kuzey), kotlar mutlak. Çok katlı oda için: `icinde(x,y,h)` kişinin hangi katta olduğunu, `gor(x,y,h)` katın ne zaman çizileceğini söyler; engellere `y0,y1` verilmezse bütün katlara işler |
+| `src/world/interiors.js`, `src/world/ic/` | İçine girilen binalar. Her mekân `ic/` içinde kendi dosyasındadır: `plan(m,G,T)` binalar çizilmeden önce zemini ve kapıyı ayırır, `insa(E,rooms,K)` içini kurar. `uc-` Üniversite Merkezi, `hangar-` hangar demektir. `ortak.js` malzeme, bina kenarı ve odayı ören `RB`; `esya.js` masa, tezgâh, pano ve dükkân kabuğu; `bagimsiz.js` güney yolundaki dükkânların dış kabuğu. Yeni mekân: dosyayı ekle, `interiors.js`'teki iki listeye yaz. İnşa sırasını değiştirme: mekânlar tek rastgele diziyi paylaşır, sonrakilerin insanları ve eşyaları kayar |
+| `src/world/ic/fman.js` | FMAN'ın dört katı, avlusu, merdivenleri ve kazılan zemini. Ölçüler binanın kendi eksenlerinde (u doğu, v kuzey), kotlar mutlak. Çok katlı oda için: `icinde(x,y,h)` kişinin hangi katta olduğunu, `gor(x,y,h)` katın ne zaman çizileceğini söyler; engellere `y0,y1` verilmezse bütün katlara işler |
 | `src/saat.js`, `src/game/zaman.js` | Oyun saati: geçiş saatleri (`GECIS`), günün uzunluğu (`GUN`), yerlerin saate göre doluluğu (`YOGUN`); saatin göğü sürmesi. Hangi oda ve alanın hangi yere sayıldığı `src/world/people.js`'te (`ODA`, `ACIK`) |
 | `src/world/sky.js`, `src/world/gok.js`, `src/world/gokisci.js` | Gökyüzü, güneş, ortam ışığı ve uzak gölge; göklerin renk ayarları ve dosya açma; o işi oyunu dondurmadan arka planda yapan işçi. Gök adını (`opt.sky`) değil, geçişte de doğru olan `w.sky.K` değerlerini kullan |
 | `src/world/parca.js`, `public/m/parca.z` | Blender'da üretilen NPC araçları, bisiklet, skuter, çiçek ve çalılar: kopyalanarak çizilir, uzakta sadeleşir |

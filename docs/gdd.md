@@ -161,7 +161,7 @@ Para değiştiren her yer `islem()` kullanır, hareketler telefondaki Banka'da g
 - Arcade ile gerçekçi arası. El freniyle başlayan drift gazla sürer.
 - Zemin ve hava tutuşu değiştirir. Islak yolda tutuş en çok %20 azalır.
 - Hasar yalnız görüntüdür, sürüşü değiştirmez. Yarışa herkes sağlam başlar.
-- Üç kamera: arkadan, direksiyondan, tampondan.
+- Üç kamera: arkadan, direksiyondan, tampondan. Direksiyon kamerasında arabanın içi görünür (şimdilik Şahmeran, Poyraz ve Karaca).
 - **Stil puanı:** drift, kıl payı geçiş, yüksek hız ve uçuş bir zincirde toplanır; çarpınca zincir yanar. Çarpan en çok x6. Yarış sıralamasını etkilemez.
 - **Drift bölgeleri ve hız kameraları:** gezintide beş bölge ve dört kamera, her birinde üç ok.
 

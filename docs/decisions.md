@@ -520,6 +520,13 @@ Görev planında yazmayan her karar buraya girer. Yeni kayıt **en alta** ekleni
 - **Karar:** Eski sürümle oynayan arkadaş yeni kıyafeti tanımaz, varsayılan kapüşonlu ve kotla görür. Uzaktan çizilen sade modelde yeni kıyafet en yakın eski biçimle görünür.
 - **Karar:** Bel çantasının kemeri bütün üstlerde biraz dışarı alındı; eskiden kazağa gömülüyordu.
 - **Etkisi:** C2 (#47), E5 (#27); `src/karakter/karakter.js`, `src/world/hero.js`
+## 2026-12-27 · İç mekânlar tek tek dosyalara bölündü
+- **Kim:** İşi Batu tanımladı (M1, #14); ayrıntılar Claude, onaysız
+- **Karar:** Her mekân `src/world/ic/` içinde kendi dosyasında durur, hepsi aynı iki işlevi verir: `plan` ve `insa`. Aynı binadaki dükkânlar da ayrı dosyadadır, adları bina önekiyle başlar (`uc-`, `hangar-`).
+- **Karar:** `venues.js` de bölündü ve kalktı. FENS ile FMAN içerikleri değişmeden aynı klasöre taşındı. `kiosks.js` (büfelerin dışı), `loft.js` ve `spor.js` birer araç dosyası olduğu için yerinde kaldı.
+- **Karar:** İnşa sırası bölmeden önceki gibi kaldı. Mekânlar tek rastgele diziyi paylaşıyor; sıra değişseydi insanlar ve eşyalar yer değiştirirdi.
+- **Neden:** Her binaya ayrı rastgele dizi vermek daha temiz olurdu ama görünüş değişirdi, bu görev yalnız kod taşır.
+- **Etkisi:** M2-M5; `src/world/interiors.js`, `src/world/ic/`, `PROJE.md`, `docs/gelistirme.md`
 ## 2026-12-27 · Eleme yarışı
 - **Kim:** İşi Batu tanımladı (Y1, #33); fikri ve ayrıntıları Claude seçti, onaysız
 - **Karar:** Yeni rota yerine yeni tür: Eleme. Yeni rota haftanın yarışındaki seçimi değiştirirdi.
@@ -535,3 +542,14 @@ Görev planında yazmayan her karar buraya girer. Yeni kayıt **en alta** ekleni
 - **Karar:** Harita dosyaları değişmedi, yerler kıyı çizgisinden türer. Hiçbiri engel değildir: jetski eskisi gibi kıyıda her yerde iner.
 - **Karar:** Kıyı ayrıntısı 280 metreden (telefonda 160) uzakta çizilmez.
 - **Etkisi:** D3 (#29); `src/world/kiyi.js`, `src/world/ground.js` (`yakin`), `src/world/landmarks.js`
+
+## 2026-12-27 · Direksiyon kamerasında araç içi
+- **Kim:** İşi Çağdaş tanımladı (Y5, #149). İlk üç maddeyi Batu onayladı (Çağdaş iletti); kalanı Claude, onaysız
+- **Karar:** Bütün arabalarda ortak iç mekân kullanılır, ölçüsü gövdeden türer. Cam çerçevesi ve direkler gövdenin kendisidir, bu yüzden her araba yine farklı görünür.
+- **Karar:** Sürücünün elleri görünmez. Ön camda damla ve silecek ayrı görevdir.
+- **Karar:** Önce Şahmeran'da bitirilir. Poyraz ve Karaca aynı gövdeyi kullandığı için onlarda da açıldı; öbür arabalarda bu kamera eski yerinde kalır.
+- **Karar:** Göz, arabanın ortasından sürücü koltuğuna geçti. Geriye bakınca iki koltuğun arasına kayar, yoksa kafalık arkayı kapatır.
+- **Karar:** Simit tam kırışta 149 derece döner. Gerçekteki iki tura yakın dönüş, tuşla sürerken göze çılgınca gelir.
+- **Karar:** Araç ekranı bu kamerada küçük açılır, X ile büyür. Oyuncunun öbür kameralardaki seçimi değişmez.
+- **Karar:** Aynalar yansıma göstermez: ikinci kez sahne çizmek "Hızlı" ayarda pahalıdır.
+- **Etkisi:** Y5 (#149), Y2 (#44), E6 (#45); `src/car/arac-ici.js`, `src/car/direksiyon.js`, `src/car/model.js` (`uIc`), `src/game/camera.js`, `src/game/phone.js`
