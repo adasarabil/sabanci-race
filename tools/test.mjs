@@ -19,6 +19,8 @@ import {ADIM,IPUCU,Rehber} from '../src/rehber.js';
 import {adresBul} from './tunel.mjs';
 import {createServer} from 'node:http';
 import {room} from './mp.mjs';
+import {Net,durusYaz} from '../src/net.js';
+import {A,YEDEK} from '../src/world/durus.js';
 import {odaSunucu} from './oda.mjs';
 import {blenderBul,oku,ozet} from './bina.mjs';
 import {binaNode} from './binalar.mjs';
@@ -174,7 +176,14 @@ console.log('Birlikte oyun: bu bilgisayardan açılan oda');
 {const R=room(),srv=createServer((q,r)=>r.end(R.info(q)));R.bind(srv);await new Promise(r=>srv.listen(0,'127.0.0.1',r));const u=`http://127.0.0.1:${srv.address().port}/`,sor=async h=>JSON.parse(await(await fetch(u,{headers:h})).text()),ev=await sor({}),dis=await sor({'cf-connecting-ip':'203.0.113.9'});
   ok(ev.code===R.code&&!ev.need&&dis.need&&!dis.code,'tünelden gelen','kodu göremez, kod sorulur');
   {const ac=()=>new Promise((r,no)=>{const w=new WebSocket(u.replace('http','ws')+'mp',{headers:{origin:u.slice(0,-1)}});w.L=[];w.onmessage=e=>w.L.push(JSON.parse(e.data));w.onopen=()=>r(w);w.onerror=no}),bek=t=>new Promise(r=>setTimeout(r,t)),a=await ac(),b=await ac(),yaz=(w,m)=>w.send(JSON.stringify({t:'yaz',m}));yaz(a,'adsiz');a.send(JSON.stringify({t:'hi',n:'Ali'}));b.send(JSON.stringify({t:'hi',n:'Ece'}));yaz(a,'  mer\u202ehaba\n ');yaz(a,'x'.repeat(400));yaz(a,'   ');for(let i=0;i<9;i++)yaz(a,'s'+i);for(const L of[[[3,1.5,2,.1]],[[1,2,3]],[['x',1,2,3]],[],Array(41).fill([1,1,1,1])])a.send(JSON.stringify({t:'park',L}));await bek(250);
-    const Y=b.L.filter(m=>m.t==='yaz');ok(Y[0]?.m==='mer haba'&&Y[1]?.m.length===160&&Y.length===5&&a.L.filter(m=>m.t==='yaz').length===5,'sohbet','temizlenir, 160 harfte kesilir, hız sınırı var');const K=b.L.filter(m=>m.t==='park');ok(K.length===1&&K[0].L[0].join()==='3,1.5,2,0.1'&&!a.L.some(m=>m.t==='park'),'itilen araçlar','diğer oyunculara gider, bozuk ileti gitmez');a.close();b.close()}srv.close();srv.closeAllConnections?.();
+    const Y=b.L.filter(m=>m.t==='yaz');ok(Y[0]?.m==='mer haba'&&Y[1]?.m.length===160&&Y.length===5&&a.L.filter(m=>m.t==='yaz').length===5,'sohbet','temizlenir, 160 harfte kesilir, hız sınırı var');const K=b.L.filter(m=>m.t==='park');ok(K.length===1&&K[0].L[0].join()==='3,1.5,2,0.1'&&!a.L.some(m=>m.t==='park'),'itilen araçlar','diğer oyunculara gider, bozuk ileti gitmez');
+    // duruş: 31'den büyüğü de aynı odadan geçer. Eski sürüm 30. alanı bilmez, 21'deki yakın duruşu gösterir
+    globalThis.location??={hash:''};A.DENEME=40;YEDEK[40]=A.CROSS;const coz=async(w,d)=>{const n=w.L.length;(w===a?b:a).send(JSON.stringify({t:'s',d}));await bek(60);const m=w.L.slice(n).find(m=>m.t==='s'),N=new Net;N.slot=1;N.L=[{i:0,n:'Ali'}];N.msg(m);return{...N.sample(N.peers.get(0)),d:m.d}},
+      durum=(an,esya)=>{const d=Array(31).fill(0);d[0]=performance.now();d[16]=1;[d[21],d[30]]=durusYaz(an,esya);return d};
+    const y=await coz(b,durum(40,2)),e=await coz(b,durum(A.RUN,8)),es=await coz(b,durum(A.SIT,3).slice(0,30)),bi=await coz(b,Object.assign(durum(A.WAVE,1),{30:77}));delete A.DENEME;delete YEDEK[40];
+    ok(y.an===40&&y.esya===2&&e.an===A.RUN&&e.esya===8,'yeni duruş','31\'den büyük numara odadan geçer, eldeki eşya karışmaz');ok(y.d[21]%32===A.CROSS&&y.d[21]>>5===2&&es.an===A.SIT&&es.esya===3&&bi.an===A.WAVE&&bi.esya===1,'eski sürümle aynı oda','bilinmeyen duruşun yerine yakını görünür');
+    a.close();b.close()}srv.close();srv.closeAllConnections?.();
+  {const V=Object.values(A),k=V.filter(v=>v>31&&!(YEDEK[v]<32));ok(new Set(V).size===V.length&&!k.length,'duruş numaraları',k.length?'eski karşılığı yok: '+k:V.length+' duruş, numaralar tek')}
   ok(adresBul('x https://api.trycloudflare.com/tunnel y')===''&&adresBul('|  https://ab-cd-1.trycloudflare.com  |')==='https://ab-cd-1.trycloudflare.com','tünel adresi','çıktıdan okunur')}
 console.log('İnternet odaları');
 {const site='https://ornek.test',srv=odaSunucu({kaynak:[site],sakla:700,bosBekle:300,enYanlis:3,vekil:'x-kim'});await new Promise(r=>srv.listen(0,'127.0.0.1',r));const W=t=>new Promise(r=>setTimeout(r,t)),P=srv.address().port;
