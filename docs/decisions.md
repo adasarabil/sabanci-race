@@ -749,3 +749,11 @@ Görev planında yazmayan her karar buraya girer. Yeni kayıt **en alta** ekleni
 - **Karar:** Fotoğrafı bulunamayan cepheler komşu cepheye göre çizildi, listesi raporda.
 - **Neden:** Eski modelde B2'nin kapısı 4,7 m'lik tuğla kaidenin içindeydi, fotoğrafta zemin katta. Beş yurt da aynı düz cepheydi, balkon, kule, burun ve bağlantı yoktu.
 - **Etkisi:** N9 (#76), M5 (#43), N16-N19 aynı parçaları kullanabilir; `blender/yurt-b2.blend`, `yurt-b12`, `yurt-b5`, `yurt-f`, `yurt-g` ve oyuna giden dosyaları, `docs/raporlar/76-duz-yurtlar.md`
+
+## 2026-12-27 · Tek internet sunucusu, davet bağlantısı ve fakülteler ligi
+- **Kim:** Ada istedi, sunucuyu kendisi açacak. Lig kuralını (haftanın yarışı fazla puan, günlük sınır, kişi başına ortalama) Ada seçti; puan sayıları onaysız
+- **Karar:** Oda, skor ve lig aynı ücretsiz sunucuda çalışır, kart gerekmez. Kayıt Upstash'te durur çünkü ücretsiz Render diski siliyor.
+- **Karar:** Davet bağlantısını açan düğmeye basmadan odaya girer ve odadakilerden birinin yanında başlar.
+- **Karar:** Beş oyuncusu olmayan fakültenin toplamı beşe bölünür, tek kişi ligi kazanamaz. Sunucuya ad gitmez.
+- **Karar:** Derlenmiş oyun Wi‑Fi'dan ya da bu bilgisayardan açılırsa internet sunucusunu kullanmaz, Wi‑Fi odası eskisi gibi kalır.
+- **Etkisi:** B4 (#55); `src/lig.js`, `src/game/lig.js`, `tools/lig.mjs`, `tools/depo.mjs`, `tools/istek.mjs` (yeni), `tools/skor.mjs`, `tools/oda.mjs`, `tools/mp.mjs`, `src/net.js`, `src/main.js`, `render.yaml`, `docs/sunucu.md`

@@ -14,6 +14,8 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 /** plaka: Türk plakasındaki harfler; 7 karaktere uyan yazım kendiliğinden bölünür */
 export const cleanPlate=t=>{let s=String(t??'').toLocaleUpperCase('tr').replace(/[İÇŞĞÜÖ]/g,c=>({İ:'I',Ç:'C',Ş:'S',Ğ:'G',Ü:'U',Ö:'O'})[c]).replace(/[^A-Z0-9 ]/g,'').replace(/ +/g,' ').trimStart();const m=s.replace(/ /g,'').match(/^(\d{2})([A-Z]{1,3})(\d{2,5})$/);if(m)s=m[1]+' '+m[2]+' '+m[3];return s.slice(0,11)};
 const clampK=k=>Math.max(.62,Math.min(1.35,k));
+/** davet bağlantısı: telefonda paylaşma menüsü, yoksa kopyala */
+const davetYolla=async(l,b)=>{try{if(PHONE&&navigator.share){await navigator.share({title:'Sabancı Race',text:'Odam açık, gel.',url:l});return}await navigator.clipboard.writeText(l);b.textContent='Kopyalandı, arkadaşına yapıştır'}catch(e){if(e.name!=='AbortError')b.textContent='Kopyalanamadı, aşağıdaki adresi seç'}};
 const REPO='https://github.com/kutluhangok/sabanci-race';
 /** "Fikrin var mı?" butonunun açtığı form */
 const FORM='https://docs.google.com/forms/d/e/1FAIpQLSeCvlsU8sr3GR3wg--Iyty9nLG3bzbJQwf56eiErw4Bn7Ow-w/viewform';
@@ -76,7 +78,7 @@ ${menuHtml(seg,short())}
     ln.replaceChildren(...out)}
   /** internet odası: kur, kodla gir, daveti göster */
   oda(N,ln,el,out,say){if(PHONE)this.q('#mL').classList.toggle('kod',!N.on);
-    if(N.on){out.push(el('label','','Oda kodu'),el('b','code',N.key));say('Arkadaşların bu kodu yazsın ya da bağlantıyı açsın.');for(const l of N.links)out.push(el('code','',l));const c=el('button','','Odadan çık');c.id='odC';out.push(c);ln.replaceChildren(...out);return}
+    if(N.on){out.push(el('label','','Oda kodu'),el('b','code',N.key));say('Bağlantıyı açan arkadaşın doğrudan yanına gelir. Kodla da girilebilir.');for(const l of N.links)out.push(el('code','',l));if(N.links[0]){const b=el('button','go','Bağlantıyı yolla');b.id='odP';b.onclick=()=>davetYolla(N.links[0],b);out.push(b)}const c=el('button','','Odadan çık');c.id='odC';out.push(c);ln.replaceChildren(...out);return}
     say({sec:'Oda kur ya da arkadaşının 5 harfli kodunu yaz.',yok:'Bu kodda açık oda yok. Kodu kontrol et ya da yeni oda kur.',dolu:'Oda dolu: en çok 4 kişi.',mesgul:'Sunucu şu an yeni bağlantı almıyor. Bir dakika sonra tekrar dene.',sunucu:'Oda sunucusuna ulaşılamadı. Biraz sonra tekrar dene.',koptu:'Bağlantı koptu. Kodla tekrar girebilirsin.'}[N.err]||'Bağlanıyor…');
     if(N.err){const v=ln.querySelector('#kd')?.value??N.key,k=el('button','go','Oda kur');k.id='odK';const w=el('div','kd'),i=el('input');i.id='kd';i.maxLength=5;i.value=v;i.autocomplete='off';i.spellcheck=false;i.setAttribute('aria-label','Oda kodu');if(PHONE){i.autocapitalize='characters';i.enterKeyHint='go'}const b=el('button','','Odaya gir');b.id='kdG';w.append(i,b);out.push(k,w)}
     ln.replaceChildren(...out)}
