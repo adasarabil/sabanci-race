@@ -2,6 +2,7 @@
 // Bütün lambaların ve kapı önlerinin ışığı yüklenirken tek haritaya işlenir; yüzeyler geceleri yalnız onu okur (core.js, LAMBA)
 import * as THREE from 'three';
 import {U,Geo,inPoly,segDist} from '../core.js';
+import {TAS} from './ground.js';
 const DEMIR=[.05,.055,.06,0],KOYU=[.06,.065,.07,0],AHSAP=[.36,.23,.13,0];
 /** ışık havuzları: R yarıçap (m), g parlaklık, c ortadaki parlak yerin genişliği (m) */
 const YOL={R:17,g:1,c:6.5},YAYA={R:17,g:.66,c:6.6},KAPI={R:8.5,g:.62,c:4};
@@ -35,7 +36,8 @@ export function buildLambalar(scene,m,G,col,{walk,stat,mat,rooms}){
   // --- kampüsün yaya yolları ve merdivenleri: küre lambalar, bir solda bir sağda
   const Y=[],B=[],ayak=(x,y)=>m.foot.some(f=>f.p.some((p,i)=>i&&segDist(x,y,f.p[i-1],p)<f.w/2+.3));let sira=0;
   for(const f of m.foot){let sd=1;walk(f.p,3,(x,y,ux,uy,s)=>{if(s<2||yakin(Y,x,y,16)||yakin(L,x,y,11))return;
-    for(const tas of[false,true])for(const k of[sd,-sd]){const o=(f.w/2+.65)*k,px=x-uy*o,py=y+ux*o;if(!bos(px,py,.25,tas)||tas&&ayak(px,py))continue;Y.push([px,py]);sd=-k;
+    for(const tas of[false,true])for(const k of[sd,-sd]){const o=(f.w/2+.65)*k,px=x-uy*o,py=y+ux*o;if(!bos(px,py,.25,tas)||tas&&(ayak(px,py)||TAS.some(q=>inPoly(px,py,q))))continue; // geçitlerin altına lamba konmaz
+     Y.push([px,py]);sd=-k;
       // her üç lambadan birinin yanında yola bakan bank ve çöp kutusu
       if(f.k!=='steps'&&sira++%3===0){const e=(f.w/2+.75)*k,bx=x+ux*2.3-uy*e,by=y+uy*2.3+ux*e,cx=x-ux*.9-uy*e,cy=y-uy*.9+ux*e;if(bos(bx,by,.95)&&Math.abs(G.h(bx+ux*.8,-by-uy*.8)-G.h(bx-ux*.8,-by+uy*.8))<.22)B.push([bx,by,Math.atan2(uy,ux)+(k>0?0:Math.PI),bos(cx,cy,.3)?[cx,cy]:null])}
       return}})}
