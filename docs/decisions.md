@@ -513,6 +513,12 @@ Görev planında yazmayan her karar buraya girer. Yeni kayıt **en alta** ekleni
 - **Karar:** Bu turda harita dosyalarına dokunulmadı, N4'ün zemin işi onları kullanacak. Haritadan gelen kusurlar #23'te listelendi.
 - **Etkisi:** D1 (#23), N4 (#71); `src/world/landmarks.js` (`basamaklar`), `src/world/ground.js`, `src/world/spots.js`
 
+## 2026-12-27 · Kampüsteki insanların modeli
+- **Kim:** İşi Batu tanımladı (C1, #46); ayrıntılar Claude, onaysız
+- **Karar:** Kalabalık ucuz tek örgülü modelde kalır, uzaktaki dört sade modelin üçgen sayısı değişmez. Yalnız en yakın 44 kişinin modeline yaka eklendi (5.572 yerine 5.684 üçgen).
+- **Karar:** Saç biçimi kişinin kendi sayısından seçilir: kısa saçta kırpık, yana taranmış, kıvırcık ve kâküllü; uzun saçta üç boy, düz ya da dalgalı. Kıyafet, saç rengi ve kişi sayısı eskisiyle aynıdır.
+- **Karar:** Kısa kollu üstlerin kolu dirseğin üstünde biter. Ayakta bekleyen ağırlığını tek bacağına verir, kolları gövdesine yakındır.
+- **Etkisi:** C1 (#46), C6, C7; `src/world/people.js`. Oyuncunun ayrıntılı modeli (`hero.js`) değişmedi.
 ## 2026-12-27 · İç mekânlar tek tek dosyalara bölündü
 - **Kim:** İşi Batu tanımladı (M1, #14); ayrıntılar Claude, onaysız
 - **Karar:** Her mekân `src/world/ic/` içinde kendi dosyasında durur, hepsi aynı iki işlevi verir: `plan` ve `insa`. Aynı binadaki dükkânlar da ayrı dosyadadır, adları bina önekiyle başlar (`uc-`, `hangar-`).
