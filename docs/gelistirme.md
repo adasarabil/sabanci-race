@@ -66,6 +66,7 @@ Sıradaki işler: [roadmap.md](roadmap.md).
 | `src/game/bakis.js` | Arabadayken etrafa bakma: sağ tuşla sürükleme, dokunmatikte sağ tarafı kaydırma |
 | `src/game/sohbet.js` | Birlikte oynayanların sohbeti: Enter ile yazma, Sohbet uygulamasının listesi |
 | `public/hata.js` | Hata ekranı (derlenmez, import etmez) |
+| `src/hata/`, `tools/hatalar.mjs`, `hatalar/` | Oyun içi hata bildirme (K): düğme ve ekran görüntüsü, dosyaya yazan taraf, kayıtlar ([hatalar/README.md](../hatalar/README.md)). Yalnız geliştirme sunucusu sayfaya ekler, oyunun kodu bunları import etmez; kutu açıkken döngüyü `D.dur` durdurur |
 | `src/hafta.js`, `src/game/hafta.js` | Haftanın yarışı: tarihten seçim ve ödül hesabı; menü kartı ve sonuç |
 | `src/stil/stil.js`, `src/stil/stil-yer.js`, `src/stil/stil-efekt.js`, `src/game/stil.js` | Stil puanı: kurallar ve zincir; drift bölgeleri ile hız kameralarının yerleri; halka, taneler, yazı ve yol işaretleri; oyuna bağlantısı ve kaydı |
 | `src/stil/kayma.js` | Drift ölçüsü: süreli drift görevi ve stil puanı aynı hesabı kullanır |

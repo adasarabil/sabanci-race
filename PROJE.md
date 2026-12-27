@@ -46,6 +46,10 @@ Ekipten herkes görev açabilir. Yeni görev panoda **Backlog** sütununa girer.
 
 Backlog'daki görev, Batu ya da Kutlu Todo'ya almadan alınmaz. Oyunu açılmaz hâle getiren ya da kayıt bozan hata bunun dışındadır: görevi açılır ve hemen alınabilir.
 
+### Oyunda hata görünce
+
+`npm start` ile açılan oyunda sol kenardaki **Hata** düğmesine ya da **K**'ye bas. Görüntü, mod ve koordinat `hatalar/` klasörüne yazılır; ekip görsün diye bir sonraki PR'ına ekle. Klasördeki her kayıt açık bir hatadır, düzelten aynı PR'da siler. Ayrıntı: [hatalar/README.md](hatalar/README.md).
+
 **İki tür görev var:** `belirli` görevde ne yapılacağı yazılıdır. `ucu açık` görevde hedef yazılıdır, nasılı sahibi seçer ve seçimini karar defterine yazar.
 
 Aynı anda kişi başı tek görev In progress'te olsun. Birkaç günden uzun sürecek işi böl.
@@ -66,7 +70,7 @@ Her görevin bir alanı var. Kendi alanının dosyalarında serbestsin, başka a
 | `mini oyun` | `src/oyun/` |
 | `birlikte oyun` | `src/net.js`, `src/game/multi.js`, `src/game/sohbet.js`, `tools/mp.mjs`, `tools/oda.mjs` |
 | `karakter ve arayüz` | `src/karakter/`, `src/world/hero.js`, `src/world/people.js`, `src/ui.js`, `src/css/`, `src/rehber.js`, `src/game/rehber.js`, `src/game/phone.js`, `src/ses/`, ses dosyaları |
-| `altyapı` | testler, `.github/`, `src/goruntu/`, `src/game/quality.js` |
+| `altyapı` | testler, `.github/`, `src/hata/`, `hatalar/`, `src/goruntu/`, `src/game/quality.js` |
 
 - **Harita tek elde:** `public/map.bin`, `public/campus.json` ve `public/m/` elle birleştirilemez. Bunları değiştiren tek bir görev In progress'te olabilir.
 - **Binalar bina bina:** `blender/` içindeki her dosyada aynı anda tek kişi çalışır, `.blend` birleştirilemez. N1 bitince her bina oyuna kendi dosyasıyla gider ve üstteki kural bina görevlerini kapsamaz.
