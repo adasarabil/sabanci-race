@@ -55,7 +55,8 @@ for(const n of['map','guney']){const z=readFileSync(new URL(`public/m/${n}.z`,ro
 // Blender'dan gelen binalar campus.json'daki sıraya bağlıdır: bina eklenip çıkarılırsa cephe yanlış binaya oturur
 const bas=f=>{const b=gunzipSync(readFileSync(new URL('public/m/'+f,root)));return JSON.parse(b.subarray(4,4+b.readUInt32LE(0)))};
 const yerinde=q=>{const o=camp.buildings[q.b]?.o;return!!o&&q.P.every(p=>o.some((r,i)=>{const e=o[(i+1)%o.length],u=e[0]-r[0],v=e[1]-r[1],t=Math.max(0,Math.min(1,((p[0]-r[0])*u+(p[1]-r[1])*v)/(u*u+v*v||1)));return Math.hypot(r[0]+u*t-p[0],r[1]+v*t-p[1])<.2}))};
-{const L=bas('bina.z').b.filter(q=>q.b>=0),kayik=L.filter(q=>!yerinde(q));ok(L.length>0&&!kayik.length,'bina.z',kayik.length?`${kayik.length} bina yerinde değil: ${kayik.map(q=>q.b)}`:L.length+' bina yerinde')}
+// kendi dosyası olan bina aşağıda denetlenir: oyunda onunki bina.z'dekinin yerine geçer, tabanı da onunla değişebilir
+{const K=new URL('public/m/bina/',root),kendi=new Set(existsSync(K)?readdirSync(K).filter(f=>f.endsWith('.z')).map(f=>oku(new URL(f,K)).J.b[0].b):[]),L=bas('bina.z').b.filter(q=>q.b>=0),kayik=L.filter(q=>!kendi.has(q.b)&&!yerinde(q));ok(L.length>0&&!kayik.length,'bina.z',kayik.length?`${kayik.length} bina yerinde değil: ${kayik.map(q=>q.b)}`:L.length+' bina yerinde')}
 // Kendi dosyası olan binalar (npm run bina <ad>): .blend değişip aktarma unutulursa oyun eskisini gösterir
 {const K=new URL('public/m/bina/',root),D=existsSync(K)?readdirSync(K).filter(f=>f.endsWith('.z')).map(f=>f.slice(0,-2)):[],sira=new Map,kotu=[];
   for(const ad of D)try{const{J,V,F,bas}=oku(new URL(ad+'.z',K)),b=J.b[0],y=existsSync(new URL(`blender/${ad}.blend`,root));if(!y)kotu.push(`${ad}: blender/${ad}.blend yok`);else if(J.kaynak!==ozet(ad))kotu.push(`${ad}: .blend değişmiş, çalıştır: npm run bina ${ad}`);
