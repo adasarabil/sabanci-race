@@ -658,3 +658,9 @@ Görev planında yazmayan her karar buraya girer. Yeni kayıt **en alta** ekleni
 - **Karar:** Eşya 2,5 dakika sonra kimse bakmıyorken, en geç 3 dakikada yerine gelir. 25 m yakınında araç varsa bekler. Yeni oyunda hepsi yerindedir. Aynı anda en çok 90 eşya yıkık durur, fazlasında en eskisi düzelir.
 - **Karar:** Çiti yıkıp uzun kestirme yapmak kazandırmaz: yarış sayacı pistten 40 m uzaklaşınca ya da 70 m'den çok atlayınca ilerleme yazmaz. Bu kural önceden vardı, değişmedi.
 - **Etkisi:** `src/car/yikim.js`, `src/game/yikim.js`, `tools/test-yikim.mjs` (yeni); `physics.js`, `lamba.js`, `props.js`, `spots.js`, `stil-efekt.js`, `sesler.js`. Yeni oda iletisi `yik` (`tools/mp.mjs`): oda sunucusu güncellenene kadar internet odalarında herkes yalnız kendi yıktığını görür. Yeni kayıt anahtarı yok. Görev numarası yok
+
+## 2026-12-27 · Araçların altında temas gölgesi
+- **Kim:** Çağdaş istedi (arabalar uçuyormuş gibi duruyordu); ayrıntılar Claude, onaysız
+- **Karar:** Sürülen, trafikteki, park etmiş ve NPC araçların altına, tekerlerin dibinde koyulaşan yumuşak bir karartı kondu. Her kalitede ve telefonda açıktır, ayarı yoktur. Araç havalanınca yerde kalır ve söner, uzakta (60-110 m) kaybolur. Bisiklet ve skuterde yoktur.
+- **Neden:** Güneş gölgesi vardı ama yana düşüyor; akşam, gölgede ve kapalı havada aracın altı aydınlık kalıyordu. Köşe gölgesi "Hızlı"da ve telefonda kapalı, açıkken de yetmiyordu. Otopark sahnesinde 10 kadar ek çizim, kare süresinde ölçülebilir artış yok ("Dengeli").
+- **Etkisi:** `src/car/temas.js` (yeni), `src/car/model.js`, `src/game/cars.js`, `src/world/parca.js`. Görev numarası yok
