@@ -394,6 +394,15 @@ Görev planında yazmayan her karar buraya girer. Yeni kayıt **en alta** ekleni
 - **Karar:** Kalite önerisi açılışta bir kez, kapatılabilir küçük kutu olarak kalır. Yarış ekranında günün saati sorulmaz, Ayarlar'dadır.
 - **Karar:** Kart görüntüleri `node tools/kart.mjs` ile oyundan çekilir; dokular değişince (#124, #127) yeniden çekilir.
 
+## 2026-12-27 · Bilgi Merkezi'nin revakı açıldı, Coffy altına girdi
+- **Kim:** İşi Batu tanımladı (N3, #70); ayrıntılar Claude, onaysız
+- **Karar:** Girişin yanındaki iki göz gerçekteki gibi açık revak oldu, altında yürünür. Coffy ikinci göze alındı, harflerin arkasındaki koyu levha kalktı. N2'de "revak yapılınca içeri alınır" denmişti.
+- **Karar:** #70 "zemine dokunma" diyordu. Binanın tabanı ve arazi aynı kaldı; yalnız Coffy'nin tabanı taşındı, revakın dibindeki 12 m² çim taş oldu ve yaya tarifinin bir parçası yeni ayağın çevresinden geçirildi. Büfe onsuz revaka giremediği için aynı PR'da.
+- **Karar:** Güney kapısı 15 m doğuya, gerçekteki yükleme kapısının gözüne alındı. Servis yolu zaten oraya çıkıyordu.
+- **Karar:** Altından geçilen yapının duvar çizgisi Blender dosyasındaki `Carpisma` nesnesinden gelir. Bu nesne yoksa her şey eskisi gibi çalışır.
+- **Karar:** Doğudaki çiçeklik teras yapılmadı ve güney ile batıda alt pencereler gerçeğinden basık kaldı: oyunun zemini orada gerçeğinden yüksek, düzeltmek arazi işidir.
+- **Etkisi:** N3 (#70), M2 (iç mekân), revaklı öteki binalar (N5-N7); `blender/bilgi-merkezi.blend`, `blender/coffy.blend`, `tools/bina.mjs`, `tools/bina.py`, `tools/build-map.py`, `src/world/interiors.js`, `public/m/yaya.z`, `docs/raporlar/70-bilgi-merkezi.md`
+
 ## 2026-12-27 · İç mekânlar tek tek dosyalara bölündü
 - **Kim:** İşi Batu tanımladı (M1, #14); ayrıntılar Claude, onaysız
 - **Karar:** Her mekân `src/world/ic/` içinde kendi dosyasında durur, hepsi aynı iki işlevi verir: `plan` ve `insa`. Aynı binadaki dükkânlar da ayrı dosyadadır, adları bina önekiyle başlar (`uc-`, `hangar-`).

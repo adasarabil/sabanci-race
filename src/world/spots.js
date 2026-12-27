@@ -350,11 +350,11 @@ export function buildSpots(scene,m,ground,col,bld){
     {const q=p(2.24,2.12);signs.add('COFFY',[q[0],h+.52,q[1]],F.n,1.5,.4,{fg:'#15181c',font:'900',ls:.03})}
     {const q=p(2.0,3.0);acts.add({x:q[0],y:q[1],r:2.3,n:'Coffy',items:[['Filtre Kahve',PF.CUP],['Latte',PF.CUP],['Ice Americano',PF.CUP],['Cappuccino',PF.CUP],['Kruvasan',PF.SAND]]})}
     {const q=p(2.05,1.25);C.add(q[0],q[1],F.a,{an:A.SERVE,h:h+.05,fixed:1,top:0x1c2024,flags:PF.CAP,no:PF.SKIRT|PF.HOOD|PF.PUFF|PF.PRINT|PF.STRIPE|PF.BAG|PF.PACK})}
-    for(const[t,v,a,an]of[[2.15,3.05,Math.PI,A.IDLE],[1.9,3.95,Math.PI-.15,A.PHONE],[2.4,4.85,Math.PI+.2,A.CROSS],[4.75,1.25,Math.PI+.5,A.DRINK]]){const q=p(t,v);C.add(q[0],q[1],F.a+a,{an})}
-    // kütüphanenin önündeki dört taş bank (blender/bilgi-merkezi.blend M_bank): üstü [2], eni 1 m; üstünden yüksekte duran geçer. Üçüncünün büfeye bakan ucu 35 cm kısa: aradan bir kişi geçebilsin
-    for(const[a,b,y]of[[[-85.24,-129.5],[-78.42,-125.32],16.04],[[-88.99,-124.91],[-83.53,-119.07],15.4],[[-93.66,-121.18],[-90.13,-114.4],15.1],[[-99.4,-119.49],[-97.72,-111.66],14.68]]){const l=Math.hypot(b[0]-a[0],b[1]-a[1]),x=-(b[1]-a[1])/l*.5,z=(b[0]-a[0])/l*.5,Q=[[a[0]+x,a[1]+z],[b[0]+x,b[1]+z],[b[0]-x,b[1]-z],[a[0]-x,a[1]-z]];Q.forEach((q,i)=>{const w=Q[(i+1)%4];col.seg(q[0],-q[1],w[0],-w[1],{y0:y-3,y1:y-.02,low:1})})}
+    for(const[t,v,a,an]of[[2.15,3.05,Math.PI,A.IDLE],[1.9,3.95,Math.PI-.15,A.PHONE],[2.4,4.85,Math.PI+.2,A.CROSS],[5.05,2.2,Math.PI+.1,A.DRINK]]){const q=p(t,v);C.add(q[0],q[1],F.a+a,{an})}
+    // kütüphanenin önündeki dört taş bank (blender/bilgi-merkezi.blend M_bank): üstü [2], eni 1 m; üstünden yüksekte duran geçer
+    for(const[a,b,y]of[[[-85.24,-129.5],[-78.42,-125.32],16.04],[[-88.99,-124.91],[-83.53,-119.07],15.4],[[-93.82,-121.49],[-90.13,-114.4],15.1],[[-99.4,-119.49],[-97.72,-111.66],14.68]]){const l=Math.hypot(b[0]-a[0],b[1]-a[1]),x=-(b[1]-a[1])/l*.5,z=(b[0]-a[0])/l*.5,Q=[[a[0]+x,a[1]+z],[b[0]+x,b[1]+z],[b[0]-x,b[1]-z],[a[0]-x,a[1]-z]];Q.forEach((q,i)=>{const w=Q[(i+1)%4];col.seg(q[0],-q[1],w[0],-w[1],{y0:y-3,y1:y-.02,low:1})})}
     // sağındaki ayaküstü rafı ve çöp kovaları
-    {const a=p(4.15,.95),b=p(5.1,.95);col.seg(a[0],-a[1],b[0],-b[1]);const c=p(5.1,.2);col.seg(b[0],-b[1],c[0],-c[1])}
+    {const a=p(4.05,1.85),b=p(4.9,1.85),c=p(5.52,1.55),d=p(5.52,.95);for(const[q,w]of[[a,b],[b,c],[c,d]])col.seg(q[0],-q[1],w[0],-w[1])}
     S.done();const q=p(2,2.5);sounds.push({x:q[0],y:q[1],k:null,n:8})}
   // SUCool terası ve göl kıyısındaki kırmızı koşu yolu ----------------------
   {const S=new Spot(E),F=COOL;const tag={tag:'sucool'};for(const[U,v,k]of[[3.5,-3.4,3],[8.6,-3.2,2],[14.6,-3.5,3],[20,-3.2,2]]){const p=coolAt(U,v);cafe(S,C,p[0],p[1],{n:k,wood:[.55,.38,.22]})}for(const[U,v,c]of[[4.4,-10.6,[.92,.90,.84]],[10.4,-11.4,[.92,.90,.84]],[16.6,-10.4,[.92,.90,.84]]]){const p=coolAt(U,v);cafe(S,C,p[0],p[1],{um:c,n:3})}
