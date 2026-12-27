@@ -47,7 +47,7 @@ Açık bir yeri kendi başına doldurma: Batu ya da Kutlu ile konuşulur, karar 
 | **Kampüs hayatı** | Hikâyeli mod: çoğu şey kapalı başlar, zamanla açılır | "Gezinti" modunun içinde |
 | **Sandbox** | Serbest mod: her şey baştan açık | "Gezinti" ve "Birlikte" modları |
 
-Bugünkü menüde Yarış, Süreli, Gezinti ve Birlikte var. "Birlikte" ayrı bir mod olmaktan çıkar, her modun içinde bir seçenek olur.
+Menüde bu dört mod var (**var**). Birlikte oynamak şimdilik ayrı bir ekrandan, gezintiyle başlar; her modun içinde bir seçenek olacak (**karar**).
 
 ### Açılış ekranları
 
@@ -62,7 +62,7 @@ Bugünkü menüde Yarış, Süreli, Gezinti ve Birlikte var. "Birlikte" ayrı bi
 
 Birlikte oynanıyorsa odadakiler bu ekranların hepsinde görünür: kim aktif, kim hazır.
 
-Bugün bu seçimlerin hepsi tek menüde yan yana, odadakilerin hazır olduğu görünmüyor. Ayarların, "Devam et"in ve odaya katılmanın yeri **açık** (AS28), oyunun ne zaman başladığı **açık** (AS29), açılış sahnesinin içeriği **açık** (AS30).
+**Var:** dört mod, karakter düzenleme ve her modun ilk ekranı (#117). Köşede "Arkadaşlarınla oyna" ve "Ayarlar" durur; "Devam et" Kampüs hayatı'nda, sıralama Yarış'tadır. Kataloglar, açılış sahnesi ve odadakilerin hazır olduğu daha yok. Oyunun ne zaman başladığı **açık** (AS29), açılış sahnesinin içeriği **açık** (AS30).
 
 ### Kampüs hayatı ile Sandbox'ın farkı
 
@@ -417,7 +417,6 @@ Cevaplanan soru buradan silinir, cevabı ilgili bölüme ve karar defterine yaz�
 | AS23 | Hangi dersler hangi bölümde, hangi beceriyi verir? Listeyi ekip verecek | G4, G5 |
 | AS24 | Hangi kulüpler olur, görev ağaçları ne? Listeyi ekip verecek | G4, G5, C7 |
 | AS25 | Hangi şakalar yapılır, güvenlik nelere karışır, yakalanınca ne olur? | G5 |
-| AS28 | Ayarlar, "Devam et", sıralama ve odaya katılma açılışta nerede durur? | Ana menü |
 | AS29 | Birlikte oynarken herkes hazır olmadan başlanır mı, modu ve oyunu kim seçer? | Menüde oda |
 | AS30 | Kampüs hayatının açılış sahnesinde ne olur? | Açılış sahnesi, G5 |
 | AS31 | Üç ya da dört kişi iki kişilik mini oyunu nasıl oynar: sırayla mı, kalanlar izler mi? | O2 |

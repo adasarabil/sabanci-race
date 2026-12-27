@@ -46,6 +46,8 @@ Sıradaki işler: [roadmap.md](roadmap.md).
 | `src/car/park.js`, `src/car/hasar.js` | Park etmiş araçların itilmesi; görsel hasarın hesabı (çizimi `model.js` içinde) |
 | `src/world/` | Zemin, binalar, iç mekânlar, ağaçlar, insanlar, gökyüzü, özel noktalar |
 | `src/kayit.js` | Oyuncunun tek kaydı: okuma, yazma, eski kaydı taşıma ([aşağıda](#kayıt)) |
+| `src/game/anamenu.js`, `src/game/anamenu-html.js` | Ana menü: dört mod, modların ilk ekranı ve oda ekranı; iskeleti. Öğenin hangi ekranlarda görüneceği `data-m`'de yazar. `opt.mode` eski değerleriyle kalır (`race`, `time`, `free`, `net`), oynanan mod `D.mod`'dadır (`yaris`, `hayat`, `sandbox`, `oda`) |
+| `src/css/menu/`, `tools/kart.mjs` | Mod kartlarının görüntüleri ve onları oyundan çeken araç |
 | `src/karakter/karakter.js` | Karakter seçenekleri ve kayıt biçimi |
 | `src/game/foto.js`, `src/game/mesaj.js` | Telefonun kamerası ve galerisi; Mete, Onat ve Alper'in mesajları ve teklifleri |
 | `src/game/phone.js`, `src/para.js` | Oyun içi telefon; bakiye ve hesap hareketleri (para değiştiren her yer `islem()` kullanır) |
@@ -105,7 +107,7 @@ Para, karakter, ilerleme, ayarlar ve rekorlar tarayıcıda tek metindedir: `sr_k
 - **Bozulursa:** türü tutmayan değer yok sayılır. Kayıt hiç açılmazsa son açılıştaki yedek (`sr_kayit_yedek`), o da yoksa eski anahtarlar okunur; bozuk metin `sr_kayit_bozuk`'ta kalır.
 - **Yer kalmazsa** önce yedek, sonra en büyük tur hayaleti silinir. Yine yazılamazsa oyun bellekteki kayıtla sürer ve oyuncuya bir kez söyler.
 - **İki sekme** birbirinin yazdığını silmez, yalnız kendi değiştirdiği anahtarları yazar.
-- **Kaldığın yer** (`devam`): araba, yaya yeri ve katı, saat, hedef ve süren iş. `src/game/devam.js` tek başına gezintide üç saniyede bir, iş ilerleyince, menüye dönünce ve sayfa kapanırken yazar; yarışta ve odada yazmaz. Biçimi ve denetimi `src/devam.js`'te. Yeni bir iş türü saklanacaksa `Gorev.sakla` ve `Gorev.yukle`'ye eklenir.
+- **Kaldığın yer** (`devam`): araba, yaya yeri ve katı, saat, hedef ve süren iş. `src/game/devam.js` tek başına Kampüs hayatı'nda üç saniyede bir, iş ilerleyince, menüye dönünce ve sayfa kapanırken yazar; Sandbox'ta, yarışta ve odada yazmaz. Biçimi ve denetimi `src/devam.js`'te. Yeni bir iş türü saklanacaksa `Gorev.sakla` ve `Gorev.yukle`'ye eklenir.
 - **Testler:** `npm test` modülü tek başına dener. `npm run test:acilis` oyunu tarayıcıda eski, bozuk, boş ve dolu kayıtla açar. `SURUM` artınca eski sürümün kaydı da `tools/acilis.mjs`'teki `kayitlar` listesine eklenir.
 - **Ayrı duranlar:** tur hayaletleri (`sr_ghost_...`, büyük ve yeniden yapılabilir) ve fotoğraflar (IndexedDB `sr_foto`).
 - **Eski `sr_atm` gibi anahtarlar** ilk açılışta taşınır, silinmez; oyun artık onlara yazmaz.
