@@ -431,3 +431,11 @@ Görev planında yazmayan her karar buraya girer. Yeni kayıt **en alta** ekleni
 - **Karar:** "Haritada gör" oyuncunun kendi seçtiği hedefin yerine görevin yolunu koyar ve haritayı ikisi sığacak kadar uzaklaştırır.
 - **Karar:** Ortak arayüz kuralları (C8, #69) henüz çıkmadığı için bugünkü telefon görünümüne uyuldu; kurallar çıkınca elden geçer.
 - **Etkisi:** G3 (#18), G5, G6; `src/gorev/defter.js`, `src/game/phone.js`, `docs/gorevler.md`
+
+## 2026-12-27 · Üniversite Merkezi'nde üst meydan ve kapanan kuzey kapısı (#71)
+- **Kim:** Batu; Claude önerdi, Batu onayladı. Son iki madde Claude, onaysız
+- **Karar:** İki bina arasındaki dış merdiven de N4'te yapılır, çimdeki büyük merdivenle birlikte. Yemekhanenin üst meydana açılan kapıları şimdilik kapalı görünür, içeri girişi M4'e (#32) kalır.
+- **Karar:** Çimdeki merdivenin basamakları renkli olur, aynı renkten birkaç basamak art arda gelir.
+- **Karar:** Yemekhanenin eski kuzey kapısı kapandı: önü bir kat yukarıda kaldı. İçerideki koridor duruyor, ucunda dükkânlara giden kapı kapalı görünür. Akbank ve Şok'un batı kapısı aynı.
+- **Karar:** Yaya tarifi yemekhaneye yalnız ana kapıdan girer.
+- **Etkisi:** N4 (#71), M4 (#32); `tools/build-map.py`, `src/world/interiors.js`, `public/m/yaya.z`, `docs/raporlar/71-universite-merkezi.md`

@@ -308,7 +308,7 @@ export function buildSpots(scene,m,ground,col,bld){
     for(const[U,v]of[[3.4,-.8],[3.5,.5]]){const p=f.at(U,v);C.add(p[0],p[1],Math.atan2(-n[1],-n[0])+v,{an:v>0?A.IDLE:A.CROSS,top:v>0?0xb3201c:0xf0f0ee,bot:v>0?0x8f1a17:0xe6e6e4,no:PF.SKIRT|PF.HOOD|PF.PUFF|PF.PRINT|PF.STRIPE|PF.BAG|PF.PACK|PF.CAP})}S.done()}
 
   // Üniversite Merkezi batı meydanı: çimlere arabayla inilebilsin diye duvarsız ----
-  {const S=new Spot(E);C.ring(97,-41,4,1.0);C.ring(112,20,3,.9);sounds.push({x:92,y:-20,k:null,n:16});S.done()}
+  {const S=new Spot(E);C.ring(97,-41,4,1.0);C.ring(122,19,3,.9);sounds.push({x:92,y:-20,k:null,n:16});S.done()}
   // Konteynerler: servis alanında yük konteynerleri ve araba buluşması ------
   {const S=new Spot(E),box=(x,y,a,cl,lv=0,open=false)=>{const h=Math.min(...[-2.6,2.6].map(u=>E.gy(x+Math.cos(a)*u,y+Math.sin(a)*u)))+.04+lv*2.62,f=S.fr(x,y,a,h),D=cl.map(c=>c*.8);f.box(0,1.3,0,5.98,2.42,2.34,[...cl,FL]);for(const s of[-1,1]){for(let i=0;i<19;i++)f.box(-2.74+i*.304,1.3,s*1.19,.15,2.26,.06,[...(i%2?cl:D),FL]);for(const z of[.09,2.51])f.box(0,z,s*1.17,6.06,.18,.12,[...D,FL])}
       for(const s of[-1,1]){for(const v of[-1.16,1.16])f.box(s*2.98,1.3,v,.14,2.6,.14,[...D,FL]);for(const z of[.09,2.51])f.box(s*2.98,z,0,.12,.18,2.34,[...D,FL])}for(let i=0;i<8;i++)f.box(-3.0,1.3,-1+i*.286,.05,2.2,.13,[...(i%2?cl:D),FL]);for(const v of[-.62,-.2,.2,.62]){f.box(3.06,1.3,v,.05,2.4,.05,[.62,.63,.65,FL]);f.box(3.09,1.0,v,.04,.06,.2,[.62,.63,.65,FL])}f.box(3.02,1.3,0,.03,2.3,.03,[.02,.02,.02,FL]);

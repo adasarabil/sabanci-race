@@ -371,7 +371,27 @@ def fmanKot():
     for u0,v0,u1,v1,k,w in((-5,-3,2,76,21.96,13),(-3,-4,7,2,21.96,9),(69,-3,79,11,26.17,11),(70,54,82,63.5,26.17,10)):
         d=np.hypot(np.maximum(np.maximum(u0-u,u-u1),0),np.maximum(np.maximum(v0-v,v-v1),0));t=np.clip(1-d/w,0,1);t=t*t*(3-2*t);f=(k-H)*t
         log('FMAN önü %.1f: en çok %.2f m'%(k,np.abs(f).max()));H[:]+=f
-STAIR=yayaKot();otoparkKot();fmanKot()
+def umKot():
+    """Üniversite Merkezi'nin iki binası arasındaki dış merdiven ve üst meydan (Street View, docs/raporlar/71-universite-merkezi.md).
+    Yükseklik verisi burayı düz yokuş yapmıştı: gerçekte batı meydanından 26 basamakla çıkılır, üst meydan doğudaki kotla aynı düzlüktür.
+    u ikinci binanın güney duvarı boyunca (doğuya), v ona dik (kuzeye); başlangıç o duvarın güneybatı köşesi."""
+    global H,STAIR;o=np.array([86.32,23.65]);d_=np.array([45.03,2.93]);d_/=np.hypot(*d_);UST,ALT=32.35,28.2
+    u=(gx-o[0])*d_[0]+(gy-o[1])*d_[1];v=-(gx-o[0])*d_[1]+(gy-o[1])*d_[0];sm=lambda t:(lambda q:q*q*(3-2*q))(np.clip(t,0,1))
+    U0,U1,U2,U3=14.3,21.6,22.8,25;Z1=ALT+(UST-ALT)*20/26 # alt kol 20, üst kol 6 basamak, arada sahanlık
+    # merdivenin altı basamakların 12 cm altında; dibinde batı meydanı 28,2, güneye doğru bugünkü kota karışır
+    z=np.interp(u,[U0-.4,U1,U2,U3],[ALT,Z1-.12,Z1-.12,UST-.12]);z=np.where(u>U3+.6,UST,z)
+    k=sm((u-U0+9)/8)*sm((v+17+6*(u>U3))/5)*sm((9-v)/6)*sm((74-u)/14);k=np.where(u<U0,k*sm((v+15)/12),k)
+    # güneyde kubbeli bölümün duvarı: Starbucks kapısının önü (x 146) bugünkü kotunda kalır
+    k*=1-sm((u-46)/8)*sm((-17-v)/7)
+    ym=np.full(NY*NX,99.);ym[np.flatnonzero(ok)]=e;k*=np.clip((ym.reshape(NY,NX)-1.2)/5,0,1);f=(z-H)*k;H=H+f
+    log('Üniversite Merkezi üst meydanı: %d hücre, en çok %.2f m'%((np.abs(f)>.05).sum(),np.abs(f).max()))
+    P2=lambda a,b,h:[round(float(o[0]+d_[0]*a-d_[1]*b),2),round(float(o[1]+d_[1]*a+d_[0]*b),2),round(h,2)]
+    STAIR=[s for s in STAIR if not(94<s['p'][0][0]<108 and 9<s['p'][0][1]<17)] # yokuşun eski üç basamağı
+    # güney kenarı (g) kubbeli bölümün eğik duvarını izler: parça parça daralır, yoksa basamaklar içerideki koridora taşar. Sondaki düz taş 2 m'lik arazi ızgarasının yuvarladığı ağzı örter
+    UA=U0+(U1-U0)*.6;ZA=ALT+(Z1-ALT)*.6
+    for a,b,za,zb,g in((U0,UA,ALT,ZA,-14.5),(UA,U1,ZA,Z1,-13.6),(U1,U2,Z1,Z1,-13.35),(U2,U3,Z1,UST,-12.85),(U3,U3+2.4,UST-.04,UST-.04,-12.3)):
+        m=(g-.2)/2;STAIR.append({'w':round(-.2-g,2),**({'d':1} if za==zb else {}),'p':[P2(a,m,za),P2(b,m,zb)]})
+STAIR=yayaKot();otoparkKot();fmanKot();umKot()
 Hf=lambda x,y:map_coordinates(H,[(np.asarray(y)-Y0)/CELL,(np.asarray(x)-X0)/CELL],order=1,mode='nearest')
 # ---------------------------------------------------------------- uzaklık alanları ve sınıflar
 rA=rasterD(A,2);rS=rasterD(S,2);rP=rasterD(P,2);rD=rasterD(D,2)
