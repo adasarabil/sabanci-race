@@ -20,7 +20,8 @@ import {D,G,S,camD,foot,nav,net,opt,post,seen,store,ui,w} from './state.js';
 
 const SIK=3,y2=v=>Math.round(v*100)/100,O={};
 const oku=()=>devamOku(store.get('devam',null),Object.keys(SPECS));
-const olur=()=>S.state==='race'&&opt.mode==='free'&&!net.play&&!D.hafta&&S.me;
+// yalnız Kampüs hayatı: Sandbox bu kaydın üstüne yazmaz (D.mod boşsa konsoldan açılmıştır)
+const olur=()=>(!D.mod||D.mod==='hayat')&&S.state==='race'&&opt.mode==='free'&&!net.play&&!D.hafta&&S.me;
 let bek=0,izi='';
 export function devamYaz(){if(!olur())return;const p=S.me.p,g=S.gps;bek=0;
   store.set('devam',{car:opt.car,araba:[y2(p.x),y2(p.z),y2(p.psi)],yaya:foot.on?[y2(foot.x),y2(foot.z),y2(foot.air?G.foot(foot.x,foot.z,foot.y,O):foot.y),y2(foot.yaw)]:null,saat:y2(zaman().s),gok:opt.sky,hedef:g&&!g.q?{n:g.n,x:y2(g.x),y:y2(g.y)}:null,is:gorev.sakla()})}
@@ -32,7 +33,7 @@ const el=(t,c,x)=>{const q=document.createElement(t);if(c)q.className=c;if(x!==u
 /** menüdeki düğme; kayıt yoksa gizli */
 export function devamKart(){const k=ui.q('#dvm'),d=oku();k.hidden=!d;if(!d)return;const[x,z]=d.yaya||d.araba,Y=PLACES.filter(q=>!q[4]||seen.has(q[0])).map(q=>[Math.hypot(q[1]-x,q[2]+z),q[0]]).sort((a,b)=>a[0]-b[0])[0],b=el('button','go','Devam et'),is=d.is&&DERS.find(q=>q[0]===d.is.id)?.[2];b.id='dvB';b.onclick=()=>devamEt(b);
   k.replaceChildren(b,el('p','',[Y?.[1],d.yaya?'Yaya':SPECS[d.car].name,d.saat!==null&&opt.akis===1?yazi(d.saat):null,is].filter(Boolean).join(' · ')))}
-async function devamEt(b){const d=oku();if(!d||b.disabled)return;b.disabled=true;try{if(PHONE&&!APP)full();if(net.on)net.close();D.rakip=null;opt.mode='free';opt.car=d.car;
+async function devamEt(b){const d=oku();if(!d||b.disabled)return;b.disabled=true;try{if(PHONE&&!APP)full();if(net.on)net.close();D.rakip=null;D.mod='hayat';opt.mode='free';opt.car=d.car;
     if(opt.akis===1&&d.saat!==null)zamanAtla(d.saat);else if(opt.akis===2)zamanAtla(gercek());opt.sky=opt.akis?agir(zaman().s):d.gok;
     if(w.sky.name!==opt.sky||w.sky.B){ui.busy(true);await new Promise(r=>setTimeout(r,30));try{await applySky();if(PHONE)await derle()}finally{ui.busy(false);w.forest.last=null}}
     begin(d)}finally{b.disabled=false}}

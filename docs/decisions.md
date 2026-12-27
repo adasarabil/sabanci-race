@@ -378,3 +378,18 @@ Görev planında yazmayan her karar buraya girer. Yeni kayıt **en alta** ekleni
 - **Açık:** üç ya da dört kişinin iki kişilik oyunu nasıl oynayacağı.
 - **Neden:** Yalnız mini oyun oynamak isteyen, kampüste gezmeden oynayabilsin.
 - **Etkisi:** O2 (#120), O3 (#125), O4 (#126); Sprint 1'de sıra C9, K4, Y4, O2, O3, O4, Z5, G7, B6. `docs/gdd.md` "Mini oyunlar modu"
+
+## 2026-12-27 · Ana menünün yerleşimi (#117)
+- **Kim:** Batu; Claude önerdi, Batu onayladı
+- **Karar:** Dört modun ve "Karakteri düzenle"nin yanında köşede iki küçük düğme durur: "Arkadaşlarınla oyna" ve "Ayarlar". Kartlarda oyundan görüntü, mod adı ve tek cümle vardır. Sıralama Yarış ekranında, "Fikrin var mı?" kutusu Ayarlar'ın sonundadır.
+- **Karar:** Oda şimdilik birlikte gezintiyle başlar, yarışı kurucu içeriden açar. Davet bağlantısı doğrudan oda ekranına gelir.
+- **Karar:** K4'e (#118) kadar "Devam et" yalnız Kampüs hayatı'ndadır, Sandbox bu kaydın üstüne yazmaz.
+- **Etkisi:** `src/game/anamenu.js`, `docs/gdd.md` (AS28 cevaplandı); B6 (#123) ve K4 (#118) bunun üstüne kurulur
+
+## 2026-12-27 · Ana menüde Claude'un verdiği küçük kararlar (#117)
+- **Kim:** Claude
+- **Karar:** Kampüs hayatı, açılış sahnesi (G7, #122) gelene kadar ana kapıda arabayla başlar: bugünkü varsayılan başlangıç. Sandbox'ta seçilen yer burada geçmez.
+- **Karar:** Oda ekranından geri çıkmak odadan da çıkarır, eskiden mod değiştirince olduğu gibi. Oda ekranında da karakter düzenlenebilir.
+- **Karar:** Geçen seferden kalan "Birlikte" ayarı artık kendiliğinden oda açmaz, oyun dört modla başlar.
+- **Karar:** Kalite önerisi açılışta bir kez, kapatılabilir küçük kutu olarak kalır. Yarış ekranında günün saati sorulmaz, Ayarlar'dadır.
+- **Karar:** Kart görüntüleri `node tools/kart.mjs` ile oyundan çekilir; dokular değişince (#124, #127) yeniden çekilir.
