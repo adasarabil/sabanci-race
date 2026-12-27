@@ -49,6 +49,6 @@ export function susimit(c){const{P,W,wall,flat,ground,signs}=c,y0=ground.surface
   // düz çatı ve kırmızı alınlık
   for(let i=0;i<P.length;i++)wall(P[i],P[(i+1)%P.length],w=>w.band(-.3,w.len+.3,top-.08,top+.82,.36,FL,RD));flat(P,[],top+.7,[.55,.53,.50])}
 
-/** Coffy: kütüphanenin duvarına dayalı konteyner büfe. t duvar boyunca (karşıdan bakınca soldan sağa), v duvardan dışarı; gövde t -0,15..4,05, v 0..2,1.
+/** Coffy: kütüphanenin revakının altında, ikinci gözde duran konteyner büfe. t duvar boyunca (karşıdan bakınca soldan sağa), v duvardan dışarı; gövde t -0,15..4,05, v 0..2,1.
  *  Aynı taban tools/build-map.py içinde, aynı ölçüler blender/coffy.blend içinde: biri değişirse üçü birlikte değişir */
-export const COFFY={A:[-91.57,-126.46],n:[.6124,.7905],a:Math.atan2(.7905,.6124),at(t,v){const{A,n}=this;return[A[0]-n[1]*t+n[0]*v,A[1]+n[0]*t+n[1]*v]}};COFFY.o=[[-.15,2.1],[4.05,2.1],[4.05,0],[-.15,0]].map(q=>COFFY.at(...q));
+export const COFFY={A:[-92.32,-128.17],n:[.6633,.7483],a:Math.atan2(.7483,.6633),at(t,v){const{A,n}=this;return[A[0]-n[1]*t+n[0]*v,A[1]+n[0]*t+n[1]*v]}};COFFY.o=[[-.15,2.1],[4.05,2.1],[4.05,0],[-.15,0]].map(q=>COFFY.at(...q));

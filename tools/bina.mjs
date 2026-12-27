@@ -109,6 +109,12 @@ function oturt({yuz,cam},eski){
   const Y=yuz.map(([m,P])=>[m,P.map(p=>{const S=p.map((x,j)=>{const a=(x-c[j])*50,k=adim(x-c[j]);return Math.abs(Math.abs(a-Math.trunc(a))-.5)<.02?[k,k-1]:[k]});if(S.every(q=>q.length<2))return p;for(const x of S[0])for(const y of S[1])for(const z of S[2])if(K.has(m+[x,y,z]))return[x/50+c[0],y/50+c[1],z/50];return p})]);
   const dolu=new Set,C=cam.map(q=>{const i=eski.cam.findIndex((e,k)=>!dolu.has(k)&&uz(e[0]-q[0],e[1]-q[1],e[2]-q[2])<.03&&Math.abs(e[4]-q[4])+Math.abs(e[5]-q[5])+Math.abs(e[6]-q[6])<.03&&Math.cos(e[3]-q[3])>.9999);if(i<0)return[1e9,q];dolu.add(i);return[i,eski.cam[i]]}).sort((a,b)=>a[0]-b[0]).map(q=>q[1]);
   return{yuz:Y,cam:C}}
+/** "Carpisma" nesnesinin duvar parçaları -> kapalı halkalar, büyüğü (binanın çevresi) başta */
+export function halkalar(D){
+  const yakin=(a,b)=>uz(a[0]-b[0],a[1]-b[1])<.03,kalan=[...D],H=[];
+  while(kalan.length){const[a,b]=kalan.shift(),h=[a];let u=b;while(!yakin(u,a)){const i=kalan.findIndex(q=>yakin(q[0],u));if(i<0)throw new Error(`"Carpisma" çizgisi (${u.map(x=>x.toFixed(1)).join(', ')}) noktasında açık: her halka kapanmalı, yüzler dışarı bakmalı`);h.push(kalan[i][0]);u=kalan.splice(i,1)[0][1]}H.push(h)}
+  const cevre=h=>h.reduce((s,p,i)=>{const q=h[(i+1)%h.length];return s+uz(q[0]-p[0],q[1]-p[1])},0);return H.sort((a,b)=>cevre(b)-cevre(a));
+}
 /** okunan .blend -> {dosya, rapor} */
 export function kur(s,ozelle){
   if(s.hata)throw new Error(s.hata);
@@ -129,6 +135,8 @@ export function kur(s,ozelle){
     if(e.oyun){const t=duvarUstu(ana,yuz,e.oyun.o);if(t)b.t=t}
   }
   if(e.oyun){const[c,d]=kutu(e.oyun.o),u=uz((a[0]+z[0]-c[0]-d[0])/2,(a[1]+z[1]-c[1]-d[1])/2);if(u>12)throw new Error(`bina yerinden ${u.toFixed(0)} m kaymış. Blender'da yeri değişmemeli, oyundaki duvarlar eski yerinde kalır`);if(u>4)not.uyar.push(`gövdenin ortası oyundaki tabandan ${u.toFixed(1)} m uzakta: bina kaymış olabilir`)}
+  if(s.carpisma?.length)b.ic=halkalar(s.carpisma);
+  if(ana.tabela)b.t=+ana.tabela;
   const ic=yaz({surum:1,kaynak:ozet(s.ad),b,yuz,cam}),dosya=gzipSync(ic,{level:9});dosya[9]=255; // işletim sistemi baytı sabit: aynı bina her bilgisayarda aynı başlığı verir
   const ucgen=yuz.reduce((n,q)=>n+q[1].length-2,0)+cam.length*2,blend=s.nesne.reduce((n,o)=>n+s.orgu[o.orgu].F.reduce((k,f)=>k+f[1].length-2,0),0);
   return{dosya,ic,b,rapor:{e,not,ozel:oz.ozel,ucgen,ham:blend,cam:cam.length,yuz:yuz.length,fark:eski&&fark({yuz,cam,c:b.c},eski),...(eski?{once:eski.yuz.reduce((n,q)=>n+q[1].length-2,0)+eski.cam.length*2}:{}),bak:bakis(b,cam,z[2]-a[2])},disari:s.disari,gizli:s.gizli};
