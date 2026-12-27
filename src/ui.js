@@ -2,7 +2,7 @@
 import {SPECS} from './car/physics.js';
 import {icon,blip} from './nav.js';import {PARTS} from './car/tune.js';import {legend,short} from './keys.js';
 import {tusYaz} from './ayar.js';import {UZAK} from './net.js';import {yazi} from './saat.js';import {PHONE,IOS,APP,say} from './device.js';import {ico,canFull,isFull,full} from './touch.js';
-import {DOGMA,dogma} from './dogma.js';import {menuHtml} from './game/anamenu-html.js';import {yuklemeHtml,yukle} from './yukleme.js';
+import {DOGMA,dogma} from './dogma.js';import {FORM,menuHtml} from './game/anamenu-html.js';import {yuklemeHtml,yukle} from './yukleme.js';
 export const fmt=t=>t==null?'--:--.--':`${Math.floor(t/60)}:${(t%60).toFixed(2).padStart(5,'0')}`;
 /** "2,0 km, 43 m kot farkı" */
 export const rotaYazi=R=>`${(R.len/1000).toFixed(1).replace('.',',')} km, ${R.laps?'gidiş dönüş':R.climb+' m kot farkı'}`;
@@ -17,8 +17,6 @@ const clampK=k=>Math.max(.62,Math.min(1.35,k));
 /** davet bağlantısı: telefonda paylaşma menüsü, yoksa kopyala */
 const davetYolla=async(l,b)=>{try{if(PHONE&&navigator.share){await navigator.share({title:'Sabancı Race',text:'Odam açık, gel.',url:l});return}await navigator.clipboard.writeText(l);b.textContent='Kopyalandı, arkadaşına yapıştır'}catch(e){if(e.name!=='AbortError')b.textContent='Kopyalanamadı, aşağıdaki adresi seç'}};
 const REPO='https://github.com/kutluhangok/sabanci-race';
-/** "Fikrin var mı?" butonunun açtığı form */
-const FORM='https://docs.google.com/forms/d/e/1FAIpQLSeCvlsU8sr3GR3wg--Iyty9nLG3bzbJQwf56eiErw4Bn7Ow-w/viewform';
 /** katkı daveti: Ayarlar'ın sonunda (game/paneller.js) */
 export const DAVET=`<aside id="dvt"><p>Sabancı Race tamamen açık kaynak. Eksik bir köşe, yeni bir araba, aklına gelen bir detay… Fikrini yaz ya da kodunu gönder, oyuna birlikte ekleyelim.</p><div><a class="b" href="${FORM}" target="_blank" rel="noopener">Fikrin var mı?</a><a class="b" href="${REPO}/discussions" target="_blank" rel="noopener">Tartışmaya katıl</a><a href="${REPO}" target="_blank" rel="noopener">${REPO}</a></div></aside>`;
 export class UI{
