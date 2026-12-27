@@ -222,6 +222,11 @@ console.log('İnternet odaları');
   b.yolla({t:'s',d:[1,2,3]});await W(60);ok(a.al('s').length===1&&!x.al('s').length,'iletiler','yalnız kendi odasına gider');
   b.yolla({t:'race',r:1,l:3});await W(40);const r0=a.al('race').length;a.yolla({t:'race',r:1,l:3});await W(60);ok(!r0&&b.al('race').length===1,'yarış','yalnız kurucu başlatır');
   const c=await gir('k='+a.k),d=await gir('k='+a.k),e=await gir('k='+a.k);ok(d.t==='you'&&e.t==='full','dolu oda','beşinci kişi giremez');
+  // eleme: hakemlik sunucuda denetlenir. kon: oyuncu yarışta mı
+  {const kon=(p,y)=>p.yolla({t:'s',d:[...Array(22).fill(0),y]}),E=()=>b.al('ele').map(m=>m.i+':'+m.p).join(),el=(p,i)=>p.yolla({t:'ele',i,p:9});for(const p of[a,b,c,d])kon(p,1);
+    a.yolla({t:'race',r:1,l:1});await W(40);el(a,3);await W(40);const klasik=E();a.yolla({t:'race',r:1,l:1,e:1});await W(40);el(b,0);el(c,1);el(d,3);await W(40);const hile=E();
+    el(a,3);el(a,3);el(a,7);el(a,'x');await W(40);const bir=E();el(a,0);await W(40);kon(a,0);await W(40);el(a,1);el(c,1);await W(40);const cikti=E();el(b,2);await W(40);el(b,1);await W(40);
+    ok(!klasik&&!hile&&bir==='3:4'&&cikti==='3:4,0:3'&&E()==='3:4,0:3,2:2','eleme hakemi','yalnız kurucu, o çıktıysa yarıştaki en küçük numara; bir kişi bir kez elenir')}
   // kopma: kapanış iletisi olmadan soketi kes
   const kes=p=>{for(const r of srv.lobi.odalar.values())if(r.code===p.k)r.kes(p.i)};kes(a);await W(80);const L1=son(b),h1=L1.find(p=>p.h)?.i,a2=await gir(`k=${a.k}&j=${a.j}`);await W(80);
   ok(L1.length===4&&h1===1&&a2.i===0&&son(b).find(p=>p.h)?.i===0,'kopup dönme','yer ve kuruculuk geri gelir');

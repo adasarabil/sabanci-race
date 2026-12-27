@@ -471,5 +471,5 @@ Görev planında yazmayan her karar buraya girer. Yeni kayıt **en alta** ekleni
 - **Karar:** Kapılar turdan değil toplam yoldan hesaplanır. Böylece tek turlu yemek yarışlarında ve her tur sayısında üç eleme olur.
 - **Karar:** Yarış'ta "Kural" ayarıdır, varsayılan Klasik. Haftanın yarışı ve Süreli tur değişmez. Not ve görevler Klasik'teki gibi sıraya bakar.
 - **Karar:** Elenen rakip yoldan kalkmaz, yavaşlayıp sağdan gider. Elenen oyuncunun yarışı biter.
-- **Karar:** Odada kimin elendiğine kurucu karar verir, herkes aynı sonucu görür. Kurucu yarıştan çıktıysa kararı yarışta kalan en küçük numaralı oyuncu verir. İki kişide Klasik oynanır.
+- **Karar:** Odada kimin elendiğine kurucu karar verir, herkes aynı sonucu görür. Kurucu yarıştan çıktıysa kararı yarışta kalan en küçük numaralı oyuncu verir. Bunu oda sunucusu denetler, başkasının bildirdiği eleme sayılmaz. İki kişide Klasik oynanır.
 - **Etkisi:** Y1 (#33); `src/eleme.js`, `src/game/race.js`, `src/game/setup.js`, `src/game/multi.js`, `src/game/hud.js`, `src/ui.js`, `tools/mp.mjs`

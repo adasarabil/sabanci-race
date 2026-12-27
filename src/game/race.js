@@ -23,7 +23,7 @@ export function elemeKapi(){const n=S.ele,L=yaris(),k=Math.min(n-1,Math.max(1,n-
 const hakem=()=>{if(net.host)return true;const Y=S.cars.filter(e=>e.net&&e.st?.race>0).map(e=>e.net.i),k=net.L.find(q=>q.h)?.i;return!Y.includes(k)&&Y.every(i=>i>net.slot)};
 /** her adımda: kapıda sona kalanı ele */
 export function elemeAdim(){if(!S.ele||S.state!=='race'&&S.state!=='finish')return;const L=yaris();
-  if(!net.play||hakem()){const e=elenen(L,S.ele,LAPS()*D.T.L);if(e){if(!net.play)ele(e,L.length);else if(S.eleG!==L.length||S.raceT-S.eleZ>.6){S.eleG=L.length;S.eleZ=S.raceT;net.send({t:'ele',i:e.net?e.net.i:net.slot,p:L.length})}}}
+  if(!net.play||hakem()){const e=elenen(L,S.ele,LAPS()*D.T.L);if(e){if(!net.play)ele(e,L.length);else if(S.eleG!==L.length||S.raceT-S.eleZ>.6){S.eleG=L.length;S.eleZ=S.raceT;net.send({t:'ele',i:e.net?e.net.i:net.slot})}}}
   if(S.state==='race'&&!S.me.elendi&&L.length>1&&S.t>2){const{k,m}=elemeKapi();if(m<260&&m>30&&S.eleU!==k&&L.every(e=>e===S.me||e.prog>S.me.prog)){S.eleU=k;ui.msg('Sonuncusun!',`Kapıya ${Math.round(m/10)*10} m`,2);snd.cal('uyari')}}}
 /** p: kaçıncı oldu. Elenen rakip yavaşlayıp sağdan gider */
 export function ele(e,p){if(!e||e.elendi)return;e.elendi=p;e.done=true;e.total=S.raceT;if(e===S.me){if(S.state!=='race')return;e.ai??=new Driver(e.p,D.T,D.line,.6,9,HUY.sakin);snd.cal('kaybet');finish();return}
