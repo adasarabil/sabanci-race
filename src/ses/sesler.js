@@ -8,6 +8,7 @@ const CALGI={
   nefes:{at:.03,U:[['sawtooth',1,.42,1],['sawtooth',1.006,.42,1],['square',.5,.16,1]],lp:2600}, // kutlama: üflemeli
   zil:{at:.002,U:[['sine',1,.8,1],['sine',2.0,.4,.7],['sine',3.01,.24,.5],['sine',4.17,.14,.35]]}, // haber
   duduk:{at:.015,U:[['sine',1,.8,1],['sine',1.035,.5,1],['triangle',2,.12,1]]}, // hakem düdüğü
+  tabak:{at:.001,U:[['sine',1,.7,1],['sine',2.32,.42,.5],['sine',4.25,.20,.25]]}, // porselen: tabak çanak
   tak:{at:.001,G:1}}; // gürültü: tık, deklanşör, kâğıt
 /** n: notalar [başlangıç sn, Hz, süre sn, düzey 0-1, varsa biten Hz]; ara: aynı ses en erken kaç sn sonra yine çalar */
 export const LISTE={
@@ -47,6 +48,10 @@ export const LISTE={
   kazan:{c:'nefes',v:.33,n:[[0,659,.13,.8],[.13,831,.13,.9],[.26,988,.13,.9],[.39,1319,.50,1]],ne:'oyun iyi bitti'},
   kaybet:{c:'bogaz',v:.28,n:[[0,330,.20,1],[.20,262,.20,.9],[.40,196,.44,.9]],ne:'oyun kötü bitti'},
   mezun:{c:'nefes',v:.34,n:[[0,523,.16,.8],[.15,659,.16,.8],[.30,784,.16,.9],[.45,1047,.22,.9],[.64,1319,.18,.9],[.80,1568,.90,1]],ne:'mezuniyet'},
+  // yemekhane
+  tabak:{c:'tabak',v:.13,ara:.05,n:[[0,2150,.05,1],[.022,2680,.04,.6]],ne:'tepsideki kaplar tıkırdıyor, düşmek üzere'},
+  kirildi:{c:'tak',v:.42,n:[[0,2600,.05,1,900],[.02,5200,.10,.9,3000],[.07,3900,.06,.7],[.12,6100,.09,.6,3800],[.19,4400,.05,.45],[.27,5600,.05,.3]],ne:'kap yere düştü'},
+  alkis:{c:'tak',v:.15,ara:1.5,n:Array.from({length:44},(_,i)=>[.30+i*.036+(i*7%5)*.006,1100+(i*397)%1300,.045,Math.min(1,.35+i*.05)*Math.min(1,(48-i)/16)]),ne:'yemekhane alkışlıyor'},
   // stil puanı
   stilTemas:{c:'cam',v:.15,ara:.05,n:[[0,740,.09,1]],ne:'zincire hamle eklendi; perdesi çarpanla yükselir'},
   stilKil:{c:'tak',v:.26,ara:.08,n:[[0,900,.20,1,3600]],ne:'kıl payı geçiş: yanından esen hava'},

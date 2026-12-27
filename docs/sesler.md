@@ -4,7 +4,7 @@ Oyundaki kısa seslerin tek listesi. Kod sesi adıyla ister: `snd.cal('para')`. 
 
 **Yeni ses:** `LISTE`'ye bir satır, buraya bir satır ekle. `npm test` kodda geçen her adın listede ve bu belgede olduğuna bakar. Seçenekler: `perde` (frekans katı), `siddet` (düzey katı).
 
-Her ses ailesinin bir çalgısı var: arayüz tahta çubuk, para metal, haber zil, olumsuzluk kapalı ve pes, kutlama üflemeli.
+Her ses ailesinin bir çalgısı var: arayüz tahta çubuk, para metal, tabak çanak porselen, haber zil, olumsuzluk kapalı ve pes, kutlama üflemeli.
 
 **Arayüz**
 
@@ -65,6 +65,14 @@ Her ses ailesinin bir çalgısı var: arayüz tahta çubuk, para metal, haber zi
 | `kazan` | oyun iyi bitti |
 | `kaybet` | oyun kötü bitti |
 | `mezun` | mezuniyet |
+
+**Yemekhane**
+
+| Ses | Ne zaman |
+|---|---|
+| `tabak` | tepsideki kaplar tıkırdıyor, düşmek üzere |
+| `kirildi` | kap yere düştü |
+| `alkis` | yemekhane alkışlıyor |
 
 **Stil puanı**
 
