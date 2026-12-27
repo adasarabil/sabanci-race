@@ -726,6 +726,12 @@ Görev planında yazmayan her karar buraya girer. Yeni kayıt **en alta** ekleni
 - **Neden:** Çim ile toprak aynı görünüyor, çarpmanın görüntüsü yoktu. Dokulu duman daha ayrıntılı olurdu, ama indirme ve çizim yükü getirirdi.
 - **Etkisi:** Y11 (#164); `src/goruntu/parcacik.js`, `parcacik-kural.js`, `src/game/parcaciklar.js` (yeni), `src/goruntu/fx.js`, `src/car/physics.js` (sürüş aynı), `src/game/sim.js`, `multi.js`, `yikim.js` (tozu yeni türe bağlandı), `src/world/props.js`, `index.js`, `south.js`, `tools/test-parcacik.mjs`. Ölçüm: `raporlar/164-parcaciklar.md`
 
+## 2026-12-27 · Bina görevlerinde "zemine dokunma" kuralı kalktı
+- **Kim:** Batu
+- **Karar:** Binayı yapan, oturduğu ve çevresindeki zemini, taban şeklini, taş ve yaya yollarını aynı görevde düzeltir. Ayrı görev açılmaz, izin beklenmez. Açık 22 bina görevinin notu değişti.
+- **Neden:** Zemin ayrı göreve kalınca aynı yer iki kez yapılıyordu (#65, #70, #71 ve #78'de kural zaten delinmişti).
+- **Kalan sınır (teknik):** `campus.json`, `map.bin` ve ortak `public/m/` dosyaları elle birleştirilemez. Değiştiren önce açık PR'lara bakar ve işi çabuk gönderir.
+- **Etkisi:** N4-N26 (#71-#93), D1 (#23); `PROJE.md`
 ## 2026-12-27 · Düz yurtlar fotoğrafa göre yeniden çizildi
 - **Kim:** Yurtlara geçmeyi alpergun44 istedi; ayrıntılar Claude, onaysız
 - **Karar:** B2'nin döşemeleri kapının açıldığı kata indirildi, saçağı 3,6 m alçaldı. Aynı ölçüyle B12 2,7 m, B5 2,6 m, G 0,8 m, F 0,5 m alçaldı.
