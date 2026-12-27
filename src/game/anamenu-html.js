@@ -14,7 +14,7 @@ export const menuHtml=(seg,keys)=>`<section id="menu" data-e="ana" hidden>
  <div id="mK">${MODLAR.map(([k,n,t])=>`<button class="kart" data-git="${k}"><i class="g-${k}"></i><b>${n}</b><span>${t}</span></button>`).join('')}</div>
  <button id="krE">Karakteri düzenle</button>
  <nav id="kose"><button data-git="oda" id="odA">Arkadaşlarınla oyna</button><button data-a="ayarlar" id="ayA">Ayarlar</button>${PHONE?'<div id="tel1"></div>':''}</nav></div>
-<div id="kat" data-m="yaris"><div class="mb"><button data-geri>Geri</button><h2>Yarış</h2><button data-a="siralama">Sıralama</button></div><p id="ktG"></p><aside id="hft"></aside><div id="ktL"></div></div>
+<div id="kat" data-m="yaris"><div class="mb"><button data-geri>Geri</button><h2>Yarış</h2><button data-a="siralama">Sıralama</button></div><p id="ktG"></p><aside id="hft"></aside><aside id="lig"></aside><div id="ktL"></div></div>
 <div class="panel" id="mL"><div class="mb"><button id="mG" data-geri>Geri</button><h2 id="mT"></h2></div>
  <div data-m="hayat"><p class="hint" id="hyH"></p><div id="dvm" hidden></div></div>
  <div id="mO" data-m="mini"></div>

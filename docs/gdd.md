@@ -159,7 +159,8 @@ Yarış'a girince katalog açılır: en üstte haftanın yarışı, altında rot
 - **Süreli tur:** kendi rekorunun ya da sıralamadan birinin hayaletine karşı.
 - **Eleme:** Yarış'ın "Kural" ayarı. Yol, araç sayısının bir eksiği kadar kapıya bölünür; her kapıda sona kalan elenir. Dört araçta üç kapı vardır, son kalan kazanır. Odada üç ya da dört kişiyle oynanır.
 - **Haftanın yarışı:** rota, araba, saat, hava, tur ve zorluk tarihten seçilir, herkeste aynıdır. Araba fabrika ayarındadır.
-- **Kampüs sıralaması:** rota başına en iyi turlar. Paylaşım kapalı başlar; ortak tablo sunucu ister, bugün yayında yok.
+- **Kampüs sıralaması:** rota başına en iyi turlar. Paylaşım kapalı başlar; ortak tablo sunucu ister, bugün yayında yok ([sunucu.md](sunucu.md)).
+- **Fakülteler ligi:** her yarış FENS, FASS ya da FMAN'a puan verir, hafta sonunda kişi başına ortalaması en yüksek fakülte kazanır. Kurallar [raporda](raporlar/55-sunucu-lig.md). Sunucu açılınca ortak olur.
 
 ### Rakipler (var)
 
