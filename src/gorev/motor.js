@@ -5,6 +5,8 @@ import {ara} from '../devam.js';
 import {islem} from '../para.js';
 import {KazNobeti,TUR} from './is.js';
 export const TIP=['git','konus','tasi','yaris','foto'],ARKA=['yaris','foto'];
+/** görevin türü defterdeki yerini belirler; yazılmazsa yan görevdir */
+export const GTUR={ana:'Ana hikâye',yan:'Yan görev',gunluk:'Günlük görev'};
 const SIK=3; // süre en geç kaç saniyede bir kayda yazılır
 const nesne=v=>!!v&&typeof v==='object'&&!Array.isArray(v);
 /** adımın hedefleri: taşımada alınan ve bırakılan yer, öbürlerinde adımın kendisi */
@@ -25,7 +27,8 @@ export class Gorevler{
   kaydet(){this.bek=0;const L={};for(const id in this.K.L)if(!this.T.get(id)?.gecici)L[id]=this.K.L[id];this.store.set('gorev',{...this.K,L})}
   /** başlamış görevler; arka plandakiler ayrı */
   acik(){return Object.keys(this.K.L).map(id=>this.T.get(id)).filter(g=>g&&!g.arka)}
-  arkada(tip){return Object.keys(this.K.L).map(id=>this.T.get(id)).filter(g=>g?.arka&&g.adim[0].tip===tip)}
+  /** açık arka plan görevleri; tip verilirse yalnız o türdekiler */
+  arkada(tip){return Object.keys(this.K.L).map(id=>this.T.get(id)).filter(g=>g?.arka&&(!tip||g.adim[0].tip===tip))}
   /** takip edilen görev, adımı ve kaydı; yoksa null. Yalnız bu görev ilerler, öbürleri kaldığı yerde bekler */
   get gorev(){return this.T.get(this.K.s)||null}
   get q(){return this.K.L[this.K.s]||null}
@@ -82,7 +85,7 @@ export class Gorevler{
 
 /** görev listesindeki yazım hataları (npm test): yerler ve rotalar oyundaki adların kümesi */
 export function denetle(liste,yerler,rotalar){const K=[],id=new Set(liste.map(g=>g.id));if(id.size!==liste.length)K.push('aynı kimlikte iki görev');
-  for(const g of liste){const k=t=>K.push(`${g.id}: ${t}`),A=g.adim||[],no=new Map(A.map((a,i)=>[a.id,i]));if(!g.id||!g.ad)k('id ya da ad yok');if(g.arka&&!(A.length===1&&ARKA.includes(A[0].tip)))k('arka plan görevi tek adımdır: '+ARKA.join(' ya da '));if(!g.arka&&A.some(a=>a.tip==='foto'))k('foto yalnız arka plan görevinde olur');if(!A.length)k('adım yok');if(no.size!==A.length||no.has(undefined))k('adım kimlikleri eksik ya da aynı');
+  for(const g of liste){const k=t=>K.push(`${g.id}: ${t}`),A=g.adim||[],no=new Map(A.map((a,i)=>[a.id,i]));if(!g.id||!g.ad)k('id ya da ad yok');if(g.tur&&!GTUR[g.tur])k('görev türü yok: '+g.tur);if(g.arka&&!(A.length===1&&ARKA.includes(A[0].tip)))k('arka plan görevi tek adımdır: '+ARKA.join(' ya da '));if(!g.arka&&A.some(a=>a.tip==='foto'))k('foto yalnız arka plan görevinde olur');if(!A.length)k('adım yok');if(no.size!==A.length||no.has(undefined))k('adım kimlikleri eksik ya da aynı');
     if(g.odul&&!(Number.isInteger(g.odul.para)&&g.odul.para>0))k('ödül pozitif tam sayı değil');for(const b of g.kosul?.bitti||[])if(!id.has(b)||b===g.id)k(`koşulda olmayan görev: ${b}`);for(const y of g.kosul?.yer||[])if(!yerler.has(y))k(`koşulda olmayan yer: ${y}`);
     A.forEach((a,i)=>{const h=t=>k(`${a.id}: ${t}`);if(!TIP.includes(a.tip)){h('adım türü yok: '+a.tip);return}if(a.tip==='tasi'&&!(a.al&&a.ver&&a.esya)){h('taşımada esya, al ve ver gerekir');return}
       if(a.sure!==undefined&&!(a.sure>0))h('süre pozitif değil');if(a.sure&&a.tip==='yaris')h('yarış adımına süre konmaz');if(a.olmazsa&&!(no.get(a.olmazsa)<=i))h(`olmazsa önceki bir adım değil: ${a.olmazsa}`);if(a.nasil&&!['yaya','araba'].includes(a.nasil))h('nasil yaya ya da araba olur');

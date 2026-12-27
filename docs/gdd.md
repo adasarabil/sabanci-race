@@ -286,7 +286,8 @@ Bugün telefonda yalnız üç kişiyle birebir mesajlaşma var, grup yok.
 ### Görevler
 
 - **Var:** görev motoru. Görevler veriyle yazılır, adım türleri git, konuş, taşı ve yarış; ilk üçü süreli olabilir. Yalnız takip edilen görev ilerler. Kuryelik, derse yetişme, drift ve telefondan gelen işler de aynı motorda yürür. Yazımı [gorevler.md](gorevler.md) içinde. Oyuncunun göreceği görev daha yok, yalnız deneme görevleri var.
-- **Karar:** görev defteri (G3), günlük görevler (G6).
+- **Var:** görev defteri. Telefondaki ve araç ekranındaki Görevler uygulaması takip edilen, bekleyen, mesajla gelen ve alınabilecek görevleri ana, yan ve günlük diye ayırır. Takip edilen görev ekranın üstünde ve araç ekranının haritasında durur.
+- **Karar:** günlük görevler (G6).
 
 ### Telefondaki kişiler (var)
 

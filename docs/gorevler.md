@@ -1,6 +1,6 @@
 # Görev yazmak
 
-Görevler `src/gorev/liste.js` içinde veridir, kod yazılmaz. Sırayı, süreyi, ödülü ve kaydı `src/gorev/motor.js` yürütür. Harita, ekran, E tuşu ve yarış bağlantısı `src/gorev/oyunda.js` içindedir. Başka dosyalar motoru `src/gorev/calisan.js`'ten alır (`motor`).
+Görevler `src/gorev/liste.js` içinde veridir, kod yazılmaz. Sırayı, süreyi, ödülü ve kaydı `src/gorev/motor.js` yürütür. Harita, ekran, E tuşu ve yarış bağlantısı `src/gorev/oyunda.js`, telefondaki görev defteri `src/gorev/defter.js` içindedir. Başka dosyalar motoru `src/gorev/calisan.js`'ten alır (`motor`).
 
 ```js
 {id:'kitap',ad:'Geciken kitap',tanit:'Kütüphaneye bir iade var.',kosul:{yer:['Bilgi Merkezi']},odul:{para:80},adim:[
@@ -13,6 +13,7 @@ Görevler `src/gorev/liste.js` içinde veridir, kod yazılmaz. Sırayı, süreyi
 | Alan | Anlamı |
 |---|---|
 | `id`, `ad`, `tanit` | Kayıttaki kimlik, ekrandaki ad, telefondaki açıklama |
+| `tur` | Defterdeki yeri: `ana` (ana hikâye), `yan` ya da `gunluk`. Yazılmazsa `yan` |
 | `adim` | Sırayla yapılacaklar |
 | `kosul` | Başlamak için gerekenler: `bitti` (görevler), `yer` (keşfedilmiş yerler), `para`, `kredi` |
 | `odul` | `{para}`. Hesaba `islem()` ile geçer |
@@ -40,7 +41,7 @@ Görevler `src/gorev/liste.js` içinde veridir, kod yazılmaz. Sırayı, süreyi
 
 ## Arka plan görevleri
 
-Telefondaki mesajlarla gelen yarış ve fotoğraf işleri böyledir (`davet`, `foto`). Tek adımlıdır, türü `yaris` ya da `foto` olur. Üst ortada ve Görevler'de görünmez, takip edilen görevle aynı anda sürer.
+Telefondaki mesajlarla gelen yarış ve fotoğraf işleri böyledir (`davet`, `foto`). Tek adımlıdır, türü `yaris` ya da `foto` olur. Üst ortada görünmez, defterde "Mesajla gelenler" altında durur, takip edilen görevle aynı anda sürer.
 
 - Yeri, rotası başlarken verilir: `motor.basla('foto',{k:'alper',yer:'Göl',on:0})`.
 - Haberi başlatan dosya alır: `HABER.davet={bitti({v}){…},kaybetti({v}){…}}`.
