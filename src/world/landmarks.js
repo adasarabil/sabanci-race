@@ -196,8 +196,6 @@ export function extras({W,G,V,signs,col,ground,R,scene,m,gecit}){
     ground.setZones([...(ground.zones||[]),{P:ring(HR+.4),y:()=>y0}]);for(let i=0;i<12;i++){const p=at(i/12*6.2832,HR-.25);W.box(p[0],y0+.05,-p[1],.18,.10,.18,0,[.95,.75,.10,FL])}}
   // gölün batı kıyısındaki iskele: suya uzanan dikmeler ve uçtaki yuvarlak platform
   {const L=ground.lakes.find(l=>l.big),a=[-262,195.5],b=[-226,206.5],A=Math.atan2(b[1]-a[1],b[0]-a[0]);for(let i=0;i<9;i++){const x=lerp(a[0],b[0],i/8),y=lerp(a[1],b[1],i/8);W.box(x,L.y+.45,-y,3.1,.16,1.7,A,[.50,.38,.26,FL]);for(const s of[-.7,.7])W.box(x-Math.sin(A)*s,L.y-.4,-(y+Math.cos(A)*s),.18,2,.18,A,[.36,.27,.19,FL])}for(let k=0;k<3;k++)W.box(b[0]+2.4,L.y+.45,-(b[1]+.7),4.4,.18,4.4,A+k*.524,[.52,.40,.27,FL]);W.box(b[0]+2.4,L.y+2,-(b[1]+.7),.1,3,.1,0,[.15,.15,.16,FL]);
-    // kıyı taşları
-    const r=rng(9);for(const l of ground.lakes){if(!l.big)continue;const P=l.P;for(let i=0;i<P.length;i++){const p=P[i],q=P[(i+1)%P.length],d=Math.hypot(q[0]-p[0],q[1]-p[1]);for(let t=0;t<d;t+=1.1+r()*1.6){const o=r()*1.8-.6,nx=(q[1]-p[1])/d,nz=-(q[0]-p[0])/d,x=p[0]+(q[0]-p[0])*t/d+nx*o,z=p[1]+(q[1]-p[1])*t/d+nz*o,s=.35+r()*r()*1.1,c=.38+r()*.25;W.box(x,Math.max(l.y-.12,ground.h(x,z)-.05)+s*.12,z,s*1.3,s*.6,s,r()*3,[c,c*.97,c*.90,ST])}}}
     // banklar
     for(let i=0;i<9;i++){const t=i/8,x=lerp(-281,-247,t)+3,y=lerp(300,175,t),g=sf(x,y),A2=-1.3;W.box(x,g+.45,-y,1.8,.07,.45,A2,[.45,.30,.18,FL]);W.box(x-.2,g+.75,-y,1.8,.4,.06,A2,[.45,.30,.18,FL]);for(const s of[-.7,.7])W.box(x+Math.cos(A2)*s,g+.2,-(y+Math.sin(A2)*s),.08,.45,.4,A2,[.12,.12,.13,FL]);col.circle(x,-y,.5)}}
   // çeşme

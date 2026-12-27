@@ -70,6 +70,7 @@ Sıradaki işler: [roadmap.md](roadmap.md).
 | `src/stil/stil.js`, `src/stil/stil-yer.js`, `src/stil/stil-efekt.js`, `src/game/stil.js` | Stil puanı: kurallar ve zincir; drift bölgeleri ile hız kameralarının yerleri; halka, taneler, yazı ve yol işaretleri; oyuna bağlantısı ve kaydı |
 | `src/stil/kayma.js` | Drift ölçüsü: süreli drift görevi ve stil puanı aynı hesabı kullanır |
 | `src/game/telefonum.js`, `public/duvar/` | Telefonum uygulaması: duvar kağıdı, bildirim ve zil sesi seçimi; hazır resimler |
+| `src/world/kiyi.js` | Göl kıyısı: kayalar, çakıl bandı, kamış, nilüfer |
 | `src/ses/sesler.js`, `src/ses/motor-ses.js` | Kısa seslerin tek listesi ([sesler.md](sesler.md)); motor ve lastik sesinin üretimi |
 | `src/rehber.js`, `src/game/rehber.js` | İlk iki dakikanın adımları ve bir kez çıkan ipuçları; ekranı ve ölçümü |
 | `src/game/korna.js` | Korna: kim çalıyor, trafiğin karşılığı (sesi `src/ses/audio.js` içinde) |

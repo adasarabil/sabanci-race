@@ -497,3 +497,11 @@ Görev planında yazmayan her karar buraya girer. Yeni kayıt **en alta** ekleni
 - **Karar:** Duvar kağıdı yalnız ana ekranda görünür, uygulamaların zemini koyu kalır. Araç ekranı telefonla aynı resmi kullanır.
 - **Karar:** Bildirim sesi telefona gelen mesajda, zil sesi arkadaş oyuna çağırınca çalar. Oda sohbetinin sesi değişmez. Kod sesi yine olayın adıyla ister, seçimi `Sound.secim` uygular.
 - **Etkisi:** C4 (#49), C3; `src/game/telefonum.js`, `src/ses/sesler.js`, `src/kayit.js` (`telefon` anahtarı)
+
+## 2026-12-27 · Göl kıyısı
+- **Kim:** İşi Batu tanımladı (D3, #29); ayrıntılar Claude, onaysız
+- **Karar:** Kıyıdaki beton kutuların yerini kayalar aldı; çakıl ve çamur bandı, kamış kümeleri ve nilüfer eklendi. Suyun kendisi değişmedi.
+- **Karar:** Yalnız iki büyük gölde vardır; iç bahçedeki havuz ve küçük göletler olduğu gibi kaldı. İskeleler ve beton balkonun çevresi boş bırakıldı.
+- **Karar:** Harita dosyaları değişmedi, yerler kıyı çizgisinden türer. Hiçbiri engel değildir: jetski eskisi gibi kıyıda her yerde iner.
+- **Karar:** Kıyı ayrıntısı 280 metreden (telefonda 160) uzakta çizilmez.
+- **Etkisi:** D3 (#29); `src/world/kiyi.js`, `src/world/ground.js` (`yakin`), `src/world/landmarks.js`

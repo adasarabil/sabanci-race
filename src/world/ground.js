@@ -146,7 +146,8 @@ export class Ground{
     // haritanın bittiği yerin ötesi
     const o=this.outer=new Outer(this,this.far);o.terrain(scene,this.outMat=mk('dis'));o.roads(scene);o.buildings(scene);
   }
-  lod(p){for(const c of this.chunks){const n=Math.max(Math.abs(c.x-p.x),Math.abs(c.z-p.z))<(PHONE?150:165);c.L[0].visible=n;c.L[1].visible=!n}}
+  lod(p){for(const[L,b,R]of this.yakin||[]){const g=Math.hypot(Math.max(b[0]-p.x,p.x-b[1],0),Math.max(b[2]-p.z,p.z-b[3],0))<R;for(const o of L)o.visible=g} // uzakta gizlenenler (kiyi.js)
+    for(const c of this.chunks){const n=Math.max(Math.abs(c.x-p.x),Math.abs(c.z-p.z))<(PHONE?150:165);c.L[0].visible=n;c.L[1].visible=!n}}
 
   buildRoads(scene){
     const m=this.m,u8=new Uint8Array(GX*GZ);for(let i=0;i<u8.length;i++)u8[i]=this.sA[i]+128;
