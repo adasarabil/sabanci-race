@@ -2,7 +2,7 @@
 
 Dengeli ve Yüksek'te göl, gölet ve çeşme havuzu gerçek ayna görüntüsü alır. Ekranda olmayan ağaç, kule ve bulut da suda görünür. Solda önce, sağda sonra:
 
-![Önce ve sonra](29-yansima.webp)
+![Önce ve sonra](170-yansima.webp)
 
 ## Nasıl çalışır
 

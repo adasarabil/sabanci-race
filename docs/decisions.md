@@ -627,14 +627,6 @@ Görev planında yazmayan her karar buraya girer. Yeni kayıt **en alta** ekleni
 - **Karar:** Bilgisayarda hareketi azaltma ayarı açıksa sarsıntı ve yakınlaşma olmaz.
 - **Etkisi:** B1 (#35); `src/world/ground.js` (`sahaDuz`), `src/world/kale.js`, `src/world/props.js`, `src/oyun/penalti.js`, `src/ses/sesler.js`, `tools/test-sim.mjs` (`saha`)
 
-## 2026-12-27 · Suda düzlemsel yansıma
-- **Kim:** Yansımayı ve Dengeli ile Yüksek'te açık olmasını Çağdaş istedi, oyunda deneyip görünümü onayladı; ayrıntılar Claude
-- **Karar:** Göl, gölet ve havuzlar gerçek ayna görüntüsü alır. "Hızlı" ve telefon eskisi gibi kalır, "Işık efektleri" ayarı bunu da kapatır.
-- **Karar:** Her karede yalnız görüşte en çok yer kaplayan su aynalanır. Dengeli'de görüntü iki karede bir yenilenir.
-- **Karar:** Yansıma, suyun ışıktaki dalgasından daha az kırılır; tam dalgayla karşı kıyı okunmuyordu.
-- **Karar:** Yansıma biraz yumuşak ve dikeyde uzatılmış okunur. Çağdaş suyu fazla hareketli buldu; keskin hâli kamera yürürken kıpırdıyordu.
-- **Neden:** Ekran uzayı yansıma ekran dışındaki ağacı ve kuleyi gösteremiyordu. Küp yansıma suda yanlış yere düşer.
-- **Etkisi:** `src/goruntu/ayna.js` (yeni), `src/world/ground.js`, `src/goruntu/isik.js`, `src/game/quality.js`, `tools/test-ayna.mjs`. Harita dosyaları değişmedi. Görev numarası yok
 ## 2026-12-27 · Her modun kaydı ayrı, arkadaşın odasında ayrı öğrencilik (#118)
 - **Kim:** Batu; Claude önerdi, Batu değiştirip onayladı
 - **Karar:** Para, garaj ve ilerleme her modda ayrıdır; ad, plaka, karakter ve ayarlar ortaktır. Transkript ve mezuniyet Kampüs hayatı'nındır.
@@ -665,3 +657,12 @@ Görev planında yazmayan her karar buraya girer. Yeni kayıt **en alta** ekleni
 - **Karar:** Sürülen, trafikteki, park etmiş ve NPC araçların altına, tekerlerin dibinde koyulaşan yumuşak bir karartı kondu. Her kalitede ve telefonda açıktır, ayarı yoktur. Araç havalanınca yerde kalır ve söner, uzakta (60-110 m) kaybolur. Bisiklet ve skuterde yoktur.
 - **Neden:** Güneş gölgesi vardı ama yana düşüyor; akşam, gölgede ve kapalı havada aracın altı aydınlık kalıyordu. Köşe gölgesi "Hızlı"da ve telefonda kapalı, açıkken de yetmiyordu. Otopark sahnesinde 10 kadar ek çizim, kare süresinde ölçülebilir artış yok ("Dengeli").
 - **Etkisi:** `src/car/temas.js` (yeni), `src/car/model.js`, `src/game/cars.js`, `src/world/parca.js`. Görev numarası yok
+
+## 2026-12-27 · Suda düzlemsel yansıma
+- **Kim:** Yansımayı ve Dengeli ile Yüksek'te açık olmasını Çağdaş istedi, oyunda deneyip görünümü onayladı; ayrıntılar Claude, onaysız
+- **Karar:** Göl, gölet ve havuzlar gerçek ayna görüntüsü alır. "Hızlı" ve telefon eskisi gibi kalır, "Işık efektleri" ayarı bunu da kapatır.
+- **Karar:** Her karede yalnız görüşte en çok yer kaplayan su aynalanır. Dengeli'de görüntü iki karede bir yenilenir.
+- **Karar:** Yansıma, suyun ışıktaki dalgasından daha az kırılır; tam dalgayla karşı kıyı okunmuyordu.
+- **Karar:** Yansıma biraz yumuşak ve dikeyde uzatılmış okunur. Çağdaş suyu fazla hareketli buldu; keskin hâli kamera yürürken kıpırdıyordu.
+- **Neden:** Ekran uzayı yansıma ekran dışındaki ağacı ve kuleyi gösteremiyordu. Küp yansıma suda yanlış yere düşer.
+- **Etkisi:** D8 (#170); `src/goruntu/ayna.js` (yeni), `src/world/ground.js`, `src/goruntu/isik.js`, `src/game/quality.js`, `tools/test-ayna.mjs`. Harita dosyaları değişmedi.
