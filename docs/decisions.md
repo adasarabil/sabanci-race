@@ -402,3 +402,10 @@ Görev planında yazmayan her karar buraya girer. Yeni kayıt **en alta** ekleni
 - **Karar:** Altından geçilen yapının duvar çizgisi Blender dosyasındaki `Carpisma` nesnesinden gelir. Bu nesne yoksa her şey eskisi gibi çalışır.
 - **Karar:** Doğudaki çiçeklik teras yapılmadı ve güney ile batıda alt pencereler gerçeğinden basık kaldı: oyunun zemini orada gerçeğinden yüksek, düzeltmek arazi işidir.
 - **Etkisi:** N3 (#70), M2 (iç mekân), revaklı öteki binalar (N5-N7); `blender/bilgi-merkezi.blend`, `blender/coffy.blend`, `tools/bina.mjs`, `tools/bina.py`, `tools/build-map.py`, `src/world/interiors.js`, `public/m/yaya.z`, `docs/raporlar/70-bilgi-merkezi.md`
+
+## 2026-12-27 · 31'den büyük duruşlar ağda ayrı alanda gider
+- **Kim:** İşi Batu tanımladı (B5, #68); yöntemi Claude seçti, onaysız
+- **Karar:** Duruşun kendisi durum dizisinin sonuna eklenen 30. alanda gider. 21. alan aynı kaldı: eski sürüm onu okumaya devam eder.
+- **Karar:** Yeni duruşlar 32'den başlar ve her birine `durus.js`'teki `YEDEK`'te en yakın eski duruş yazılır. O duruşu tanımayan sürüm ve uzaktan çizilen sade model bunu gösterir. Böylece aynı odada eski ve yeni sürüm sorunsuz buluşur, kimseye oda kapanmaz.
+- **Karar:** Durum dizisinde alan silinmez, yeri değişmez; yenisi sona eklenir (en çok 40).
+- **Etkisi:** Z4 (bisiklet, kaykay) ve sonraki bütün animasyonlar; `src/world/durus.js`, `src/net.js`, `src/game/multi.js`, `src/world/people.js`
