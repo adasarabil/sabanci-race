@@ -403,13 +403,6 @@ Görev planında yazmayan her karar buraya girer. Yeni kayıt **en alta** ekleni
 - **Karar:** Doğudaki çiçeklik teras yapılmadı ve güney ile batıda alt pencereler gerçeğinden basık kaldı: oyunun zemini orada gerçeğinden yüksek, düzeltmek arazi işidir.
 - **Etkisi:** N3 (#70), M2 (iç mekân), revaklı öteki binalar (N5-N7); `blender/bilgi-merkezi.blend`, `blender/coffy.blend`, `tools/bina.mjs`, `tools/bina.py`, `tools/build-map.py`, `src/world/interiors.js`, `public/m/yaya.z`, `docs/raporlar/70-bilgi-merkezi.md`
 
-## 2026-12-27 · İç mekânlar tek tek dosyalara bölündü
-- **Kim:** İşi Batu tanımladı (M1, #14); ayrıntılar Claude, onaysız
-- **Karar:** Her mekân `src/world/ic/` içinde kendi dosyasında durur, hepsi aynı iki işlevi verir: `plan` ve `insa`. Aynı binadaki dükkânlar da ayrı dosyadadır, adları bina önekiyle başlar (`uc-`, `hangar-`).
-- **Karar:** `venues.js` de bölündü ve kalktı. FENS ile FMAN içerikleri değişmeden aynı klasöre taşındı. `kiosks.js` (büfelerin dışı), `loft.js` ve `spor.js` birer araç dosyası olduğu için yerinde kaldı.
-- **Karar:** İnşa sırası bölmeden önceki gibi kaldı. Mekânlar tek rastgele diziyi paylaşıyor; sıra değişseydi insanlar ve eşyalar yer değiştirirdi.
-- **Neden:** Her binaya ayrı rastgele dizi vermek daha temiz olurdu ama görünüş değişirdi, bu görev yalnız kod taşır.
-- **Etkisi:** M2-M5; `src/world/interiors.js`, `src/world/ic/`, `PROJE.md`, `docs/gelistirme.md`
 ## 2026-12-27 · 31'den büyük duruşlar ağda ayrı alanda gider
 - **Kim:** İşi Batu tanımladı (B5, #68); yöntemi Claude seçti, onaysız
 - **Karar:** Duruşun kendisi durum dizisinin sonuna eklenen 30. alanda gider. 21. alan aynı kaldı: eski sürüm onu okumaya devam eder.
@@ -432,3 +425,11 @@ Görev planında yazmayan her karar buraya girer. Yeni kayıt **en alta** ekleni
 - **Karar:** "Haritada gör" oyuncunun kendi seçtiği hedefin yerine görevin yolunu koyar ve haritayı ikisi sığacak kadar uzaklaştırır.
 - **Karar:** Ortak arayüz kuralları (C8, #69) henüz çıkmadığı için bugünkü telefon görünümüne uyuldu; kurallar çıkınca elden geçer.
 - **Etkisi:** G3 (#18), G5, G6; `src/gorev/defter.js`, `src/game/phone.js`, `docs/gorevler.md`
+
+## 2026-12-27 · İç mekânlar tek tek dosyalara bölündü
+- **Kim:** İşi Batu tanımladı (M1, #14); ayrıntılar Claude, onaysız
+- **Karar:** Her mekân `src/world/ic/` içinde kendi dosyasında durur, hepsi aynı iki işlevi verir: `plan` ve `insa`. Aynı binadaki dükkânlar da ayrı dosyadadır, adları bina önekiyle başlar (`uc-`, `hangar-`).
+- **Karar:** `venues.js` de bölündü ve kalktı. FENS ile FMAN içerikleri değişmeden aynı klasöre taşındı. `kiosks.js` (büfelerin dışı), `loft.js` ve `spor.js` birer araç dosyası olduğu için yerinde kaldı.
+- **Karar:** İnşa sırası bölmeden önceki gibi kaldı. Mekânlar tek rastgele diziyi paylaşıyor; sıra değişseydi insanlar ve eşyalar yer değiştirirdi.
+- **Neden:** Her binaya ayrı rastgele dizi vermek daha temiz olurdu ama görünüş değişirdi, bu görev yalnız kod taşır.
+- **Etkisi:** M2-M5; `src/world/interiors.js`, `src/world/ic/`, `PROJE.md`, `docs/gelistirme.md`
