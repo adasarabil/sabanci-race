@@ -51,3 +51,21 @@ Solda eski, sağda yeni; üstte [alttan](https://www.google.com/maps/@?api=1&map
 Denenen: yukarı, aşağı ve merdivenden ana kapıya yüründü; yan duvardan geçilmiyor. Gündüz, gece ve `?mobil` ile bakıldı. Kare süresi ölçülmedi.
 
 Kalan: küre lamba gece yanmıyor (D4, #30). Alttaki yolun iki yanındaki ağaç sırası fotoğraftakinden seyrek.
+
+## 3. adım: yemekhane binası
+
+Solda eski, sağda yeni. Yukarıdan aşağı: ana giriş, arka cephe, güneybatı camları, tepeden.
+
+![Önce ve sonra](71-yemekhane.webp)
+
+- **Kubbe:** Geniş saçaklı, dört kademeli çatı; altında bant pencere, tepede direk. Saçak ucu 39, tepe 46 m kotunda (eskiden 43,4).
+- **Ana giriş:** İki saçak yerine dışa doğru yükselen tek saçak. Önünde iki ayak, iki yuvarlak sütun ve yazılı parapet. Kapı cephenin ortasında, eskiden 3 m kuzeydeydi.
+- **Camlar:** Batıda 35,3 m kotuna kadar çıkıyor (eskiden 34). Kuzeydekiler üst meydanın üstünde, artık gömülü değil.
+- **Arka cephe:** Üst meydana ve doğuya bakan kapılar kapalı görünüyor. Doğudaki kapının yanında tente, iki masa var.
+- **Dış merdiven:** İki korkuluk, üstünde iki binaya bağlı pergola.
+- **İçerisi:** Salonun kuzey camları meydan kotundan başlıyor. Salonun geri kalanı M4'ün.
+- **Yaya GPS'i:** Ana kapının yeni yerine ve korkulukların dışına alındı (`public/m/yaya.z`, elle).
+
+Ölçüler Street View karelerinden hesaplandı, yerinde ölçülmedi. Bina oyunda 10.220 üçgen (eskiden 10.572, sınır 25.000).
+
+Kalan: güney kanat, `universite-merkezi-2` (üst meydandaki kapısı yarı gömülü) ve meydandaki cam zemin. `.blend` içindeki "Zemin (dokunma)" hâlâ eski araziyi gösteriyor.
