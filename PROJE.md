@@ -57,13 +57,13 @@ Her görevin bir alanı var. Kendi alanının dosyalarında serbestsin, başka a
 | Alan | Dosyalar |
 |---|---|
 | `kayıt` | `src/kayit.js` |
-| `görev` | `src/gorev/` (yeni), `src/oyun/gorev.js`, `src/game/mesaj.js` |
+| `görev` | `src/gorev/`, `src/game/mesaj.js` |
 | `ekonomi` | `src/para.js`, `src/canta.js`, `src/game/bag.js`, `src/game/garage.js` |
 | `dış çevre` | `tools/build-*.py`, `data/`, `public/campus.json`, `public/map.bin`, `public/m/`, `src/world/` içinde `ground`, `buildings`, `landmarks`, `trees`, `props`, `yeni`, `parca`; `blender/` |
 | `iç mekân` | `src/world/ic/` (her mekân kendi dosyasında); `src/world/` içinde `interiors`, `loft`, `kiosks`, `spor` |
 | `gezinti` | `src/game/` içinde `roam`, `flow`, `setup`, `onfoot`, `zaman`; `src/saat.js`, `src/dogma.js`; `src/world/` içinde `sky`, `gok`, `gokisci`, `hava` |
 | `yarış ve sürüş` | `src/car/`, `src/stil/`, `src/hafta.js`, `src/game/race.js`, `src/game/trafik.js`, `src/game/stil.js` |
-| `mini oyun` | `src/oyun/` (`gorev.js` hariç) |
+| `mini oyun` | `src/oyun/` |
 | `birlikte oyun` | `src/net.js`, `src/game/multi.js`, `src/game/sohbet.js`, `tools/mp.mjs`, `tools/oda.mjs` |
 | `karakter ve arayüz` | `src/karakter/`, `src/world/hero.js`, `src/world/people.js`, `src/ui.js`, `src/css/`, `src/rehber.js`, `src/game/rehber.js`, `src/game/phone.js`, `src/ses/`, ses dosyaları |
 | `altyapı` | testler, `.github/`, `src/goruntu/`, `src/game/quality.js` |

@@ -3,7 +3,7 @@ import * as THREE from 'three';
 import {U,VIEW,patch,rng,clamp,yukle} from '../core.js';
 import {PHONE} from '../device.js';
 import {Oyuncular} from './hero.js';
-import {A,FL} from './durus.js';
+import {A,FL,yedek} from './durus.js';
 export {A,FL};
 /** ayrıntı kademeleri (m²): yakın, orta, uzak, görünme sınırı. En uzaktakiler en sade modelle çizilir; gölge DS'ye kadar */
 const Y0=PHONE?16:196,Y1=PHONE?200:441,YU=PHONE?500:1156,YE=PHONE?1600:3600,Y2=PHONE?16900:78400,DS=900,DH=PHONE?225:900; // DH: oyuncuların ayrıntılı modeli
@@ -269,7 +269,7 @@ export class Crowd{
     for(const b of T){const k=b.me.n??b.me.count;for(const a of[b.me.instanceMatrix,b.s,b.k])yukle(a,k)}}
   put(b,i,p){const e=b.me.instanceMatrix.array,o=i*16,away=p.x!==p.hx||p.z!==p.hz,a=away?p.ca:p.a,c=Math.cos(a)*p.sc*p.w,s=Math.sin(a)*p.sc*p.w;
     e[o]=c;e[o+1]=0;e[o+2]=-s;e[o+3]=0;e[o+4]=0;e[o+5]=p.sc;e[o+6]=0;e[o+7]=0;e[o+8]=s;e[o+9]=0;e[o+10]=c;e[o+11]=0;e[o+12]=p.x;e[o+13]=p.y;e[o+14]=p.z;e[o+15]=1;
-    const S=b.s.array,C=b.c.array,k=i*4;S[k]=p.mv?(p.run>0?A.RUN:p.bek>0?p.dur:A.WALK):away?(p.run>0?A.RUN:p.walk?A.WALK:A.IDLE):p.an===p.an0&&!p.dyn?p.an+p.ctx*32:p.an;S[k+1]=p.grp&&!away&&p.an===p.an0?p.ph+p.grp:p.ph;if(b.k){const K=b.k.array,t=p.tp;K[k]=p.by||0;K[k+1]=p.bk||0;K[k+2]=t&&t.k<2?(t.k?-1:1)*t.w:0;K[k+3]=t&&t.k===2?t.w:0}S[k+2]=p.f;S[k+3]=(p.lit||(p.room||p.ind?2:0))+(p.bd||0);C[k]=p.c[0];C[k+1]=p.c[1];C[k+2]=p.c[2];C[k+3]=p.c[3]}
+    const S=b.s.array,C=b.c.array,k=i*4;S[k]=p.mv?(p.run>0?A.RUN:p.bek>0?p.dur:A.WALK):away?(p.run>0?A.RUN:p.walk?A.WALK:A.IDLE):p.an===p.an0&&!p.dyn?p.an+p.ctx*32:yedek(p.an);S[k+1]=p.grp&&!away&&p.an===p.an0?p.ph+p.grp:p.ph;if(b.k){const K=b.k.array,t=p.tp;K[k]=p.by||0;K[k+1]=p.bk||0;K[k+2]=t&&t.k<2?(t.k?-1:1)*t.w:0;K[k+3]=t&&t.k===2?t.w:0}S[k+2]=p.f;S[k+3]=(p.lit||(p.room||p.ind?2:0))+(p.bd||0);C[k]=p.c[0];C[k+1]=p.c[1];C[k+2]=p.c[2];C[k+3]=p.c[3]}
   fill(cx,cz){const dn=this.dn=(this.dn||0)+1, n=[0,0,0,0,0],g=[0,0],K=this.k,D0=Y0*K,D1=Y1*K,DU=YU*K,DE=YE*K,D2=Y2*Math.min(K,1),BB=this.B,SS=this.Sh;this.H.bas();for(const p of this.L){const d=(p.x-cx)**2+(p.z-cz)**2;if(p.hide||p.room&&!p.room.on||d>D2||p.deep&&p.room!==this.here||d<this.near&&!p.dyn||!VIEW.see(p.x,p.z,30))continue;if(p.look&&d<DH&&this.H.koy(this,p))continue;const q=d<D0&&n[0]<BB[0].cap?0:d<(p.deep?Math.min(240,D1):D1)?1:d<DU?2:d<DE?3:4;p.dk=dn;p.db=BB[q];p.di=n[q];p.dg=null;this.put(BB[q],n[q]++,p);if(d<DS){const k=d<D0&&g[0]<SS[0].cap?0:1;p.dg=SS[k];p.dj=g[k];this.put(SS[k],g[k]++,p)}}
     this.H.bitir();SS.forEach((b,q)=>{b.me.n=g[q];b.me.visible=g[q]>0;for(const a of[b.me.instanceMatrix,b.s,b.c,b.k])yukle(a,g[q])});
     BB.forEach((b,q)=>{b.me.count=n[q];b.me.visible=n[q]>0;for(const a of[b.me.instanceMatrix,b.s,b.c,b.k])yukle(a,n[q])})}

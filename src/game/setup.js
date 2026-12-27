@@ -6,7 +6,8 @@ import {dogma} from '../dogma.js';
 import {COLORS} from '../net.js';
 import {karakter,yerles} from './character.js';
 import {drop,entry,gridPos,rivals,sync,tuneOf} from './cars.js';
-import {examEnd,oyun,gorev,study} from './minigames.js';
+import {motor} from '../gorev/calisan.js';
+import {examEnd,oyun,study} from './minigames.js';
 import {addPeer} from './multi.js';
 import {onRoad} from './places.js';
 import {mkGhost} from './race.js';
@@ -16,7 +17,7 @@ import {D,S,park,ui,lec,foot,ski,raid,net,scene,skids,w,opt,store,isFree,NAMES,L
 
 /** giriş ekranı: araç hep göl kıyısında, kamera hep açık tarafta durur */
 export const HERO=[-253,-319,-2.95],HCAM=2.38;
-export function setup(menu){if(D.S_ex)examEnd();oyun.close(true);gorev.iptal();if(S.tune){S.tune=null;ui.tune(null)}S.pas=null;lec.stop();study(null);useRoute();if(foot.on)foot.leave();ski.reset();raid.reset();foot.look2(net.play?net.slot:0,karakter());foot.p.hide=true;
+export function setup(menu){if(D.S_ex)examEnd();oyun.close(true);motor.isBirak();if(S.tune){S.tune=null;ui.tune(null)}S.pas=null;lec.stop();study(null);useRoute();if(foot.on)foot.leave();ski.reset();raid.reset();foot.look2(net.play?net.slot:0,karakter());foot.p.hide=true;
   S.cars.forEach(drop);if(S.ghost)scene.remove(S.ghost.v.group);skids.clear();w.rooms.reset();S.cars=[];S.ghost=null;w.forest.reset();park.hasar=!!opt.hasar;park.sifirla();
   const me=entry(opt.car,net.play?COLORS[net.slot]:SPECS[opt.car].color,store.get('plate','34 SU 1999'),net.play?net.name:'Sen',true,D.hafta?null:tuneOf(opt.car));S.me=me;const race=opt.mode==='race',free=isFree();me.p.easy=free;me.dirt=store.get('dirt_'+opt.car,0);if(opt.hasar&&(free||menu&&opt.mode==='free'))hasarKur(me.p,store.get('hasar_'+opt.car,'')); // yarışa herkes sağlam başlar
   S.gps=null;S.wash=null;S.near=null;
