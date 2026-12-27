@@ -222,13 +222,27 @@ Bugün her oyun transkriptte bir derstir: 60 ve üstü puan geçer, harf notuna 
 | Gece yasağı | Alınmaz | Yok |
 | Kavga | Alınmaz | Yok |
 
-**Açık:** hangi dersin hangi beceriyi verdiği ve yeni dersler (AS23), hangi kulüplerin olacağı (AS24), hangi şakaların olduğu ve güvenliğin nelere karıştığı (AS25), hikâyeyi oyuncunun kendi karakterinin mi yaşadığı (AS26).
+**Açık:** ders listesi ve becerileri (AS23), kulüp listesi (AS24), şakalar ve güvenliğin nelere karıştığı (AS25). Ders ve kulüp listelerini ekip verecek, şakalara sonra bakılacak.
+
+### Öğrenci kulüpleri
+
+**Karar:**
+
+1. Oyuncu kulübe kayıt olur. Aynı anda birden çok kulübe girebilir.
+2. Kayıt olunca kulübün telefondaki mesaj grubuna eklenir.
+3. Gruptan bildirim gelir: etkinlikler, görevler ve duyurular.
+
+Bugün telefonda yalnız üç kişiyle birebir mesajlaşma var, grup yok.
 
 ### Hikâye
 
 **Karar:** Kayıttan mezuniyete giden bir ana hat, yanında yan ve günlük görevler.
 
-**Açık (AS14):** bölümler, karakterler ve geçen süre. G4 görevinde Batu ile konuşulur, sonucu `docs/hikaye.md` dosyasına yazılır. Görev motoru hiçbir karakter adına bağlı değildir.
+**Karar:** Hikâyeyi oyuncunun karakter ekranında yarattığı kendi karakteri yaşar. Birlikte oynarken de herkes kendi karakteridir.
+
+**Eğilim, kesinleşmedi:** dört bölüm. Öyle olursa ilk bölüm 101 dersleriyle başlar.
+
+**Açık (AS14):** bölüm sayısı ve içeriği, yan karakterler ve geçen süre. G4 görevinde Batu ile konuşulur, sonucu `docs/hikaye.md` dosyasına yazılır. Görev motoru hiçbir karakter adına bağlı değildir.
 
 ### Görevler
 
@@ -345,9 +359,8 @@ Cevaplanan soru buradan silinir, cevabı ilgili bölüme ve karar defterine yaz�
 | AS20 | Serbest lisanslı ses kaydı kullanılır mı? | S2 (#67) |
 | AS21 | Oyun önce kimin için: Sabancılılar mı, herkes mi? | Rehber, hikâye |
 | AS22 | Kampüs hayatında ışınlanma dışında neler kapalı başlar, hikâyede hangi sırayla açılır? | G4, G5 |
-| AS23 | Hangi ders hangi beceriyi verir, hangi yeni dersler eklenir? | G4, G5 |
-| AS24 | Hangi kulüpler olur, oyuncu birden çoğuna girebilir mi? | G4, G5, C7 |
+| AS23 | Hangi dersler hangi bölümde, hangi beceriyi verir? Listeyi ekip verecek | G4, G5 |
+| AS24 | Hangi kulüpler olur? Listeyi ekip verecek | G4, G5, C7 |
 | AS25 | Hangi şakalar yapılır, güvenlik nelere karışır, yakalanınca ne olur? | G5 |
-| AS26 | Hikâyeyi oyuncunun kendi karakteri mi, hazır bir kahraman mı yaşar? | G4 |
 
-**Önce cevaplanması gerekenler:** AS2, AS5, AS6 ve AS26. Mod seçimi, kayıt ve bütün ekonomi görevleri (E1-E5) bunlara bağlı.
+**Önce cevaplanması gerekenler:** AS2, AS5 ve AS6. Mod seçimi, kayıt ve bütün ekonomi görevleri (E1-E5) bunlara bağlı.

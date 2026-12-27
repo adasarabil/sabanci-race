@@ -296,3 +296,11 @@ Görev planında yazmayan her karar buraya girer. Yeni kayıt **en alta** ekleni
 - **Karar:** Beceri veren dersler, esnek ders programı, öğrenci kulüpleri, güvenlik ve şakalar alınır. Ders sayısı artacak, çok sayıda kulüp eklenecek, güvenlik ve şakalar çoğalacak. Gece yasağı ve kavga alınmaz.
 - **Neden:** Üniversitede yurda dönme zorunluluğu tuhaf durur ve geceye özel şeyleri boşa çıkarır. Kavga ayrı bir dövüş sistemi ister, gerçek bir okulun adıyla da risklidir.
 - **Etkisi:** `docs/gdd.md` (AS23 daraldı, AS24-AS26 eklendi); G4 (#19), G5 (#25)
+
+## 2026-12-27 · Kahraman oyuncunun karakteri, kulüpler mesaj grubuyla çalışır
+- **Kim:** Batu
+- **Karar:** Hikâyeyi herkes kendi yarattığı karakterle yaşar.
+- **Karar:** Oyuncu birden çok kulübe girebilir. Kayıt olunca kulübün mesaj grubuna eklenir; etkinlik, görev ve duyurular oradan bildirim olarak gelir.
+- **Karar:** Hikâye dört bölüm olursa 101 dersleriyle başlar; bölüm sayısı kesinleşmedi. Ders ve kulüp listelerini ekip verecek, şakalara sonra bakılacak.
+- **Neden:** Hazır kahraman elendi: karakter ekranı zaten var ve her mod birlikte oynanacak.
+- **Etkisi:** `docs/gdd.md` (AS26 cevaplandı); G4 (#19), G5 (#25), `src/game/mesaj.js`, `src/game/phone.js`
