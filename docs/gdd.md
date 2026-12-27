@@ -240,9 +240,9 @@ Bugün telefonda yalnız üç kişiyle birebir mesajlaşma var, grup yok.
 
 **Karar:** Hikâyeyi oyuncunun karakter ekranında yarattığı kendi karakteri yaşar. Birlikte oynarken de herkes kendi karakteridir.
 
-**Eğilim, kesinleşmedi:** dört bölüm. Öyle olursa ilk bölüm 101 dersleriyle başlar.
+**Karar:** Hikâye dört bölümdür, her bölüm bir sınıftır (1.-4. sınıf). İlk bölüm 101 dersleriyle başlar, son bölüm mezuniyetle biter.
 
-**Açık (AS14):** bölüm sayısı ve içeriği, yan karakterler ve geçen süre. G4 görevinde Batu ile konuşulur, sonucu `docs/hikaye.md` dosyasına yazılır. Görev motoru hiçbir karakter adına bağlı değildir.
+**Açık (AS14):** bölümlerin içeriği, yan karakterler ve geçen süre. G4 görevinde Batu ile konuşulur, sonucu `docs/hikaye.md` dosyasına yazılır. Görev motoru hiçbir karakter adına bağlı değildir.
 
 ### Görevler
 
@@ -350,7 +350,7 @@ Cevaplanan soru buradan silinir, cevabı ilgili bölüme ve karar defterine yaz�
 | AS11 | Mini oyunlar modunda oyun listeden mi, yerinden mi başlar? | Mod seçimi |
 | AS12 | Transkript ve mezuniyet hangi modun? | Kayıt, G4 |
 | AS13 | Tek kişilik mini oyunlar birlikte nasıl oynanır: sırayla, aynı anda, puan yarışı? | O1 |
-| AS14 | Hikâyenin bölümleri, süresi ve karakterleri ne? | G4, G5 |
+| AS14 | Dört bölümde ne olur, ne kadar sürer, yan karakterler kim? | G4, G5 |
 | AS15 | Kampüste kimlerle, ne konuşulur? | C7 |
 | AS16 | Bisiklet ve kaykay bulunur mu, satın mı alınır? | Z4 |
 | AS17 | Birlikte oynanan görev kimin kaydında ilerler, biri çıkınca ne olur? | G5, G6 |

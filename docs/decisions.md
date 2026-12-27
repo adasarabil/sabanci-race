@@ -304,3 +304,9 @@ Görev planında yazmayan her karar buraya girer. Yeni kayıt **en alta** ekleni
 - **Karar:** Hikâye dört bölüm olursa 101 dersleriyle başlar; bölüm sayısı kesinleşmedi. Ders ve kulüp listelerini ekip verecek, şakalara sonra bakılacak.
 - **Neden:** Hazır kahraman elendi: karakter ekranı zaten var ve her mod birlikte oynanacak.
 - **Etkisi:** `docs/gdd.md` (AS26 cevaplandı); G4 (#19), G5 (#25), `src/game/mesaj.js`, `src/game/phone.js`
+
+## 2026-12-27 · Hikâye dört bölüm
+- **Kim:** Batu
+- **Karar:** Hikâye kesin olarak dört bölümdür, bölümler sınıflara (1.-4. sınıf) denk gelir. İlk bölüm 101 dersleriyle başlar.
+- **Neden:** Önceki kayıtta bölüm sayısı kesinleşmemişti. Dersler bölümlere buna göre dağıtılacak.
+- **Etkisi:** `docs/gdd.md` "Hikâye"; G4 (#19), G5 (#25)
