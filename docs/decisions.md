@@ -799,3 +799,12 @@ Görev planında yazmayan her karar buraya girer. Yeni kayıt **en alta** ekleni
 - **Karar:** Revağın önü çim oldu, gerçekte öyle. Festival sahnesi zeminle birlikte 60 cm alçaldı.
 - **Neden:** Yükseklik verisi 25 m aralıklı, setleri yokuşa çeviriyor. Doğuya gidince sütunlar kısalıyor, alt pencereler toprağa giriyordu.
 - **Etkisi:** N10 (#77); `tools/build-map.py` (`slKot`), harita dosyaları, `blender/sl`, `docs/raporlar/77-diller-okulu.md`
+
+## 2026-12-27 · Yana yatan yaya yolları düzeldi, test artık bunu yakalıyor
+- **Kim:** Claude, alpergun44'ün görevinde (#23), onaysız
+- **Karar:** Yurtların önündeki yol, ona inen patika ve Üniversite Merkezi'nin meydanından inen kısa yol enine düz. Yurt yolundaki yatıklık aynı gün giren yurt zemininden (#189) gelmişti.
+- **Karar:** Helikopter pistinin batı eteği 6 m kısaldı ve dikleşti. Etek göl koşu yoluna biniyor, yolu yana yatırıyordu. Pistin yüksekliği ve doğudaki araba yolu değişmedi.
+- **Karar:** Koşu yolunun başında kaldırım çim değil taş görünür: yol, araba yoluna çimden geçmeden bağlanır.
+- **Karar:** `npm test`, yaya yolu %20'den çok yana yatarsa hata verir. Bina içi, merdiven ve havuz kıyısı sayılmaz.
+- **Neden:** Yürüme denemesi basamağa bakıyor, yana yatmayı görmüyor.
+- **Etkisi:** D1 (#23), N9 (#76); `tools/build-map.py` (`enineDuz`, `yolDuz`), `tools/test.mjs`, `src/world/ground.js`, `public/map.bin`, `public/m/map.z`

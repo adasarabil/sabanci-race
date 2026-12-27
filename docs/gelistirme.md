@@ -116,7 +116,7 @@ Sıradaki işler: [roadmap.md](roadmap.md).
 - Dokular ve gökler elle değiştirilmez, `tools/boya.py` üretir; üç kalitenin boyu tek asıldan çıkar. Göğün kaynağı depoda yok, önce `python tools/fetch-assets.py`. Yeni doku eklerken rengini GDD'deki paletten al.
 - Harita ya da yol verisi değişince `python3 tools/build-mobile.py` ve `node tools/build-routes.mjs` çalıştır. Masaüstü de sıkıştırılmış haritayı açar.
 - `tools/build-map.py` başka bilgisayarda aynı sonucu vermez: yükseklikler aynı kalır ama 80 kadar yerde zemin çizgisi birkaç piksel, bir binanın köşe sayısı da oynar. Küçük bir değişiklikte aynı bilgisayarda önce ve sonra üretip yalnız aradaki farkı depodaki dosyalara işle (örnek: `docs/raporlar/65-coffy.md`).
-- Bir binanın çevresindeki zemini düzeltmek için `build-map.py` içindeki `zemOrt`'u kullan: ölçülen çizgilere kot verirsin, arası yumuşak dolar, yol, otopark ve komşu bina yerinde kalır (örnek: `yurtKot`, `rekKot`, `slKot`).
+- Bir binanın çevresindeki zemini düzeltmek için `build-map.py` içindeki `zemOrt`'u kullan: ölçülen çizgilere kot verirsin, arası yumuşak dolar, yol, otopark ve komşu bina yerinde kalır (örnek: `yurtKot`, `rekKot`, `slKot`). Yana yatan yaya yolunu `yolDuz` içindeki `enineDuz` düzler, `npm test` %20'den çok yatanı yakalar.
 - Zemin sırası alttan üste çim, toprak, taş, kaldırım, asfalt. Yükseklik için tek kaynak `ground.js` içindeki `kotKur`/`kt`; kaplamaya elle yükseklik ekleme, `surface()` ile çizim ayrışır.
 - Karakterde yeni satır ve yeni seçenek hep sona eklenir, yoksa eski kayıtlar kayar. Eklerken `G.kadro` ile bak (ayrıntı `batu-dev.md`, 4. aşama).
 - `main`'den birleştirirken `main.js`'e eklenmiş satırları ilgili `src/game/` dosyasına taşı.
