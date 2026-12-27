@@ -567,3 +567,11 @@ Görev planında yazmayan her karar buraya girer. Yeni kayıt **en alta** ekleni
 - **Karar:** Işık gerçek ışık kaynağı değil, yüklenirken hazırlanan tek haritadır. Lamba sayısı kare süresini belirgin artırmaz, Hızlı ayarında ve telefonda da çalışır.
 - **Karar:** Lamba ışığı yerden 3,5 metreden sonra azalır; ağaçların tepesi daha koyu kalır.
 - **Etkisi:** D4 (#30); `src/world/lamba.js`, `src/world/props.js`, `src/core.js`, `docs/raporlar/30-gece.md`
+
+## 2026-12-27 · Dönen teker ve ağaç kenarında hareket bulanıklığı
+- **Kim:** İşi Çağdaş tanımladı (Y8, #154); ayrıntılar Claude, onaysız
+- **Karar:** Hızlanan tekerin kolları, jantın renginde dönmeyen bir diske karışır. Yaklaşık 20 km/s'te belirmeye başlar, 45 km/s'ten sonra kollar seçilmez (5 kollu jantta iki katı hızda). Kaliper görünür kalır; el freninde arka teker durduğu için orada disk çıkmaz.
+- **Karar:** Hızlı geçen ağaç ve direklerin izi arkalarındaki duvara ve göğe de taşar, kenarları yırtık durmaz. Bulanan yer artık keskinleştirilmez.
+- **Karar:** Kenar düzeltmesi "Hızlı"da kapalıdır, telefonda hareket bulanıklığı zaten yoktur. Son görüntü geçişi M1 Pro'da "Dengeli"de 0,32'den 1,10 ms'ye, "Yüksek"te 0,63'ten 1,48 ms'ye çıktı; "Hızlı"da değişmedi.
+- **Karar:** Karşıdan gelen araçlar net kalır ve bulanıklığın genel şiddeti değişmez.
+- **Etkisi:** Y8 (#154). Y2 (#44), E6 (#45), Y7 (#152): kol sayısı ya da jant ölçüsü değişirse disk de değişmeli; `src/car/teker.js`, `src/car/model.js`, `src/game/cars.js`, `src/world/raid.js`, `src/goruntu/post.js`, `src/game/quality.js`
