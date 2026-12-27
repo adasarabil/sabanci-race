@@ -44,11 +44,11 @@ Coffy'de ([65-coffy.md](65-coffy.md)) kullanılan yol: aynı bilgisayarda önce 
 | İki kapı | Yaya ve arabayla içeri ve dışarı geçiliyor |
 | Serbest çerçeve | Boşluğundan geçiliyor, ayağından geçilmiyor |
 | Yaya tarifi | Kütüphane çevresinde altı güzergâh baştan sona takılmadan yüründü |
-| Satış yeri | Büfenin önünde beş ürünle açılıyor |
+| Satış yeri | Klavyeyle ve `?mobil`'de dokunarak büfeye yürünüp menü açıldı, beş ürün duruyor |
 | Görüntü | Gündüz ve gece, uzaktan ve kuşbakışı |
 | Oyundaki üçgen | 10.970 (eskiden 8.931, sınır 25.000), büfe 677 |
 
-Yürüme denemeleri `?mobil` ile de yapıldı, sonuç aynı. Yürüyüş ve sürüş, oyunun kendi hareket kodunu adım adım çalıştıran betikle denendi; tuşla ve parmakla elle oynanmadı.
+Yürüme denemeleri `?mobil` ile de yapıldı, sonuç aynı. Yürüyüş ve sürüş, oyunun kendi hareket kodunu adım adım çalıştıran betikle denendi.
 
 Kare süresi, "Hızlı" ayar, MacBook Air M2, 1088x538, iki tur:
 
