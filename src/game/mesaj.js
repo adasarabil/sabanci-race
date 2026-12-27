@@ -29,8 +29,9 @@ export function bildir(ad,yazi,uyg){rozet();if(S.state==='menu')return;snd.cal('
   bil.children[0].textContent=ad;bil.children[1].textContent=yazi;bil.children[2].textContent=PHONE?'Açmak için dokun':arabada()?'Araç ekranında: '+uyg:'X: telefon';bil.className='on';clearTimeout(bt);bt=setTimeout(()=>bil.className='',6500)}
 export function bildirimKapat(){if(bil)bil.className=''}
 
-function gelen(k){const q=kayit[k],yeni=PLACES.filter(p=>!p[4]&&!seen.has(p[0])&&Math.hypot(p[1],p[2])<700),ipucu=yeni.length&&Math.random()<.4;
-  if(k==='mete'){const r=Math.floor(Math.random()*M.routes.length),n=M.routes[r].n;q.t={tip:'yaris',r};gelsin(k,sec([`${n} boş. Kapışalım mı? Birinci olana ${YARIS} ₺.`,`Arabayı yeni yıkattım, tozumu yutarsın. ${n}, ${YARIS} ₺’sine var mısın?`,`Onat’la Alper de geliyor. ${n}, birinciye ${YARIS} ₺. Gel.`]))}
+function gelen(k){const q=kayit[k],yeni=PLACES.filter(p=>!p[4]&&!seen.has(p[0])&&Math.hypot(p[1],p[2])<700),ipucu=yeni.length&&(store.serbest||Math.random()<.4);
+  if(store.serbest&&!ipucu)return; // Sandbox'ta görev ve ücretli iş yok, arkadaşlar yalnız görmediğin yerleri söyler
+  if(k==='mete'&&!store.serbest){const r=Math.floor(Math.random()*M.routes.length),n=M.routes[r].n;q.t={tip:'yaris',r};gelsin(k,sec([`${n} boş. Kapışalım mı? Birinci olana ${YARIS} ₺.`,`Arabayı yeni yıkattım, tozumu yutarsın. ${n}, ${YARIS} ₺’sine var mısın?`,`Onat’la Alper de geliyor. ${n}, birinciye ${YARIS} ₺. Gel.`]))}
   else if(ipucu){const y=sec(yeni)[0];q.t={tip:'yol',y};gelsin(k,sec([`${y} tarafına hiç uğradın mı? Bir bak derim.`,`Haritanda ${y} eksikmiş. Yolu atayım mı?`,`Az önce ${y} önünden geçtim, seni göremedim.`]))}
   else if(k==='onat'){q.t={tip:'kurye'};gelsin(k,sec(['Köpüklü’de üç paket birikti, yetişemiyorum. Sen alır mısın?','Kurye arıyorlar, parası fena değil. İlgilenir misin?','Bugün üç teslimat var, bende sınav var. Devralsana.']))}
   else{const y=sec(FYER),self=Math.random()<.4;q.t={tip:'foto',y,self};gelsin(k,self?sec([`${y} önünde bir özçekim atsana, ${FOTO} ₺ benden.`,`Kulüp sayfasına ${y} özçekimi lazım. ${FOTO} ₺ veriyoruz.`]):sec([`Dergiye ${y} fotoğrafı lazım. Çekene ${FOTO} ₺.`,`${y} için güzel bir kare arıyorum, ${FOTO} ₺. Yakındaysan çeker misin?`]))}
@@ -46,7 +47,7 @@ export function kabul(k){const q=kayit[k],t=q.t;if(!t||t.aktif||engel(t))return;
   if(t.tip==='foto'){t.aktif=1;fotoKoy(k,t);ekle(k,t.self?'Süper. Telefondan Kamera’yı aç, ön kameraya geç.':'Süper. Yakınına gidip Kamera’yla çek, gerisi bende.');gpsTo(PLACES.findIndex(p=>p[0]===t.y));return}
   q.t=null;sakla();cepAc(false);if(t.tip==='kurye')motor.isBasla('kurye');else if(t.tip==='yol')gpsTo(PLACES.findIndex(p=>p[0]===t.y));
   else{const rota=M.routes[t.r].n;motor.basla('davet',{k,rota});yarisaGit(rota)}}
-export function reddet(k){const q=kayit[k],a=q.t?.aktif;if(!q.t)return;q.t=null;if(a)motor.birak('foto');ekle(k,a?'Bu işi yapamayacağım':'Bugün olmaz',1);ekle(k,sec(k==='mete'?['Korktun tabii.','Tamam, garajda pas tutsun araban.']:['Sorun değil, başkasına sorarım.','Tamam, haber ederim yine.']))}
+export function reddet(k){const q=kayit[k],a=q.t?.aktif,yr=q.t?.tip==='yaris';if(!q.t)return;q.t=null;if(a)motor.birak('foto');ekle(k,a?'Bu işi yapamayacağım':'Bugün olmaz',1);ekle(k,sec(yr?['Korktun tabii.','Tamam, garajda pas tutsun araban.']:['Sorun değil, başkasına sorarım.','Tamam, haber ederim yine.']))}
 /** kamera her çekimde sorar; iş tamamsa ekrana yazılacak yazıyı döndürür */
 export function fotoIsi(self){const s=motor.foto({x:foot.x,y:-foot.z,yon:foot.yaw,on:self});if(!s)return null;const{k,yer,on}=s.v,ad=KISI[k][0];
   if(s.neden==='kamera')return on?`${ad} özçekim istiyordu: kamerayı çevir`:`${ad} özçekim değil, ${yer} fotoğrafı istiyordu`;if(s.neden)return`${yer} karede yok, ona dön`;

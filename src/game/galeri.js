@@ -11,12 +11,12 @@ import {LAPS} from './route.js';
 import {D,DEV,M,Q,S,net,opt,snd,store,ui} from './state.js';
 const el=(t,c,x)=>{const q=document.createElement(t);if(c)q.className=c;if(x!==undefined)q.textContent=x;return q};
 /** odada bütün arabalar herkese açık; ?dev'de adresten verilen araba da */
-const acik=()=>net.play||opt.mode==='net'||!kilitliMod(store)||DEV&&Q.has('car');
+const uzak=()=>net.play||opt.mode==='net',sabit=()=>DEV&&Q.has('car'),acik=()=>uzak()||!kilitliMod(store)||sabit();
 export const kilitli=k=>!acik()&&!sahip(store,k);
-/** mod açılınca: kilit kaydını kur, o modda binilen arabaya geç. Araba değiştiyse true */
-export function galeriMod(){if(net.play||opt.mode==='net'||!kilitliMod(store))return false;galeriKur(store,M.routes.map(r=>kisa(r.n)));if(D.hafta||acik())return false;const k=binilecek(store,opt.car),d=k!==opt.car;opt.car=k;return d}
+/** mod açılınca: kilit kaydını kur, o modda son binilen arabaya geç (Sandbox'ta kilit yok, araba yine hatırlanır). Araba değiştiyse true */
+export function galeriMod(){if(uzak()||!kilitliMod(store)&&!store.serbest)return false;galeriKur(store,M.routes.map(r=>kisa(r.n)));if(D.hafta||sabit())return false;const k=binilecek(store,opt.car),d=k!==opt.car;opt.car=k;return d}
 /** oyuncu araba seçti: kilitli arabaya bakmak seçim sayılmaz */
-export const galeriSecti=()=>{if(!acik()&&sahip(store,opt.car))store.set('araba',opt.car)};
+export const galeriSecti=()=>{if(!uzak()&&!sabit()&&(store.serbest||kilitliMod(store))&&sahip(store,opt.car))store.set('araba',opt.car)};
 const kalan=()=>{const h=hedef(store);return h?h.eksik?`${SPECS[h.k].name} için ${tl(h.eksik)} kaldı`:`${SPECS[h.k].name} alabilirsin: ${tl(h.f)}`:'Bütün arabalar senin'};
 
 /** fiyat, kilit ve satın alma düğmesi; alindi(): satın alınınca. Araba zaten oyuncununsa yalnız bakiye */

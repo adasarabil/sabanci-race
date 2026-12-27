@@ -842,3 +842,12 @@ Görev planında yazmayan her karar buraya girer. Yeni kayıt **en alta** ekleni
 - **Açık:** Dar telefonda (667 piksel) bu sırada yaklaşık 54 piksel boş yer kaldı, "Destek ol" (#179) buraya sığmaz.
 - **Neden:** Yalnız Ayarlar'ın sonunda durunca oyuncu formu göremiyordu.
 - **Etkisi:** C12 (#195); `src/game/anamenu-html.js` (`FORM` buraya taşındı), `src/ui.js`, `src/css/anamenu.css`
+
+## 2026-12-28 · Sandbox kendi arabasını ve havasını hatırlar, görev gelmez (#121)
+- **Kim:** Claude, onaysız; saat ve havanın başta seçilmesi Batu'nun kararı
+- **Karar:** Sandbox'ta seçilen hava orada kalır. Öbür modlar Ayarlar'daki havayı kullanır, Sandbox oynanırken Ayarlar'dan değiştirilen hava da Sandbox'ındır.
+- **Neden:** Hava tek ayardı. Sandbox'ta yağmur seçen oyuncunun yarışı da ıslak yolda başlardı ve yarış ekranında havayı değiştirecek yer yok.
+- **Karar:** Son binilen araba Sandbox'ta da hatırlanır, Yarış'ta binilen araba oraya geçmez. Saat bütün modlarda ortak kalır, çünkü yarış ekranında da görünür ve değişir.
+- **Karar:** Sandbox'ta Mete yarışa çağırmaz, Onat ve Alper iş vermez; üçü de yalnız gidilmemiş yerleri önerir. Kuryelik, Derse yetişme ve Drift isteyen oynasın diye açık kalır.
+- **Neden:** #121'in notu "para, hikâye ve görev yok" diyor, para sınırsızken "birinciye 200 ₺" teklifi boşa düşüyordu.
+- **Etkisi:** Z5 (#121), A7 (#180); `src/game/modkayit.js` (`havaMod`), `src/game/galeri.js`, `src/game/mesaj.js`, `src/gorev/defter.js`, `src/game/state.js`, `src/kayit.js`, `src/game/anamenu-html.js`, `tools/acilis.mjs`

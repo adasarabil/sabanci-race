@@ -38,7 +38,7 @@ export const QUAL=[{ar:[36,60,260],ki:.65,li:1.1,sb:1,px:.85,mp:.7,grass:.3,sm:1
 // telefon: gölge yalnız araç ve insanlar için, yansıma küpü yok, mx en çok kaç piksel çizileceği
 if(PHONE)QUAL.splice(0,3,{ar:[22,60,240],ki:1,li:0.75,sb:1,px:1.15,grass:.09,sm:512,far:24,q:.34,cube:0,ms:2,mx:5e5},{ar:[22,60,240],ki:1,li:1,sb:1,px:1.5,grass:.17,sm:1024,far:34,q:.42,cube:0,ms:2,mx:8e5},{ar:[22,60,240],ki:1,li:1.25,sb:1,px:2,grass:.30,sm:1024,far:46,q:.6,cube:0,ms:4,mx:13e5});
 /** birden çok dosyanın değiştirdiği durum: import edilen değişkene atama yapılamadığı için tek nesnede durur */
-export const D={scale:1,tier:0,RW:1,RH:1,last:performance.now(),acc:0,time:0,shake:0,fovS:62,orbit:0,frameAvg:16,lowered:0,ghostRec:[],hafta:null,/* davet bağlantısıyla geldi: kurucunun yanında başlar */davet:/^#[A-Za-z]{4,5}$/.test(location.hash)?1:0,mod:'',yerEski:null,paused:false,/* hata bildirilirken döngü durur (src/hata) */dur:false,music:null,T:undefined,line:undefined,rcol:new Colliders(),rkey:'',shadowsDirty:false,S_ex:null,MG:0,freeing:0,hidden:0,station:clamp(store.get('radio',0)|0,-1,STATIONS.length-1)};
+export const D={scale:1,tier:0,RW:1,RH:1,last:performance.now(),acc:0,time:0,shake:0,fovS:62,orbit:0,frameAvg:16,lowered:0,ghostRec:[],hafta:null,/* davet bağlantısıyla geldi: kurucunun yanında başlar */davet:/^#[A-Za-z]{4,5}$/.test(location.hash)?1:0,mod:'',yerEski:null,/* Sandbox açıkken öbür modların havası (modkayit.js havaMod) */havaEski:null,paused:false,/* hata bildirilirken döngü durur (src/hata) */dur:false,music:null,T:undefined,line:undefined,rcol:new Colliders(),rkey:'',shadowsDirty:false,S_ex:null,MG:0,freeing:0,hidden:0,station:clamp(store.get('radio',0)|0,-1,STATIONS.length-1)};
 export const canvas=document.getElementById('c'),ui=new UI(opt,store);
 export const ren=new THREE.WebGLRenderer({canvas,antialias:false,powerPreference:'high-performance'});ren.shadowMap.enabled=true;ren.shadowMap.type=THREE.PCFShadowMap;ren.info.autoReset=false;ren.setPixelRatio(1);
 export const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(62,1,.14,9000),post=new Post(ren);scene.add(cam);
@@ -52,7 +52,7 @@ w.forest.bakeImpostors(ren);export const skids=new Skids(scene),smoke=new Parcac
 export const park=scene.userData.parked.park;
 /** yıkılan direk, levha, bariyer ve eşyalar (car/yikim.js) */
 export const yikim=scene.userData.yikim;
-export const PL=()=>store.get('plate','34 SU 1999');export const isFree=()=>opt.mode==='free'||opt.mode==='net',saveOpt=()=>store.set('opt',net.play?{...opt,mode:'net'}:D.hafta?{...opt,...D.hafta.eski}:{...opt,...D.yerEski});
+export const PL=()=>store.get('plate','34 SU 1999');export const isFree=()=>opt.mode==='free'||opt.mode==='net',saveOpt=()=>{if(D.havaEski)store.set('hava',opt.hava);store.set('opt',net.play?{...opt,mode:'net'}:D.hafta?{...opt,...D.hafta.eski}:{...opt,...D.yerEski,...D.havaEski})};
 export const lamp=new THREE.SpotLight(0xfff0d8,0,85,.52,.6,1.35);scene.add(lamp,lamp.target);
 export const LIV=[0x0f5e3a,0xe9e9e6,0x3d1f66],NAMES=['Alper','Mete','Onat'];
 export const S={state:'menu',cars:[],t:0},camP=new THREE.Vector3(),camD=new THREE.Vector3(1,0,0);
