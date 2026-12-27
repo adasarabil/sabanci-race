@@ -9,6 +9,8 @@
 .kart{display:flex;flex-direction:column;align-items:stretch;padding:0 0 16px;overflow:hidden;text-align:left;background:rgba(12,15,18,.86);border-radius:14px;transition:background .15s}.kart:hover{background:rgba(38,44,50,.95)}
 .kart i{display:block;aspect-ratio:16/9;margin-bottom:14px;background:#2a3238 center/cover}
 .kart b{font:700 27px/1.05 var(--f);padding:0 18px}.kart span{font-size:16px;font-weight:500;line-height:1.3;color:var(--dim);padding:6px 18px 0}
+/* kilitli mod: soluk durur, basılmaz */
+.kart:disabled{cursor:default;background:rgba(12,15,18,.72)}.kart:disabled:hover{background:rgba(12,15,18,.72)}.kart:disabled i{filter:grayscale(1) brightness(.55)}.kart:disabled b{color:var(--dim)}.kart:disabled span{color:#ffd84a;font-weight:600}
 .g-yaris{background-image:url(./menu/yaris.webp)!important}.g-mini{background-image:url(./menu/mini.webp)!important}.g-hayat{background-image:url(./menu/hayat.webp)!important}.g-sandbox{background-image:url(./menu/sandbox.webp)!important}
 #ana #krE{grid-area:4/1/5/3;justify-self:center;width:auto;margin:0;padding:14px 26px;font-size:18px}
 /* modun ilk ekranı */
@@ -28,3 +30,4 @@
 .tel #tel1{margin:0}.tel #tel1 p{max-width:210px}.tel #menu[data-e=ana] .credit{display:block;left:var(--l);right:auto;bottom:calc(var(--b) + 12px);padding:0;font-size:10.5px;text-align:left;max-width:200px}
 .tel .mb{margin-bottom:8px;gap:11px}.tel .mb h2{font-size:23px}.tel .mb button{padding:11px 14px;font-size:15px}.tel #menu[data-e=mini] #mL,.tel #menu[data-e=hayat] #mL{max-width:none}.tel #menu[data-e=hayat] #mL{flex:0 1 430px!important}
 @media(prefers-reduced-motion:reduce){.kart{transition:none}}
+#menu [data-k=odaKayit] button:disabled{color:var(--dim);opacity:.6;cursor:default}

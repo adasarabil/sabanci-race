@@ -81,6 +81,15 @@ const MODGEZ=`(async()=>{const W=t=>new Promise(r=>setTimeout(r,t)),R=[],q=s=>do
     q('[data-git=yaris]').click();q('[data-rota="0"]').click();ok(await oyna()&&m()==='yaris','yarış kaydı');G.menu();q('#kat [data-geri]').click();q('[data-git=sandbox]').click();ok(G.motor.K.B.deneme===1&&G.stilKayit().en===777,'sandbox ilerlemesi geri gelmedi');q('#mG').click();
     q('[data-git=oda]').click();ok(await bek(()=>G.net.on&&G.net.oda),'oda kimliği gelmedi');q('[data-k=odaKayit] [data-v="1"]').click();const o='oda-'+G.net.odaBen;ok(m()===o,'oda kaydı');ok(await oyna()&&m()===o&&G.net.play&&!G.motor.K.B.deneme,'odada kampüs hayatı');
     q('[data-a=race]').click();ok(await bek(()=>G.opt.mode==='race')&&m()===o,'odada hayat içinden yarış');G.menu();q('[data-k=odaKayit] [data-v="0"]').click();ok(m()==='sandbox','odada sandbox');ok(await oyna()&&m()==='sandbox','odada sandbox oynanırken');q('[data-a=race]').click();ok(await bek(()=>G.opt.mode==='race')&&m()==='yaris','odada yarış');G.menu();q('#mG').click();return R.join(', ')})()`;
+/** yayında Kampüs hayatı kilitli (src/kilit.js): kart, klavye, oyun kolu ve oda. Oyuncunun kaydı durur */
+const KILIT=`(async()=>{const W=t=>new Promise(r=>setTimeout(r,t)),R=[],q=s=>document.querySelector(s),ok=(c,ad)=>{if(!c)R.push(ad)},ek=()=>q('#menu').dataset.e,k=q('[data-git=hayat]'),oku=()=>{const b=JSON.parse(localStorage.getItem('sr_kayit')).b;return JSON.stringify(Object.keys(b).filter(a=>a.startsWith('hayat.')||a.startsWith('oda-')).sort().map(a=>[a,b[a]]))};
+    const tus=(c,o=document.activeElement||document.body)=>o.dispatchEvent(new KeyboardEvent('keydown',{code:c,key:c,bubbles:true,cancelable:true})),once=oku(),gezilen=new Set;
+    ok(k.disabled&&/Yakında/.test(k.textContent),'kart kilitli değil');k.click();k.dispatchEvent(new MouseEvent('click',{bubbles:true}));k.querySelector('b').click();ok(ek()==='ana','karta basınca açıldı');
+    for(let i=0;i<8;i++){tus(i<4?'ArrowRight':'ArrowLeft');gezilen.add(document.activeElement?.dataset?.git)}ok(!gezilen.has('hayat')&&gezilen.has('mini')&&gezilen.has('sandbox'),'ok tuşları: '+[...gezilen]);k.focus();tus('Enter',q('#ui'));await W(60);ok(ek()==='ana','Enter açtı');
+    const kol={connected:true,axes:[0,0,0,0],buttons:Array.from({length:17},()=>({pressed:false,value:0}))},bas=async i=>{for(const v of[1,0]){kol.buttons[i]={pressed:!!v,value:v};await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(()=>requestAnimationFrame(r))))}};navigator.getGamepads=()=>[kol];const K=new Set;for(let i=0;i<4;i++){await bas(15);K.add(document.activeElement?.dataset?.git)}navigator.getGamepads=()=>[];ok(!K.has('hayat')&&K.has('sandbox'),'oyun kolu: '+[...K]);
+    q('[data-git=oda]').click();const o=q('[data-k=odaKayit] [data-v="1"]'),on=()=>q('[data-k=odaKayit] .on')?.dataset.v;ok(ek()==='oda'&&o.disabled&&on()==='0','oda Sandbox a dönmedi: '+on());o.click();ok(on()==='0','odada seçildi');q('#mG').click();
+    q('[data-git=sandbox]').click();ok(ek()==='sandbox','sandbox açılmadı');q('#mG').click();dispatchEvent(new Event('pagehide'));await W(100);ok(oku()===once&&/4321/.test(once),'kayıt değişti');return R.join(', ')})()`;
+async function kilit(){const[p,m]=await acilis('Kampüs hayatı kilitli',DER+'?mobil',{kayit:{...ESKI,opt:'{"quality":0,"odaKayit":1}'}});if(m){const z=await p.js(KILIT).catch(e=>e.message);ok(!z&&!p.E.length,'yayında kilit',p.E[0]||z||'kart, klavye, kol ve odadan girilemiyor, kayıt duruyor')}await p.kapat()}
 const isler=[
   // geliştirme sunucusu: modül sırası derlenmiş sürümden farklıdır, yalnız burada çıkan hatalar olur
   async()=>{const[p,m]=await acilis('geliştirme sürümü',GEL+'?mobil&dev',{kayit:{mesaj:FOTO,opt:'{"quality":0,"mode":"net","yer":2,"yaya":1}'}});if(m){const z=await p.js(GEZ).catch(e=>e.message);ok(!z&&!p.E.length,'menüde gezinme',p.E[0]||z||'klavye, kol, dört mod ve devam kaydı tamam');
@@ -98,6 +107,7 @@ const isler=[
   // derlenmiş sürüm
   async()=>{const h=readFileSync(join(KOK,'dist/index.html'),'utf8'),k=readdirSync(join(KOK,'dist/assets')).some(f=>/\.js$/.test(f)&&readFileSync(join(KOK,'dist/assets',f),'utf8').includes('hata-bildir'));ok(!/HATAB/.test(h)&&!k,'yayında hata düğmesi','yok, yalnız geliştirme sunucusunda')},
   kayitlar,
+  kilit,
   async()=>{const p=await sayfa(DER+'?mobil',{engel:['*campus.json*']}),t=await p.bek(HATA,40e3);ok(t,'inmeyen dosya','hata ekranı '+(t?`${t.toFixed(0)} sn sonra çıktı`:'çıkmadı'));await p.kapat()},
   async()=>{const p=await sayfa(DER+'?mobil',{once:"HTMLCanvasElement.prototype.getContext=()=>null;"}),t=await p.bek(HATA,40e3),y=t?await p.js(`${HATA}.innerText`):'';ok(/3B/.test(y),'3B görüntü yoksa',t?'hata ekranı nedenini söylüyor':'hata ekranı çıkmadı');await p.kapat()},
 ];

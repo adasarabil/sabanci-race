@@ -58,6 +58,7 @@ Sıradaki işler: [roadmap.md](roadmap.md).
 | `src/css/menu/`, `tools/kart.mjs` | Mod kartlarının görüntüleri ve onları oyundan çeken araç |
 | `src/yukleme.js`, `src/css/yukleme.css`, `src/css/acilis/`, `tools/yukleme-filmi.mjs` | Yükleme ekranı, arkasındaki film ve filmi oyundan çeken araç. Açılış aşamalarının adı ya da süresi değişince `ASAMA` tablosu da değişir, yoksa çubuk takılır |
 | `src/game/katalog.js` | Yarış kataloğu: haftanın yarışı ve rota kartları. Rota haritasını `ui.js` içindeki `rotaCiz` çizer |
+| `src/kilit.js` | Yayında kapalı duran modlar: Kampüs hayatı derlenmiş sürümde kilitli, `npm start` ile açık. Kilit buradan kalkar |
 | `src/game/modkayit.js` | Hangi modun kaydı açık: menü ekranına, oynanan moda ve odaya göre seçer |
 | `src/karakter/karakter.js` | Karakter seçenekleri ve kayıt biçimi |
 | `src/game/foto.js`, `src/game/mesaj.js` | Telefonun kamerası ve galerisi; Mete, Onat ve Alper'in mesajları ve teklifleri |

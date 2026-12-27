@@ -2,6 +2,7 @@
 // opt.mode oyunun içindeki eski ad olarak kalır: Yarış race ya da time, Kampüs hayatı ve Sandbox free, oda net. Oynanan mod D.mod'da
 import '../css/anamenu.css';
 import {PHONE} from '../device.js';
+import {HAYAT} from '../kilit.js';
 import {DERS} from '../oyun/oyun.js';
 import {MODLAR} from './anamenu-html.js';
 import {devamKart} from './devam.js';
@@ -22,7 +23,7 @@ const HARITALI=['kaz','yetis','kurye','drift','yaris'];
 const el=(t,c,x)=>{const q=document.createElement(t);if(c)q.className=c;if(x!==undefined)q.textContent=x;return q};
 const kip=e=>e==='yaris'||e==='hazirlik'?opt.mode==='time'?'time':'race':e==='oda'?'net':e==='ana'&&opt.mode!=='net'?opt.mode:'free';
 
-export function ekranAc(e){const m=ui.q('#menu'),eski=ek,k=kip(e),yeni=ekranKayit(e);ek=e;m.dataset.e=e;m.querySelectorAll('[data-m]').forEach(q=>q.hidden=!q.dataset.m.split(' ').includes(e));ui.q('#mL').hidden=e==='ana'||e==='yaris';ui.q('#mL').scrollTop=0;ui.q('#mT').textContent=e==='hazirlik'?M.routes[opt.route].n:AD[e]||'';
+export function ekranAc(e){if(e==='hayat'&&!HAYAT)e='ana';const m=ui.q('#menu'),eski=ek,k=kip(e),yeni=ekranKayit(e);ek=e;m.dataset.e=e;m.querySelectorAll('[data-m]').forEach(q=>q.hidden=!q.dataset.m.split(' ').includes(e));ui.q('#mL').hidden=e==='ana'||e==='yaris';ui.q('#mL').scrollTop=0;ui.q('#mT').textContent=e==='hazirlik'?M.routes[opt.route].n:AD[e]||'';
   if(k!==opt.mode){opt.mode=k;ui.on.change('mode')}else if(yeni&&S.state==='menu')setup(true)
   if(e==='yaris')katalog();if(e==='hayat')hayatKart();if(e==='mini')miniListe();ui.sync();ui.net(net);
   // geri dönünce odak gelinen kartta kalır
