@@ -131,7 +131,7 @@ export async function buildBuildings(scene,m,ground,col,plan){
 async function materials(){
   const S=PHONE?512:1024,names=['stone','brick','plaster','roof'],load=u=>new Promise((ok,no)=>{const i=new Image;i.onload=()=>ok(i);i.onerror=no;i.src=asset(u)});
   const c=document.createElement('canvas');c.width=c.height=S;const g=c.getContext('2d',{willReadFrequently:true});
-  const mk=async(suf,srgb,fill)=>{const d=new Uint8Array(S*S*4*5);const ims=await Promise.all(names.map(n=>load(`textures/${n}_${suf}.jpg`)));ims.forEach((im,i)=>{g.drawImage(im,0,0,S,S);d.set(g.getImageData(0,0,S,S).data,i*S*S*4)});for(let k=4*S*S*4;k<d.length;k+=4){d[k]=fill[0];d[k+1]=fill[1];d[k+2]=fill[2];d[k+3]=255}
+  const mk=async(suf,srgb,fill)=>{const d=new Uint8Array(S*S*4*5);const ims=await Promise.all(names.map(n=>load(`textures/${n}_${suf}.webp`)));ims.forEach((im,i)=>{g.drawImage(im,0,0,S,S);d.set(g.getImageData(0,0,S,S).data,i*S*S*4)});for(let k=4*S*S*4;k<d.length;k+=4){d[k]=fill[0];d[k+1]=fill[1];d[k+2]=fill[2];d[k+3]=255}
     const t=new THREE.DataArrayTexture(d,S,S,5);t.format=THREE.RGBAFormat;t.colorSpace=srgb?THREE.SRGBColorSpace:THREE.NoColorSpace;t.wrapS=t.wrapT=THREE.RepeatWrapping;t.magFilter=THREE.LinearFilter;t.minFilter=THREE.LinearMipmapLinearFilter;t.generateMipmaps=true;t.anisotropy=PHONE?4:8;if(PHONE)t.onUpdate=()=>{t.image.data=null};t.needsUpdate=true;return t};
   const[dif,nor]=await Promise.all([mk('diff',true,[255,255,255]),mk('nor',false,[128,128,255])]).catch(async()=>[await mk('diff',true,[255,255,255]),await mk('nor',false,[128,128,255])]);
   const w=patch(new THREE.MeshStandardMaterial({roughness:.85}),{key:'wall',uniforms:{tD:{value:dif},tN:{value:nor}},
@@ -141,7 +141,7 @@ async function materials(){
        vec4 t=texture(tD,vec3(q,lay)); gNm=texture(tN,vec3(q,lay)).xyz*2.-1.; vec3 c=t.rgb;
        float n1=texture2D(tNoise,vec2(vW.x+vW.z,vW.y)/27.).r,n2=texture2D(tNoise,vec2(vW.x-vW.z,vW.y*.35)/7.).r;
        if(lay<.5){ c=mix(vec3(dot(c,vec3(.33))),c,.40); c=mix(vec3(.95,.905,.82),c*1.9,.34); float y=mod(vQ.y,1.05),fw=fwidth(vQ.y); float st=1.-smoothstep(.085-fw,.085+fw,abs(y-.525)); st*=step(abs(vWN.y),.5); c=mix(c,vec3(.36,.12,.075)*(.8+.4*n2),st*.92*(1.-smoothstep(.16,.6,fw)));c=mix(c,mix(c,vec3(.36,.12,.075),.15),smoothstep(.16,.6,fw)*step(abs(vWN.y),.5)); }
-       else if(lay<1.5){ c=mix(c,vec3(.33,.125,.085),.35)*vec3(1.95,1.25,1.1); }
+       else if(lay<1.5){ c=mix(c,vec3(.33,.125,.085),.35)*vec3(1.52,1.27,1.22); }
        else if(lay<2.5){ c=mix(vec3(1.),c/.42,.35); }
        else if(lay<3.5){ c*=vec3(1.05,.88,.8)*1.15; }
        c*=vC.rgb; c*=mix(.80,1.1,n1)*mix(.92,1.05,n2); if(abs(vWN.y)<.5&&lay<2.5) c*=mix(.80,1.,smoothstep(0.,1.3,vQ.y+n2*.7)+step(vQ.y,-.4));

@@ -84,8 +84,9 @@ Sıradaki işler: [roadmap.md](roadmap.md).
 - `src/game/state.js` öbür `game/` dosyalarını import etmez. Oyunun durumu `S`, birden çok dosyanın değiştirdiği değerler `D` nesnesindedir (`D.paused`, `D.time`, `D.music`).
 - `game/` dosyaları birbirini döngüsel import eder: başka dosyanın sabitini en üst düzeyde değil, fonksiyon içinde kullan.
 - Haritada `x` doğu, `y` kuzeydir; sahnede `z = -y` olur.
-- `PHONE` yalnızca cihazı anlatır. Küçük dosya kullanımı ayrıdır: `FILES.small`.
-- Harita, doku ya da yol verisi değişince `python3 tools/build-mobile.py` ve `node tools/build-routes.mjs` çalıştır. Masaüstü de sıkıştırılmış haritayı açar.
+- `PHONE` yalnızca cihazı anlatır. Dosya boyu ayrıdır: `FILES.small` (Hızlı ve telefon), `FILES.orta` (Dengeli).
+- Dokular ve gökler elle değiştirilmez, `tools/boya.py` üretir; üç kalitenin boyu tek asıldan çıkar. Göğün kaynağı depoda yok, önce `python tools/fetch-assets.py`. Yeni doku eklerken rengini GDD'deki paletten al.
+- Harita ya da yol verisi değişince `python3 tools/build-mobile.py` ve `node tools/build-routes.mjs` çalıştır. Masaüstü de sıkıştırılmış haritayı açar.
 - `tools/build-map.py` başka bilgisayarda aynı sonucu vermez: yükseklikler aynı kalır ama 80 kadar yerde zemin çizgisi birkaç piksel, bir binanın köşe sayısı da oynar. Küçük bir değişiklikte aynı bilgisayarda önce ve sonra üretip yalnız aradaki farkı depodaki dosyalara işle (örnek: `docs/raporlar/65-coffy.md`).
 - Zemin sırası alttan üste çim, toprak, taş, kaldırım, asfalt. Yükseklik için tek kaynak `ground.js` içindeki `kotKur`/`kt`; kaplamaya elle yükseklik ekleme, `surface()` ile çizim ayrışır.
 - Karakterde yeni satır ve yeni seçenek hep sona eklenir, yoksa eski kayıtlar kayar. Eklerken `G.kadro` ile bak (ayrıntı `batu-dev.md`, 4. aşama).
