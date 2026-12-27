@@ -9,6 +9,7 @@ import {promisify} from 'node:util';
 import {STEPS,karar} from '../src/goruntu/dynres.js';
 import {AY,kod,tusVer,tusSifirla,tusYaz} from '../src/ayar.js';
 import {ac,kisa,sikistir} from '../src/skor.js';
+import {SKIES} from '../src/world/gok.js';
 import {GUN,ILK,SABIT,YOGUN,agir,gok,nadir,ortak,sirada,yazi,yogun} from '../src/saat.js';
 import {DERECE,KURAL,Stil,TUR} from '../src/stil/stil.js';
 import {BOLGE,KAMERA,Yerler,yerel} from '../src/stil/stil-yer.js';
@@ -114,6 +115,7 @@ console.log('Kayıt');
 console.log('Saat ve yağmur');
 {ok(agir(12)==='day'&&agir(19)==='sunset'&&agir(0)==='night'&&agir(4.9)==='night'&&agir(6.45)==='sunset'&&agir(23.99)==='night'&&Object.entries(ILK).every(([k,s])=>gok(s).a===k&&!gok(s).b),'gökler','gündüz, akşam, gece, sabah');
   {const v=s=>{const g=gok(s),o={day:0,sunset:0,night:0};o[g.a]=1-g.m;if(g.b)o[g.b]+=g.m;return o};let m=0;for(let s=0;s<24;s+=.005){const a=v(s),b=v(s+.005);for(const k in a)m=Math.max(m,Math.abs(a[k]-b[k]))}ok(m<.01,'gök geçişi',`saatte sıçrama yok, en hızlı adım ${m.toFixed(4)}`)}
+  ok(Object.values(SKIES).every(({ort:[r,g,b]})=>Math.abs(.2126*r+.7152*g+.0722*b-1)<.01&&b>=r)&&SKIES.day.ort[2]>1.1,'gölgenin rengi','mavi ya da nötr, parlaklığı değiştirmez');
   ok(Math.abs(ortak(GUN*500)-12)<1e-9&&GUN===1800,'gün uzunluğu','30 dakika');
   {const Y=Object.keys(YOGUN),S=[...Array(2400)].map((_,i)=>i/100),dz=Y.every(y=>{const L=YOGUN[y];return L[0][0]===0&&L.at(-1)[0]===24&&L[0][1]===L.at(-1)[1]&&L.every((q,i)=>(!i||q[0]>L[i-1][0])&&q[1]>=0&&q[1]<=1)}),sicra=Math.max(...Y.flatMap(y=>S.map(s=>Math.abs(yogun(y,s+.01)-yogun(y,s))))),top=s=>['yol','meydan','kahve','yemek','ders'].reduce((a,y)=>a+yogun(y,s),0);
     ok(dz&&sicra<.05&&yogun('konser',3)===1&&Object.keys(SABIT).join()===Object.keys(ILK).join(),'saate göre doluluk','0-1 arası, gece yarısında da kesintisiz, etkinlikler saate bakmaz');
