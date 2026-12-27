@@ -420,6 +420,11 @@ export function buildSpots(scene,m,ground,col,bld){
       if(O.broken>0&&(O.broken-=dt)<=0){if(cars.some(c=>Math.hypot(c.x-GATEP.x,c.z+GATEP.y)<9))O.broken=2;else{O.broken=0;arm.visible=true;ang=0}}if(Math.hypot(cam.position.x-GATEP.x,cam.position.z+GATEP.y)>240)return;let op=!O.near||O.ok;const e=op?1.30:0;if(Math.abs(ang-e)>.002){ang+=clamp(e-ang,-dt*1.5,dt*1.5);arm.rotation.x=ang;}
       const w=O.st===3?(O.t<4.2?[-7.8,1.5]:P0):P0,dx=w[0]-pu,dy=w[1]-pv2,l=Math.hypot(dx,dy),k=Math.min(l,dt*2.6);if(l>.03){pu+=dx/l*k;pv2+=dy/l*k}const p=f.at(pu,pv2);G1.x=G1.hx=p[0];G1.z=G1.hz=-p[1];G1.y=E.sf(...p);const wa=l>.05,an=wa?A.WALK:O.st===2?A.SERVE:O.st===3?A.SERVE:O.st===1?A.WAVE:A.IDLE;const nd=wa?a+Math.atan2(dy,dx):O.st===3?a-Math.PI/2-.2:a+Math.PI+(O.near?.5:0);if(wa||G1.an!==an||Math.abs(G1.a-nd)>.01){G1.an=an;G1.a=G1.ca=nd;C.dirty=true}});S.done()}
 
+  // Ziyaretçi girişi: sağ kanadın kampüs yüzündeki tabelalar ve bank. Duvarı, kapısı blender/ana-giris-3.blend; t kapı köşesinden duvar boyunca, v duvardan dışarı
+  {const S=new Spot(E),n=[.6409,.7674],p=(t,v)=>[-362.55+t*n[1]+v*n[0],-221.49-t*n[0]+v*n[1]],MV={bg:'#1d3f94',fg:'#ffffff'};
+    for(const[t,w,h,L]of[[4.06,.52,.46,['GİRİŞ']],[5.74,1,.78,['ZİYARETÇİ','KAYIT YERİ']],[7.46,.47,.43,['ÇIKIŞ']]]){const q=p(t,.04);sign('',[q[0],-.95,q[1]],n,w,h,{...MV,lines:L.map(s=>[s,1,'#ffffff'])})}
+    const q=p(5.1,.5);bench(S,q[0],q[1],Math.atan2(n[1],n[0]),{l:1.6,h:E.sf(...q)});col.circle(q[0],-q[1],.6);S.done()}
+
   // OTOPARKTA YIKAMA: Üniversite Merkezi'nin yanındaki otoparkta seyyar ekip
   {const S=new Spot(E),x=-78,y=70,a=1.27,h=E.sf(x,y),f=S.fr(x,y,a,h),BL=[.05,.28,.62,FL];WASHES.push({x,z:-y,y:h,a:-a});f.box(0,.03,0,5.6,.012,3.2,[.22,.25,.28,FL]);for(const s of[-1,1]){f.box(0,.045,s*1.6,5.6,.03,.08,BL);f.box(s*2.8,.045,0,.08,.03,3.2,BL)}
     for(const u of[-2.7,2.7])for(const v of[2.4,4.6])f.box(u,1.35,v,.07,2.7,.07,ALU);{const p=f.at(0,3.5);taper(S.w,p[0],p[1],h+2.65,h+3.5,5.8,2.6,.4,.3,a,BL)}f.box(-1.8,.55,3.6,1.0,1.1,1.1,[.93,.94,.95,FL]);f.box(-.3,.35,3.7,.7,.6,.5,[.90,.62,.04,FL]);for(let i=0;i<4;i++)f.box(.7+i*.42,.18,3.6,.28,.34,.28,i%2?[.75,.06,.05,FL]:BL);f.box(1.9,.85,4.5,1.6,.05,.4,WOOD);
