@@ -68,20 +68,27 @@ Solda eski, sağda yeni. Yukarıdan aşağı: ana giriş, arka cephe, güneybat�
 
 Ölçüler Street View karelerinden hesaplandı, yerinde ölçülmedi. Bina oyunda 10.220 üçgen (eskiden 10.572, sınır 25.000).
 
-Kalan: güney kanat, `universite-merkezi-2` (üst meydandaki kapısı yarı gömülü) ve meydandaki cam zemin. `.blend` içindeki "Zemin (dokunma)" hâlâ eski araziyi gösteriyor.
+`.blend` içindeki "Zemin (dokunma)" hâlâ eski araziyi gösteriyor.
+
+## 4. adım: zemin ve salonun içi
+
+Solda önce, sağda sonra: batı meydanı, merdivenin dibi, merdivenin başı, tenteli köşe. En altta salonun yeni hâli.
+
+![Önce ve sonra](71-zemin-salon.webp)
+
+- **Batı meydanı** merdivenin ilk basamağına kadar tek düz yüzey (28,2). Dalga üç yerden geliyordu: yükseklik verisi, eski yamanın dar kenarı ve 2 m'lik ızgarada meydana taşan yokuş. `npm test` artık buna da bakıyor.
+- **Merdivenin başı:** 2 m'lik ızgara keskin kenar yapamadığı için bir taş hâlâ gerekiyor. Artık meydanın kendi desenini alıyor, kiremit şerit kesilmiyor (`stair` içinde `"d":2`, `duzTas`).
+- **Tenteli köşe** meydanla aynı kotta (32,35). İki kapı, üstteki pencere, tente ve masalar yükseldi. Soldaki kapının boyu 2,45 metreden 2,1'e, üstündeki pencere 1,1 metreden 0,7'ye indi: saçakla arasına ancak böyle sığıyor.
+- **Salonun batısı:** 12 m'lik koridor kalktı, salon üç batı cephesine kadar açık. Pencereler dıştakilerle aynı yerde, kolonlar serbest duruyor, cam kenarında yedi masa var.
+- **Güney camları** kapandı. Güney kanadın içi ve gökyüzü görünmüyor.
+
+Denenen: 15 yürüyüş (merdiven iki yönde ve kenarından, tenteli köşe, Starbucks, ana kapıdan camlara ve bankoya, duvarlardan geçilmediği). Gündüz ve gece bakıldı.
+
+Kalan: aşağıdaki güney kanat, `universite-merkezi-2` ve üst meydanın cam zemini. Salondaki yeni bölümün fotoğrafı yoktu; masaların yeri tahmin.
 
 ## Oyunda gezince çıkan sorunlar
 
-Batu 27 Aralık'ta oyunda gezdi, on ekran görüntüsü aldı. Hiçbiri daha düzeltilmedi, liste #71'de.
-
-**Zemin** (`tools/build-map.py`, `umKot`)
-- Dış merdivenin dibi dalgalı: batı meydanı merdivene gelirken yaklaşık 45 cm çukurlaşıp yeniden yükseliyor (x 94-102, y 14-23). Merdivene kadar düz gelmeli.
-- Merdivenin tepesindeki ayrı düz taş (`"d":1` olan son parça) meydanın üstüne biniyor, kiremit şeridi kesiyor. Kalkacak, meydan basamağın ağzına kadar gelecek.
-- Doğuda üst meydandan tenteli kapıya doğru zemin yaklaşık 80 cm çöküyor (x 136-146, y 4-10). Meydanla aynı kota çıkacak; iki kapı, tente ve masalar da yükselecek. Starbucks'ın önü yerinde kalır.
-
-**Salonun içi** (`src/world/interiors.js`, #130 birleşince yeni dosyası)
-- Güney camlarından güney kanadın içi ve gökyüzü görünüyor: duvarların arkası çizilmiyor. Gerçekte orada cam değil, iç merdiven ve lobi var. O camlar kapanacak.
-- Ana girişte 12 m genişliğinde, camsız koridor var, gerçekte yok. Yan duvarları kalkacak, camlar girişe kadar sürecek.
+Batu 27 Aralık'ta oyunda gezdi, on ekran görüntüsü aldı. Zemin ve salon 4. adımda düzeldi, kalanlar:
 
 **Güney kanat** (`blender/universite-merkezi.blend`)
 - Batı: büyük taş ayaklı, altından yürünen revak ve çelik destekler.

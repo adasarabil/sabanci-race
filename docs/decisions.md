@@ -851,3 +851,10 @@ Görev planında yazmayan her karar buraya girer. Yeni kayıt **en alta** ekleni
 - **Karar:** Sandbox'ta Mete yarışa çağırmaz, Onat ve Alper iş vermez; üçü de yalnız gidilmemiş yerleri önerir. Kuryelik, Derse yetişme ve Drift isteyen oynasın diye açık kalır.
 - **Neden:** #121'in notu "para, hikâye ve görev yok" diyor, para sınırsızken "birinciye 200 ₺" teklifi boşa düşüyordu.
 - **Etkisi:** Z5 (#121), A7 (#180); `src/game/modkayit.js` (`havaMod`), `src/game/galeri.js`, `src/game/mesaj.js`, `src/gorev/defter.js`, `src/game/state.js`, `src/kayit.js`, `src/game/anamenu-html.js`, `tools/acilis.mjs`
+
+## 2026-12-28 · Üniversite Merkezi: salon cepheye kadar açıldı, tenteli köşe yükseldi (#71)
+- **Kim:** Sorunları Batu buldu, çözümler Claude, onaysız
+- **Karar:** Yemekhanenin batısındaki koridor kalktı, kolonların arkası üç batı cephesine kadar salonun parçası oldu. Pencerelerin yeri `uc-yemekhane.js` içindeki `CAM` listesinde; Blender'da batı penceresi taşınırsa orası da değişir.
+- **Karar:** Tenteli köşedeki kapı 2,1 m'ye kısaldı, üstündeki pencere daraldı. Saçağı yükseltmek kubbenin altındaki bandı bozardı.
+- **Karar:** 23 numaralı görevde düzlenen kısa yol ayrı bir yokuş değil, meydanın parçası. Oradaki özel düzleme kalktı.
+- **Etkisi:** N4 (#71), M4 (#32); `tools/build-map.py` (`umKot`, `yolDuz`), `src/world/ground.js` (`duzTas`), `src/world/landmarks.js`, `src/world/ic/uc-yemekhane.js`, `blender/universite-merkezi.blend`, `tools/test.mjs`
