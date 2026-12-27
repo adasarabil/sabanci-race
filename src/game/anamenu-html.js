@@ -3,6 +3,8 @@
 import {PHONE} from '../device.js';
 import {HAYAT} from '../kilit.js';
 export const KAYNAK='Harita: © OpenStreetMap katkıcıları (ODbL). Gökyüzünün kaynağı: Poly Haven (CC0). Yükseklik: EU-DEM, OpenTopoData. Ders sesi: Allan Adams, MIT OpenCourseWare 8.04 (CC BY-NC-SA). Bazı apartmanlar ve uzak yapılar temsilîdir.';
+/** "Fikrin var mı?" düğmesinin açtığı form: ana ekranın köşesinde ve Ayarlar'ın sonunda */
+export const FORM='https://docs.google.com/forms/d/e/1FAIpQLSeCvlsU8sr3GR3wg--Iyty9nLG3bzbJQwf56eiErw4Bn7Ow-w/viewform';
 /** [ekran, ad, karttaki cümle] */
 export const MODLAR=[
  ['yaris','Yarış','Rakiplere ya da kendi süresine karşı.'],
@@ -14,7 +16,7 @@ export const menuHtml=(seg,keys)=>`<section id="menu" data-e="ana" hidden>
  <div id="oner" class="panel" hidden></div>
  <div id="mK">${MODLAR.map(([k,n,t])=>`<button class="kart" data-git="${k}"${k==='hayat'&&!HAYAT?' disabled':''}><i class="g-${k}"></i><b>${n}</b><span>${k==='hayat'&&!HAYAT?'Yakında':t}</span></button>`).join('')}</div>
  <button id="krE">Karakteri düzenle</button>
- <nav id="kose"><button data-git="oda" id="odA">Arkadaşlarınla oyna</button><button data-a="ayarlar" id="ayA">Ayarlar</button>${PHONE?'<div id="tel1"></div>':''}</nav></div>
+ <nav id="kose"><a href="${FORM}" target="_blank" rel="noopener">Fikrin var mı?</a><button data-git="oda" id="odA">Arkadaşlarınla oyna</button><button data-a="ayarlar" id="ayA">Ayarlar</button>${PHONE?'<div id="tel1"></div>':''}</nav></div>
 <div id="kat" data-m="yaris"><div class="mb"><button data-geri>Geri</button><h2>Yarış</h2><button data-a="siralama">Sıralama</button></div><p id="ktG"></p><aside id="hft"></aside><aside id="lig"></aside><div id="ktL"></div></div>
 <div class="panel" id="mL"><div class="mb"><button id="mG" data-geri>Geri</button><h2 id="mT"></h2></div>
  <div data-m="hayat"><p class="hint" id="hyH"></p><div id="dvm" hidden></div></div>

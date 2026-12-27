@@ -834,3 +834,11 @@ Görev planında yazmayan her karar buraya girer. Yeni kayıt **en alta** ekleni
 - **Karar:** Odadaki "Kampüs hayatı" seçeneği gizlenmez, "yakında" yazıp basılmaz. Onu seçmiş oyuncu Sandbox'a döner, kilit kalkınca kendisi yeniden seçer.
 - **Neden:** Adres satırına yazılan bir ayarla açılsaydı oyuncular da açabilirdi.
 - **Etkisi:** C10 (#178), A7 (#180); `src/kilit.js` (yeni), `src/game/anamenu.js`, `src/game/anamenu-html.js`, `src/game/state.js`, `src/css/anamenu.css`, `tools/acilis.mjs`
+
+## 2026-12-28 · "Fikrin var mı?" ana ekranın köşesinde de durur (#195)
+- **Kim:** Çağdaş istedi, ayrıntılar Claude; Batu ve Kutlu'nun onayladığını Çağdaş iletti
+- **Karar:** Ana ekranın köşesine üçüncü küçük düğme geldi, formu yeni sekmede açar. Ayarlar'ın sonundaki kutu kalır. "Ana menünün yerleşimi (#117)" kararındaki iki düğme üç oldu.
+- **Karar:** Düğme mavi, boyu yanındakilerle aynı. Büyüğü köşeyi hizasız bıraktı; plaka biçimlisi açık gökyüzünde silindi ve "Plakayı değiştir" ile karışıyordu.
+- **Açık:** Dar telefonda (667 piksel) bu sırada yaklaşık 54 piksel boş yer kaldı, "Destek ol" (#179) buraya sığmaz.
+- **Neden:** Yalnız Ayarlar'ın sonunda durunca oyuncu formu göremiyordu.
+- **Etkisi:** C12 (#195); `src/game/anamenu-html.js` (`FORM` buraya taşındı), `src/ui.js`, `src/css/anamenu.css`
