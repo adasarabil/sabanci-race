@@ -6,7 +6,7 @@ const TEN=['#f0c7a4','#dba37a','#c48a5e','#8f5d3c'],SAC=['#2a2320','#4a3222','#7
 const kisiYap=()=>({ten:pick(TEN),sac:pick(SAC),ust:pick(UST),alt:pick(ALT),bic:Math.random()*4|0,boy:.92+Math.random()*.16,p:Math.random()*6});
 export class Tepsi{
   constructor(O){this.O=O;this.full=true}
-  start(){const O=this.O,d=this.d=new Denge();this.i={};this.cek=0;this.acc=0;this.tik=0;this.sars=0;this.alk=0;this.kac=0;this.yz=null;this.leke=[];this.V=d.K.map(()=>({k:0,r:0}));
+  start(){const O=this.O,d=this.d=new Denge(O.tohum(1));this.i={};this.cek=0;this.acc=0;this.tik=0;this.sars=0;this.alk=0;this.kac=0;this.yz=null;this.leke=[];this.V=d.K.map(()=>({k:0,r:0}));
     this.H=Array.from({length:18},(_,i)=>({...kisiYap(),x:3+i*3.6+Math.random(),v:Math.random()<.45?-(.25+Math.random()*.5):0,tep:Math.random()<.3}));
     const c=this.c=document.createElement('canvas'),k=this.k=PHONE?1.5:2;c.width=W*k;c.height=H*k;c.style.touchAction='none';this.g=c.getContext('2d');O.root.append(c);
     // parmakla ya da fareyle sürükle: ne kadar çekersen el o kadar bastırır

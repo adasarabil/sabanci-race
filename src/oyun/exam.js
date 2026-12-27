@@ -5,12 +5,12 @@ const L={
  'CS 201':[['LIFO hangisi?',['kuyruk','yığın','ağaç','dizi'],1],['İkili arama kaç adım?',['O(n)','O(n²)','O(1)','O(log n)'],3],['C++ satırı neyle biter?',[';','.',':',','],0],['0b101 = ?',['3','101','5','6'],2],['Dizinin ilk indisi?',['1','−1','a','0'],3],['5 / 2  (int) = ?',['2,5','2','3','hata'],1],['Bellek sızıntısının ilacı?',['delete','cout','return','break'],0],['== ne yapar?',['atar','böler','karşılaştırır','siler'],2],['FIFO hangisi?',['yığın','küme','kuyruk','harita'],2],['true && false = ?',['true','false','1','belki'],1]],
  'SPS 101':[['Yazıyı ilk kullananlar?',['Hititler','Romalılar','Vikingler','Sümerler'],3],['"Devlet" kimin eseri?',['Platon','Homeros','Kant','Marx'],0],['Matbaayı Avrupa\'da yayan?',['Newton','Gutenberg','Galileo','Dante'],1],['Rönesans nerede başladı?',['Fransa','Mısır','İtalya','İsveç'],2],['Çatalhöyük nerede?',['Konya','İzmir','Van','Edirne'],0],['Hammurabi neyle ünlü?',['gemi','resim','müzik','yasa'],3],['İpek Yolu nereye çıkar?',['Peru','Çin','Fas','İzlanda'],1],['Kadeş kimler arasında?',['Roma, Kartaca','Atina, Sparta','Mısır, Hitit','Pers, Çin'],2],['Kaynak göstermezsen?',['ödül','intihal','burs','tatil'],1],['Demokrasi sözü hangi dilden?',['Latince','Farsça','Yunanca','Fransızca'],2]]};
 const TRAP=['Yandaki cevabı fısıldıyor','Telefonun titredi','Kopya kağıdı yere düştü','Gözetmen sana bakıyor'],KEYS='ABCD';
-const mix=a=>a.map(v=>[Math.random(),v]).sort((p,q)=>p[0]-q[0]).map(v=>v[1]);
+const mix=(a,r)=>a.map(v=>[r(),v]).sort((p,q)=>p[0]-q[0]).map(v=>v[1]);
 export const PASS=60;
 export class Exam{
   /** end(sonuç|null): sınav bitince ya da bırakılınca */
   constructor(ui,snd,end){this.ui=ui;this.snd=snd;this.end=end;this.on=false}
-  start(){const names=Object.keys(L);this.name=names[Math.random()*names.length|0];const Q=mix(L[this.name]).slice(0,8).map(q=>({q:q[0],s:q[1],a:q[2]}));const t=mix(TRAP);for(const i of[2+(Math.random()*2|0),6+(Math.random()*3|0)])Q.splice(i,0,{q:t.pop(),trap:1,s:['','','',''],a:Math.random()*4|0});
+  start(){const r=this.tohum?.(1)||Math.random,names=Object.keys(L);this.name=names[r()*names.length|0];const Q=mix(L[this.name],r).slice(0,8).map(q=>({q:q[0],s:q[1],a:q[2]}));const t=mix(TRAP,r);for(const i of[2+(r()*2|0),6+(r()*3|0)])Q.splice(i,0,{q:t.pop(),trap:1,s:['','','',''],a:r()*4|0});
     this.L=Q;this.i=-1;this.pt=0;this.st=0;this.best=0;this.R=[];this.on=true;this.fin=null;this.w=2.6;this.k=null;this.ui.exam({name:this.name,intro:1,n:Q.length})}
   next(){this.i++;if(this.i>=this.L.length){this.finish();return}this.k=this.L[this.i];this.T=this.k.trap?1.9:Math.max(1.55,2.75-this.i*.12);this.t=-(this.k.trap?.25:.85);this.done=0;this.ui.exam({name:this.name,i:this.i,n:this.L.length,q:this.k,pt:this.score,R:this.R})}
   get score(){return Math.max(0,Math.min(100,Math.round(this.pt)))}
