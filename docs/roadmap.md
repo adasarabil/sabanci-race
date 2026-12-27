@@ -25,6 +25,9 @@ flowchart LR
   G4[G4 karakterler, hikâye] --> G5
   K1 --> G5
   Z4 --> G5
+  C9[C9 ana menü] --> CX[Y4, O2, Z5, B6]
+  C9 --> G7[G7 açılış sahnesi]
+  G4 --> G7
   S1[S1 ses listesi] --> S2[S2 sesler]
 ```
 
@@ -42,8 +45,17 @@ Herkesin üstüne kuracağı işler. Bunlar bitmeden kalan görevlerin çoğu ba
 | N1 [#64](https://github.com/kutluhangok/sabanci-race/issues/64) | **Kritik.** Blender'dan oyuna tek komut | belirli | yok | N2 |
 | N2 [#65](https://github.com/kutluhangok/sabanci-race/issues/65) | **Kritik.** Bina · Coffy (deneme binası) | belirli | N1 | bütün bina görevleri (N3-N26) |
 | S1 [#66](https://github.com/kutluhangok/sabanci-race/issues/66) | Ses listesi ve tek ses kodu | belirli | yok | S2, C4 |
-| G4 [#19](https://github.com/kutluhangok/sabanci-race/issues/19) | Görev karakterleri ve ana hikâye | ucu açık | yok | G5 |
+| G4 [#19](https://github.com/kutluhangok/sabanci-race/issues/19) | Görev karakterleri ve ana hikâye | ucu açık | yok | G5, G7 |
 | A1 [#36](https://github.com/kutluhangok/sabanci-race/issues/36) | Gerçek telefonda deneme | belirli | yok | - |
+| C9 [#117](https://github.com/kutluhangok/sabanci-race/issues/117) | **Kritik.** Ana menü: dört mod ve karakter | belirli | yok | Y4, O2, Z5, G7, B6 |
+| K4 [#118](https://github.com/kutluhangok/sabanci-race/issues/118) | Modlara ayrı kayıt | belirli | yok | - |
+| Y4 [#119](https://github.com/kutluhangok/sabanci-race/issues/119) | Yarış kataloğu, araba ve plaka seçimi | belirli | C9 | - |
+| O2 [#120](https://github.com/kutluhangok/sabanci-race/issues/120) | Mini oyun kataloğu | belirli | C9 | - |
+| Z5 [#121](https://github.com/kutluhangok/sabanci-race/issues/121) | Sandbox başlangıcı: araba, plaka, doğulacak yer | belirli | C9 | - |
+| G7 [#122](https://github.com/kutluhangok/sabanci-race/issues/122) | Kampüs hayatının açılış sahnesi | belirli | C9, G4 | - |
+| B6 [#123](https://github.com/kutluhangok/sabanci-race/issues/123) | Menüde oda: kim aktif, kim hazır | belirli | C9 | - |
+
+Mod ve menü işleri şu sırayla yapılır: C9, K4, Y4, O2, Z5, G7, B6.
 
 ## Sprint 2 · Oynanan döngü
 
@@ -153,10 +165,10 @@ Birbirini beklemezler ama aynı dosyaya yazarlar. Sırayla yapılır ya da tek k
 | E2, E3, E6 | `src/game/garage.js` |
 | Y2, E6 | `src/car/model.js` |
 | C3, C4, G3 | telefon ve arayüz |
-| B2, B5 | `tools/mp.mjs`, `tools/oda.mjs` |
+| B2, B5, B6 | `tools/mp.mjs`, `tools/oda.mjs` |
 | D1, D3 | harita dosyaları (`campus.json`, `map.bin`) |
 | Bir binanın içi ile dışı (M2-N3, M4-N4, M3-N5 ve N6, M5-N9) | kapı ve pencere yerleri; haberleşerek birlikte yapılabilir |
 
 ## Batu'dan cevap bekleyenler
 
-Şu görevlerde "Açık soru" var, başlamadan sorulur: G4, S2, C8, C3, C7, Y2, E6, B2, A3.
+Şu görevlerde "Açık soru" var, başlamadan sorulur: G4, S2, C8, C3, C7, Y2, E6, B2, A3, C9, K4, Y4, O2, Z5, G7, B6.

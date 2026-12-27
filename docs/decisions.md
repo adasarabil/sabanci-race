@@ -345,4 +345,10 @@ Görev planında yazmayan her karar buraya girer. Yeni kayıt **en alta** ekleni
 - **Karar:** Yarış ve Mini oyunlar birer katalogla açılır, mini oyunun yerine gidilmez. Kampüs hayatı seçim sormadan ekibin belirleyeceği açılış sahnesiyle başlar.
 - **Karar:** Birlikte oynarken odadakilerin aktif ve hazır olduğu menülerde görünür.
 - **Neden:** Bugünkü menü bütün seçimleri tek ekranda gösteriyor.
-- **Etkisi:** `docs/gdd.md` "Açılış ekranları"; görevleri Backlog'da açıldı, ayrıntılarını Batu verecek
+- **Etkisi:** `docs/gdd.md` "Açılış ekranları"; görevleri #117-#123, ayrıntılarını Batu verecek
+
+## 2026-12-27 · Mod ve menü işleri Sprint 1'de
+- **Kim:** Batu
+- **Karar:** C9, K4, Y4, O2, Z5, G7 ve B6 Sprint 1'e alındı, bu sırayla yapılır. Her görevden önce plan Batu'ya anlatılır, o onaylayınca başlanır.
+- **Neden:** Claude C9 ile K4'ü Sprint 2'ye, kalanını Sprint 3'e önermişti; Batu hepsini hemen yapacağı için öne aldı.
+- **Etkisi:** #117-#123, `docs/roadmap.md`
