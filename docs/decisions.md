@@ -568,6 +568,16 @@ Görev planında yazmayan her karar buraya girer. Yeni kayıt **en alta** ekleni
 - **Karar:** Lamba ışığı yerden 3,5 metreden sonra azalır; ağaçların tepesi daha koyu kalır.
 - **Etkisi:** D4 (#30); `src/world/lamba.js`, `src/world/props.js`, `src/core.js`, `docs/raporlar/30-gece.md`
 
+## 2026-12-27 · Dengeli sürüş: klavye ve önden çekiş
+- **Kim:** İşi Çağdaş tanımladı ve yönü seçti (Y6, #151). Görevin alınmasını Batu ya da Kutlu onayladı (Çağdaş iletti). Sayılar ve ayrıntılar Claude, onaysız
+- **Karar:** Klavyede tuş, hızlı giderken kırmanın %40'ına çabuk, kalanına yavaş döner. Baştan sona aynı hızla dönmesi denendi ve bırakıldı: ilk tepki geciktiği için sanal sürücünün turları %3-7 uzadı.
+- **Karar:** Oyun kolu ve dokunmatikte çubuğun değeri değişmez, yalnız ani hareket 0,12 saniyeye yayılır.
+- **Karar:** Sekiz araba yalnız oyuncu sürerken önden çeker. Rakipler ve trafik arkadan itmeye devam eder, yarış dengesi bozulmasın.
+- **Karar:** Önden çekişte dışarı açılmayı abartan yapay kuvvet eklenmedi.
+- **Karar:** Yüksek hızda tam kırmada dönüşün dalgalanması bu görevden çıktı, ayrı görev olacak (Çağdaş).
+- **Açık:** Eski rekorların kalıp kalmayacağına Batu ya da Kutlu karar verir.
+- **Etkisi:** Y6 (#151); `src/car/girdi.js`, `src/car/physics.js` (`on`, `oyuncuCekisi`), `docs/raporlar/151-dengeli-surus.md`
+
 ## 2026-12-27 · Dönen teker ve ağaç kenarında hareket bulanıklığı
 - **Kim:** İşi Çağdaş tanımladı (Y8, #154); ayrıntılar Claude, onaysız
 - **Karar:** Hızlanan tekerin kolları, jantın renginde dönmeyen bir diske karışır. Yaklaşık 20 km/s'te belirmeye başlar, 45 km/s'ten sonra kollar seçilmez (5 kollu jantta iki katı hızda). Kaliper görünür kalır; el freninde arka teker durduğu için orada disk çıkmaz.
