@@ -344,9 +344,9 @@ Bunlar boyanın tonlarıdır; ekrandaki renk güneşe, gölgeye ve saate göre d
 - Karakter ekranında Kişi, Kıyafet ve Aksesuar sekmeleri. Başlangıç yeri altı noktadan, yaya ya da arabalı seçilir.
 - Yürür, koşar, zıplar, oturur; hareket tekerleğinde 10 hareket ve dans var. Jetskiye biner.
 - **Çanta:** 12 göz. Yiyecek ve içecek koşuyu bir süre hızlandırır. Gidilen bazı yerler hatıra bırakır.
-- **Telefon:** mesajlar, sohbet, kamera, galeri, harita, müzik, banka, görevler, SuCourse. Arabada araç ekranına dönüşür.
+- **Telefon:** mesajlar, sohbet, kamera, galeri, harita, müzik, banka, görevler, SuCourse, Telefonum. Arabada araç ekranına dönüşür. Duvar kağıdı (hazır resim ya da oyuncunun fotoğrafı), bildirim ve zil sesi seçilir (C4).
 
-**Planlı:** daha çok kıyafet (C2), kıyafet ve yurt odası dükkânı (E5), telefonu özelleştirme (C4). Bisiklet ve kaykay kampüste bulunur (**karar**, Z4).
+**Planlı:** daha çok kıyafet (C2), kıyafet ve yurt odası dükkânı (E5). Bisiklet ve kaykay kampüste bulunur (**karar**, Z4).
 
 ## 9. Birlikte oyun
 

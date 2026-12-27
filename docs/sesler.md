@@ -25,6 +25,8 @@ Her ses ailesinin bir çalgısı var: arayüz tahta çubuk, para metal, tabak ç
 | `sohbet` | odada yazı |
 | `davet` | arkadaş oyuna çağırıyor |
 | `cagri` | araban geldi |
+| `bilDamla`, `bilTahta`, `bilKus` | `mesaj` yerine, oyuncu Telefonum'dan seçtiyse |
+| `zilMarimba`, `zilMelodi`, `zilEski` | `davet` yerine, oyuncu Telefonum'dan seçtiyse |
 
 **Para ve ödül**
 
