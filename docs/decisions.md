@@ -657,3 +657,11 @@ Görev planında yazmayan her karar buraya girer. Yeni kayıt **en alta** ekleni
 - **Karar:** Sürülen, trafikteki, park etmiş ve NPC araçların altına, tekerlerin dibinde koyulaşan yumuşak bir karartı kondu. Her kalitede ve telefonda açıktır, ayarı yoktur. Araç havalanınca yerde kalır ve söner, uzakta (60-110 m) kaybolur. Bisiklet ve skuterde yoktur.
 - **Neden:** Güneş gölgesi vardı ama yana düşüyor; akşam, gölgede ve kapalı havada aracın altı aydınlık kalıyordu. Köşe gölgesi "Hızlı"da ve telefonda kapalı, açıkken de yetmiyordu. Otopark sahnesinde 10 kadar ek çizim, kare süresinde ölçülebilir artış yok ("Dengeli").
 - **Etkisi:** `src/car/temas.js` (yeni), `src/car/model.js`, `src/game/cars.js`, `src/world/parca.js`. Görev numarası yok
+
+## 2026-12-27 · Yüksek hızda dönüş dalgalanmaz
+- **Kim:** İşi Çağdaş tanımladı (Y10, #158), görevin alınmasını Batu ya da Kutlu onayladı (Çağdaş iletti). Sayılar ve ayrıntılar Claude, onaysız
+- **Karar:** Araba yolun tutabildiğinden hızlı dönünce yalnız fazlası sönümlenir. Asıl neden kayma yardımı değil bu savrulmaydı; yardım kapatılınca da dalgalanma sürüyordu.
+- **Karar:** Kayma yardımının eşiği yalnız oyuncu viraja kırarken yükselir. Her durumda yükseltmek denendi ve bırakıldı: darbeden sonra araba daha geç toparlanıyordu.
+- **Karar:** Sönüm 65 km/s'in altında çalışmaz, yavaş virajda arkadan itişli arabaların gazla kayması kalır.
+- **Yan etkisi:** Yüksek hızda yalnız tuşa basılı tutarak drift puanı alınamaz, el freniyle alınır.
+- **Etkisi:** Y10 (#158), Y6 (#151); `src/car/physics.js` (`DENGE`, `denge`), `src/game/setup.js`, `docs/raporlar/158-donus-dalgalanmasi.md`
