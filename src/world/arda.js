@@ -1,11 +1,11 @@
-// Arda Belli: Öğrenci Birliği'nin siyah duvarına yaslanır, sigara içer, elinde güller vardır, yanına gidilince konuşur.
+// Arda: Öğrenci Birliği'nin siyah duvarına yaslanır, sigara içer, elinde güller vardır, yanına gidilince konuşur. Oyunda adı yazmaz.
 // Oyuncuların ayrıntılı modeliyle çizilir (p.look), duruşu işlemcide hesaplanır. Uzaktan kalabalığın sade modeli görünür.
 import {A} from './durus.js';
 import {DURUS,EK,ayak,v3} from '../karakter/anim.js';
 import {ilk,giydir} from '../karakter/karakter.js';
 const{TX,TY,HX,HY,GL,GR,RX,PL,AL,AR,WL,WR}=EK,{sin,cos,PI}=Math;
 const SOZ=[
-  ['Naber, ben Arda. Hoş geldin Öğrenci Birliği’ne.','Bu duvar benim yerim, bütün kampüs önümden geçiyor.','Takıl biraz, acelen yoksa.'],
+  ['Naber? Hoş geldin Öğrenci Birliği’ne.','Bu duvar benim yerim, bütün kampüs önümden geçiyor.','Takıl biraz, acelen yoksa.'],
   ['Arkada stüdyo var, sete geç bir şeyler çal.','Hardgroove açarsan buradan kafa sallarım, söz.'],
   ['Dün gece göl tarafında tur attım, arabanın lastikleri bitti.','Virajı geç değil, erken al. Benden duymuş olma.'],
   ['Ders mi? Bugün devamsızlık hakkımı kullanıyorum.','Finalde görüşürüz artık.'],
@@ -35,5 +35,5 @@ function esya(k){const P=[.0245,.806],kag=[.80,.78,.72],yap=[.10,.22,.08],gul=[.
 export function ardaKur(E,f,R){const C=E.C,r0=C.r,b0=C.bal,u=4.4,q=f.at(u,4.76),a=f.at(u,4.0);C.r=()=>.5;
   const p=C.avatar({an:A.LEAN,h:R.y,fem:0,room:R});C.r=r0;C.bal=b0;giydir(p,{...ilk(),...GORUNUM});p.esya=esya;p.hide=false;
   p.x=p.hx=q[0];p.z=p.hz=-q[1];p.y=R.y;p.a=p.ca=f.a-PI/2;
-  let sira=0,mesgul=false;E.acts.add({x:a[0],y:a[1],h:R.y,r:1.5,t:'Arda ile konuş',ok:()=>!mesgul,fn:({foot,ui})=>{mesgul=true;const L=SOZ[sira++%SOZ.length];let i=0;foot.a=Math.atan2(p.z-foot.z,p.x-foot.x);
-    const adim=()=>{if(i>=L.length||!foot.on||Math.hypot(foot.x-p.x,foot.z-p.z)>4){mesgul=false;ui.say(null);return}ui.say('Arda Belli',L[i++]);setTimeout(adim,3000)};adim()}})}
+  let sira=0,mesgul=false;E.acts.add({x:a[0],y:a[1],h:R.y,r:1.5,t:'Konuş',ok:()=>!mesgul,fn:({foot,ui})=>{mesgul=true;const L=SOZ[sira++%SOZ.length];let i=0;foot.a=Math.atan2(p.z-foot.z,p.x-foot.x);
+    const adim=()=>{if(i>=L.length||!foot.on||Math.hypot(foot.x-p.x,foot.z-p.z)>4){mesgul=false;ui.say(null);return}ui.say('',L[i++]);setTimeout(adim,3000)};adim()}})}
