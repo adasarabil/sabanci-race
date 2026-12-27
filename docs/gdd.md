@@ -92,7 +92,7 @@ Bugün ışınlanma ve bütün arabalar herkese açık. **Karar:** Kampüs hayat
 - Oyuncunun önceden taktığı parça elinden alınmaz.
 - Hesap ve bulut kaydı sonraya kaldı.
 
-Kilit Kampüs hayatında var, Sandbox'ta yok. Yarış ve Mini oyunlar modlarında olup olmadığı, varsa hangi arabayla başlanacağı **açık** (AS8).
+Kilit Kampüs hayatında var, Sandbox'ta yok. Yarış modunda Kalos, i20 ve Vitara baştan açıktır, kalanı kilitlidir (**karar**). Mini oyunlar'da kilit olup olmadığı **açık** (AS8).
 
 ### Bugünkü durum (var)
 
@@ -246,12 +246,12 @@ Bugün telefonda yalnız üç kişiyle birebir mesajlaşma var, grup yok.
 
 | Bölüm | Hikâye ve kulüpler | Dersler | Ulaşım ve yarış |
 |---|---|---|---|
-| 1. sınıf | Kayıt, ilk yurt, arkadaş edinme, etkinliklerle tanışma, kulübe girme, basit kulüp görevleri | 101 dersleri, derslere alışma | Yalnız kampüste bulunan kaykay ve bisiklet |
-| 2. sınıf | Daha büyük kulüp görevleri, arkadaş görevleri | Yoğunlaşır | İlk araba, kötü bir araba. Yarış görevleri başlar |
+| 1. sınıf | Kayıt, ilk yurt, arkadaş edinme, etkinliklerle tanışma, kulübe girme, basit kulüp görevleri | 101 dersleri, derslere alışma. Kuryelik bisikletle, süreleri buna göre | Yalnız kampüste bulunan kaykay ve bisiklet |
+| 2. sınıf | Daha büyük kulüp görevleri, arkadaş görevleri | Yoğunlaşır. Drift ve Kampüs yarışı burada açılır | İlk araba, kötü bir araba. Yarış görevleri başlar |
 | 3. sınıf | Kulüpte başkan olma şansı, diğerleriyle çekişme | Daha da ciddileşir | Yarışlar ciddileşir |
 | 4. sınıf | Kulüp işlerinin son görevleri, mezuniyet | Bitirme projesi | Mezun olunca ışınlanma açılır |
 
-**Açık:** bölümlerin süresi, nasıl bittiği ve yan karakterler (AS14), araba isteyen derslerin yeri (AS27). G4 görevinde Batu ile konuşulur, sonucu `docs/hikaye.md` dosyasına yazılır. Görev motoru hiçbir karakter adına bağlı değildir.
+**Açık:** bölümlerin süresi, nasıl bittiği ve yan karakterler (AS14). G4 görevinde Batu ile konuşulur, sonucu `docs/hikaye.md` dosyasına yazılır. Görev motoru hiçbir karakter adına bağlı değildir.
 
 ### Görevler
 
@@ -372,7 +372,7 @@ Cevaplanan soru buradan silinir, cevabı ilgili bölüme ve karar defterine yaz�
 | AS5 | Her modun ana döngüsü ve uzun vadeli hedefi ne? | Ekonomi, G5 |
 | AS6 | Kampüs hayatında ve Yarış'ta para neyle kazanılır, neye harcanır? | E1, E3, E4, E5 |
 | AS7 | Ekonominin hızı ne, tekrar nasıl sınırlanır? | E1, E4 |
-| AS8 | Yarış ve Mini oyunlar modlarında araba kilidi var mı, hangi arabayla başlanır? Odada herkes kendi arabalarıyla mı? | E2 |
+| AS8 | Mini oyunlar'da araba kilidi var mı? Odada herkes kendi arabalarıyla mı? | E2 |
 | AS9 | Gerçek marka adları kalacak mı? | Y2 |
 | AS10 | Garaja hangi parçalar eklenecek? | E6 |
 | AS11 | Mini oyunlar modunda oyun listeden mi, yerinden mi başlar? | Mod seçimi |
@@ -388,7 +388,6 @@ Cevaplanan soru buradan silinir, cevabı ilgili bölüme ve karar defterine yaz�
 | AS22 | Kampüs hayatında ışınlanma dışında neler kapalı başlar, hikâyede hangi sırayla açılır? | G4, G5 |
 | AS23 | Hangi dersler hangi bölümde, hangi beceriyi verir? Listeyi ekip verecek | G4, G5 |
 | AS24 | Hangi kulüpler olur, görev ağaçları ne? Listeyi ekip verecek | G4, G5, C7 |
-| AS27 | 1. sınıfta araba yokken araba isteyen dersler (Drift, Kampüs yarışı, Kuryelik) hangi bölüme gider? | G4, G5 |
 | AS25 | Hangi şakalar yapılır, güvenlik nelere karışır, yakalanınca ne olur? | G5 |
 
 **Önce cevaplanması gerekenler:** AS5 ve AS6. Bütün ekonomi görevleri (E1-E5) bunlara bağlı.

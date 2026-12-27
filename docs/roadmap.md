@@ -24,6 +24,7 @@ flowchart LR
   G1 --> G5[G5 ilk bölüm]
   G4[G4 karakterler, hikâye] --> G5
   K1 --> G5
+  Z4 --> G5
   S1[S1 ses listesi] --> S2[S2 sesler]
 ```
 
@@ -75,7 +76,8 @@ Kazan, harca, ilerle, kaldığın yerden sür. Kampüsün en çok görülen bina
 
 | Görev | Ne | Tür | Beklediği | Bunu bekleyenler |
 |---|---|---|---|---|
-| G5 [#25](https://github.com/kutluhangok/sabanci-race/issues/25) | Ana hikâyenin ilk bölümü | belirli | G1, G4, K1 | - |
+| Z4 [#42](https://github.com/kutluhangok/sabanci-race/issues/42) | Bisiklet ve kaykay | ucu açık | B5 | G5 |
+| G5 [#25](https://github.com/kutluhangok/sabanci-race/issues/25) | Ana hikâyenin ilk bölümü | belirli | G1, G4, K1, Z4 | - |
 | G6 [#26](https://github.com/kutluhangok/sabanci-race/issues/26) | Günlük görevler | ucu açık | G1, E4 | - |
 | A2 [#37](https://github.com/kutluhangok/sabanci-race/issues/37) | Oyuncuya rehberlik ve ilk iki dakika | ucu açık | G1 | - |
 | C3 [#48](https://github.com/kutluhangok/sabanci-race/issues/48) | Bütün arayüzü elden geçir | ucu açık | C8 | - |
@@ -104,7 +106,6 @@ Daha çok içerik ve seçenek.
 | C4 [#49](https://github.com/kutluhangok/sabanci-race/issues/49) | Telefonu özelleştirme | belirli | S1 | - |
 | C7 [#52](https://github.com/kutluhangok/sabanci-race/issues/52) | Yaşayan kampüs: konuşulan NPC'ler | belirli | yok | - |
 | B2 [#53](https://github.com/kutluhangok/sabanci-race/issues/53) | Oda sahibi için admin menüsü | belirli | yok | - |
-| Z4 [#42](https://github.com/kutluhangok/sabanci-race/issues/42) | Bisiklet ve kaykay | ucu açık | B5 | - |
 | D4 [#30](https://github.com/kutluhangok/sabanci-race/issues/30) | Gece ışığı ve yol boyu ayrıntıları | ucu açık | yok | - |
 | N12 [#79](https://github.com/kutluhangok/sabanci-race/issues/79) | Bina · SUNUM | belirli | N2 | - |
 | N13 [#80](https://github.com/kutluhangok/sabanci-race/issues/80) | Bina · Sabancı Gösteri Merkezi | belirli | N2 | - |
@@ -158,4 +159,4 @@ Birbirini beklemezler ama aynı dosyaya yazarlar. Sırayla yapılır ya da tek k
 
 ## Batu'dan cevap bekleyenler
 
-Şu görevlerde "Açık soru" var, başlamadan sorulur: G4, S2, C8, C3, C7, Y2, E6, Z4, B2, A3.
+Şu görevlerde "Açık soru" var, başlamadan sorulur: G4, S2, C8, C3, C7, Y2, E6, B2, A3.

@@ -330,3 +330,11 @@ Görev planında yazmayan her karar buraya girer. Yeni kayıt **en alta** ekleni
 - **Karar:** Kampüs hayatı ve Yarış'ta ayrı cüzdan vardır, Mini oyunlar'da yalnız puan ve rekor, Sandbox'ta para yoktur. Modlar arasında yalnız karakterin görünüşü (ayar, ad ve plakayla birlikte) ortaktır.
 - **Neden:** Sandbox'ta her şey zaten açık. Görünüş ayrı olsa oyuncu karakterini dört kez yaratırdı.
 - **Etkisi:** E1 (#13), kayıt biçimi, `docs/gdd.md`
+
+## 2026-12-27 · Araba isteyen dersler ve kaykay ile bisikletin sırası
+- **Kim:** Batu; Claude önerdi, Batu onayladı
+- **Karar:** Drift ve Kampüs yarışı dersleri 2. sınıfta açılır. Kuryelik 1. sınıfta kalır, süreleri bisiklete göre ayarlanır.
+- **Karar:** Yarış modunda Kalos, i20 ve Vitara baştan açıktır, kalanı kilitlidir.
+- **Karar:** Z4 (bisiklet ve kaykay) Sprint 4'ten Sprint 3'e alındı, G5 (hikâyenin ilk bölümü) onu bekler.
+- **Neden:** 1. sınıfta araba yok, ilk bölüm kaykay ve bisiklet olmadan oynanamaz.
+- **Etkisi:** Z4 (#42), G5 (#25), E2 (#20); `docs/roadmap.md`, `docs/gdd.md`
