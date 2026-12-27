@@ -31,6 +31,7 @@ export const menuHtml=(seg,keys)=>`<section id="menu" data-e="ana" hidden>
  <div id="lapW"><label>Tur sayısı</label>${seg('laps',[[1,'1'],[3,'3'],[5,'5'],[10,'10']])}</div>
  <div id="diffW"><label>Rakipler</label>${seg('diff',[[0,'Kolay'],[1,'Orta'],[2,'Zor']])}</div>
  <div data-m="hazirlik sandbox oda"><label>Zaman</label>${seg('sky',[['day','Gündüz'],['sunset','Gün batımı'],['night','Gece']])}</div>
+ <div data-m="sandbox"><label>Hava</label>${seg('hava',[[0,'Açık'],[1,'Yağmur'],[2,'Ara sıra']])}</div>
  <button class="go" id="go">Yarışa başla</button></div>
 <div id="mR" data-m="hazirlik hayat sandbox oda"><div class="panel"><label>Araç</label><div class="carsel"><button data-c="-1" aria-label="Önceki araç">‹</button><div><b id="cn"></b><span id="cd"></span></div><button data-c="1" aria-label="Sonraki araç">›</button></div>
  <div class="stats" id="st"></div><div id="gal" hidden></div>

@@ -58,7 +58,7 @@ Menüde bu dört mod var (**var**). Birlikte oynamak şimdilik ayrı bir ekranda
 | Yarış | Yarış kataloğu, sonra araba ve plaka |
 | Mini oyunlar | Mini oyun kataloğu, sonra seçilen oyunun başlangıç ekranı |
 | Kampüs hayatı | Seçim yok. Ekibin belirleyeceği açılış sahnesiyle başlar |
-| Sandbox | Araba, plaka ve doğulacak yer |
+| Sandbox | Araba, plaka, doğulacak yer, saat ve hava |
 
 Birlikte oynanıyorsa odadakiler bu ekranların hepsinde görünür: kim aktif, kim hazır.
 
@@ -100,7 +100,7 @@ Bugün ışınlanma ve bütün arabalar herkese açık. **Karar:** Kampüs hayat
 
 ### Önceden verilmiş, geçerli kararlar
 
-- **Para:** Kampüs hayatı ve Yarış'ta var, cüzdanları ayrı. Mini oyunlar'da yalnız puan ve rekor var. Sandbox'ta para sınırsız.
+- **Para:** Kampüs hayatı ve Yarış'ta var, cüzdanları ayrı. Mini oyunlar'da yalnız puan ve rekor var. Sandbox'ta para sınırsız; görev ve ücretli iş mesajı gelmez, arkadaşlar yalnız gidilmemiş yerleri önerir.
 - Arabalar kilitli başlar. Kampüs hayatında ilk araba 2. sınıfta gelir ve kötü bir arabadır; **Chevrolet Kalos, Hyundai i20 ve Suzuki Vitara** bunun için ayrıldı. Şahmeran, Poyraz ve Karaca uzun vadeli hedeftir.
 - Parça, boya ve kıyafet paralı olur. Alınan parça bir daha para istemez, önizleme ücretsizdir.
 - Oyuncunun önceden taktığı parça elinden alınmaz.

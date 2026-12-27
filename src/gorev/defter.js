@@ -4,7 +4,7 @@ import {KISI} from '../game/mesaj.js';
 import {oyun} from '../game/minigames.js';
 import {cepAc} from '../game/phone.js';
 import {mapOpen} from '../game/roam.js';
-import {DEV,S,ui,who} from '../game/state.js';
+import {DEV,S,store,ui,who} from '../game/state.js';
 import {DERS,harf} from '../oyun/oyun.js';
 import {tl} from '../para.js';
 import {motor} from './calisan.js';
@@ -20,7 +20,7 @@ const KISA=[['kurye','Üç paketi sırayla teslim et. Hızlı olana bahşiş var
 function sigdir(){const g=S.gps,p=who();if(!ui.mp||!g)return;const x=p.x,y=-p.z;ui.mv={x:(x+g.x)/2,y:(y+g.y)/2,k:Math.max(.2,Math.min(1.35,innerWidth*.36/(Math.abs(g.x-x)+1),innerHeight*.6/(Math.abs(g.y-y)+1)))};ui.drawMap()}
 /** ic: uygulamanın içi; tik(f): yarım saniyede bir çağrılır; yenile(): sayfayı baştan kurar; git(yer adı): yol tarifi; mesafe(m): yazısı */
 export function defter(ic,tik,{yenile,git,mesafe}){
-  const once=gorevIz(),is=motor.is,L=oyun.karne.L,acik=motor.acik().filter(g=>g!==motor.gorev),yeni=LISTE.filter(g=>gorunur(g)&&motor.alinir(g.id)).sort((a,b)=>TUR.indexOf(turu(a))-TUR.indexOf(turu(b)));
+  const once=gorevIz(),is=motor.is,L=oyun.karne.L,acik=motor.acik().filter(g=>g!==motor.gorev),yeni=(store.serbest?[]:LISTE).filter(g=>gorunur(g)&&motor.alinir(g.id)).sort((a,b)=>TUR.indexOf(turu(a))-TUR.indexOf(turu(b)));
   const dug=(t,f,c='',kap=false)=>{const b=el('button',c,t);b.disabled=kap;b.onclick=f;return b},baslik=t=>ic.append(el('h3','',t));
   /** D: düğmeler; dönen: sonradan değişen parçalar */
   const kart=(tur,ust,ad,yazi,D,c='')=>{const k=el('div','cl '+c),u=el('small','gt '+tur,ust),y=el('span','',yazi),r=el('div','row');if(ust)k.append(u);k.append(el('b','',ad),y);r.append(...D);k.append(r);ic.append(k);return{k,y,r}};
