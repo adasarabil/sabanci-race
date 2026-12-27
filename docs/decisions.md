@@ -651,6 +651,14 @@ Görev planında yazmayan her karar buraya girer. Yeni kayıt **en alta** ekleni
 - **Karar:** Bilgisayara karşı eleme ve odadaki Klasik yarış değişmedi.
 - **Etkisi:** Y1 (#33); `src/eleme.js` (`hakemKarar`), `src/game/race.js`, `src/net.js` (`GECIKME`)
 
+## 2026-12-27 · Yarış kataloğu ve hazırlık ekranı (#119)
+- **Kim:** Claude önerdi, Batu onayladı
+- **Karar:** Haftanın yarışı katalogda en üstte geniş karttır ve doğrudan yarışa girer. Süreli tur ayrı kart değildir, rota seçilince "Rakiplerle / Süreli tur" diye sorulur.
+- **Karar:** Rota kartında harita, ad, uzunluk ve oyuncunun en iyi turu yazar. Ödül yalnız haftanın yarışında yazar, öbürleri para vermez.
+- **Karar:** Tur sayısı, rakip seviyesi ve saat, araba ve plakayla aynı ekranda seçilir. Son seçilenler hazır gelir.
+- **Karar:** Yarış'tan çıkınca dört mod değil katalog açılır.
+- **Karar (Claude, onaysız):** En iyi tur, hangi arabayla olursa olsun en hızlısıdır ve arabanın adı yanında yazar. Katalogda kart seçmeden Enter'a basınca son seçilen rotanın hazırlığı açılır.
+- **Etkisi:** Y4 (#119), O2 (#120), E2 (#20), B6 (#123); `src/game/katalog.js`, `src/game/anamenu.js`, `src/game/anamenu-html.js`, `src/css/katalog.css`
 ## 2026-12-27 · Direk, levha, bariyer ve yol eşyası yıkılır
 - **Kim:** Çağdaş (yarışta çarpılan her şey mantıklı yıkılsın, 2-3 dakikada düzelsin); ayrıntılar Claude, onaysız
 - **Karar:** Lambalar, viraj levhaları, su bariyerleri, tel çit, bank, çöp kutusu, hız kamerası, bölge levhaları ve ana kapının gövdesi, babası, DUR levhası yıkılır. Sokak lambası 20 km/s'nin altında arabayı durdurur, 20-38 arasında eğilir, üstünde kopar. Küçük eşya daha yavaşta savrulur. Ağır eşya arabayı daha çok yavaşlatır: 60 km/s ile lambaya vuran araç yaklaşık 44 ile sürer.
