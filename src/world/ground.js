@@ -10,6 +10,9 @@ export const CURB=.13;
 const YANSI=['#include <opaque_fragment>','#include <opaque_fragment>\ngl_FragColor.a=1.+gYan;'];
 /** Açık amfi: sahne düzlüğü, iki oturma kademesi, aradaki gezinti yolu ve en üstteki revaklı yürüyüş yolu */
 export const AMP={x:54.38,y:188.41,a:-.62,hw:1.72,y0:14.7,rise:.48,rows:10,s:1.2,r0:12,r1:24,r2:27.5,r3:39.5,R:47.5,top:24.3};
+/** Haritada bina altında kaldığı için çim görünen, ama üstü açık duran yerler: çevresindeki kampüs taşı buraya da serilir. Dörtgenler, [doğu, kuzey].
+ *  Diller Okulu: güney revağı, batı geçidi, avluda cam girişin iki yanı (duvarları blender/sl.blend çizer) */
+export const TAS=[[[-103.4,0.5],[-38.6,18.8],[-39.8,23.4],[-104.7,5.0]],[[-104.6,4.8],[-100.7,5.9],[-110.8,41.5],[-114.7,40.4]],[[-89.6,23.0],[-62.7,30.6],[-63.3,32.8],[-90.2,25.2]]];
 /** Helikopter pisti: arazi burada düzlenir */
 export const PAD={x:-62.4,y:217.8,R:10.4,h:0};
 /** r yarıçapında basamak kotu; düz: eğim çizgisi */
@@ -38,6 +41,12 @@ export class Ground{
     {const q=PAD,R0=q.R+1.4+CELL*1.5,R1=R0+11,i0=Math.floor((q.x-R1-X0)/CELL),i1=Math.ceil((q.x+R1-X0)/CELL),j0=Math.floor((-q.y-R1-Z0)/CELL),j1=Math.ceil((-q.y+R1-Z0)/CELL);let s=0,n=0;const each=f=>{for(let j=j0;j<=j1;j++)for(let i=i0;i<=i1;i++)f(j*NX+i,Math.hypot(X0+i*CELL-q.x,-(Z0+j*CELL)-q.y))};each((k,r)=>{if(r<q.R){s+=H[k];n++}});q.h=s/n;each((k,r)=>{if(r<R1)H[k]=lerp(q.h,H[k],smooth(R0,R1,r))})}
     this.sA=V(Int8Array,m.sA);this.sU=V(Int8Array,m.sU);this.cls=V(Uint8Array,m.cls);this.lakes=m.water.map(l=>{const P=l.p.map(q=>[q[0],-q[1]]),x=P.map(q=>q[0]),z=P.map(q=>q[1]);return{P,y:l.y,big:l.big,b:[Math.min(...x),Math.max(...x),Math.min(...z),Math.max(...z)]}});this.sahaDuz();this.kotKur();
   }
+  /** TAS dörtgenlerini taş yola çevirir: ayak sesi, çim ve arazi kotu haritadaki taş yolla aynı kuraldan gelir. Dönen: drape'in sereceği örgüler */
+  tasKur(){return this.tas=TAS.map(q=>{const P=q.map(p=>[p[0],-p[1]]),x=P.map(p=>p[0]),z=P.map(p=>p[1]);
+    for(let j=Math.floor(Math.min(...z)-Z0);j<=Math.max(...z)-Z0;j++)for(let i=Math.floor(Math.min(...x)-X0);i<=Math.max(...x)-X0;i++){const X=X0+i+.5,Z=Z0+j+.5,k=j*GX+i;if(this.cls[k]&3||!inPoly(X,Z,P))continue;this.cls[k]=2;this.sU[k]=-20*clamp(polyDist(X,Z,P),.5,6)}this.bare(q);
+    const[A,B,C,D]=q,n=Math.ceil(Math.hypot(B[0]-A[0],B[1]-A[1])/1.5),m=Math.ceil(Math.hypot(D[0]-A[0],D[1]-A[1])/1.5),v=[],I=[];
+    for(let j=0;j<=m;j++)for(let i=0;i<=n;i++)for(const k of[0,1])v.push(lerp(lerp(A[k],B[k],i/n),lerp(D[k],C[k],i/n),j/m));
+    for(let j=0;j<m;j++)for(let i=0;i<n;i++){const a=j*(n+1)+i,b=a+n+1;I.push(a,a+1,b+1,a,b+1,b)}return[new Float32Array(v),new Uint32Array(I)]})}
   /** Spor sahaları terazide durur: saha tek kota iner, çevresi çim şevle araziye bağlanır. Asfalta yaklaşınca etki azalıp biter, yol yerinde kalır */
   sahaDuz(){for(const q of this.m.pitch){if(q[0][1]>1000)continue;/* güney parçası kendi arazisini kullanır */const P=q.map(p=>[p[0],-p[1]]),x=P.map(p=>p[0]),z=P.map(p=>p[1]),H=this.H,L=[],buyuk=Math.max(...z)-Math.min(...z)>80,pay=buyuk?4.2:.8;let s=0,n=0;/* halı sahanın yanından yaya yolu geçer, payı dardır */
     for(let j=Math.floor((Math.min(...z)-14-Z0)/CELL);j<=(Math.max(...z)+14-Z0)/CELL;j++)for(let i=Math.floor((Math.min(...x)-14-X0)/CELL);i<=(Math.max(...x)+14-X0)/CELL;i++){const X=X0+i*CELL,Z=Z0+j*CELL,ic=inPoly(X,Z,P),d=polyDist(X,Z,P)*(ic?-1:1);if(d>14)continue;const k=j*NX+i;if(ic){s+=H[k];n++}L.push([k,d,this.dA(X,Z)])}
@@ -72,7 +81,7 @@ export class Ground{
   /** ağaç, lamba vb. için boş mu */
   kind(x,z){return this.c(x,z)&(1|2|8|16|32|64|128)?1:0}
   isWood(x,z){return this.c(x,z)&4?1:0}
-  verts([o,n,oi,ni]){return[new Float32Array(this.bin,o,n),new Uint32Array(this.bin,oi,ni)]}
+  verts(e){if(e.length===2)return e;const[o,n,oi,ni]=e;return[new Float32Array(this.bin,o,n),new Uint32Array(this.bin,oi,ni)]}
 
   /** önceden üçgenlenmiş düz örgüyü araziye oturtur */
   drape(list,mat,lift,scene,shadow=true,fine=0,tur=null,tas=false){
@@ -112,7 +121,7 @@ export class Ground{
     const t=new THREE.DataTexture(kes,GX,GZ,THREE.RedFormat);t.magFilter=t.minFilter=THREE.LinearFilter;t.unpackAlignment=1;t.needsUpdate=true;return t}
 
   buildTerrain(scene){
-    const kn=this.kesDoku();
+    this.tasKur();const kn=this.kesDoku();
     const st=new THREE.Texture(this.splatImg);st.flipY=false;st.colorSpace=THREE.NoColorSpace;st.anisotropy=8;st.generateMipmaps=true;st.minFilter=THREE.LinearMipmapLinearFilter;st.needsUpdate=true;this.splatTex=st;if(PHONE){this.splatImg=null;st.onUpdate=()=>{st.source.data=null;st.onUpdate=null}}
     const mk=out=>patch(new THREE.MeshStandardMaterial({roughness:.95}),{key:'terrain'+out,
       uniforms:{tS:{value:st},tG:{value:this.grassTex=tex('textures/grass_diff.webp')},tGn:{value:tex('textures/grass_nor.webp',{srgb:false})},tA:{value:tex('textures/asphalt_diff.webp')},tP:{value:tex('textures/paving_diff.webp')},tK:{value:kn},uB:{value:new THREE.Vector4(X0,Z0,GX,GZ)}},
@@ -193,7 +202,7 @@ export class Ground{
           vec3 ot=mix(mix(vec3(.53,.94,.26)*gl*1.40,vec3(.88,.95,.40)*gl*1.36,smoothstep(.50,.92,m1*.6+m2*.5)),g0,.14)*(.72+.5*m2); float ct=smoothstep(1.45,1.55,t); p=mix(p,ot,ct); gNk*=1.-ct;}`}
         diffuseColor.rgb=p*(1.-.34*uWet); gYan=uWet*.32${red?'':'*(1.-step(1.5,vA.y))'};`],
        ['#include <roughnessmap_fragment>','float roughnessFactor=mix(.85,.40,uWet);'],nf,YANSI]});
-    const tur=this.tur=this.yayaTuru();this.drape(m.mesh.asphalt,this.roadMat,0,scene);this.drape(m.mesh.walk,pav('walk','1.9',false),CURB,scene,true,0,tur.walk);this.drape(m.mesh.pave,pav('pave','2.4',true),.04,scene,true,0,tur.pave,true);
+    const tur=this.tur=this.yayaTuru();this.drape(m.mesh.asphalt,this.roadMat,0,scene);this.drape(m.mesh.walk,pav('walk','1.9',false),CURB,scene,true,0,tur.walk);this.drape([...m.mesh.pave,...this.tas],pav('pave','2.4',true),.04,scene,true,0,tur.pave,true);
     this.pitchMat=patch(new THREE.MeshStandardMaterial({roughness:.95}),{key:'pitch',v:vs,f:[['#include <common>','#include <common>\nvarying vec3 vW; uniform sampler2D tNoise;'],['#include <map_fragment>',`vec2 w=mat2(.978,.208,-.208,.978)*vW.xz; float s=smoothstep(-.05,.05,sin(w.y*3.14159/5.)); float n=texture2D(tNoise,vW.xz*1.7).b,n2=texture2D(tNoise,vW.xz/19.).r;
         diffuseColor.rgb=mix(vec3(.045,.16,.05),vec3(.07,.22,.065),s)*(.75+.5*n)*(.8+.4*n2);`]]});
     this.drape(m.mesh.pitch,this.pitchMat,.07,scene,true,3);

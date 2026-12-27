@@ -652,11 +652,27 @@ Görev planında yazmayan her karar buraya girer. Yeni kayıt **en alta** ekleni
 - **Karar:** Bilgisayara karşı eleme ve odadaki Klasik yarış değişmedi.
 - **Etkisi:** Y1 (#33); `src/eleme.js` (`hakemKarar`), `src/game/race.js`, `src/net.js` (`GECIKME`)
 
+## 2026-12-27 · Diller Okulu dıştan gerçeğine göre yenilendi
+- **Kim:** Claude, onaysız (N10, #77)
+- **Karar:** Bina Street View ve uydu görüntüsünden ölçülerek baştan çizildi. Batıdaki sütunlu geçit, kuzeybatıdaki geçit ağzı, avludaki cam giriş, çatıdaki yüksek bölüm ve iki cam kule eklendi.
+- **Karar:** Batı geçidi ve güney revağı açık: altından yürünür. Batı kapısı geçidin iç duvarına, güneydoğu kapısı revağın arka duvarına alındı. Güneybatıdaki kapı kalktı, gerçekte yerinde geçit var.
+- **Karar:** Parapet 24,2 yerine 24,6 m. Fotoğrafta zeminden parapete 10,2 m ölçüldü.
+- **Karar:** Geçitlerin altı haritada çim. Harita dosyaları tek elde olduğu için taş zemin oyun açılırken serilir (`TAS`). Harita yeniden üretilirse bu adım aynen çalışır.
+- **Etkisi:** N10 (#77); `blender/sl.blend`, `public/m/bina/sl.z`, `public/m/yaya.z` (beş nokta), `src/world/ground.js`, `tools/test-sim.mjs`, `docs/raporlar/77-diller-okulu.md`
+
 ## 2026-12-27 · Araçların altında temas gölgesi
 - **Kim:** Çağdaş istedi (arabalar uçuyormuş gibi duruyordu); ayrıntılar Claude, onaysız
 - **Karar:** Sürülen, trafikteki, park etmiş ve NPC araçların altına, tekerlerin dibinde koyulaşan yumuşak bir karartı kondu. Her kalitede ve telefonda açıktır, ayarı yoktur. Araç havalanınca yerde kalır ve söner, uzakta (60-110 m) kaybolur. Bisiklet ve skuterde yoktur.
 - **Neden:** Güneş gölgesi vardı ama yana düşüyor; akşam, gölgede ve kapalı havada aracın altı aydınlık kalıyordu. Köşe gölgesi "Hızlı"da ve telefonda kapalı, açıkken de yetmiyordu. Otopark sahnesinde 10 kadar ek çizim, kare süresinde ölçülebilir artış yok ("Dengeli").
 - **Etkisi:** `src/car/temas.js` (yeni), `src/car/model.js`, `src/game/cars.js`, `src/world/parca.js`. Görev numarası yok
+
+## 2026-12-27 · Yüksek hızda dönüş dalgalanmaz
+- **Kim:** İşi Çağdaş tanımladı (Y10, #158), görevin alınmasını Batu ya da Kutlu onayladı (Çağdaş iletti). Sayılar ve ayrıntılar Claude, onaysız
+- **Karar:** Araba yolun tutabildiğinden hızlı dönünce yalnız fazlası sönümlenir. Asıl neden kayma yardımı değil bu savrulmaydı; yardım kapatılınca da dalgalanma sürüyordu.
+- **Karar:** Kayma yardımının eşiği yalnız oyuncu viraja kırarken yükselir. Her durumda yükseltmek denendi ve bırakıldı: darbeden sonra araba daha geç toparlanıyordu.
+- **Karar:** Sönüm 65 km/s'in altında çalışmaz, yavaş virajda arkadan itişli arabaların gazla kayması kalır.
+- **Yan etkisi:** Yüksek hızda yalnız tuşa basılı tutarak drift puanı alınamaz, el freniyle alınır.
+- **Etkisi:** Y10 (#158), Y6 (#151); `src/car/physics.js` (`DENGE`, `denge`), `src/game/setup.js`, `docs/raporlar/158-donus-dalgalanmasi.md`
 
 ## 2026-12-27 · Suda düzlemsel yansıma
 - **Kim:** Yansımayı ve Dengeli ile Yüksek'te açık olmasını Çağdaş istedi, oyunda deneyip görünümü onayladı; ayrıntılar Claude, onaysız
