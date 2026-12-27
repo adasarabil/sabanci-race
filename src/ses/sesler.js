@@ -23,6 +23,13 @@ export const LISTE={
   mesaj:{c:'zil',v:.19,ara:.4,n:[[0,1047,.14,1],[.11,1568,.30,.9]],ne:'telefona mesaj'},
   sohbet:{c:'cam',v:.16,ara:.2,n:[[0,1319,.10,1]],ne:'odada yazı'},
   davet:{c:'zil',v:.22,n:[[0,784,.18,1],[.14,1047,.18,1],[.28,784,.30,.8]],ne:'arkadaş oyuna çağırıyor'},
+  // telefonda seçilen bildirim ve zil sesleri (TELEFON)
+  bilDamla:{c:'cam',v:.21,ara:.4,n:[[0,1568,.07,.8],[.075,2093,.20,1]],ne:'bildirim: Damla'},
+  bilTahta:{c:'cam',v:.24,ara:.4,n:[[0,523,.10,.9],[.10,659,.10,.9],[.20,784,.24,1]],ne:'bildirim: Tahta'},
+  bilKus:{c:'duduk',v:.10,ara:.4,n:[[0,2637,.04,.8],[.07,3136,.05,1],[.17,2794,.04,.8],[.24,3322,.09,1]],ne:'bildirim: Kuş'},
+  zilMarimba:{c:'cam',v:.23,n:[523,784,659,1047,784,659,880,784].map((f,i)=>[i*.15,f,i===7?.40:.16,i%2?.85:1]),ne:'zil: Marimba'},
+  zilMelodi:{c:'zil',v:.19,n:[[0,880,.20,.9],[.18,1109,.20,.9],[.36,1319,.30,1],[.66,1109,.18,.8],[.84,1480,.22,.9],[1.05,1319,.55,1]],ne:'zil: Melodi'},
+  zilEski:{c:'metal',v:.12,n:Array.from({length:28},(_,i)=>[i*.045+(i>13?.35:0),i%2?1661:2093,.05,1]),ne:'zil: Eski telefon'},
   cagri:{c:'cam',v:.20,n:[[0,587,.10,1],[.10,784,.16,1]],ne:'araban geldi'},
   // para ve ödül
   para:{c:'metal',v:.17,n:[[0,1976,.10,1],[.075,2637,.34,1]],ne:'para harcandı ya da kazanıldı'},
@@ -58,6 +65,8 @@ export const LISTE={
   stilBanka:{c:'zil',v:.20,n:[[0,988,.10,.7],[.07,1319,.12,.8],[.14,1976,.46,1]],ne:'zincir hesaba geçti'},
   stilKoptu:{c:'tak',v:.30,n:[[0,3000,.05,1,700],[.05,2200,.07,.8,500],[.12,1500,.16,.7,240]],ne:'zincir kırıldı'},
   flas:{c:'tak',v:.30,n:[[0,5200,.03,1],[.09,5200,.05,.8]],ne:'hız kamerası'}};
+/** oyuncunun telefonda seçebildiği sesler: olay -> [ses, görünen ad]; boş ad sessizdir. Seçim Sound.secim'dedir, kod yine olayın adıyla ister */
+export const TELEFON={mesaj:[['mesaj','Klasik'],['bilDamla','Damla'],['bilTahta','Tahta'],['bilKus','Kuş'],['','Sessiz']],davet:[['davet','Klasik'],['zilMarimba','Marimba'],['zilMelodi','Melodi'],['zilEski','Eski telefon'],['','Sessiz']]};
 const son=new Map();
 /** sesi kur; c ses bağlamı, hedef çıkış düğümü, nb gürültü kaydı. perde: frekans katı, siddet: düzey katı. Çalındıysa bitiş süresini, tekrar aralığına takıldıysa 0 döndürür */
 export function kur(c,hedef,nb,ad,{perde=1,siddet=1}={}){const s=LISTE[ad];if(!s)throw new Error('Ses listesinde yok: '+ad);const t0=c.currentTime,o=son.get(ad);if(s.ara&&o!==undefined&&t0>=o&&t0-o<s.ara)return 0;son.set(ad,t0);

@@ -19,6 +19,7 @@ import {gorevYazi} from '../gorev/oyunda.js';
 import {arabada} from './bakis.js';
 import {unlock,lock} from './onfoot.js';
 import {gpsTo,kanal,mapOpen} from './roam.js';
+import {duvarFoto,duvarSil,duvarYap,telefonum} from './telefonum.js';
 import {giris,okunmamisYazi,yazilar,yaziOkundu} from './sohbet.js';
 import {S,D,foot,nav,net,opt,seen,ski,snd,store,ui,who} from './state.js';
 
@@ -132,9 +133,9 @@ export const cepYeniYazi=()=>{if((aMod||S.map===3)&&tikler.includes(yazismaTik))
 function kamera(ic){const o=fotoOlur(),c=el('div','cl'),r=el('div','row');c.append(el('b','','Fotoğraf çek'),el('span','',o?'Vizörde sürükleyerek bak, tekerlekle ya da + ile yakınlaş.':'Fotoğraf çekmek için arabadan in.'));r.append(dug('Arka kamera',()=>fotoAc(false),'go',!o),dug('Özçekim',()=>fotoAc(true),'',!o));c.append(r);ic.append(c)}
 const tarih=f=>new Date(f.id).toLocaleDateString('tr',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'});
 async function galeri(ic){const kap=el('div');ic.append(kap);const L=await fotolar();if(!kap.isConnected)return;
-  if(resim){const i=L.findIndex(f=>f.id===resim),f=L[i];if(!f){resim=null;yenile();return}const m=el('img','fb1'),r=el('div','row'),a=adres(f.blob);m.src=a;m.alt=f.yer;let emin=false;const s=dug('Sil',async()=>{if(!emin){emin=true;s.textContent='Silinsin mi?';setTimeout(()=>{emin=false;s.textContent='Sil'},3000);return}await fotoSil(f.id);resim=null;yenile()});
-    r.append(dug('İndir',()=>{const d=el('a');d.href=a;d.download=`sabanci-race-${new Date(f.id).toISOString().slice(0,19).replace(/[T:]/g,'-')}.jpg`;document.body.append(d);d.click();d.remove()},'go'),s);const y=el('div','row');y.append(dug('Önceki',()=>{resim=L[i-1].id;yenile()},'',i<1),dug('Sonraki',()=>{resim=L[i+1].id;yenile()},'',i>=L.length-1));
-    kap.append(m,el('p','al',`${f.yer}, ${tarih(f)}`),r,y);return}
+  if(resim){const i=L.findIndex(f=>f.id===resim),f=L[i];if(!f){resim=null;yenile();return}const m=el('img','fb1'),r=el('div','row'),a=adres(f.blob);m.src=a;m.alt=f.yer;let emin=false;const s=dug('Sil',async()=>{if(!emin){emin=true;s.textContent='Silinsin mi?';setTimeout(()=>{emin=false;s.textContent='Sil'},3000);return}await fotoSil(f.id);duvarSil(f.id);resim=null;yenile()});
+    r.append(dug('İndir',()=>{const d=el('a');d.href=a;d.download=`sabanci-race-${new Date(f.id).toISOString().slice(0,19).replace(/[T:]/g,'-')}.jpg`;document.body.append(d);d.click();d.remove()},'go'),s);const w=dug(duvarFoto(f.id)?'Duvar kağıdın bu':'Duvar kağıdı yap',()=>{duvarYap(f.id);w.textContent='Duvar kağıdın bu';w.disabled=true},'',duvarFoto(f.id)),wr=el('div','row');wr.append(w);const y=el('div','row');y.append(dug('Önceki',()=>{resim=L[i-1].id;yenile()},'',i<1),dug('Sonraki',()=>{resim=L[i+1].id;yenile()},'',i>=L.length-1));
+    kap.append(m,el('p','al',`${f.yer}, ${tarih(f)}`),r,wr,y);return}
   if(!L.length){kap.append(el('p','al','Henüz fotoğraf yok.'),dug('Kamerayı aç',()=>fotoAc(false),'go',!fotoOlur()));return}
   const g=el('div','fgr');for(const f of L){const b=dug('',()=>{resim=f.id;yenile()});b.setAttribute('aria-label',`${f.yer}, ${tarih(f)}`);b.style.backgroundImage=`url(${adres(f.blob)})`;g.append(b)}kap.append(el('p','al',`${L.length} fotoğraf. Yalnız bu tarayıcıda durur, saklamak istediğini indir.`),g)}
 const UYG=[
@@ -146,5 +147,6 @@ const UYG=[
   {ad:'Müzik',yaris:1,renk:'#d6336c',d:'M9 3l11-2v14a3.500 3 0 1 1-2-2.700V6l-7 1.300V18a3.500 3 0 1 1-2-2.700z',kur:muzik},
   {ad:'Banka',renk:'#c92a2a',d:'M12 2l10 5v2H2V7zM4 11h3v7H4zM10.500 11h3v7h-3zM17 11h3v7h-3zM2 20h20v2H2z',kur:banka},
   {ad:'Görevler',renk:'#e8860c',d:'M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zM10.500 16.500l7-7-1.700-1.700-5.300 5.300-2.300-2.300-1.700 1.700z',kur:gorevler},
-  {ad:'SuCourse',renk:'#0b1f4d',d:'M12 3l11 5.500-11 5.500L1 8.500zM5 12.500l7 3.500 7-3.500V17c0 1.700-3.500 3.500-7 3.500S5 18.700 5 17z',kur:sucourse}];
+  {ad:'SuCourse',renk:'#0b1f4d',d:'M12 3l11 5.500-11 5.500L1 8.500zM5 12.500l7 3.500 7-3.500V17c0 1.700-3.500 3.500-7 3.500S5 18.700 5 17z',kur:sucourse},
+  {ad:'Telefonum',renk:'#5c677d',d:'M7 2h10a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zM7.500 5v12h9V5zM10.500 18.600v1.400h3v-1.400zM12 7.200l1.100 2.300 2.500.300-1.800 1.700.500 2.500-2.300-1.200-2.300 1.200.500-2.500-1.800-1.700 2.500-.300z',kur:ic=>telefonum(ic,{el,dug,adres})}];
 D.kulak=!!store.get('kulak',false);
