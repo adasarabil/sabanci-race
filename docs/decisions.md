@@ -403,6 +403,12 @@ Görev planında yazmayan her karar buraya girer. Yeni kayıt **en alta** ekleni
 - **Karar:** Doğudaki çiçeklik teras yapılmadı ve güney ile batıda alt pencereler gerçeğinden basık kaldı: oyunun zemini orada gerçeğinden yüksek, düzeltmek arazi işidir.
 - **Etkisi:** N3 (#70), M2 (iç mekân), revaklı öteki binalar (N5-N7); `blender/bilgi-merkezi.blend`, `blender/coffy.blend`, `tools/bina.mjs`, `tools/bina.py`, `tools/build-map.py`, `src/world/interiors.js`, `public/m/yaya.z`, `docs/raporlar/70-bilgi-merkezi.md`
 
+## 2026-12-27 · N4 yemekhane ve büyük merdivenden başlıyor, zemin de kapsamda
+- **Kim:** Batu; Claude önerdi, Batu onayladı
+- **Karar:** N4 (#71) önce binanın kuzeydeki kubbeli bölümünü (yemekhane) ve büyük merdiveni yapar. Güney kanat ve `universite-merkezi-2` sonraya kalır, görev onlar bitmeden kapanmaz.
+- **Karar:** #71 "zemine dokunma, ayrı görev aç" diyordu. Yemekhanenin çevresindeki zemin de bu görevde değişir.
+- **Neden:** Bina, merdiven ve zemin birbirine oturuyor; ayrı görevde yapılırsa duvar dibi ve basamaklar iki kez düzeltilir.
+- **Etkisi:** N4 (#71), M4 (#32), harita dosyaları; `tools/build-map.py`, `blender/universite-merkezi.blend`, `blender/buyuk-merdiven.blend`
 ## 2026-12-27 · 31'den büyük duruşlar ağda ayrı alanda gider
 - **Kim:** İşi Batu tanımladı (B5, #68); yöntemi Claude seçti, onaysız
 - **Karar:** Duruşun kendisi durum dizisinin sonuna eklenen 30. alanda gider. 21. alan aynı kaldı: eski sürüm onu okumaya devam eder.
@@ -426,6 +432,19 @@ Görev planında yazmayan her karar buraya girer. Yeni kayıt **en alta** ekleni
 - **Karar:** Ortak arayüz kuralları (C8, #69) henüz çıkmadığı için bugünkü telefon görünümüne uyuldu; kurallar çıkınca elden geçer.
 - **Etkisi:** G3 (#18), G5, G6; `src/gorev/defter.js`, `src/game/phone.js`, `docs/gorevler.md`
 
+## 2026-12-27 · Üniversite Merkezi'nde üst meydan ve kapanan kuzey kapısı (#71)
+- **Kim:** Batu; Claude önerdi, Batu onayladı. Son iki madde Claude, onaysız
+- **Karar:** İki bina arasındaki dış merdiven de N4'te yapılır, çimdeki büyük merdivenle birlikte. Yemekhanenin üst meydana açılan kapıları şimdilik kapalı görünür, içeri girişi M4'e (#32) kalır.
+- **Karar:** Çimdeki merdivenin basamakları renkli olur, aynı renkten birkaç basamak art arda gelir.
+- **Karar:** Yemekhanenin eski kuzey kapısı kapandı: önü bir kat yukarıda kaldı. İçerideki koridor duruyor, ucunda dükkânlara giden kapı kapalı görünür. Akbank ve Şok'un batı kapısı aynı.
+- **Karar:** Yaya tarifi yemekhaneye yalnız ana kapıdan girer.
+- **Etkisi:** N4 (#71), M4 (#32); `tools/build-map.py`, `src/world/interiors.js`, `public/m/yaya.z`, `docs/raporlar/71-universite-merkezi.md`
+
+## 2026-12-27 · Çimdeki renkli merdiven kodla çiziliyor (#71)
+- **Kim:** Claude, onaysız; renkli olmasını Batu onayladı
+- **Karar:** Merdiveni `blender/buyuk-merdiven.blend` değil `src/world/renkli.js` çizer. Merdivenler oyuna zaten harita listesinden geliyor, `npm run bina` bu dosyayı aktarmıyor. Blender dosyası eski, gri hâliyle kalır.
+- **Karar:** Yan duvarlardan yürüyerek geçilmez; merdivene alttan ya da üstten girilir.
+- **Etkisi:** N4 (#71), D4 (#30); `tools/build-map.py`, `docs/raporlar/71-universite-merkezi.md`
 ## 2026-12-27 · Ana giriş fotoğraftan yenilendi
 - **Kim:** İşi Batu tanımladı (N8, #75); ayrıntılar Claude, onaysız
 - **Karar:** Duvarların üstü artık düz. Oyunda kapıdan uca doğru 4,7 metreden 2,7 metreye iniyordu; gerçekte 4,5 metrede düz gidiyor, uca yakın 70 cm'lik tek basamakla alçalıyor. Kulübe 3,9 yerine 4,7 metre.
@@ -433,6 +452,12 @@ Görev planında yazmayan her karar buraya girer. Yeni kayıt **en alta** ekleni
 - **Karar:** Kapıların arkası boş, içeri girilmez. Tabanlar, zemin, bariyer ve kimlik kontrolü aynı kaldı.
 - **Etkisi:** N8 (#75); `blender/ana-giris*.blend`, `public/m/bina/ana-giris*.z`, `src/world/spots.js`; `src/world/landmarks.js`'teki eski çizimi kalktı
 
+## 2026-12-27 · Yemekhanenin ana kapısı ortada, oyuna özel farkı kalktı (#71)
+- **Kim:** Claude, onaysız
+- **Karar:** `blender/oyun/universite-merkezi.z` silindi. Kapıyı 3 m kuzeye kaydırıyor ve eski duvarı geri getiriyordu; fotoğrafta kapı ortada. Bina artık doğrudan `.blend` dosyasından gelir.
+- **Karar:** Gerçekte binada yalnız "SABANCI ÜNİVERSİTESİ" yazıyor. Oyunda bulunabilsin diye "YEMEKHANE" küçük harflerle saçağın alnında kaldı.
+- **Karar:** Girişteki ayaklar duvarın önüne eklendi, kapı gerçekteki gibi içeri çekilmedi: taban çizgisi ve salon yerinde kalsın diye.
+- **Etkisi:** N4 (#71), M4; `blender/README.md`, `src/world/interiors.js`, `public/m/yaya.z`
 ## 2026-12-27 · Birlikte oyunda arkadaşın arabası itilir, "Tekrar" arkadaşa gider
 - **Kim:** İşi Batu tanımladı (B1, #35); ayrıntılar Claude, onaysız
 - **Sorun:** Arkadaşın arabası benim ekranımda duvar gibiydi. Çarpan araç orada durduğu için arkadaşa da "gelip duran bir araba" gidiyordu: 40 km/s ile çarpınca 9 cm oynuyordu.
