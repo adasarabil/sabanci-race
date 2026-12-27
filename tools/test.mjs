@@ -25,6 +25,7 @@ import {LISTE,TELEFON} from '../src/ses/sesler.js';
 import {ONEKLER,SURUM,YERLER,kayitAc} from '../src/kayit.js';
 import {PARA0,bakiye,islem,tl} from '../src/para.js';
 import {Karne,ZORUNLU} from '../src/oyun/oyun.js';
+import {Exam} from '../src/oyun/exam.js';
 import {devamOku} from '../src/devam.js';
 import {ADIM,IPUCU,Rehber} from '../src/rehber.js';
 import {adresBul} from './tunel.mjs';
@@ -77,6 +78,8 @@ binaNode();const[bufe,yeni]=await Promise.all(['kiosks','yeni'].map(f=>import(`.
 {const p=bas('parca.z').p,eksik=p.filter(q=>q.k===0&&!p.some(r=>r.ad===q.ad&&r.k===1)),agir=p.filter(q=>q.i[1]/3>1500);ok(!eksik.length&&!agir.length,'parca.z',p.length/2+' parça, uzak hâlleri var, hepsi 1500 üçgenin altında')}
 
 console.log('Tavla');
+{/* sınavı baştan sona oynar: doğru şıkka tam zamanında basan geçer, hiç basmayan kalır; ikisinde de sınav kapanır */const oyna=bas=>{const ses=[];let son=null;const e=new Exam({exam(){},examMark(){},examRing(){}},{cal:a=>ses.push(a)},f=>son=f);e.start();for(let i=0;i<9000&&!e.fin;i++){e.step(.02);if(bas&&e.k&&!e.k.trap&&!e.done&&e.t>=e.T)e.key('ABCD'[e.k.a])}return{son,ses:ses.at(-1)}};
+  let g,k,h='';try{g=oyna(1);k=oyna(0)}catch(e){h=e.message}ok(!h&&g.son?.ok&&g.ses==='kazan'&&k.son?.ok===false&&k.ses==='kaybet','final sınavı',h||`geçen ${g.son?.s}, kalan ${k.son?.s}; ikisinde de sınav bitiyor`)}
 {const t=tavlaTest();ok(!t.bad.length,'kurallar',t.bad.length?t.bad.join('; '):t.ne)}
 
 console.log('Tepsi');
