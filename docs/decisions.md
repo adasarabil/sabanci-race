@@ -765,3 +765,9 @@ Görev planında yazmayan her karar buraya girer. Yeni kayıt **en alta** ekleni
 - **Karar:** Yarışta, işte, sınavda ve mini oyunda hız, drift ve korna suç sayılmaz.
 - **Neden:** Her hız yapana ceza gelse oyunun en eğlenceli yanı cezalandırılırdı.
 - **Etkisi:** G8 (#187), AS25'in güvenlik kısmı; `src/tutanak.js`, `src/game/guvenlik.js`, `src/game/posta.js`, `src/css/guvenlik.css` (yeni), `src/world/raid.js`, `src/game/phone.js`, `src/game/mesaj.js`, `src/denge.js`
+
+## 2026-12-27 · Öğrenci Birliği'nde Arda Belli
+- **Kim:** Arda istedi; yerini, kıyafetini, elindekileri ve yanına gidilip konuşulmasını kendisi seçti. Sözleri Claude yazdı, onaysız
+- **Karar:** Arda siyah duvara yaslanır, sigara içer, elinde beyaz güller vardır. Saate bağlı değildir, hep oradadır. Görev vermez, yalnız sohbet eder.
+- **Karar:** Kalabalıktan ayrı, oyuncuların ayrıntılı modeliyle çizilir. Görünüşü için karakter ekranına üç seçenek eklendi: Krem renk, Sarmaşık desen, Siyah kısa çorap. Bunları herkes kullanabilir.
+- **Etkisi:** `src/world/arda.js` (yeni), `src/world/durus.js` (32 numaralı duruş), `src/world/hero.js`, `src/karakter/karakter.js`, `src/world/ic/uc-ogrenci-birligi.js`
