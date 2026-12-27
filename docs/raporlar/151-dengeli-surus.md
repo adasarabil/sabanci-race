@@ -44,3 +44,11 @@ i20, Kalos, Seal U ve Qashqai ile beş rotada tur süresi en çok %1 değişti (
 **Beklendiği gibi çıkmayan:** aynı arabada gaza basmak viraj gücünü ölçülür biçimde düşürmüyor, bu arabaların gücü buna yetmiyor. "Dışarı açılma" arkanın artık kaçmamasından geliyor. Abartmak için yapay bir kuvvet eklenmedi.
 
 **Duran sorun:** 130 km/s'de tam kırmada dönüş hâlâ dalgalanıyor (i20 saniyede 32 dereceden 5'e düşüyor). Nedeni çekiş değil, kayma yardımı.
+
+## Oyunda deneme
+
+Tarayıcıda, taklit edilen tuş ve dokunma olaylarıyla; yönü yapay zekâ seçti, süre oyun süresidir.
+
+- **Klavye, i20, 3 rakiple Kampüs çevresi:** üç tur 84,7, 82,7 ve 82,7 sn. Hata yok.
+- **Dokunmatik (`?mobil`), Kalos, on dakika gezinti:** 10,75 km, en çok 110 km/s, sürenin %0,5'i çimde. Takılma ve hata yok.
+- Gerçek oyun kolu, gerçek telefon ve insan eliyle uzun sürüş denenmedi.
