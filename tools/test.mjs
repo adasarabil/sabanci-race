@@ -205,6 +205,20 @@ console.log('Garaj kamerası');
   ok(!duvar.length,'duvar',duvar.length?duvar.length+' açıda duvarda: '+duvar.slice(0,4).join(' '):'her açıda odanın içinde ya da açık kapının önünde');
   ok(yakin>2.9&&sicra<.05,'uzaklık',`en yakın ${yakin.toFixed(2)} m, derecenin onda birinde en çok ${(sicra*100).toFixed(1)} cm değişir`)}
 
+console.log('Para ve arabalar');
+{const {ARABA,HAFTA,MADALYA,SURE,TEKRAR,YIYECEK,fiyat,kazan,madalya,madalyaOdul,dersOdul,yarisOdul}=await import('../src/denge.js'),{binilecek,galeriKur,garaj,hedef,sahip,satinAl}=await import('../src/galeri.js'),{SPECS}=await import('../src/car/physics.js'),{bilgi}=await import('../src/canta.js'),D=await import('./denge.mjs');
+  const dep=o=>{const m=new Map(Object.entries(o||{}));return{getItem:k=>m.get(k)??null,setItem:(k,v)=>m.set(k,String(v)),removeItem:k=>m.delete(k),key:i=>[...m.keys()][i]??null,get length(){return m.size}}},ac=(mod,o)=>{const s=kayitAc(dep(o));s.mod(mod);return s},R=camp.routes.map(r=>kisa(r.n));
+  ok(Object.keys(SPECS).every(k=>k in ARABA)&&Object.keys(ARABA).length===Object.keys(SPECS).length&&R.every(r=>SURE[r]?.length===3&&SURE[r][0]>SURE[r][1]&&SURE[r][1]>SURE[r][2]),'tablo','her arabanın fiyatı, her rotanın madalya süresi var');
+  ok(bilgi(['Su',0]).fiyat===YIYECEK.Su&&bilgi(['Red Bull',0]).fiyat===65&&bilgi(['Red Bull',0]).etki[0]===1.4,'yiyecek','fiyatlar tablodan, etkileri çantadan');
+  {const s=ac('yaris');galeriKur(s,R);const once=garaj(s).join(),h=hedef(s),az=satinAl(s,'city','x');s.set('atm',2600);const al=satinAl(s,'city','Honda City'),iki=satinAl(s,'city','x');ok(once==='kalos,i20,vitara'&&h.k==='city'&&h.eksik===ARABA.city-PARA0&&!az&&al&&!iki&&s.get('atm')===2600-ARABA.city&&sahip(s,'city'),'satın alma','para yetmeyince olmaz, iki kez para istemez');
+    ok(binilecek(s,'sahmeran')==='city'&&binilecek(s,'i20')==='i20','binilecek araba','kilitliyse eldekilerin en değerlisi');s.mod('sandbox');ok(sahip(s,'sahmeran'),'Sandbox','kilit yok');s.mod('hayat');galeriKur(s,R);ok(garaj(s).join()==='kalos'&&fiyat('i20','hayat')>0&&fiyat('i20','yaris')===0,'Kampüs hayatı','garajı ayrı, Kalos ile başlar')}
+  {const s=ac('yaris');s.set('best_'+R[0]+'_poyraz',80);galeriKur(s,R);s.set('best_'+R[1]+'_karaca',60);galeriKur(s,R);s.mod('hayat');s.set('tune_byd','10000000');s.set('devam',{car:'jetta'});galeriKur(s,R);const g=garaj(s).join();s.mod('yaris');ok(garaj(s).join()==='kalos,i20,vitara,poyraz'&&g==='kalos,jetta,byd','eski oyuncu','kullandığı arabalar kalır, sonradan ödünç binilen sayılmaz')}
+  {const s=ac('yaris'),a=TEKRAR.concat(.4).map(()=>kazan(s,'x','a',1000));ok(a.join()==='1000,850,700,550,400,400'&&kazan(s,'x','b',1000)===1000&&kazan(s,'x','a',1000)===1000&&s.get('atm')===PARA0+5900,'aynı iş üst üste','giderek az verir, başka iş yapınca düzelir')}
+  ok(yarisOdul(4000,1,1)===400&&yarisOdul(4000,4,1)===80&&yarisOdul(4000,1,2)===540&&dersOdul(59)===0&&dersOdul(100,true)===330&&HAFTA[0]>yarisOdul(6200,1,2),'ödüller','yola, sıraya ve zorluğa göre');
+  ok(madalya(R[0],500)===0&&madalya(R[0],SURE[R[0]][0])===1&&madalya(R[0],10)===3&&madalyaOdul(0,3)===MADALYA.reduce((a,b)=>a+b)&&madalyaOdul(3,3)===0,'madalyalar','altını doğrudan alan aradakileri de alır');
+  const T=await D.olc(),y=D.yarisHizi(T.kalos)*60,h=D.hayatHizi()*60,K=D.koleksiyon(T),ilk=(ARABA.city-PARA0)/y*60,son=K.at(-1)[2]/60;ok(T.kalos.every((r,i)=>r.t[0]<SURE[R[i]][0])&&T.sahmeran.every((r,i)=>r.t[1]>SURE[R[i]][2]*.94),'madalya süreleri','bronz Kalos\'la alınır, altın kolay gelmez');
+  ok(y>4000&&y<7000&&h>2000&&h<4500&&ilk<15&&son>10&&son<30,'denge',`saatte Yarış ${Math.round(y)}, Kampüs hayatı ${Math.round(h)} ₺; ilk araba ${Math.round(ilk)} dk, hepsi ${son.toFixed(0)} saat`)}
+
 // aşağıdaki dosyalar three.js'i de çağırır: tarayıcı olmadığı için boş bir tuval verilir
 globalThis.document={createElement:()=>({getContext:()=>new Proxy({},{get:()=>()=>{},set:()=>true})})};
 const {Car,Colliders,SPECS,carVsCar,oyuncuCekisi}=await import('../src/car/physics.js'),{Park}=await import('../src/car/park.js'),{darbe,hasarKur,hasarOku,hasarSoguma,hasarTop,hasarYaz}=await import('../src/car/hasar.js');

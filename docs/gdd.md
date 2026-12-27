@@ -96,10 +96,7 @@ Bugün ışınlanma ve bütün arabalar herkese açık. **Karar:** Kampüs hayat
 |---|---|---|
 | Ana döngü | Oyuncu her modda dakika dakika ne yapar, neden bir tur daha oynar? | AS5 |
 | Uzun vadeli hedef | Her modda oyuncuyu haftalarca tutan ne? | AS5 |
-| Kazanma | Ne, ne kadar kazandırır? | AS6 |
 | Harcama | Araba, parça, kıyafet, oda ve yiyeceğin payı ne? | AS6 |
-| Hız | İlk araba ve bütün arabalar kaç saatte alınır? | AS7 |
-| Denge | Aynı kolay işi art arda yapmak nasıl sınırlanır? | AS7 |
 
 ### Önceden verilmiş, geçerli kararlar
 
@@ -113,17 +110,27 @@ Kilit Kampüs hayatında var, Sandbox'ta yok. Yarış modunda Kalos, i20 ve Vita
 
 ### Bugünkü durum (var)
 
+Bütün sayılar `src/denge.js`'te durur, kaç dakikada ne alındığı [raporda](raporlar/13-ekonomi.md).
+
 | | |
 |---|---|
-| Başlangıç parası | 1.860 ₺ |
-| Haftanın yarışı | İlk üçe 300, 150, 75 ₺; haftada bir kez |
-| Mete'nin yarış daveti | Birinciye 200 ₺ |
-| Kuryelik | Paket başına 30-100 ₺, üç paket |
-| Fotoğraf işi | 80 ₺ |
+| Başlangıç parası | 1.860 ₺, her cüzdanda |
+| Yarış | Birinciye kilometre başına 100 ₺; ikinci %60, üçüncü %40, dördüncü %20. Kolayda %70, zorda %135 |
+| Haftanın yarışı | İlk üçe 1.500, 900, 500 ₺; haftada bir kez. Araba ödünç, kilitli olması engel değil |
+| Rota madalyası | Bronz 150, gümüş 300, altın 600 ₺; altı rotada birer kez |
+| Mete'nin yarış daveti | Birinciye 200 ₺, yarış ödülüne ek |
+| Kuryelik | Paket başına 50-150 ₺, üç paket |
+| Fotoğraf işi | 150 ₺ |
+| Ders ve mini oyun | Yalnız Kampüs hayatında: geçer notta puan başına 0,8 ₺, dersi ilk geçişte 250 ₺ burs |
 | Yurttaki kutu | Bir kez 500 ₺ |
-| Sıradan yarış, mini oyun, stil puanı | Para vermez |
-| Harcama | Yalnız yiyecek ve içecek, 10-260 ₺ |
-| Bütün arabalar, parçalar, boyalar | Açık ve ücretsiz |
+| Aynı işi art arda yapmak | %100, 85, 70, 55, sonra hep 40. Başka iş yapınca başa döner |
+| Stil puanı | Para vermez |
+| Arabalar | 2.500-24.000 ₺. Yarış'ta Kalos, i20 ve Vitara baştan açık |
+| Kampüs hayatının ilk arabası | Kalos, sınıf sistemi gelene kadar baştan; i20 1.500, Vitara 2.000 ₺ |
+| Odalar | Bütün arabalar herkese açık |
+| Eski oyuncu | O modda parçasını, kirini, hasarını ya da rekorunu bıraktığı arabalar onda kalır |
+| Yiyecek | 10-260 ₺ |
+| Parça, boya, plaka | Hâlâ ücretsiz (#21) |
 
 Para değiştiren her yer `islem()` kullanır, hareketler telefondaki Banka'da görünür.
 
@@ -190,7 +197,7 @@ Yarış'a girince katalog açılır: en üstte haftanın yarışı, altında rot
 | Hyundai i20 | 100 | 1.165 kg | Hatchback. İlk arabalardan (**karar**) |
 | Chevrolet Kalos | 94 | 1.080 kg | Sedan. İlk arabalardan (**karar**) |
 
-Yeni oyuncuda bugün Şahmeran seçili gelir, kilitler gelince bu değişmeli. Gerçek marka adlarının kalıp kalmayacağı **açık** (AS9).
+Gerçek marka adlarının kalıp kalmayacağı **açık** (AS9).
 
 ### Garaj (var)
 
@@ -410,9 +417,7 @@ Cevaplanan soru buradan silinir, cevabı ilgili bölüme ve karar defterine yaz�
 | No | Soru | Beklettiği iş |
 |---|---|---|
 | AS5 | Her modun ana döngüsü ve uzun vadeli hedefi ne? | Ekonomi, G5 |
-| AS6 | Kampüs hayatında ve Yarış'ta para neyle kazanılır, neye harcanır? | E1, E3, E4, E5 |
-| AS7 | Ekonominin hızı ne, tekrar nasıl sınırlanır? | E1, E4 |
-| AS8 | Odada herkes kendi arabalarıyla mı? | E2 |
+| AS6 | Arabadan başka para neye harcanır: parça, kıyafet, oda? | E3, E5 |
 | AS9 | Gerçek marka adları kalacak mı? | Y2 |
 | AS10 | Garaja hangi parçalar eklenecek? | E6 |
 | AS14 | Bölümler ne kadar sürer, bölüm nasıl biter, yan karakterler kim? | G4, G5 |

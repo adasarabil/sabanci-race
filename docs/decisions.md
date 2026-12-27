@@ -709,3 +709,13 @@ Görev planında yazmayan her karar buraya girer. Yeni kayıt **en alta** ekleni
 - **Karar:** Duman, su ve toz oyuna bakılarak plandaki ilk değerlerden koyu yapıldı; ilk hâli oyun kamerasından seçilmiyordu.
 - **Neden:** Çim ile toprak aynı görünüyor, çarpmanın görüntüsü yoktu. Dokulu duman daha ayrıntılı olurdu, ama indirme ve çizim yükü getirirdi.
 - **Etkisi:** Y11 (#164); `src/goruntu/parcacik.js`, `parcacik-kural.js`, `src/game/parcaciklar.js` (yeni), `src/goruntu/fx.js`, `src/car/physics.js` (sürüş aynı), `src/game/sim.js`, `multi.js`, `yikim.js` (tozu yeni türe bağlandı), `src/world/props.js`, `index.js`, `south.js`, `tools/test-parcacik.mjs`. Ölçüm: `raporlar/164-parcaciklar.md`
+
+## 2026-12-27 · Ekonomi: fiyatlar, araba kilidi ve ödüller
+- **Kim:** Ada istedi, ekiple konuşulduğunu ve sayıları seçme yetkisi verdiğini söyledi. Sayılar oynanarak denenmedi
+- **Karar:** Bütün fiyat ve ödüller `src/denge.js`'te. İlk satın alma 10 dakikanın altında, Şahmeran tek başına 4 saat, bütün arabalar 18 saat civarı hedeflendi.
+- **Karar:** Sıradan yarış yola, sıraya ve zorluğa göre öder. Rota başına üç madalya bir kez para verir. Haftanın yarışı 1.500, 900, 500 ₺ oldu; eskisi sıradan yarışın altında kalıyordu.
+- **Karar:** Aynı işi art arda yapınca ödül %40'a kadar iner, başka iş yapınca düzelir.
+- **Karar:** Eski oyuncu, o modda kullandığı arabaları korur. Haftanın yarışının arabası ödünçtür. Odada bütün arabalar herkese açıktır ki arkadaş çağırmak kilide takılmasın.
+- **Karar:** Kampüs hayatı şimdilik Kalos ile başlar: ilk arabanın 2. sınıfta gelmesi sınıf sistemini bekliyor.
+- **Karar:** Kampüs hayatında dersler de para verir, yoksa araba almak yalnız kuryeliğe kalıyordu.
+- **Etkisi:** E1 (#13), E2 (#20), E4 (#22), AS7 ve AS8 kapandı; `src/denge.js`, `src/galeri.js`, `src/game/galeri.js` (yeni), `docs/raporlar/13-ekonomi.md`

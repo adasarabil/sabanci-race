@@ -14,7 +14,7 @@ export const menuHtml=(seg,keys)=>`<section id="menu" data-e="ana" hidden>
  <div id="mK">${MODLAR.map(([k,n,t])=>`<button class="kart" data-git="${k}"><i class="g-${k}"></i><b>${n}</b><span>${t}</span></button>`).join('')}</div>
  <button id="krE">Karakteri düzenle</button>
  <nav id="kose"><button data-git="oda" id="odA">Arkadaşlarınla oyna</button><button data-a="ayarlar" id="ayA">Ayarlar</button>${PHONE?'<div id="tel1"></div>':''}</nav></div>
-<div id="kat" data-m="yaris"><div class="mb"><button data-geri>Geri</button><h2>Yarış</h2><button data-a="siralama">Sıralama</button></div><aside id="hft"></aside><div id="ktL"></div></div>
+<div id="kat" data-m="yaris"><div class="mb"><button data-geri>Geri</button><h2>Yarış</h2><button data-a="siralama">Sıralama</button></div><p id="ktG"></p><aside id="hft"></aside><div id="ktL"></div></div>
 <div class="panel" id="mL"><div class="mb"><button id="mG" data-geri>Geri</button><h2 id="mT"></h2></div>
  <div data-m="hayat"><p class="hint" id="hyH"></p><div id="dvm" hidden></div></div>
  <div id="mO" data-m="mini"></div>
@@ -29,8 +29,8 @@ export const menuHtml=(seg,keys)=>`<section id="menu" data-e="ana" hidden>
  <div id="diffW"><label>Rakipler</label>${seg('diff',[[0,'Kolay'],[1,'Orta'],[2,'Zor']])}</div>
  <div data-m="hazirlik sandbox oda"><label>Zaman</label>${seg('sky',[['day','Gündüz'],['sunset','Gün batımı'],['night','Gece']])}</div>
  <button class="go" id="go">Yarışa başla</button></div>
-<div id="mR" data-m="hazirlik sandbox oda"><div class="panel"><label>Araç</label><div class="carsel"><button data-c="-1" aria-label="Önceki araç">‹</button><div><b id="cn"></b><span id="cd"></span></div><button data-c="1" aria-label="Sonraki araç">›</button></div>
- <div class="stats" id="st"></div>
+<div id="mR" data-m="hazirlik hayat sandbox oda"><div class="panel"><label>Araç</label><div class="carsel"><button data-c="-1" aria-label="Önceki araç">‹</button><div><b id="cn"></b><span id="cd"></span></div><button data-c="1" aria-label="Sonraki araç">›</button></div>
+ <div class="stats" id="st"></div><div id="gal" hidden></div>
  <div class="plr"><div class="plate mini"><i>TR</i><b id="pt"></b></div><button id="ptE">Plakayı değiştir</button></div>
  <button class="genis" data-m="oda" data-a="karakter">Karakteri düzenle</button></div>
  ${PHONE?'':`<div class="keys">${keys}</div>`}</div>

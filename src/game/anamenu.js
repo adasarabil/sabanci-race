@@ -7,6 +7,7 @@ import {MODLAR} from './anamenu-html.js';
 import {devamKart} from './devam.js';
 import {start} from './flow.js';
 import {katalog} from './katalog.js';
+import {kilitli} from './galeri.js';
 import {git,panel} from './kol.js';
 import {ekranKayit} from './modkayit.js';
 import {setup} from './setup.js';
@@ -41,7 +42,7 @@ export const goYazi=()=>ek==='hayat'?ui.q('#dvm').hidden?'Kampüse gir':'Ana kap
 /** Enter: devam kaydı varsa kaldığın yerden, katalogda son seçilen rota, yoksa başlat düğmesi */
 export const menuEnter=()=>ek==='yaris'?hazirla(opt.route):ek==='hayat'&&!ui.q('#dvm').hidden?ui.q('#dvB').click():menuBasla();
 /** başlat düğmesi */
-export function menuBasla(){if(S.state!=='menu'||ek==='ana'||ek==='mini'||ek==='yaris')return;D.mod=ek==='hazirlik'?'yaris':ek;return ek==='hayat'?hayatBasla():start()}
+export function menuBasla(){if(S.state!=='menu'||ek==='ana'||ek==='mini'||ek==='yaris'||ek==='hazirlik'&&kilitli(opt.car))return;D.mod=ek==='hazirlik'?'yaris':ek;return ek==='hayat'?hayatBasla():start()}
 /** Kampüs hayatı seçim sormaz: Sandbox'ta seçilen başlangıç yeri burada geçmez ve değişmeden kalır */
 async function hayatBasla(){const e={yer:opt.yer,yaya:opt.yaya};Object.assign(opt,{yer:0,yaya:0});D.yerEski=e;try{await start()}finally{Object.assign(opt,e);D.yerEski=null}}
 /** duraklatmadaki "Baştan başla" */
