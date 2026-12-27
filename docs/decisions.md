@@ -278,3 +278,9 @@ Görev planında yazmayan her karar buraya girer. Yeni kayıt **en alta** ekleni
 - **Karar:** GDD'de yalnız sorular ve bugünkü sayılar durur, içi açık bırakıldı. Kilitli başlangıç arabaları Kalos, i20 ve Vitara'dır. Hikâyenin çatısı ve gerçek marka adları da açık kaldı.
 - **Neden:** Hazır önerilen hızlar (ilk araba 20 dakika, 1 saat ya da 2 saat) seçilmedi, önce döngü tasarlanacak.
 - **Etkisi:** E1 (#13), E2 (#20), E3 (#21), E4 (#22), E5 (#27), G4 (#19), Y2 (#44); `docs/gdd.md` "Açık sorular"
+
+## 2026-12-27 · Sandbox'ta her şey açık, Kampüs hayatında zamanla açılır
+- **Kim:** Batu
+- **Karar:** Sandbox'ta ışınlanma dahil her şey baştan açıktır. Hikâyeli mod olan Kampüs hayatında birçok şey kapalı başlar, zamanla erişilir. Neyin nasıl açılacağı daha kararlaştırılmadı.
+- **Neden:** İki modun farkı belirsizdi, bugün ikisinin yerinde tek "Gezinti" var.
+- **Etkisi:** `docs/gdd.md` (AS1 cevaplandı, AS22 eklendi); ışınlanma, E2 (#20), G5 (#25)

@@ -44,17 +44,30 @@ Açık bir yeri kendi başına doldurma: Batu ya da Kutlu ile konuşulur, karar 
 |---|---|---|
 | **Yarış** | Rotalarda rakiplere ya da arkadaşlara karşı yarış | "Yarış" ve "Süreli" modları, haftanın yarışı |
 | **Mini oyunlar** | Kampüsteki oyunlar | Yalnız gezintide, yerine gidip E'ye basınca |
-| **Kampüs hayatı** | Kampüste öğrencilik | "Gezinti" modunun içinde |
-| **Sandbox** | Kampüste serbest oyun | "Gezinti" ve "Birlikte" modları |
+| **Kampüs hayatı** | Hikâyeli mod: çoğu şey kapalı başlar, zamanla açılır | "Gezinti" modunun içinde |
+| **Sandbox** | Serbest mod: her şey baştan açık | "Gezinti" ve "Birlikte" modları |
 
 Bugünkü menüde Yarış, Süreli, Gezinti ve Birlikte var. "Birlikte" ayrı bir mod olmaktan çıkar, her modun içinde bir seçenek olur.
+
+### Kampüs hayatı ile Sandbox'ın farkı
+
+**Karar:** fark, nelerin baştan açık olduğudur.
+
+| | Kampüs hayatı | Sandbox |
+|---|---|---|
+| Hikâye | Var | Yok |
+| Işınlanma | Kapalı başlar, sonra açılır | Baştan açık |
+| Arabalar | Kalos, i20 ve Vitara ile başlanır, kalanı sonra açılır | Hepsi baştan açık |
+| Öteki özellikler | Birçoğu kapalı başlar, zamanla açılır | Hepsi baştan açık |
+
+Bugün ışınlanma ve bütün arabalar herkese açık. Nelerin, hangi sırayla ve neyle açılacağı **açık** (AS22).
 
 ### Bu kararın getirdikleri
 
 - **Kayıt:** bugün tek para, tek garaj, tek transkript var. Ayrı ilerleme için kayıt biçiminin sürümü artar (`src/kayit.js`, `SURUM` ve `GOC`). Eski oyuncunun kaydının hangi moda geçeceği **açık** (AS3).
 - **Ortak kalanlar:** ayarlar, oyuncunun adı ve plakası moda bağlı değildir. Karakterin görünüşünün ortak olup olmadığı **açık** (AS4).
 - **Birlikte oyun:** bugün odada haftanın yarışı, telefon mesajları ve kaldığın yerin kaydı çalışmıyor; mini oyunların yalnız üçü arkadaşa karşı oynanıyor. Eksiklerin dökümü [9. bölümde](#9-birlikte-oyun).
-- **Açık:** Kampüs hayatı ile Sandbox'ı neyin ayırdığı (AS1), bir modda kazanılanın ötekinde görünüp görünmediği (AS2).
+- **Açık:** bir modda kazanılanın ötekinde görünüp görünmediği (AS2).
 
 ## 4. Oyun döngüsü ve ekonomi
 
@@ -79,7 +92,7 @@ Bugünkü menüde Yarış, Süreli, Gezinti ve Birlikte var. "Birlikte" ayrı bi
 - Oyuncunun önceden taktığı parça elinden alınmaz.
 - Hesap ve bulut kaydı sonraya kaldı.
 
-Kilidin her modda geçerli olup olmadığı **açık** (AS8).
+Kilit Kampüs hayatında var, Sandbox'ta yok. Yarış ve Mini oyunlar modlarında olup olmadığı **açık** (AS8).
 
 ### Bugünkü durum (var)
 
@@ -294,14 +307,13 @@ Cevaplanan soru buradan silinir, cevabı ilgili bölüme ve karar defterine yaz�
 
 | No | Soru | Beklettiği iş |
 |---|---|---|
-| AS1 | Kampüs hayatı ile Sandbox'ı ne ayırır? | Mod seçimi, G5, G6 |
 | AS2 | Bir modda kazanılan ötekinde hiç görünmez mi (rekor, keşfedilen yer gibi)? | Kayıt |
 | AS3 | Eski oyuncunun parası, transkripti ve garajı hangi moda geçer? | Kayıt, E2 |
 | AS4 | Karakterin görünüşü bütün modlarda ortak mı? | Kayıt, E5 |
 | AS5 | Her modun ana döngüsü ve uzun vadeli hedefi ne? | Ekonomi, G5 |
 | AS6 | Hangi modlarda para var, neyle kazanılır, neye harcanır? | E1, E3, E4, E5 |
 | AS7 | Ekonominin hızı ne, tekrar nasıl sınırlanır? | E1, E4 |
-| AS8 | Araba kilidi hangi modlarda geçerli? Odada herkes kendi arabalarıyla mı? | E2 |
+| AS8 | Araba kilidi Yarış ve Mini oyunlar modlarında da var mı? Odada herkes kendi arabalarıyla mı? | E2 |
 | AS9 | Gerçek marka adları kalacak mı? | Y2 |
 | AS10 | Garaja hangi parçalar eklenecek? | E6 |
 | AS11 | Mini oyunlar modunda oyun listeden mi, yerinden mi başlar? | Mod seçimi |
@@ -315,5 +327,6 @@ Cevaplanan soru buradan silinir, cevabı ilgili bölüme ve karar defterine yaz�
 | AS19 | Arayüzün genel görünüşü ve örnek ekranı ne? | C8, C3 |
 | AS20 | Serbest lisanslı ses kaydı kullanılır mı? | S2 (#67) |
 | AS21 | Oyun önce kimin için: Sabancılılar mı, herkes mi? | Rehber, hikâye |
+| AS22 | Kampüs hayatında neler kapalı başlar, hangi sırayla ve neyle açılır: hikâye, para, oynanan süre? | G5, E2, ekonomi |
 
-**Önce cevaplanması gerekenler:** AS1, AS2, AS5 ve AS6. Mod seçimi, kayıt ve bütün ekonomi görevleri (E1-E5) bunlara bağlı.
+**Önce cevaplanması gerekenler:** AS2, AS5, AS6 ve AS22. Mod seçimi, kayıt ve bütün ekonomi görevleri (E1-E5) bunlara bağlı.
