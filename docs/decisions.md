@@ -651,3 +651,12 @@ Görev planında yazmayan her karar buraya girer. Yeni kayıt **en alta** ekleni
 - **Karar:** Odada elemenin finalinde çizgide "BİTİŞ" yazar, "KAZANDIN!" ya da "2. OLDUN" karar gelince çıkar. Yazı ile tablo artık ayrı şey söylemez.
 - **Karar:** Bilgisayara karşı eleme ve odadaki Klasik yarış değişmedi.
 - **Etkisi:** Y1 (#33); `src/eleme.js` (`hakemKarar`), `src/game/race.js`, `src/net.js` (`GECIKME`)
+
+## 2026-12-27 · Arabadan çıkan parçacıklar türlere ayrıldı
+- **Kim:** İsteyen ve görünüşü onaylayan Çağdaş; Batu ve Kutlu başlanmasını onayladı (Çağdaş iletti). Ayrıntılar Claude, onaysız
+- **Karar:** Tek yuvarlak duman yerine zemine göre ayrı parçacıklar: asfaltta duman, çimde ot, toprakta toz, ıslakta su. Çarpınca ve sürtününce kıvılcım, ağaçta yaprak. Doku indirilmez, hepsi kodla çizilir.
+- **Karar:** Dumanın eşiği değişmedi, yalnız belirgin kaymada çıkar. Ölçümde tam gaz kalkış ve tam fren hiçbir arabada duman çıkarmadı; kalkış dumanı ve egzoz alevi eklenmedi.
+- **Karar:** Arkadaşın çarpması ağdan ayrıca gönderilmez, artan hasarından anlaşılır. Hasar ayarı kapalıysa arkadaşta kıvılcım görünmez.
+- **Karar:** "Hızlı"da ve telefonda daha az parça çıkar. Haritanın görünmez sınırı, göl kıyısı ve çit bitkisi kıvılcım çıkarmaz.
+- **Neden:** Çim ile toprak aynı görünüyor, çarpmanın görüntüsü yoktu. Dokulu duman daha ayrıntılı olurdu, ama indirme ve çizim yükü getirirdi.
+- **Etkisi:** Y11 (#164); `src/goruntu/parcacik.js`, `parcacik-kural.js`, `src/game/parcaciklar.js` (yeni), `src/goruntu/fx.js`, `src/car/physics.js` (sürüş aynı), `src/game/sim.js`, `multi.js`, `src/world/props.js`, `index.js`, `south.js`, `tools/test-parcacik.mjs`. Ölçüm: `raporlar/164-parcaciklar.md`

@@ -60,3 +60,25 @@ Arkadaşın arabasında yan kayma ve zemin zaten biliniyor, yeni duman ve toz ke
 ## Uygulayana kalan
 
 Renk ve yoğunluğun son değerleri oyunda bakılarak ayarlanır. Bütçe ve ömürler planda yazılı aralıkta kalır.
+
+## Uygulanınca (2026-12-27)
+
+Oyunda gündüz, gün batımı ve gecede; drift, çim, toprak, ıslak yol (50 ve 120 km/s), duvara sürtme, dik çarpma, ağaç, kaput kamerası ve göçmüş önle bakıldı.
+
+- Düz kareler zemini ve kaportayı kesince düz bir çizgi görünüyordu. Parça artık yarıçapı kadar kameraya çekilir ve zemine değen yeri söner.
+- Haritanın görünmez sınırı, göl kıyısı ve güney yolunun çit bitkisi kıvılcım çıkarmaz (`yumusak`).
+- Jetskinin ve yıkamanın köpüğü eski kodla yan yana hesaplandı: yer, boy ve saydamlık aynı (fark en çok %0,3).
+- Işınlanınca, yola dönünce ve yeni yarışta havadaki parçalar silinir.
+- Arkadaşın arabası kaydedilmiş bir sürüş ağdan gelmiş gibi oynatılarak denendi. İki ayrı bilgisayarla denenmedi.
+
+### Kare süresi
+
+Havuz dolu, araba duruyor, bütün parçalar ekranda. Sayı, parçacıkların kareye eklediği süre (ms, ortanca). Aynı bilgisayar, aynı pencere.
+
+| Kalite | Çözünürlük | Eskiden | Şimdi | Fark | Sınır |
+|---|---|---|---|---|---|
+| Hızlı | 870x653 | 0,0 | 0,0 | ölçülemedi (tekrarlar arası oynama ±0,06) | 0,1 |
+| Dengeli | 1126x845 | 0,1 | 1,0 | 0,9 | 1,5 |
+| En yüksek | 1638x1229 | 0,1 | 2,0 | 1,9 | yok |
+
+Bu en kötü durumdur; 2,5 saniyelik drift "Dengeli"de havuzun yaklaşık beşte birini doldurdu. Hesabın işlemcideki payı karede en çok 0,07 ms. Gerçek telefonda ve Intel ekran kartında ölçülmedi.
