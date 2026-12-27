@@ -1,10 +1,16 @@
 // Birlikte oynayanlar (aynı Wi‑Fi ya da internet odası): bağlantı, durum gönderme, ara değerleme
 import {clamp,lerp} from './core.js';
+import {A,yedek} from './world/durus.js';
 const RATE=1/20,DELAY=110,wrap=a=>Math.atan2(Math.sin(a),Math.cos(a)),r2=v=>Math.round(v*100)/100,r3=v=>Math.round(v*1000)/1000;
 /** internet odalarının sunucusu: derlerken VITE_ODA ile verilir. Boşsa yalnız Wi‑Fi odası vardır (tools/oda.mjs) */
 export const UZAK=(import.meta.env?.VITE_ODA||'').replace(/\/*$/,'');
 export const COLORS=[0xb01116,0x1450b4,0xdfa400,0x0f6b3a];
-/** durum dizisi: 0 zaman, 1-3 konum, 4 yön, 5-6 hız, 7 dönüş, 8 direksiyon, 9 devir, 10 gaz, 11 fren, 12-13 eğim, 14-15 yatma, 16 yaya mı, 17-19 yaya konumu, 20 yaya yönü, 21 hareket, 22 yarışta mı, 23 ilerleme, 24 tur, 25 bindiği (0 yok, 1-4 o sıradaki oyuncunun arabası, 10 jetski), 26 korna, 27 hasar (altı rakam) */
+/** durum dizisi: 0 zaman, 1-3 konum, 4 yön, 5-6 hız, 7 dönüş, 8 direksiyon, 9 devir, 10 gaz, 11 fren, 12-13 eğim, 14-15 yatma, 16 yaya mı, 17-19 yaya konumu, 20 yaya yönü, 21 duruşun eski karşılığı (0-31) + 32 x eldeki eşya, 22 yarışta mı, 23 ilerleme, 24 tur, 25 bindiği (0 yok, 1-4 o sıradaki oyuncunun arabası, 10 jetski), 26 korna, 27 hasar (altı rakam), 28 tekerlek hareketi (multi.js hareketKod), 29 bakış, 30 duruş. En çok 40 alan (mp.mjs).
+ *  Alanın yeri ve anlamı değişmez, yenisi sona eklenir: aynı odada eski ve yeni sürüm buluşabilir */
+/** duruş ve eldeki eşya -> [21. alan, 30. alan]. Eski sürüm yalnız 21'i okur */
+export const durusYaz=(an,esya)=>[yedek(an)+32*esya,an];
+/** 30. alan yoksa (eski sürüm yolladı) ya da bu sürümde öyle bir duruş yoksa 21'deki karşılığı gösterilir */
+const durusOku=f=>f[30]>31&&Object.values(A).includes(f[30])?f[30]:f[21]&31;
 export class Net{
   constructor(){this.ws=null;this.on=false;this.slot=-1;this.L=[];this.peers=new Map();this.off=0;this.rtt=1e9;this.t=0;this.pt=0;this.cb={};this.links=[];this.err='';this.info={};this.jet='';this.jetK='';this.yeni=false;this.don=-1e9;this.key=(location.hash.slice(1).match(/^[A-Za-z]{4,5}$/)||[''])[0].toUpperCase()}
   get host(){return this.L.some(p=>p.i===this.slot&&p.h)}
@@ -35,5 +41,5 @@ export class Net{
   tick(dt,make){this.t+=dt;this.pt+=dt;if(this.pt>3){this.pt=0;this.ping()}if(!this.on||this.t<RATE)return;this.t%=RATE;const d=make();if(d)this.send({t:'s',d:[Math.round(performance.now()),...d.map((v,i)=>i===3||i===6||i===7||i>9&&i<15||i===19?r3(+v||0):r2(+v||0))]})}
   /** oyuncunun şu an gösterilecek durumu */
   sample(p,o=p.o??={}){const B=p.B,n=B.length;if(!n)return null;const t=performance.now()-p.lag-DELAY;let i=n-1;while(i>0&&B[i][0]>t)i--;const a=B[i],b=B[Math.min(n-1,i+1)],w=b[0]-a[0],k=w>0?clamp((t-a[0])/w,0,1):0,q=j=>lerp(a[j],b[j],k),jump=Math.hypot(b[1]-a[1],b[2]-a[2])>25,ex=i===n-1?clamp((t-a[0])/1000,0,.25):0;
-    const z=jump&&k<1?j=>a[j]:q;o.x=z(1)+a[5]*ex;o.z=z(2)+a[6]*ex;o.y=z(3);o.psi=a[4]+wrap(b[4]-a[4])*(jump?0:k)+a[7]*ex;o.vx=q(5);o.vz=q(6);o.r=q(7);o.steer=q(8);o.rpm=q(9);o.thr=q(10);o.brk=q(11);o.gp=q(12);o.gr=q(13);o.pitch=q(14);o.roll=q(15);const f=(k<.5?a:b);o.foot=f[16];const fj=Math.hypot(b[17]-a[17],b[18]-a[18])>6;o.fx=fj?f[17]:q(17);o.fz=fj?f[18]:q(18);o.fy=fj?f[19]:q(19);o.fa=a[20]+wrap(b[20]-a[20])*k;o.an=f[21]|0;o.race=f[22];o.prog=q(23);o.laps=f[24]|0;o.ride=f[25]|0;o.kor=f[26]|0;o.has=f[27]|0;o.kod=f[28]|0;o.bak=f[29];o.old=performance.now()-p.last;return o}
+    const z=jump&&k<1?j=>a[j]:q;o.x=z(1)+a[5]*ex;o.z=z(2)+a[6]*ex;o.y=z(3);o.psi=a[4]+wrap(b[4]-a[4])*(jump?0:k)+a[7]*ex;o.vx=q(5);o.vz=q(6);o.r=q(7);o.steer=q(8);o.rpm=q(9);o.thr=q(10);o.brk=q(11);o.gp=q(12);o.gr=q(13);o.pitch=q(14);o.roll=q(15);const f=(k<.5?a:b);o.foot=f[16];const fj=Math.hypot(b[17]-a[17],b[18]-a[18])>6;o.fx=fj?f[17]:q(17);o.fz=fj?f[18]:q(18);o.fy=fj?f[19]:q(19);o.fa=a[20]+wrap(b[20]-a[20])*k;o.an=durusOku(f);o.esya=f[21]>>5;o.race=f[22];o.prog=q(23);o.laps=f[24]|0;o.ride=f[25]|0;o.kor=f[26]|0;o.has=f[27]|0;o.kod=f[28]|0;o.bak=f[29];o.old=performance.now()-p.last;return o}
 }
