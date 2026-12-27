@@ -356,11 +356,14 @@ export function buildSpots(scene,m,ground,col,bld){
     // sağındaki ayaküstü rafı ve çöp kovaları
     {const a=p(4.05,1.85),b=p(4.9,1.85),c=p(5.52,1.55),d=p(5.52,.95);for(const[q,w]of[[a,b],[b,c],[c,d]])col.seg(q[0],-q[1],w[0],-w[1])}
     S.done();const q=p(2,2.5);sounds.push({x:q[0],y:q[1],k:null,n:8})}
-  // SUCool terası ve göl kıyısındaki kırmızı koşu yolu ----------------------
-  {const S=new Spot(E),F=COOL;const tag={tag:'sucool'};for(const[U,v,k]of[[3.5,-3.4,3],[8.6,-3.2,2],[14.6,-3.5,3],[20,-3.2,2]]){const p=coolAt(U,v);cafe(S,C,p[0],p[1],{n:k,wood:[.55,.38,.22]})}for(const[U,v,c]of[[4.4,-10.6,[.92,.90,.84]],[10.4,-11.4,[.92,.90,.84]],[16.6,-10.4,[.92,.90,.84]]]){const p=coolAt(U,v);cafe(S,C,p[0],p[1],{um:c,n:3})}
-    for(let i=0;i<15;i++)for(let j=0;j<13;j++){const p=coolAt(1.1+i*1.55,-.55-j*1.05);S.w.box(p[0],E.gy(...p)-.02,-p[1],1.53,.16,1.03,F.a,[.60+.05*((i*7+j*3)%4)/4,.57,.52,PL])}
-    const T=[[-238.6,363.9],[-246,358.2],[-252.5,351.1],[-255.6,344.6],[-256.8,338.5],[-257.8,331],[-258.4,325.6],[-260.4,318],[-263.1,311.7],[-269.4,307.4],[-276.6,303.9],[-281,305.4]],ribbon=(W2,col2,lift)=>{let prev=null,d=0;for(let i=0;i+1<T.length;i++){const a=T[i],b=T[i+1],l=Math.hypot(b[0]-a[0],b[1]-a[1]),m=Math.ceil(l/1.2);for(let k=i?1:0;k<=m;k++){const x=lerp(a[0],b[0],k/m),y=lerp(a[1],b[1],k/m),q=T[Math.min(T.length-1,i+(k/m>.5?2:1))],o=T[Math.max(0,i-(k/m>.5?0:1))],e=Math.hypot(q[0]-o[0],q[1]-o[1]),n=[-(q[1]-o[1])/e,(q[0]-o[0])/e],cur=[-1,-.33,.33,1].map(s=>{const X=x+n[0]*s*W2/2,Y=y+n[1]*s*W2/2;return[X,Math.max(E.sf(X,Y),E.gy(X,Y))+lift,-Y]});if(prev)for(let j=0;j<3;j++)S.w.quad(prev[j],cur[j],cur[j+1],prev[j+1],[0,1,0],[[d,0],[d+1.2,0],[d+1.2,1],[d,1]],col2);prev=cur;d+=1.2}}};
-    ribbon(3.0,[.50,.13,.09,PL],.035);for(let q=0;q<2;q++){const p=[[-250.5,353.6],[-258.6,322.4]][q];C.add(p[0],p[1],q?-1.75:2.35,{an:A.RUN,no:PF.SKIRT|PF.BAG|PF.PACK|PF.HOOD|PF.PUFF|PF.GLASS})}S.done();sounds.push({x:coolAt(12,-8)[0],y:coolAt(12,-8)[1],k:null,n:16})}
+  // SUCool terası ve önündeki koşu yolunda koşanlar -------------------------
+  {const S=new Spot(E);for(const[U,v,k]of[[3.5,-3.4,3],[8.6,-3.2,2],[14.6,-3.5,3],[20,-3.2,2]]){const p=coolAt(U,v);cafe(S,C,p[0],p[1],{n:k,wood:[.55,.38,.22]})}for(const[U,v,c]of[[4.4,-10.6,[.92,.90,.84]],[10.4,-11.4,[.92,.90,.84]],[16.6,-10.4,[.92,.90,.84]]]){const p=coolAt(U,v);cafe(S,C,p[0],p[1],{um:c,n:3})}
+    // taş döşeme zemini izler (düz taşlar yamaçta çime gömülüyordu). Koşu yoluna gelen köşe yolun altına iner, kenarı temiz kalır
+    {const nx=15,ny=13,V=[],q=(i,j)=>V[j*(nx+1)+i];for(let j=0;j<=ny;j++)for(let i=0;i<=nx;i++){const p=coolAt(.33+i*1.55,-.02-j*1.05),tas=ground.c(p[0],-p[1])&2,yol=tas&&i>8&&j>8;V.push([p[0],E.sf(...p)+(yol?-.12:tas?.03:.06),-p[1],yol])}
+      const yuz=(A,B,C2,D,n,c)=>S.w.quad(A,B,C2,D,n,[[A[0],A[2]],[B[0],B[2]],[C2[0],C2[2]],[D[0],D[2]]],c),kenar=(A,B)=>{if(!A[3]&&!B[3]){const l=Math.hypot(B[0]-A[0],B[2]-A[2]),n=[(A[2]-B[2])/l,0,(B[0]-A[0])/l];yuz([A[0],A[1]-.35,A[2]],[B[0],B[1]-.35,B[2]],B,A,n,[.50,.47,.43,PL])}};
+      for(let j=0;j<ny;j++)for(let i=0;i<nx;i++){const K=[q(i,j+1),q(i+1,j+1),q(i+1,j),q(i,j)];if(K.every(k=>k[3]))continue;{const t=.90+.16*((i*7+j*11+i*j)%5)/4;yuz(...K,[0,1,0],[.60*t,.565*t,.51*t,PL])}}
+      for(let i=0;i<nx;i++)kenar(q(i,ny),q(i+1,ny));for(let j=0;j<ny;j++){kenar(q(0,j),q(0,j+1));kenar(q(nx,j+1),q(nx,j))}}
+    for(let q=0;q<2;q++){const p=[[-250.5,353.6],[-258.6,322.4]][q];C.add(p[0],p[1],q?-1.75:2.35,{an:A.RUN,no:PF.SKIRT|PF.BAG|PF.PACK|PF.HOOD|PF.PUFF|PF.GLASS})}S.done();sounds.push({x:coolAt(12,-8)[0],y:coolAt(12,-8)[1],k:null,n:16})}
 
   // BÜYÜK HALISAHA: bir yarıda amerikan futbolu, öbür yarıda kadın flag futbol antrenmanı
   {const S=new Spot(E),pa=Math.atan2(106,-18),F=S.fr(20,330.5,pa,0),MV=[],KIT=PF.SKIRT|PF.HOOD|PF.PUFF|PF.PRINT|PF.BAG|PF.PACK|PF.GLASS|PF.CHAIN|PF.CAP|PF.CUP|PF.PHONES;
