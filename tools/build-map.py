@@ -472,7 +472,18 @@ def slKot():
     f=zemOrt(Polygon([E(*q) for q in((-14,-34),(-15,33),(-3,36),(-2,48),(56,48),(58,30),(62,14),(74.5,11),(78,6),(82,-6),(78,-30),(60,-52),(10,-52))]),unary_union([A.buffer(1.4)]+[p.buffer(.6) for p in parks]+[g['g'].buffer(2) for g in blds if g['i']!=339366985 and g['t'].get('name')!='SL' and g['g'].distance(Point(-70,10))<90]),L)
     log('Diller Okulu çevresi: %d hücre, %.2f..%.2f m'%((np.abs(f)>.05).sum(),f.min(),f.max()))
     kolEkle(E,((5,((59.2,3.7,F+.03),(63.9,3.7,O))),(5,((63.9,3.7,O),(65.4,3.7,O))),(5,((65.4,3.7,O),(70.1,3.7,D))),(5,((70.1,3.7,D+.01),(72,3.7,D+.01)))))
-STAIR=yayaKot();otoparkKot();fmanKot();umKot();yurtKot();rekKot();slKot()
+def enineDuz(p,kot,w,pay=5,serbest=()):
+    """Yaya yolunu enine düzler: p yolun orta çizgisi, kot [(yol boyu metre, yükseklik)], w en. Yanlardaki çim `pay` metre içinde eski yerine iner; araba yolu, otopark ve bina altı kıpırdamaz (`serbest`: altı değişebilen binalar)."""
+    p=np.array(p,float);S_=np.r_[0,np.cumsum(np.hypot(*np.diff(p,axis=0).T))];s=np.arange(kot[0][0],kot[-1][0]+.1,1.);q=np.c_[np.interp(s,S_,p[:,0]),np.interp(s,S_,p[:,1])];z=np.interp(s,*np.array(kot,float).T)
+    d=np.gradient(q,axis=0);d/=np.hypot(*d.T)[:,None];n=np.c_[-d[:,1],d[:,0]];L=[]
+    for v in np.linspace(-w/2-.4,w/2+.4,5):a=q+n*v;L+=[(*a[i],z[i],*a[i+1],z[i+1]) for i in range(len(a)-1)]
+    f=zemOrt(LineString(q).buffer(w/2+pay,cap_style='flat'),unary_union([A.buffer(1.4)]+[b['g'].buffer(.3) for b in blds if b['i'] not in serbest and b['t']['building']!='roof']+[k.buffer(.6) for k in parks]),L);log('enine düz yol (%d,%d): %d hücre, %.2f..%.2f m'%(*q[0],(np.abs(f)>.05).sum(),f.min(),f.max()))
+def yolDuz():
+    """Yana yatan yollar (#23): B12 ile B2'nin ucundan geçen yol iki düzlüğün arasında kalmıştı, öbürleri ona inen patika ve Üniversite Merkezi'nin meydanından inen kısa yol."""
+    enineDuz([(165.49,19.25),(164.28,58.25)],[(18,32.77),(22,32.55),(26,31.9),(30,31.1),(34,30.35),(36.5,30)],2,3)
+    enineDuz([(137.63,28.77),(164.28,58.25),(181.05,76.78),(203.02,101.08)],[(0,32.35),(3,32.2),(12,31.45),(18,31.35),(25,30.9),(31,30.4),(37,30),(43,29.75),(48,29.8),(52,30.15),(58,30.75),(64,31.2),(70,31.3),(80,31.3),(84,31.7),(89,33.1),(95,34.75)],4.6,5,(339374529,339374530,1420944145))
+    enineDuz([(134.81,11.01),(140.46,6.39),(142.16,1.14)],[(0,32.35),(2,32.3),(10,31.65),(12.8,31.55)],3,3)
+STAIR=yayaKot();otoparkKot();fmanKot();umKot();yurtKot();rekKot();slKot();yolDuz()
 for s in STAIR:
     if abs(s['p'][0][0]-59.1)<.5 and abs(s['p'][0][1]+30.3)<.5:s['r']=1 # çimdeki renkli merdiven, src/world/renkli.js çizer
 Hf=lambda x,y:map_coordinates(H,[(np.asarray(y)-Y0)/CELL,(np.asarray(x)-X0)/CELL],order=1,mode='nearest')
