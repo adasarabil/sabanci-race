@@ -627,6 +627,23 @@ Görev planında yazmayan her karar buraya girer. Yeni kayıt **en alta** ekleni
 - **Karar:** Bilgisayarda hareketi azaltma ayarı açıksa sarsıntı ve yakınlaşma olmaz.
 - **Etkisi:** B1 (#35); `src/world/ground.js` (`sahaDuz`), `src/world/kale.js`, `src/world/props.js`, `src/oyun/penalti.js`, `src/ses/sesler.js`, `tools/test-sim.mjs` (`saha`)
 
+## 2026-12-27 · Her modun kaydı ayrı, arkadaşın odasında ayrı öğrencilik (#118)
+- **Kim:** Batu; Claude önerdi, Batu değiştirip onayladı
+- **Karar:** Para, garaj ve ilerleme her modda ayrıdır; ad, plaka, karakter ve ayarlar ortaktır. Transkript ve mezuniyet Kampüs hayatı'nındır.
+- **Karar:** Eski kaydın parası, garajı ve transkripti Kampüs hayatı'na, yarış rekorları Yarış'a, mini oyun rekorları Mini oyunlar'a geçer. Takılı parçalar öbür modlara kopyalanmaz, orada arabalar fabrika çıkışı başlar.
+- **Karar:** Sandbox'ta para sınırsızdır. Önceki "Sandbox'ta para yok" kararının yerine geçer.
+- **Karar:** Arkadaşın odasında Kampüs hayatı oynanınca o odanın ayrı kaydı olur, tek başına oynanana karışmaz. Odada Sandbox gezilirse Sandbox'a, oradan açılan yarış Yarış'a yazılır.
+- **Etkisi:** K4 (#118), E2 (#20), B6 (#123); `src/kayit.js`, `src/game/modkayit.js`, `docs/gdd.md` (AS3 ve AS12 cevaplandı)
+
+## 2026-12-27 · Mod kayıtlarında Claude'un verdiği küçük kararlar (#118)
+- **Kim:** Claude, onaysız
+- **Karar:** Oda ekranına "Sandbox / Kampüs hayatı" seçimi kondu, varsayılan Sandbox. Herkes kendi kaydını seçer; B6 (#123) bunu değiştirebilir.
+- **Karar:** Oda kodu her açılışta değiştiği için kayıt kurucunun kalıcı, rastgele kimliğine bağlanır. Başka arkadaş kurarsa ayrı kayıt olur. Eski sürümle kurulan odaların kimliği yoktur, hepsi tek kaydı paylaşır.
+- **Karar:** Kampüs hayatı içinden (Mete'nin daveti ya da odada Kampüs hayatı seçiliyken) açılan yarış o kayda sayılır, yoksa zorunlu RACE 210 geçilemez. Yarış modunda transkripte not yazılmaz.
+- **Karar:** İlk adımlar rehberi bütün modlarda ortaktır, her modda yeniden başlamaz (AS18 açık kalır).
+- **Karar:** `npm run test:acilis` süre sınırı 150'den 240 saniyeye çıktı: yeni denemeyle 147 saniye sürüyordu. İki parçaya bölüp aynı anda koşturmak denendi, bilgisayarı boğup boşuna hata verdiği için bırakıldı.
+- **Etkisi:** B6 (#123), G4 (#19); `tools/mp.mjs`, `src/net.js`, `tools/acilis.mjs`
+
 ## 2026-12-27 · Elemede kapı kararı geçiş saatine göre
 - **Kim:** Hata üç oyunculu denemede görüldü (Y1, #33); ayrıntılar Claude, onaysız
 - **Karar:** Odada elenen, kapıdan geçiş saatine göre belli olur. Önceden kurucunun ekranında görünen yere bakılıyordu; arkadaşın aracı orada biraz geriden geldiği için finali konuk önce bitirse de kurucu kazanmış sayılıyordu.
@@ -642,3 +659,8 @@ Görev planında yazmayan her karar buraya girer. Yeni kayıt **en alta** ekleni
 - **Karar:** Sönüm 65 km/s'in altında çalışmaz, yavaş virajda arkadan itişli arabaların gazla kayması kalır.
 - **Yan etkisi:** Yüksek hızda yalnız tuşa basılı tutarak drift puanı alınamaz, el freniyle alınır.
 - **Etkisi:** Y10 (#158), Y6 (#151); `src/car/physics.js` (`DENGE`, `denge`), `src/game/setup.js`, `docs/raporlar/158-donus-dalgalanmasi.md`
+## 2026-12-27 · Araçların altında temas gölgesi
+- **Kim:** Çağdaş istedi (arabalar uçuyormuş gibi duruyordu); ayrıntılar Claude, onaysız
+- **Karar:** Sürülen, trafikteki, park etmiş ve NPC araçların altına, tekerlerin dibinde koyulaşan yumuşak bir karartı kondu. Her kalitede ve telefonda açıktır, ayarı yoktur. Araç havalanınca yerde kalır ve söner, uzakta (60-110 m) kaybolur. Bisiklet ve skuterde yoktur.
+- **Neden:** Güneş gölgesi vardı ama yana düşüyor; akşam, gölgede ve kapalı havada aracın altı aydınlık kalıyordu. Köşe gölgesi "Hızlı"da ve telefonda kapalı, açıkken de yetmiyordu. Otopark sahnesinde 10 kadar ek çizim, kare süresinde ölçülebilir artış yok ("Dengeli").
+- **Etkisi:** `src/car/temas.js` (yeni), `src/car/model.js`, `src/game/cars.js`, `src/world/parca.js`. Görev numarası yok
