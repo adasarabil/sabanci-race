@@ -261,7 +261,7 @@ Yalnız mini oyun oynamak isteyenler içindir, haritada gezilmez. Akış: **kata
 | Dersler | Alınır, geçilen ders beceri verir. Ders sayısı artacak | 18 ders var, beceri vermiyor |
 | Ders programı | Alınır, esnek: kaçan ders ceza değil, kaçan fırsattır | Akan saat var, program yok |
 | Öğrenci grupları | Alınır: öğrenci kulüpleri. Çok sayıda kulüp eklenecek, her biri görev verir | Yok |
-| Peşe düşen görevliler | Alınır: güvenlik daha çok şeye karışacak | Yalnız ana kapıyı kırınca |
+| Peşe düşen görevliler | Alınır: güvenlik daha çok şeye karışacak | Kapıyı kırınca, güvenliğin önünde hız, drift ve kornada, aracına çarpınca (#187) |
 | Şakalar | Alınır, çeşidi artacak | Yok |
 | Gece yasağı | Alınmaz | Yok |
 | Kavga | Alınmaz | Yok |
