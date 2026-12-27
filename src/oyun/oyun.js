@@ -1,5 +1,6 @@
 // Mini oyunların ortak çatısı: panel, tuşlar, sonuç ekranı ve hepsini toplayan transkript.
 // Bir oyun: {start(), step(dt), key(kod,bas), stop()} ; bitince this.O.finish({s, satır}) çağırır.
+import {tl} from '../para.js';
 import {PHONE,say} from '../device.js';
 export const el=(t,c,x)=>{const q=document.createElement(t);if(c)q.className=c;if(x!==undefined)q.textContent=x;return q};
 export const mix=a=>a.map(v=>[Math.random(),v]).sort((p,q)=>p[0]-q[0]).map(v=>v[1]);
@@ -32,7 +33,7 @@ export class Karne{
   constructor(store){this.s=store}
   get L(){return this.s.get('karne',{})}
   /** sonucu yaz; ilk geçiş, rekor ya da mezuniyet olduysa söyler */
-  add(id,s){s=Math.max(0,Math.min(100,Math.round(s)));const L=this.L,o=L[id]||{s:-1,n:0},was=this.mezun,rek=s>o.s;L[id]={s:Math.max(o.s,s),n:o.n+1};this.s.set('karne',L);return{rek:rek&&o.n>0,ilk:o.n===0,en:L[id].s,mezun:!was&&this.mezun}}
+  add(id,s){s=Math.max(0,Math.min(100,Math.round(s)));const L=this.L,o=L[id]||{s:-1,n:0},was=this.mezun,rek=s>o.s;L[id]={s:Math.max(o.s,s),n:o.n+1};this.s.set('karne',L);return{rek:rek&&o.n>0,ilk:o.n===0,gecti:o.s<60&&s>=60,en:L[id].s,mezun:!was&&this.mezun}}
   get gno(){let k=0,p=0;const L=this.L;for(const d of DERS){const q=L[d[0]];if(!q)continue;k+=d[3];p+=d[3]*harf(q.s)[2]}return k?p/k:null}
   get kredi(){const L=this.L;return ZORUNLU.reduce((a,d)=>a+(L[d[0]]&&L[d[0]].s>=60?d[3]:0),0)}
   get top(){return ZORUNLU.reduce((a,d)=>a+d[3],0)}
@@ -56,11 +57,11 @@ export class Oyun{
   sheet(...L){const s=el('div','sheet');s.append(...L);this.root.replaceChildren(s);return s}
   head(t,r=''){const h=el('div','mgh'),q=el('span','mgr',r);h.append(el('b','',t),q);if(PHONE)h.append(this.quit());h.r=q;return h}
   /** sonuç: s puan, h başlık, p açıklama satırları */
-  finish({s,h,p=[]}){const k=this.karne.add(this.id,s),g=harf(s),ok=s>=60;this.res=1;this.full=false;this.root.classList.remove('full','free');const st=el('div','xg '+(ok?'ok':'no'),g[1]),w=el('div','xk'),a=el('button','go',say('Tekrar (E)','Tekrar')),b=el('button','',say('Çık (Esc)','Çık'));a.onclick=()=>this.again();b.onclick=()=>this.close();w.append(a,b);
-    this.sheet(st,el('h2','',h||(ok?'Geçtin':'Kaldın')),...p.map(x=>el('p','',x)),el('p','dim',`${Math.round(s)} puan`+(k.rek?', yeni rekorun':k.ilk?'':`, en iyin ${k.en}`)+`. GNO ${this.karne.gno.toFixed(2).replace('.',',')}`),w);this.root.firstElementChild.classList.add('son');
+  finish({s,h,p=[]}){const k=this.karne.add(this.id,s),pr=this.odul?.(this.id,s,k.gecti)||0,g=harf(s),ok=s>=60;this.res=1;this.full=false;this.root.classList.remove('full','free');const st=el('div','xg '+(ok?'ok':'no'),g[1]),w=el('div','xk'),a=el('button','go',say('Tekrar (E)','Tekrar')),b=el('button','',say('Çık (Esc)','Çık'));a.onclick=()=>this.again();b.onclick=()=>this.close();w.append(a,b);
+    this.sheet(st,el('h2','',h||(ok?'Geçtin':'Kaldın')),...p.map(x=>el('p','',x)),...pr?[el('p','',`+${tl(pr)}${k.gecti?', burs dahil':''}`)]:[],el('p','dim',`${Math.round(s)} puan`+(k.rek?', yeni rekorun':k.ilk?'':`, en iyin ${k.en}`)+`. GNO ${this.karne.gno.toFixed(2).replace('.',',')}`),w);this.root.firstElementChild.classList.add('son');
     this.snd.cal(ok?'kazan':'kaybet');if(k.mezun)setTimeout(()=>this.mezun(),900)}
   /** görev ve yarış gibi panelsiz sonuçlar */
-  note(id,s){const k=this.karne.add(id,s);if(k.mezun)setTimeout(()=>this.mezun(),2600);return{...k,h:harf(s)[1]}}
+  note(id,s){const k=this.karne.add(id,s);k.para=this.odul?.(id,s,k.gecti)||0;if(k.mezun)setTimeout(()=>this.mezun(),2600);return{...k,h:harf(s)[1]}}
   konfeti(){const d=el('div','kep');for(let i=0;i<70;i++){const s=el('i');s.style.cssText=`left:${Math.random()*100}%;background:hsl(${Math.random()*360} 85% 60%);animation-delay:${(Math.random()*1.6).toFixed(2)}s;animation-duration:${(2.6+Math.random()*2).toFixed(2)}s`;d.append(s)}document.body.append(d);setTimeout(()=>d.remove(),7000)}
   mezun(){this.konfeti();this.ui.msg('MEZUN OLDUN!','Tören Sabancı Odeon\'da, seni bekliyorlar',6);this.mz?.();this.snd.cal('mezun')}
 }
