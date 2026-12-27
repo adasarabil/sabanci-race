@@ -43,6 +43,7 @@ Sıradaki işler: [roadmap.md](roadmap.md).
 | `src/` kökü | Birçok yerin kullandığı dosyalar: `core`, `device`, `ui`, `ayar`, `keys`, `touch`, `nav`, `net`, `para`, `canta`, `saat` gibi. Yeni dosya önce bir klasöre konur |
 | `src/game/` | Oyun akışı: ortak durum (`state.js`), yarış, gezinti, kamera, girdi, kalite, Wi‑Fi, garaj |
 | `src/car/` | Araç fiziği, modeli ve yapay zekâ sürücüsü |
+| `src/car/girdi.js` | Oyuncunun direksiyonu: klavye, oyun kolu ve dokunmatiğin yumuşatılması (`raporlar/151-dengeli-surus.md`) |
 | `src/car/arac-ici.js`, `src/car/direksiyon.js` | Direksiyon kamerasında araç içi; simidin tekerleği izlemesi. Yeni gövde `ICLI` listesine eklenir, ölçüleri gövdeden türer. Çerçeve gövdenin kendisidir: `uIc` açıkken `model.js` camları çizmez ([rapor](raporlar/149-arac-ici.md)) |
 | `src/car/model.js` içinde `BODIES` | Araba gövdeleri; günlük arabalar gerçek ölçüden `mkBody` ile türer. Yüzleri `st` alanında, metre cinsinden çokgenlerdir: `g` ortadaki, `k` iki yandaki siyah parça, `l` far, `d` far çizgisi, `o` yuvarlak lamba (`oy` boyu), `r` stop, `rd` stop çizgisi, `c` krom, `lc` far camının parlaklığı, `pl` ön ve arka plakanın yüksekliği. Krom maskede kırmızı ile yeşilin birlikte olduğu yerdir ve yalnız `c` yazan gövdede açılır |
 | `src/car/teker.js` | Hızlanınca jant kollarının yerine beliren bulanık disk. Ölçüleri `model.js` içindeki `wheelGeo` ile aynı tutulur |

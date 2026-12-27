@@ -572,10 +572,21 @@ Görev planında yazmayan her karar buraya girer. Yeni kayıt **en alta** ekleni
 - **Kim:** İşi Çağdaş tanımladı (Y7, #152), Batu ya da Kutlu onayladı (Çağdaş iletti). Görünüşü ve rengi Çağdaş seçti; kalanı Claude, onaysız
 - **Karar:** 2023 model, makyaj öncesi sedan; fabrika rengi meteor gri. Türkiye'de 2023'te satılanın hangi yüz olduğunu kaynaklar yazmıyor.
 - **Karar:** Güç ve tork gerçek araçtaki gibidir (121 bg, 145 Nm). Ağırlık kaynaklara göre 1.107-1.189 kg arasında, 1.150 alındı. CVT yerine altı vites var, oyunda CVT yok. 0-100 gerçeğinden yaklaşık bir saniye kısa; öbür günlük arabalarla aynı ölçüde.
+- **Karar:** City de gerçeği gibi önden çeker. Y6'daki sekiz arabayla aynı kurala uyar: yalnız oyuncu sürerken.
 - **Karar:** Kilitler gelince (E2) City kilitli başlar. Baştan açık kalanlar yine Kalos, i20 ve Vitara'dır.
 - **Karar:** Hazır model kullanılmadı, öbür günlük arabalar gibi ölçüden üretildi. Farların arasındaki krom bant için boyaya krom eklendi; yalnız City'de açık, öbür arabaların görüntüsü değişmedi. Marka amblemi çizilmedi.
 - **Yan etkisi:** Haftanın yarışındaki araba sırası değişir, site hafta ortasında güncellenmemeli. 308'in rakiplerinde Vitara'nın, Corsa'nınkilerde BMW 320'nin yerini City alır.
 - **Etkisi:** Y7 (#152), Y2 (#44), Y6 (#151), E2 (#20); `src/car/physics.js`, `src/car/model.js`, `src/ses/motor-ses.js`
+
+## 2026-12-27 · Dengeli sürüş: klavye ve önden çekiş
+- **Kim:** İşi Çağdaş tanımladı ve yönü seçti (Y6, #151). Görevin alınmasını Batu ya da Kutlu onayladı (Çağdaş iletti). Sayılar ve ayrıntılar Claude, onaysız
+- **Karar:** Klavyede tuş, hızlı giderken kırmanın %40'ına çabuk, kalanına yavaş döner. Baştan sona aynı hızla dönmesi denendi ve bırakıldı: ilk tepki geciktiği için sanal sürücünün turları %3-7 uzadı.
+- **Karar:** Oyun kolu ve dokunmatikte çubuğun değeri değişmez, yalnız ani hareket 0,12 saniyeye yayılır.
+- **Karar:** Sekiz araba yalnız oyuncu sürerken önden çeker. Rakipler ve trafik arkadan itmeye devam eder, yarış dengesi bozulmasın.
+- **Karar:** Önden çekişte dışarı açılmayı abartan yapay kuvvet eklenmedi.
+- **Karar:** Yüksek hızda tam kırmada dönüşün dalgalanması bu görevden çıktı, ayrı görev olacak (Çağdaş).
+- **Açık:** Eski rekorların kalıp kalmayacağına Batu ya da Kutlu karar verir.
+- **Etkisi:** Y6 (#151); `src/car/girdi.js`, `src/car/physics.js` (`on`, `oyuncuCekisi`), `docs/raporlar/151-dengeli-surus.md`
 
 ## 2026-12-27 · Dönen teker ve ağaç kenarında hareket bulanıklığı
 - **Kim:** İşi Çağdaş tanımladı (Y8, #154); ayrıntılar Claude, onaysız
