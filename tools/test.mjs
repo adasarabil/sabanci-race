@@ -26,6 +26,8 @@ import {createServer} from 'node:http';
 import {room} from './mp.mjs';
 import {Net,durusYaz,itilir,itilmis} from '../src/net.js';
 import {A,YEDEK} from '../src/world/durus.js';
+import {heroGeo} from '../src/world/hero.js';
+import {OPT,acik,ilk,oku as krOku,rastgele,yaz} from '../src/karakter/karakter.js';
 import {odaSunucu} from './oda.mjs';
 import {blenderBul,oku,ozet} from './bina.mjs';
 import {binaNode} from './binalar.mjs';
@@ -125,6 +127,14 @@ console.log('Kayıt');
   {const s=kayitAc(alan({sr_kayit:JSON.stringify({v:SURUM+1,b:{para:{bakiye:5,altin:3},yeniBolum:{x:1},diger:{gym:4}}})})),d=alan({sr_kayit:JSON.stringify({v:SURUM+1,b:{para:{bakiye:5,altin:3},yeniBolum:{x:1},diger:{gym:4}}})}),t=kayitAc(d);t.set('atm',6);t.yaz();const o=ana(d);ok(s.get('gym')===4&&o.v===SURUM+1&&o.b.para.altin===3&&o.b.yeniBolum.x===1&&o.b.ilerleme.gym===4,'yeni sürümün kaydı','tanınmayan bölümler korunur')}
   const L=[];(function g(u){for(const f of readdirSync(u,{withFileTypes:true}))f.isDirectory()?g(new URL(f.name+'/',u)):f.name.endsWith('.js')&&L.push([f.name,readFileSync(new URL(f.name,u),'utf8')])})(new URL('src/',root));
   const bilinen=new Set(Object.values(YERLER).flatMap(b=>Object.keys(b))),ad=new Set(L.flatMap(([,t])=>[...t.matchAll(/\b(?:store|depo\??|this\.s|s)\.[gs]et\('(\w+)'/g)].map(m=>m[1]))),yok=[...ad].filter(k=>!bilinen.has(k)&&!Object.keys(ONEKLER).some(o=>k.startsWith(o))&&!/^(ghost_|tune_|hasar_|dirt_|best_)$/.test(k)),dis=L.filter(([n,t])=>n!=='kayit.js'&&t.includes('localStorage')).map(q=>q[0]);ok(ad.size>30&&!yok.length&&!dis.length,'anahtar tablosu',yok.length||dis.length?'tabloda yok: '+yok.join()+' | doğrudan yazan: '+dis.join():ad.size+' anahtar kodda, hepsi tabloda; kayda başka yerden yazan yok')}
+
+console.log('Karakter');
+{const sec=k=>OPT.find(o=>o[0]===k)[3],L0={...ilk(),cins:0},kot=[];let n=0;
+  for(const k of['ust','alt','ayakT','canta'])sec(k).forEach((ad,i)=>{const L={...L0,[k]:i},g=heroGeo(L),ix=g.index.count/3;n++;if(yaz(krOku(yaz(L)))!==yaz(L)||[g.attributes.position,g.attributes.normal].some(a=>a.array.some(v=>!Number.isFinite(v)))||ix>42000)kot.push(ad);g.dispose()});
+  ok(!kot.length,'kıyafetler',kot.length?'bozuk: '+kot.join():n+' seçenek: kayıttan aynı okunur, örgüsü sağlam');
+  // yeni seçenek hep sona eklenir: eski kayıtlar kaymasın
+  ok(sec('ust').slice(0,13).join()==='Tişört,Uzun kol,Kapüşonlu,Şişme mont,Gömlek,Polo,Süveter,Kolej ceketi,Deri ceket,Blazer,Atlet,Kaban,Elbise'&&sec('alt').slice(0,9).join()==='Kot,Etek,Dar paça,Bol paça,Kargo,Eşofman,Şort,Uzun etek,Pileli etek'&&OPT.every(o=>o[3].length<=36),'eski karakterler','sıraları aynı');
+  const er=krOku(yaz({...ilk(),cins:1,ust:20,alt:8})),R_=Array.from({length:300},rastgele);ok(er.ust===0&&er.alt===0&&R_.every(L=>acik(L,'ust',L.ust)&&acik(L,'alt',L.alt))&&new Set(R_.map(L=>L.ust)).size>15,'rastgele','yalnız giyilebilenler, yeniler de gelir')}
 
 console.log('Saat ve yağmur');
 {ok(agir(12)==='day'&&agir(19)==='sunset'&&agir(0)==='night'&&agir(4.9)==='night'&&agir(6.45)==='sunset'&&agir(23.99)==='night'&&Object.entries(ILK).every(([k,s])=>gok(s).a===k&&!gok(s).b),'gökler','gündüz, akşam, gece, sabah');

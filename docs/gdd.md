@@ -301,6 +301,7 @@ Mete yarışa çağırır, Onat kurye işi verir, Alper fotoğraf ister. Onat ve
 ### Yaşayan kampüs
 
 - **Var:** oyuncunun çevresinde yürüyenler, sohbet eden gruplar, trafik, kediler, kazlar. İnsanlar bakar, el sallayana karşılık verir, dansı alkışlar, kornada irkilir. Kapıyı kıranın peşine güvenlik düşer.
+- **Var:** gece yaya yolları, merdivenler, otoparklar ve bina kapıları lambayla aydınlanır (D4).
 - **Var:** saate göre değişen kalabalık (C6): ders arası yollar, öğlen yemekhane dolar, gece kampüs sakinleşir.
 - **Karar:** konuşulan sıradan insanlar (C7). Kimlerle ne konuşulacağı **açık** (AS15).
 - **Yapılmayacak (şimdilik):** servisler ve etkinlikler seçilmedi, mevsimler görev değil.
@@ -341,12 +342,12 @@ Bunlar boyanın tonlarıdır; ekrandaki renk güneşe, gölgeye ve saate göre d
 
 ### Oyuncu (var)
 
-- Karakter ekranında Kişi, Kıyafet ve Aksesuar sekmeleri. Başlangıç yeri altı noktadan, yaya ya da arabalı seçilir.
+- Karakter ekranında Kişi, Kıyafet ve Aksesuar sekmeleri. Kıyafette 21 üst, 14 alt, 8 ayakkabı var (C2). Başlangıç yeri altı noktadan, yaya ya da arabalı seçilir.
 - Yürür, koşar, zıplar, oturur; hareket tekerleğinde 10 hareket ve dans var. Jetskiye biner.
 - **Çanta:** 12 göz. Yiyecek ve içecek koşuyu bir süre hızlandırır. Gidilen bazı yerler hatıra bırakır.
 - **Telefon:** mesajlar, sohbet, kamera, galeri, harita, müzik, banka, görevler, SuCourse, Telefonum. Arabada araç ekranına dönüşür. Duvar kağıdı (hazır resim ya da oyuncunun fotoğrafı), bildirim ve zil sesi seçilir (C4).
 
-**Planlı:** daha çok kıyafet (C2), kıyafet ve yurt odası dükkânı (E5). Bisiklet ve kaykay kampüste bulunur (**karar**, Z4).
+**Planlı:** kıyafet ve yurt odası dükkânı (E5). Bisiklet ve kaykay kampüste bulunur (**karar**, Z4).
 
 ## 9. Birlikte oyun
 

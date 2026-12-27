@@ -364,7 +364,7 @@ def otoparkKot():
         gr=np.hypot(*np.gradient(H[j0:j1,i0:i1],CELL))[ic];log('otopark %d,%d: en çok %.2f m, eğim ort %%%.1f en dik %%%.1f'%(cx,cy,np.abs(f).max(),gr.mean()*100,gr.max()*100))
 def fmanKot():
     """FMAN'ın kapı önleri bina planındaki kotta düz: batı revakı 22,0, doğu girişi ve güneydoğudaki iniş merdiveninin başı 26,2.
-    Yükseklik verisi 25 m aralıklı olduğundan buradaki setleri yumuşatmış. Bina altı ve avlu burada kazılmaz: o zemini oyun kendi örer (src/world/fman.js)."""
+    Yükseklik verisi 25 m aralıklı olduğundan buradaki setleri yumuşatmış. Bina altı ve avlu burada kazılmaz: o zemini oyun kendi örer (src/world/ic/fman.js)."""
     o=np.array([-5.4,2.8]);us=np.array([70.1,22.3]);us/=np.hypot(*us);u=(gx-o[0])*us[0]+(gy-o[1])*us[1];v=-(gx-o[0])*us[1]+(gy-o[1])*us[0]
     # güney: revakın önü çimin ortasına kadar düz, doğu ucunda dik çim yamaçla Üniversite Merkezi önüne çıkar (Street View)
     d=np.hypot(np.maximum((-9-u)/9,0)+np.maximum((u-57)/17,0),np.maximum((-24-v)/22,0)+np.maximum((v-3)/5,0));t=np.clip(1-d,0,1);t=t*t*(3-2*t);f=(21.96-H)*t;log('FMAN çimi: en çok %.2f m'%np.abs(f).max());H[:]+=f

@@ -2,10 +2,11 @@
 // Her kat ayrı bir oda (fmanb, fman, fman1, fmanust) ve yalnız kameranın olduğu kat çizilir. İçinde olmayan yerler koridorda kapalı kapıdır.
 // Katlar arası: üç kapalı merdiven, avludaki dönen kule, sekizgendeki çelik merdiven ve iki asansör. Avlu ile revaklar bu dosyada kazılıp örülür.
 import * as THREE from 'three';
-import {clean} from './buildings.js';
-import {A,FL as PF} from './people.js';
-import {inPoly,clamp,lerp,tex} from '../core.js';
-import {prism,taper} from './landmarks.js';
+import {clean} from '../buildings.js';
+import {A,FL as PF} from '../people.js';
+import {inPoly,clamp,lerp,tex} from '../../core.js';
+import {prism,taper} from '../landmarks.js';
+import {RB} from './ortak.js';
 const FL=4,OX=-5.4,OY=2.8,ANG=Math.atan2(22.3,70.1),CA=Math.cos(ANG),SA=Math.sin(ANG);
 const W2=(u,v)=>[OX+u*CA-v*SA,OY+u*SA+v*CA],F=(x,y)=>[(x-OX)*CA+(y-OY)*SA,-(x-OX)*SA+(y-OY)*CA];
 /** kat kotları: bodrum, zemin, 1, 2 */
@@ -26,7 +27,7 @@ const IN=[66.3,73,1.4,4.9]; // güneydoğudaki iniş merdiveni
 const taban=(x,y)=>{const[u,v]=F(x,y);if(avluda(u,v))return avluY(u,v);if(u>4.1&&u<20.1&&v>12.8&&v<63.2||u>.7&&u<4.2&&v>25.9&&v<31.5)return Z[0];if(u>IN[0]&&v<9)return v>IN[2]&&v<IN[3]?Z[1]+4.2*clamp((u-IN[0])/(IN[1]-IN[0]),0,1):26.3;return Z[1]};
 // kapı önleri: [u,v,genişlik,duvar yönü 'u'|'v']
 const DIS=[[3.3,27.4,3,'v'],[3.3,65.4,2.6,'v'],[47.8,3.2,3.2,'u']];
-export function planFman(m,G,{Z:ZN,holes,rooms,cuts}){const o=clean(m.buildings.find(b=>b.n==='FMAN').o),f=(u,v)=>W2(u,v),c0=f(38,39);
+export function plan(m,G,{Z:ZN,holes,rooms,cuts}){const o=clean(m.buildings.find(b=>b.n==='FMAN').o),f=(u,v)=>W2(u,v),c0=f(38,39);
   const oda=(id,k,ek)=>rooms[id]={id,name:'FMAN',y:Z[k],H:HH[k],shop:1,yk:1,doors:[],t:0,e:{at:(a,b)=>[a,b]},P:IC.map(p=>f(...p)),cx:c0[0],cy:c0[1],R:58,D:40,...ek};
   // yükseklik verilmezse (ışınlanma) zemin kat; doğu girişi 1. katta olduğu için 1099 lobisi hariç
   const lobi=(x,y)=>{const[u,v]=F(x,y);return u>55.1&&u<71.3&&v>55.9&&v<67.1};
@@ -43,11 +44,13 @@ export function planFman(m,G,{Z:ZN,holes,rooms,cuts}){const o=clean(m.buildings.
   for(const[u,v,w,y]of DIS)y==='v'?oy(u-.7,v-w/2-.6,u+1,v+w/2+.6,z[1]-.6,z[1]+3.2):oy(u-w/2-1.4,v-.7,u+w/2+1.4,v+1,z[1]-.6,z[1]+3.2);
   oy(70.3,55.9,73.2,60.6,z[2]-1.4,z[2]+3.1);oy(19.4,27.6,20.7,30.4,z[0]-.6,z[0]+2.6);oy(51.2,44.6,52.6,47.4,z[1]-.6,z[1]+2.7);for(const k of[1,2])oy(51.2,36,52.6,38.8,z[k]-.3,z[k]+2.7);
   oy(19.3,5.8,38,7.4,z[3]+.1,z[3]+3.15);oy(11.1,50.4,13.3,52,z[3]+.1,z[3]+3.1);oy(19.7,64.7,21.2,66.8,z[3]+.1,z[3]+3.1);oy(61.2,63.2,66.9,71.4,z[3]-.3,z[3]+3.3)}
+/** panel salonunda konuşulanlar */
+const PANEL=[['Moderatör','IES panelimize hoş geldiniz. Soru basit: yapay zekâ oyun sektörünü nereye götürüyor?'],['Stüdyo kurucusu','Eskiden bir kasabayı altı ayda çiziyorduk. Şimdi ilk taslak bir günde çıkıyor, ama iyi kasaba yine altı ay sürüyor.'],['Oyun tasarımcısı','Araç hızlandı, zevk hızlanmadı. Neyin eğlenceli olduğuna hâlâ insan karar veriyor.'],['Sanat yönetmeni','Benim derdim telif. Modelin neyle eğitildiğini bilmeden oyuna doku koymuyoruz.'],['Moderatör','Peki işe girişler? Salondaki herkes bunu merak ediyor.'],['Stüdyo kurucusu','Junior kadro azalmadı ama tanımı değişti. Artık portföyde “bunu neden böyle yaptın” sorusunun cevabını arıyoruz.'],['Araştırmacı','Asıl yenilik karakterlerde. Ezber replik yerine seni hatırlayan bir yan karakter düşünün.'],['Oyun tasarımcısı','Hatırlaması güzel, ama hikâyeyi bozmaması gerekiyor. Sınırı yine tasarımcı çiziyor.'],['Öğrenci','Tek kişilik ekiplerin şansı arttı mı sizce?'],['Araştırmacı','Kesinlikle. Eskiden bir prototip bir dönem sürüyordu, şimdi bir hafta sonu.'],['Sanat yönetmeni','Ama herkes hızlanınca fark yaratan şey hız olmuyor. Kendi diliniz oluyor.'],['Öğrenci','Test tarafında ne değişti?'],['Stüdyo kurucusu','Gece boyunca oyunu oynayan ajanlarımız var. Sabah hata listesi hazır, kahve hâlâ bizden.'],['Moderatör','Bunu alkışlarla karşılıyoruz. Kısa bir aradan sonra devam edeceğiz.']];
 const LAF=['Kulenin balkonunda biri el sallıyor.','Göl kenarında ördekler sıraya girmiş.','FENS camında hâlâ ışık var. Lab raporu bitmemiş.','Opet yönünde kırmızı bir araba, belli ki acelesi var.','Çeşmeli meydanda biri kahvesini döktü. Görmemiş gibi yap.'];
 const kat=(foot,[x,y],h,a)=>{Object.assign(foot,{x,z:-y,y:h,vx:0,vz:0,vy:0,air:0,cy:undefined,d:undefined,yaw:-a,a:-a});foot.put()};
 
-export function buildFman(E,rooms,K){
-  const{RB,art,buy,pick,jig,r,EMP,OAK,STEEL,BLK,WHT,PANEL}=K,{col,ground}=E,
+export function insa(E,rooms,K){
+  const{art,buy,pick,jig,r,EMP,OAK,STEEL,BLK,WHT}=K,{col,ground}=E,
     // ortak eşyaların engeli bütün katlara işler: burada yalnız kendi katını tutsun
     kf=f=>({...f,circ:(a,b,q,x)=>f.circ(a,b,q,{y0:f.h-.4,y1:f.h+1.5,...x}),solid:(a,b,c,d,x)=>f.solid(a,b,c,d,{y0:f.h-.4,y1:f.h+1.5,...x})}),sofa=(f,...a)=>K.sofa(kf(f),...a),plant=(f,...a)=>K.plant(kf(f),...a),espresso=(f,...a)=>K.espresso(kf(f),...a),gh=(u,v)=>{const p=W2(u,v);return ground.h(p[0],-p[1])};
   const KREM=[.90,.88,.83,0],TAS=[.70,.68,.63,2],HALI=[.16,.20,.29,3],GRI=[.40,.41,.43,3],PARKE=[.52,.36,.22,1],TAV=[.90,.90,.88,10],LIT=[1,.97,.90,9],KAPI=[.50,.31,.17,6],LAC=[.10,.17,.34,0],MASA=[.86,.84,.78,0],KOLTUK=[.12,.24,.42,7],SAN=[.46,.46,.45,0],NAVY=[.05,.09,.18,7],CLF=[.07,.07,.075,4];
