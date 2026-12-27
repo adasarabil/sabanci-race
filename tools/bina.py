@@ -26,7 +26,7 @@ def orgu(me):
 
 def oku(yol):
     bpy.ops.wm.open_mainfile(filepath=yol, load_ui=False)
-    s = {'ad': os.path.basename(yol)[:-6], 'orgu': {}, 'nesne': [], 'gizli': [], 'zemin': []}
+    s = {'ad': os.path.basename(yol)[:-6], 'orgu': {}, 'nesne': [], 'gizli': [], 'zemin': [], 'kaplama': []}
     kol = bpy.data.collections.get('Bina')
     if not kol:
         return {**s, 'hata': '"Bina" koleksiyonu yok, adı değişmiş olabilir'}
@@ -55,11 +55,12 @@ def oku(yol):
     s['gizli'] = sorted(o.name for o in bina if o.type in {'MESH', 'CURVE', 'FONT', 'SURFACE'} and (o.hide_render or o not in gorulen))
     s['disari'] = disari
     for o in zemin.all_objects if zemin else []:
-        if o.type == 'MESH' and o.name.startswith('Zemin Arazi'):
+        if o.type == 'MESH' and not o.name.startswith('Zemin Merdiven'):
+            yer = s['zemin' if o.name.startswith('Zemin Arazi') else 'kaplama']
             V = [o.matrix_world @ v.co for v in o.data.vertices]
             for p in o.data.polygons:
                 k = p.vertices
-                s['zemin'] += [[[round(x, 3) for x in V[j]] for j in (k[0], k[a], k[a + 1])] for a in range(1, len(k) - 1)]
+                yer += [[[round(x, 3) for x in V[j]] for j in (k[0], k[a], k[a + 1])] for a in range(1, len(k) - 1)]
     return s
 
 

@@ -251,3 +251,18 @@ Görev planında yazmayan her karar buraya girer. Yeni kayıt **en alta** ekleni
 - **Karar:** SuCool ve Sabancı Simit kendi dosyasından gelince oyunun seçtiği tabanda değil, haritadaki yerinde durur.
 - **Neden:** Bu farkları yalnız Batu'nun bilgisayarındaki `OYUN=1` seçeneği üretiyordu; tek komutla aktaran herkes terası silerdi.
 - **Etkisi:** N1 (#64), N4, N7, N15, N22, N24; `blender/oyun/`, `tools/bina.mjs`, `src/world/buildings.js`
+
+## 2026-12-27 · Coffy gerçekteki gibi küçük bir büfe
+- **Kim:** alpergun44 ("Gerçeği gibi yap"); ayrıntılar Claude, onaysız
+- **Karar:** Oyundaki 116 m²'lik Coffy binası ve içine girilen mekân kalktı. Yerine kütüphanenin duvarına dayalı 4,2 x 2,1 m'lik konteyner büfe geldi, kahve penceresinden alınır. Önündeki meydan ve üç taş bank geri geldi.
+- **Karar:** #65 "zemine ve binanın yerine dokunma, taban yanlışsa ayrı görev aç" diyordu. Taban baştan yanlış olduğu ve model onsuz yapılamadığı için ikisi aynı PR'da değişti.
+- **Karar:** Büfe gerçekte kütüphanenin revakının altında durur. Kütüphane modelinde revak olmadığı için şimdilik duvarın önünde, gerçek yerinin 2 m kadar sağında, iki bankın arasındadır. Revak N3'te (#70) yapılınca içeri alınır, harflerin arkasındaki koyu levha da kalkar.
+- **Karar:** Satış yerinin adı, ürünleri ve fiyatları aynı kaldı; haritadaki yeri büfenin önüne kaydı.
+- **Neden:** Haziran 2026 fotoğraflarında Coffy, giriş katı revakının altında küçük bir büfe; o yerde içine girilen bir bina yok.
+- **Etkisi:** N2 (#65), N3 (#70); `blender/coffy.blend`, `tools/build-map.py`, `src/world/kiosks.js`, `src/world/spots.js`, `docs/raporlar/65-coffy.md`
+
+## 2026-12-27 · Binalarda üçgen sınırı
+- **Kim:** Claude, onaysız (ölçüm N2'nin göreviydi)
+- **Karar:** Oyundaki üçgen büfe ve kulübede en çok 1.500, yurt ve lojmanda 6.000, büyük binada 25.000.
+- **Neden:** M2'de 100 bin üçgen kareyi 0,1-0,2 ms uzatıyor; sınıra kadar dolsalar bile toplam yarım milisaniyeyi geçmez. Telefonda ölçülmedi, orada yavaşlarsa iner.
+- **Etkisi:** N3-N26; `blender/README.md`

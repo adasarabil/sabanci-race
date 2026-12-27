@@ -86,6 +86,7 @@ Sıradaki işler: [roadmap.md](roadmap.md).
 - Haritada `x` doğu, `y` kuzeydir; sahnede `z = -y` olur.
 - `PHONE` yalnızca cihazı anlatır. Küçük dosya kullanımı ayrıdır: `FILES.small`.
 - Harita, doku ya da yol verisi değişince `python3 tools/build-mobile.py` ve `node tools/build-routes.mjs` çalıştır. Masaüstü de sıkıştırılmış haritayı açar.
+- `tools/build-map.py` başka bilgisayarda aynı sonucu vermez: yükseklikler aynı kalır ama 80 kadar yerde zemin çizgisi birkaç piksel, bir binanın köşe sayısı da oynar. Küçük bir değişiklikte aynı bilgisayarda önce ve sonra üretip yalnız aradaki farkı depodaki dosyalara işle (örnek: `docs/raporlar/65-coffy.md`).
 - Zemin sırası alttan üste çim, toprak, taş, kaldırım, asfalt. Yükseklik için tek kaynak `ground.js` içindeki `kotKur`/`kt`; kaplamaya elle yükseklik ekleme, `surface()` ile çizim ayrışır.
 - Karakterde yeni satır ve yeni seçenek hep sona eklenir, yoksa eski kayıtlar kayar. Eklerken `G.kadro` ile bak (ayrıntı `batu-dev.md`, 4. aşama).
 - `main`'den birleştirirken `main.js`'e eklenmiş satırları ilgili `src/game/` dosyasına taşı.
@@ -105,6 +106,7 @@ Para, karakter, ilerleme, ayarlar ve rekorlar tarayıcıda tek metindedir: `sr_k
 - **Yer kalmazsa** önce yedek, sonra en büyük tur hayaleti silinir. Yine yazılamazsa oyun bellekteki kayıtla sürer ve oyuncuya bir kez söyler.
 - **İki sekme** birbirinin yazdığını silmez, yalnız kendi değiştirdiği anahtarları yazar.
 - **Kaldığın yer** (`devam`): araba, yaya yeri ve katı, saat, hedef ve süren iş. `src/game/devam.js` tek başına gezintide üç saniyede bir, iş ilerleyince, menüye dönünce ve sayfa kapanırken yazar; yarışta ve odada yazmaz. Biçimi ve denetimi `src/devam.js`'te. Yeni bir iş türü saklanacaksa `Gorev.sakla` ve `Gorev.yukle`'ye eklenir.
+- **Testler:** `npm test` modülü tek başına dener. `npm run test:acilis` oyunu tarayıcıda eski, bozuk, boş ve dolu kayıtla açar. `SURUM` artınca eski sürümün kaydı da `tools/acilis.mjs`'teki `kayitlar` listesine eklenir.
 - **Ayrı duranlar:** tur hayaletleri (`sr_ghost_...`, büyük ve yeniden yapılabilir) ve fotoğraflar (IndexedDB `sr_foto`).
 - **Eski `sr_atm` gibi anahtarlar** ilk açılışta taşınır, silinmez; oyun artık onlara yazmaz.
 
