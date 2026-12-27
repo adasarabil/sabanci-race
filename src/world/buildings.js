@@ -1,4 +1,5 @@
 // Kampüs binaları: ayak izinden cephe, pencere, saçak ve çatı üretimi
+import {modelPerdesi} from './perde.js';
 import {sucool,susimit,coolAt,COOL,SIMIT} from './kiosks.js';
 import * as THREE from 'three';
 import {U,patch,Geo,rng,clamp,segDist} from '../core.js';
@@ -49,9 +50,10 @@ export async function buildBuildings(scene,m,ground,col,plan){
     const floorsFrom=gmin=>{let k=0;while(base+k*fh>gmin-.4&&k>-4)k--;return k};
 
     const ctx={m,onRoad:(x,y,d)=>m.roads.some(R=>R.k!==9&&R.p.some((p,i)=>i&&Math.abs(p[0]-x)<60&&segDist(x,y,R.p[i-1],p)<d)),b,P,cx,cy,W,G,V,wall:(a,c,f)=>wall(a,c,f),flat,hipRoof,cone,gh,mn,mx,base,top,R,signs,col,rings,convex,ground,area,dome,solar};
-    if(yeni.has(sira)){const t=yeni.get(sira)({W,G,gh});if(st==='uc'&&t)m.ucN=t-.9; // terastaki sohbet (spots.js)
+    if(yeni.has(sira)){const i0=W.i.length,t=yeni.get(sira)({W,G,gh}),pe=b.n!=='FMAN'&&modelPerdesi(W,i0,yeni.get(sira).bilgi?.ic||[P]);if(pe)(m.perde??=[]).push(pe);if(st==='uc'&&t)m.ucN=t-.9; // terastaki sohbet (spots.js)
       POST(t?{...ctx,top:t-1.2}:ctx);continue}
     if(LM[st]){LM[st](ctx);if(st==='uc')POST(ctx);continue}
+    if(b.n!=='FMAN'&&['academic','dorm','generic','house','apt'].includes(st))(m.perde??=[]).push({P:P.map(p=>[p[0],-p[1]]),ust:top}); // dolu duvarlı: arkasındaki ağaçlar çizilmez (perde.js)
     if(st==='academic'){
       const S=[1,.985,.94];
       for(const r of rings)for(let i=0;i<r.length;i++)wall(r[i],r[(i+1)%r.length],w=>{

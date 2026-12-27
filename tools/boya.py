@@ -117,10 +117,12 @@ def yaprak1(d,x,y,a,L,w,c,r,parlak=1):
     ust,alt=(A,B) if A[4][1]<B[4][1] else (B,A);d.polygon(q(A)+q(B[::-1]),fill=renk(c)+(255,));d.polygon(q(M)+q(alt[::-1]),fill=renk(c,.78)+(255,))
     if parlak>1:I=M+(ust-M)*.72;J=M+(ust-M)*.25;d.polygon(q(I[2:6])+q(J[2:6][::-1]),fill=renk(c,parlak)+(255,))
     d.line(q(M[:7]),fill=renk(c,1.1)+(255,),width=max(2,int(w*.04)))
-def kart(ad,im,s,ks):
-    """saydam yaprak kartı: renk eskisine yaklaştırılır, kenar rengi dışa taşınır (yoksa uzakta koyu hale olur)"""
+def kart(ad,im,s,ks,kitle=None):
+    """saydam yaprak kartı: renk eskisine yaklaştırılır, kenar rengi dışa taşınır (yoksa uzakta koyu hale olur). kitle: sağ yarıya konan, saydam olmayan ve döşenen yaprak örtüsü; tacın kabuğu onu kullanır (src/world/trees.js)"""
     a=np.asarray(im.resize(s,Image.LANCZOS)).astype(float);al=a[...,3]/255;c=a[...,:3];m=al>.5;ix=nd.distance_transform_edt(~(al>.9),return_distances=False,return_indices=True);c=c[ix[0],ix[1]]
-    o=c[m].mean(0);b=np.array(ORT[ad]);k=(b@Y)/(o@Y);k=k*(b/o/k)**.6;yaz(ad,Image.fromarray(np.uint8(np.dstack([np.clip(c*k,0,255),a[...,3]])),'RGBA'),s,ks);return f'kaplama {m.mean():.2f}'
+    o=c[m].mean(0);b=np.array(ORT[ad]);k=(b@Y)/(o@Y);k=k*(b/o/k)**.6;o=np.dstack([np.clip(c*k,0,255),a[...,3]])
+    if kitle:q=np.asarray(kitle.convert('RGB').resize(s,Image.LANCZOS)).astype(float);o=np.hstack([o,np.dstack([np.clip(q*k,0,255),np.full(q.shape[:2],255.)])]);s=(s[0]*2,s[1])
+    yaz(ad,Image.fromarray(np.uint8(o),'RGBA'),s,ks);return f'kaplama {m.mean():.2f}'
 def tuval(w=N,h=N):im=Image.new('RGBA',(w,h),(0,0,0,0));return im,ImageDraw.Draw(im)
 def yerler(r,n,k=.43):
     P=[]
@@ -133,22 +135,32 @@ def dal(d,r,n=16):
         x,y=N*.5,N*.97;a=-np.pi/2+r.uniform(-.95,.95);P=[(x,y)]
         for _ in range(9):a+=r.normal(0,.13);x+=np.cos(a)*N*.085;y+=np.sin(a)*N*.085;P.append((x,min(y,N*.985)))
         for i in range(9):d.line(P[i:i+2],fill=renk(hx('5b4636'),1+r.normal(0,.05))+(255,),width=max(3,int(15-i*1.5)))
+def ort(cizer,n,zemin,r):
+    """döşenen örtü: her öğe kenardan taşarsa öbür yandan sürer"""
+    im=Image.new('RGBA',(N,N),renk(zemin)+(255,));d=ImageDraw.Draw(im)
+    for i in range(n):
+        x,y=r.random(2)*N;st=r.bit_generator.state
+        for ox in (-N,0,N):
+            for oy in (-N,0,N):
+                if -260<x+ox<N+260 and -260<y+oy<N+260:r.bit_generator.state=st;cizer(d,x+ox,y+oy,i/n,r.uniform(0,6.28))
+    return im
 def yaprak(ad,n,L,w,ton,seed,cicek=0):
     r=np.random.default_rng(seed);im,d=tuval();dal(d,r);Q=[hx(q) for q in ton];C=[hx(z) for z in ('c97a9c','e39ab6','f2b8cb','f9d6de')]
-    for i,(x,y) in enumerate(yerler(r,n)):
-        k=i/n;a=np.arctan2(y-N*.99,x-N*.5)+r.normal(0,.75);v=np.clip(k*.75+(1-y/N)*.25+r.normal(0,.12),0,.999);c=Q[int(v*len(Q))]*r.uniform(.94,1.06);s=r.uniform(.75,1.2)
+    def tek(d,x,y,v,a):
+        c=Q[int(v*len(Q))]*r.uniform(.94,1.06);s=r.uniform(.75,1.2)
         if cicek and r.random()<cicek:
             c=C[int(v*4)];R=L*.36*s;b=r.uniform(0,6);f=r.uniform(.65,1)
             for j in range(5):
                 g=b+j*1.2566;X,Z=x+np.cos(g)*R*.62,y+np.sin(g)*R*.62*f;e=lambda z,ox=0,oy=0:[(X+ox+np.cos(h)*R*z,Z+oy+np.sin(h)*R*z*f) for h in np.arange(0,6.2,.6)]
                 d.polygon(e(.52),fill=renk(c,.86)+(255,));d.polygon(e(.42,-R*.05,-R*.08),fill=renk(c,1.02+j*.015)+(255,))
-            d.polygon([(x+np.cos(h)*R*.2,y+np.sin(h)*R*.2) for h in np.arange(0,6.2,.8)],fill=renk(hx('a8466a'))+(255,));continue
-        yaprak1(d,np.clip(x-np.cos(a)*L*s/2,8,N-8),np.clip(y-np.sin(a)*L*s/2,8,N-8),a,L*s,w*s,c,r,1.22 if v>.5 else 1)
-    return kart(ad,im,(1024,1024),(512,512))
+            d.polygon([(x+np.cos(h)*R*.2,y+np.sin(h)*R*.2) for h in np.arange(0,6.2,.8)],fill=renk(hx('a8466a'))+(255,));return
+        yaprak1(d,x-np.cos(a)*L*s/2,y-np.sin(a)*L*s/2,a,L*s,w*s,c,r,1.22 if v>.5 else 1)
+    for i,(x,y) in enumerate(yerler(r,n)):a=np.arctan2(y-N*.99,x-N*.5)+r.normal(0,.75);tek(d,x,y,np.clip(i/n*.75+(1-y/N)*.25+r.normal(0,.12),0,.999),a)
+    k=ort(lambda d,x,y,t,a:tek(d,x,y,np.clip(t*.9+r.normal(0,.12),0,.999),a),int(n*2.6),(C[0] if cicek else Q[0])*.62,r);return kart(ad,im,(1024,1024),(1024,512),k)
 def igne(ad,n,L,ton,seed,cam):
-    r=np.random.default_rng(seed);im,d=tuval();dal(d,r);Q=[hx(q) for q in ton]
-    for i,(x,y) in enumerate(yerler(r,n,.42)):
-        v=np.clip(i/n*.75+(1-y/N)*.25+r.normal(0,.1),0,.999);c=Q[int(v*len(Q))]*r.uniform(.94,1.06);a=np.arctan2(y-N*.99,x-N*.5)+r.normal(0,.6);s=r.uniform(.75,1.2)*L;f_=lambda *z:[tuple(p) for p in firca(*z,r)]
+    r=np.random.default_rng(seed);im,d=tuval();dal(d,r);Q=[hx(q) for q in ton];f_=lambda *z:[tuple(p) for p in firca(*z,r)]
+    def tek(d,x,y,v,a):
+        c=Q[int(v*len(Q))]*r.uniform(.94,1.06);s=r.uniform(.75,1.2)*L
         if cam:  # demet: yelpaze gibi açılan iğneler
             for g in r.uniform(-1.25,1.25,20):h=a+g;l=s*r.uniform(.55,.95)*(1-.25*abs(g));d.polygon(f_(x+np.cos(h)*l/2,y+np.sin(h)*l/2,h,l,13,r.normal(0,.2)),fill=renk(c,r.choice([.78,.95,1.08,1.25]))+(255,))
         else:  # köknar sürgünü: ortada sap, iki yanda kısa iğneler
@@ -156,7 +168,8 @@ def igne(ad,n,L,ton,seed,cam):
             for j in range(13):
                 f=j/12;l=s*.36*(1-f*.72)
                 for yan in (-1,1):h=a+yan*(.95-f*.35)+r.normal(0,.08);q=p0+u*s*f+np.array([np.cos(h),np.sin(h)])*l/2;d.polygon(f_(q[0],q[1],h,l,15,0),fill=renk(c,(1.14 if np.sin(h)<np.sin(a) else .84)*r.uniform(.93,1.07))+(255,))
-    return kart(ad,im,(1024,1024),(512,512))
+    for i,(x,y) in enumerate(yerler(r,n,.42)):a=np.arctan2(y-N*.99,x-N*.5)+r.normal(0,.6);tek(d,x,y,np.clip(i/n*.75+(1-y/N)*.25+r.normal(0,.1),0,.999),a)
+    k=ort(lambda d,x,y,t,a:tek(d,x,y,np.clip(t*.9+r.normal(0,.1),0,.999),a-1.57 if cam else np.sin(a)*.8+1.57),int(n*1.9),Q[0]*.62,r);return kart(ad,im,(1024,1024),(1024,512),k)
 def ot():
     r=np.random.default_rng(12);im,d=tuval(2048,1024);Q=[hx(q) for q in ('3f5a2a','567333','6d8b3d','8aa84c','a9bf62')]
     for i in range(145):
