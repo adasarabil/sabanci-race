@@ -439,3 +439,9 @@ Görev planında yazmayan her karar buraya girer. Yeni kayıt **en alta** ekleni
 - **Karar:** Yemekhanenin eski kuzey kapısı kapandı: önü bir kat yukarıda kaldı. İçerideki koridor duruyor, ucunda dükkânlara giden kapı kapalı görünür. Akbank ve Şok'un batı kapısı aynı.
 - **Karar:** Yaya tarifi yemekhaneye yalnız ana kapıdan girer.
 - **Etkisi:** N4 (#71), M4 (#32); `tools/build-map.py`, `src/world/interiors.js`, `public/m/yaya.z`, `docs/raporlar/71-universite-merkezi.md`
+
+## 2026-12-27 · Çimdeki renkli merdiven kodla çiziliyor (#71)
+- **Kim:** Claude, onaysız; renkli olmasını Batu onayladı
+- **Karar:** Merdiveni `blender/buyuk-merdiven.blend` değil `src/world/renkli.js` çizer. Merdivenler oyuna zaten harita listesinden geliyor, `npm run bina` bu dosyayı aktarmıyor. Blender dosyası eski, gri hâliyle kalır.
+- **Karar:** Yan duvarlardan yürüyerek geçilmez; merdivene alttan ya da üstten girilir.
+- **Etkisi:** N4 (#71), D4 (#30); `tools/build-map.py`, `docs/raporlar/71-universite-merkezi.md`

@@ -35,4 +35,19 @@ Yerinde ölçülmedi, Street View'dan çıkarıldı.
 
 - Kuzey cephesinin pencereleri eski kota göre, bir kısmı üst meydanın altında. Yemekhane adımında düzelecek.
 - Korkuluklar, pergola ve üst kat girişi yok. Aynı adımda gelecek.
-- Dokunmatikte, gece ve iki kişilik odada denenmedi.
+- Dış merdiven dokunmatikte, gece ve iki kişilik odada denenmedi.
+
+## 2. adım: çimdeki renkli merdiven
+
+Solda eski, sağda yeni; üstte [alttan](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.8912249,29.3791688&heading=75&pitch=-3&fov=80), altta yandan.
+
+![Önce ve sonra](71-renkli-merdiven.webp)
+
+- `src/world/renkli.js` çizer. Çizgisi haritadan gelir: `campus.json` "stair" listesinde `r:1`. Arazi ve yol değişmedi.
+- **30 basamak** (eskiden 23), her biri 12,4 cm. Fotoğraftan sayıldı.
+- **Renkler** alttan üste ikişer basamak: sarı, turuncu, kırmızı, mor, mavi, yeşil; en üst ikisi kırmızı. Sıra 2014 Street View'dan, üst basamaklar yeni fotoğraflarla aynı.
+- Basamakların üstünde tuğla şerit, iki yanda beş parçalı beton duvar, gül ve çalılar, sağda küre lamba.
+
+Denenen: yukarı, aşağı ve merdivenden ana kapıya yüründü; yan duvardan geçilmiyor. Gündüz, gece ve `?mobil` ile bakıldı. Kare süresi ölçülmedi.
+
+Kalan: küre lamba gece yanmıyor (D4, #30). Alttaki yolun iki yanındaki ağaç sırası fotoğraftakinden seyrek.

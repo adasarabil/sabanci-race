@@ -392,6 +392,8 @@ def umKot():
     for a,b,za,zb,g in((U0,UA,ALT,ZA,-14.5),(UA,U1,ZA,Z1,-13.6),(U1,U2,Z1,Z1,-13.35),(U2,U3,Z1,UST,-12.85),(U3,U3+2.4,UST-.04,UST-.04,-12.3)):
         m=(g-.2)/2;STAIR.append({'w':round(-.2-g,2),**({'d':1} if za==zb else {}),'p':[P2(a,m,za),P2(b,m,zb)]})
 STAIR=yayaKot();otoparkKot();fmanKot();umKot()
+for s in STAIR:
+    if abs(s['p'][0][0]-59.1)<.5 and abs(s['p'][0][1]+30.3)<.5:s['r']=1 # çimdeki renkli merdiven, src/world/renkli.js çizer
 Hf=lambda x,y:map_coordinates(H,[(np.asarray(y)-Y0)/CELL,(np.asarray(x)-X0)/CELL],order=1,mode='nearest')
 # ---------------------------------------------------------------- uzaklık alanları ve sınıflar
 rA=rasterD(A,2);rS=rasterD(S,2);rP=rasterD(P,2);rD=rasterD(D,2)
