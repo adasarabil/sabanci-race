@@ -569,7 +569,7 @@ Görev planında yazmayan her karar buraya girer. Yeni kayıt **en alta** ekleni
 - **Etkisi:** D4 (#30); `src/world/lamba.js`, `src/world/props.js`, `src/core.js`, `docs/raporlar/30-gece.md`
 
 ## 2026-12-27 · Dengeli sürüş: klavye ve önden çekiş
-- **Kim:** İşi Çağdaş tanımladı ve yönü seçti (Y6, #151). Sayılar ve ayrıntılar Claude, onaysız. Batu ya da Kutlu daha bakmadı
+- **Kim:** İşi Çağdaş tanımladı ve yönü seçti (Y6, #151). Görevin alınmasını Batu ya da Kutlu onayladı (Çağdaş iletti). Sayılar ve ayrıntılar Claude, onaysız
 - **Karar:** Klavyede tuş, hızlı giderken kırmanın %40'ına çabuk, kalanına yavaş döner. Baştan sona aynı hızla dönmesi denendi ve bırakıldı: ilk tepki geciktiği için sanal sürücünün turları %3-7 uzadı.
 - **Karar:** Oyun kolu ve dokunmatikte çubuğun değeri değişmez, yalnız ani hareket 0,12 saniyeye yayılır.
 - **Karar:** Sekiz araba yalnız oyuncu sürerken önden çeker. Rakipler ve trafik arkadan itmeye devam eder, yarış dengesi bozulmasın.
