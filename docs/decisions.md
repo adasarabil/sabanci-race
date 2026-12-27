@@ -402,3 +402,10 @@ Görev planında yazmayan her karar buraya girer. Yeni kayıt **en alta** ekleni
 - **Karar:** Altından geçilen yapının duvar çizgisi Blender dosyasındaki `Carpisma` nesnesinden gelir. Bu nesne yoksa her şey eskisi gibi çalışır.
 - **Karar:** Doğudaki çiçeklik teras yapılmadı ve güney ile batıda alt pencereler gerçeğinden basık kaldı: oyunun zemini orada gerçeğinden yüksek, düzeltmek arazi işidir.
 - **Etkisi:** N3 (#70), M2 (iç mekân), revaklı öteki binalar (N5-N7); `blender/bilgi-merkezi.blend`, `blender/coffy.blend`, `tools/bina.mjs`, `tools/bina.py`, `tools/build-map.py`, `src/world/interiors.js`, `public/m/yaya.z`, `docs/raporlar/70-bilgi-merkezi.md`
+
+## 2026-12-27 · N4 yemekhane ve büyük merdivenden başlıyor, zemin de kapsamda
+- **Kim:** Batu; Claude önerdi, Batu onayladı
+- **Karar:** N4 (#71) önce binanın güneydeki kubbeli bölümünü (yemekhane) ve büyük merdiveni yapar. Kuzey kanat ve `universite-merkezi-2` sonraya kalır, görev onlar bitmeden kapanmaz.
+- **Karar:** #71 "zemine dokunma, ayrı görev aç" diyordu. Yemekhanenin çevresindeki zemin de bu görevde değişir.
+- **Neden:** Bina, merdiven ve zemin birbirine oturuyor; ayrı görevde yapılırsa duvar dibi ve basamaklar iki kez düzeltilir.
+- **Etkisi:** N4 (#71), M4 (#32), harita dosyaları; `tools/build-map.py`, `blender/universite-merkezi.blend`, `blender/buyuk-merdiven.blend`
