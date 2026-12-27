@@ -58,6 +58,7 @@ Komut şunları da yazar: oyundaki hâlinden kaç yüz farklı, üçgen sayısı
 | Pencere, kapı ve loca camı | Oyun kendi camını çizer: çerçeve, yansıma, gece ışığı. Yalnız yeri ve boyu gider |
 | `Yazi ...` ve `M_tente_...` | Alınmaz, tabelaları oyun çizer |
 | `Carpisma` adlı nesne | Çizilmez. Dik yüzleri çarpışma duvarı olur: en uzun kapalı halka binanın çevresi, ötekiler serbest ayak. Yüzler dışarı bakar. Yoksa oyun haritadaki taban çizgisini kullanır; altından geçilen revak için gerekir |
+| Ana nesnede `zemin` özelliği (1) | Binanın köşe kotları bu dosyadaki araziden yeniden alınır. Yalnız haritadaki zemin ve dosyadaki `Zemin` birlikte değiştiyse konur |
 | Ana nesnede `tabela` özelliği (metre) | Oyunun astığı tabelanın yüksekliği. Yoksa duvarın üstüne göre bulunur |
 
 On özel durum:
@@ -66,7 +67,7 @@ On özel durum:
 - **Oyunda bilerek gerçeğinden farklı duranlar:** `fman` (teras, avluya 4,5 m çıkan üst kat), `universite-merkezi-2` (kapalı sundurma), `catili-yol-fman-sinema`, `catili-yol-sl-fman` (kaldırılan sütun, yükseklik). Blender dosyası gerçekteki gibi kalır, fark `blender/oyun/<ad>.z` içindedir ve her aktarmada kendiliğinden uygulanır. O bölgeyi Blender'da da değiştirdiysen komut uyarır: üst üste binen parça var mı, oyunda bak. Farkı tamamen bırakmak için o dosyayı sil.
 - **`bilgi-merkezi`:** revak ve çerçevenin altından geçilir, çizgisi `Carpisma` nesnesinde. İki kapının yeri ve içerisi `src/world/interiors.js` içindedir. Revakın taşı `tools/build-map.py` içinde (`KREV`), yaya tarifinin çerçeveden geçen iki noktası `public/m/yaya.z` içindedir.
 - **`sl`:** güney revağı ve batı geçidinin altından yürünür, çizgisi `Carpisma` nesnesinde. Bu geçitlerin taş zemini `src/world/ground.js` içindeki `TAS` listesinden gelir, yaya tarifinin kapı önündeki beş noktası `public/m/yaya.z` içindedir. Oyun binayı kendi zeminine oturturken 59 cm yükseltir: kapı eşiği dosyada o kadar alçak durur.
-- **`rektorluk`:** güney revağının altından yürünür, çizgisi `Carpisma` nesnesinde. Taş zemini `src/world/ground.js` içindeki `TAS` listesinden gelir. Oyun binayı 53 cm yükseltir: kapı eşiği dosyada o kadar alçak durur.
+- **`rektorluk`:** güney revağının altından yürünür, çizgisi `Carpisma` nesnesinde. Taş zemini `src/world/ground.js` içindeki `TAS` listesinden gelir. Çevresindeki zemin haritada da değişti (`rekKot`), ikisi birlikte düzeltilir.
 - **`yurt-b2`, `yurt-b5`:** B2'nin kuzeybatı kapısı ve içerisi `src/world/ic/b2-yurdu.js` içindedir; zemin katın o ucu bu yüzden haritadaki tabanda durur, burun ve teras üst katlardadır. Zemin kat döşemesinin kotu (28,36 m) o dosyada da yazılıdır. B2-B5 bağlantısı `yurt-b2`, B5-D1 bağlantısı `yurt-b5` dosyasındadır: komşu yurt taşınır ya da alçalırsa birlikte bakılır.
 - **`universite-merkezi`:** girişteki ayak ve sütunların, dış merdiven korkuluğunun ve tentenin çarpışması `Carpisma` nesnesinde. Ana kapının yeri, iki yazı ve içerisi `src/world/interiors.js` içindedir; dış merdiven ve üst meydan `tools/build-map.py` içinde (`umKot`).
 - **`coffy`:** gövde, harfler ve raf Blender'dan gelir. Işık, "COFFY" yazısı, ekran, çalışan, satış yeri, rafın ve bankların çarpışması `src/world/spots.js` içindedir. Büfenin yeri değişirse `src/world/kiosks.js` (`COFFY`), `tools/build-map.py` ve `.blend` birlikte değişir; ilk ikisini `npm test` karşılaştırır.
@@ -104,7 +105,7 @@ Dayanağı (N2, MacBook Air M2, "Hızlı"): ekrana giren her 100 bin üçgen kar
 | N8 [#75](https://github.com/kutluhangok/sabanci-race/issues/75) | `ana-giris`, `ana-giris-2`, `ana-giris-3` | 786, 2.215, 2.162 |
 | N9 [#76](https://github.com/kutluhangok/sabanci-race/issues/76) | `yurt-b2`, `yurt-b12`, `yurt-b5`, `yurt-f`, `yurt-g` | 4.091, 4.028, 1.925, 2.982, 3.054 |
 | N10 [#77](https://github.com/kutluhangok/sabanci-race/issues/77) | `sl` | 8.725 |
-| N11 [#78](https://github.com/kutluhangok/sabanci-race/issues/78) | `rektorluk` | 6.352 |
+| N11 [#78](https://github.com/kutluhangok/sabanci-race/issues/78) | `rektorluk` | 6.748 |
 | N12 [#79](https://github.com/kutluhangok/sabanci-race/issues/79) | `sunum` | 15.400 |
 | N13 [#80](https://github.com/kutluhangok/sabanci-race/issues/80) | `sabanci-gosteri-merkezi` | 6.904 |
 | N14 [#81](https://github.com/kutluhangok/sabanci-race/issues/81) | `spor-merkezi`, `kapali-tenis-kortu` | 7.429, 3.498 |

@@ -784,3 +784,11 @@ Görev planında yazmayan her karar buraya girer. Yeni kayıt **en alta** ekleni
 - **Karar:** F'nin tabanı 14,1 m'ye daraltıldı. `npm run bina`, haritadaki tabanı değişen binada köşeleri yeni tabandan alır.
 - **Neden:** Yükseklik verisi 25 m aralıklı, setleri yokuşa çeviriyor. B2 ile B12'nin alt iki katı bir uçta toprağın içindeydi.
 - **Etkisi:** N9 (#76), M5 (#43); `tools/build-map.py` (`zemOrt`, `yurtKot`), `tools/bina.mjs`, `tools/test.mjs`, `src/world/spots.js`, `src/world/ic/b2-yurdu.js`, harita dosyaları, `blender/yurt-b2`, `yurt-b12`, `yurt-b5`, `yurt-f`, `docs/raporlar/76-duz-yurtlar.md`
+
+## 2026-12-27 · Rektörlük'ün güneyi düzleşti, kuzey avlusu bir kat aşağı indi
+- **Kim:** Zemine geçmeyi alpergun44 istedi, Batu serbest bıraktı; ayrıntılar Claude, onaysız
+- **Karar:** Güney çimi ve revak 13,05 m'de, kuzey avlusu 9,35 m'de düz. Fark batıda dış merdivenle, revağın içinde doğu ucundaki merdivenle çıkılır. Zemin en çok 3,2 m değişti. Yolların, otoparkların ve göbeğin altı değişmedi.
+- **Karar:** Kuzey girişinin önü taş kaplandı. Revağın önü, kuzey duvarının dibi ve yamaçlar çim oldu, gerçekte öyle.
+- **Karar:** Ana nesnesinde `zemin` özelliği olan binada `npm run bina` köşe kotlarını dosyadaki araziden yeniden alır. Öteki binalar eskisi gibi kalır.
+- **Neden:** Yükseklik verisi 25 m aralıklı, setleri yokuşa çeviriyor. Kuzeyde bodrum pencereleri toprağın içindeydi.
+- **Etkisi:** N11 (#78); `tools/build-map.py` (`rekKot`), `tools/bina.py`, `tools/bina.mjs`, harita dosyaları, `blender/rektorluk`, `docs/raporlar/78-rektorluk.md`
