@@ -12,6 +12,8 @@ import {entry,drop} from './cars.js';
 import {begin} from './flow.js';
 import {oyun,es,study} from './minigames.js';
 import {unlock,lock} from './onfoot.js';
+import {hasarParcacik} from './parcaciklar.js';
+import {hasarNokta} from '../goruntu/parcacik-kural.js';
 import {safeSpot} from './places.js';
 import {ele,showResults} from './race.js';
 import {S,park,w,net,scene,foot,opt,ski,ui,raid,D,M,PL,store,cam,lec,post,camD,snd,G,wOut} from './state.js';
@@ -22,7 +24,7 @@ const AV=[],ITEMS=[0,FL.CUP,FL.CAN,FL.SAND,FL.PIZZA,FL.SIMIT,FL.BURGER,FL.PAD,FL
 const PSKI=[];
 export function addPeer(q){if(S.cars.some(e=>e.net===q))return;const k=SPECS[q.c]?q.c:'sahmeran',e=entry(k,COLORS[q.i],cleanPlate(q.pl)||'34 SU 200'+q.i,q.n,false,decode(q.m));e.net=q;itilir(e,()=>S.me.p,()=>net.yanit);e.p.uzak=1;e.prog=-1e3;AV[q.i]??=avatar(w.crowd,q.i);giyin(AV[q.i],q.i,q.g);S.cars.push(e);netPeer(e,0)}
 function dropPeer(q){const i=S.cars.findIndex(e=>e.net===q);if(PSKI[q.i])PSKI[q.i].visible=false;if(i>=0){if(S.pas===S.cars[i])unboard(1);drop(S.cars[i]);S.cars.splice(i,1)}if(AV[q.i]){AV[q.i].hide=true;w.crowd.dirty=true}}
-export function netPeer(e,dt){const o=net.sample(e.net),p=e.p;if(!o)return;itilmis(e,o,dt);e.name=e.net.n;e.st=o;p.x=o.x;p.y=o.y;p.z=o.z;p.psi=o.psi;p.r=o.r;p.speed=Math.hypot(o.vx,o.vz);const c=Math.cos(o.psi),s=Math.sin(o.psi),la=-o.vx*s+o.vz*c;p.vx=o.vx*c+o.vz*s;p.vy=la;for(const k of['steer','rpm','thr','brk','gp','gr','pitch','roll'])p[k]=o[k];p.spin+=p.vx*dt/.345;p.fspin+=p.vx*dt/.345;p.hb=0;p.air=false;p.kor=o.kor?(p.kor||0)+dt:0;if(o.has!==e.hs&&opt.hasar){e.hs=o.has;hasarKur(p,o.has?String(o.has).padStart(6,'0'):'')}p.slip.fill(Math.min(1.4,Math.abs(la)*.22));for(let i=0;i<4;i++)p.wheelY(i);
+export function netPeer(e,dt){const o=net.sample(e.net),p=e.p;if(!o)return;itilmis(e,o,dt);e.name=e.net.n;e.st=o;p.x=o.x;p.y=o.y;p.z=o.z;p.psi=o.psi;p.r=o.r;p.speed=Math.hypot(o.vx,o.vz);const c=Math.cos(o.psi),s=Math.sin(o.psi),la=-o.vx*s+o.vz*c;p.vx=o.vx*c+o.vz*s;p.vy=la;for(const k of['steer','rpm','thr','brk','gp','gr','pitch','roll'])p[k]=o[k];p.spin+=p.vx*dt/.345;p.fspin+=p.vx*dt/.345;p.hb=0;p.air=false;p.kor=o.kor?(p.kor||0)+dt:0;if(o.has!==e.hs&&opt.hasar){const eski=e.hs===undefined?null:p.has;e.hs=o.has;hasarKur(p,o.has?String(o.has).padStart(6,'0'):'');if(eski)hasarParcacik(p,hasarNokta(eski,p.has))}p.slip.fill(Math.min(1.4,Math.abs(la)*.22));for(let i=0;i<4;i++)p.wheelY(i);
   if(!e.done){e.prog=o.race>0?o.prog:-1e3;e.laps=o.laps}const a=AV[e.net.i];if(a){a.hide=!o.foot||o.ride>0&&o.ride<9||oyun.gizle===e.net.i;const sk=o.foot&&o.ride===10;if(sk||PSKI[e.net.i]){const m=PSKI[e.net.i]??=scene.add(skiMesh()).children.at(-1);m.visible=!!sk;if(sk){m.position.set(o.fx-Math.cos(o.fa)*-.28,o.fy-.26,o.fz-Math.sin(o.fa)*.28);m.rotation.set(0,o.fa,.03,'YXZ')}}if(o.foot){a.x=a.hx=o.fx;a.z=a.hz=o.fz;a.y=o.fy;a.a=a.ca=o.fa;a.an=o.an;a.b0??=a.f;a.f=a.b0|(ITEMS[o.esya]||0);const k=o.kod;a.hr=k&31;a.tel=!!(k&32);a.hs=k>>6&3;a.isir=k>>8&15;a.kal=k>>12?((k>>12)-1)/14:undefined;a.bak=o.bak===undefined?null:[o.bak,0]}w.crowd.dirty=true}}
 /** tekerlek hareketi, telefon, lokma tek sayıda: tekerlek 0-31, telefon 32, yineleme x64, lokma x256, kalan x4096 */
 const hareketKod=p=>(p.hr|0)+(p.tel?32:0)+(p.hs&3)*64+(p.isir&15)*256+(p.kal===undefined?0:1+Math.round(p.kal*14))*4096;
