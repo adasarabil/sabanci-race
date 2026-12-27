@@ -21,7 +21,7 @@ function noiseTex(){
 }
 export const U={
   uTime:{value:0},uBeat:{value:0},tNoise:{value:noiseTex()},tFarShadow:{value:null},tLamba:{value:null},uLamba:{value:new THREE.Vector4(0,0,1,1)},uFarMat:{value:new THREE.Matrix4()},uFarOn:{value:0},uSabit:{value:PHONE?1:0},
-  uSunDir:{value:new THREE.Vector3(0,1,0)},uSunCol:{value:new THREE.Color(1,1,1)},uFogSun:{value:new THREE.Color(0,0,0)},
+  uSunDir:{value:new THREE.Vector3(0,1,0)},uSunCol:{value:new THREE.Color(1,1,1)},uFogSun:{value:new THREE.Color(0,0,0)},uOrt:{value:new THREE.Color(1,1,1)},
   uLit:{value:0},uWet:{value:0},/* yağmurun şiddeti, bulutun rengi, bulut gölgesinin koyuluğu ve kayması: hava.js */uYag:{value:0},uGri:{value:new THREE.Color()},uBulut:{value:new THREE.Vector3()},tBulut:{value:null},tCube:{value:null},uCam:{value:new THREE.Vector3()},
 };
 
@@ -67,6 +67,8 @@ if(!C.shadowmap_pars_fragment.includes('? farShadow(')||!C.shadowmap_pars_fragme
 // Yağmurda parlak yüzeyler güneşli göğü değil bulutu yansıtır
 {const a=C.envmap_physical_pars_fragment,b='vec4 envMapColor = textureLod( envMap, envMapRotation * reflectVec, roughnessToMip( roughness ) );';if(!a.includes(b))console.error('bulut yansıması yaması uygulanamadı');
   C.envmap_physical_pars_fragment=a.replace(b,()=>b+'\n\t\t\tenvMapColor.rgb=mix(envMapColor.rgb,uGri*mix(.55,1.05,smoothstep(-.1,.35,reflectVec.y)),uYag*.94);').replace('#ifdef USE_ENVMAP','#ifdef USE_ENVMAP\n\tuniform float uYag; uniform vec3 uGri;')}
+// Dağınık ışığın rengi: güneş almayan yer griye değil maviye döner. Yansımalar değişmez
+{const a=C.envmap_physical_pars_fragment,b='return PI * envMapColor.rgb * envMapIntensity;';if(!a.includes(b))console.error('gölge rengi yaması uygulanamadı');C.envmap_physical_pars_fragment=a.replace(b,'return PI * envMapColor.rgb * envMapIntensity * uOrt;').replace('uniform float uYag;','uniform float uYag; uniform vec3 uOrt;')}
 // Güneşe doğru parlayan hava perspektifi
 C.fog_pars_vertex=`#ifdef USE_FOG
  varying vec3 vFogPos;

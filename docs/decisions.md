@@ -448,3 +448,11 @@ Görev planında yazmayan her karar buraya girer. Yeni kayıt **en alta** ekleni
 - **Karar:** Kimse göz önünde belirmez ya da kaybolmaz. Yarışta ve menüde kalabalık eskisi gibi.
 - **Karar:** En dolu hâl önceki kalabalık; yalnız ders arasında yürüyenler 26'dan 150'ye çıkar ("Hızlı" ayarında 60, telefonda 40). Zaman akışı "Sabit" ise gündüz ders vakti, akşam 19.00, gece 22.30 sayılır.
 - **Etkisi:** C6 (#51); `src/saat.js`, `src/world/people.js`, `src/game/zaman.js`; ölçümler [raporda](raporlar/51-saate-gore-kalabalik.md)
+
+## 2026-12-27 · Köşe gölgesi, serin gölge ve ortak renk ayarı
+- **Kim:** İşi ve sınırlarını Batu tanımladı (D7, #129); sayılar ve yöntem Claude, onaysız
+- **Karar:** Duvar dibi, saçak altı, araba ve ağaç altı yumuşakça koyulaşır. Dengeli ve Yüksek'te çalışır, "Işık efektleri" ayarına bağlıdır; Hızlı'da ve telefonda kapalıdır. Gece ve yağmurda yarı güçte, karanlık yerler okunur kalsın.
+- **Karar:** Güneş almayan yer maviye döner. Yalnız dağınık ışık boyanır, araba yansımaları aynı kalır. Gecenin ışığı değişmedi.
+- **Karar:** Ortak renk ayarı bütün kalitelerde ve telefonda çalışır: çiğ renk yumuşar, çim ve yaprak GDD'deki yeşile kayar. Mavimsi yeşiller (tabela, koltuk) kaymaz, yoksa bina içlerinin rengi bozuluyordu.
+- **Karar (Batu):** Görevlerde belirli bir ekran kartı şart koşulmaz. Herkes kendi bilgisayarında dener, oynanıyor olması yeter.
+- **Etkisi:** D7 (#129), D4 (#30); `src/goruntu/post.js`, `src/goruntu/isik.js`, `src/world/gok.js`, `src/world/sky.js`, `src/world/hava.js`, `src/core.js`; ölçümler [raporda](raporlar/129-isik.md)
