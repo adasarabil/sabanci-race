@@ -57,10 +57,10 @@ Bugünkü menüde Yarış, Süreli, Gezinti ve Birlikte var. "Birlikte" ayrı bi
 |---|---|---|
 | Hikâye | Var | Yok |
 | Işınlanma | Kapalı başlar, sonra açılır | Baştan açık |
-| Arabalar | Kalos, i20 ve Vitara ile başlanır, kalanı sonra açılır | Hepsi baştan açık |
-| Öteki özellikler | Birçoğu kapalı başlar, zamanla açılır | Hepsi baştan açık |
+| Arabalar | Kalos, i20 ve Vitara ile başlanır, kalanı parayla alınır | Hepsi baştan açık |
+| Öteki özellikler | Birçoğu kapalı başlar, hikâye ilerledikçe açılır | Hepsi baştan açık |
 
-Bugün ışınlanma ve bütün arabalar herkese açık. Nelerin, hangi sırayla ve neyle açılacağı **açık** (AS22).
+Bugün ışınlanma ve bütün arabalar herkese açık. **Karar:** Kampüs hayatında özellikler hikâyeyle açılır, arabalar ve parçalar parayla alınır. Işınlanma dışında nelerin kapalı başlayacağı ve açılma sırası **açık** (AS22).
 
 ### Bu kararın getirdikleri
 
@@ -207,6 +207,21 @@ Bugün her oyun transkriptte bir derstir: 60 ve üstü puan geçer, harf notuna 
 
 ## 7. Kampüs hayatı
 
+### Örnek alınan oyun
+
+**Karar:** Bu mod Rockstar'ın *Bully* oyunu tipinde olacak: okulda geçen, hikâyesi bölüm bölüm ilerleyen açık dünya. Hangi parçalarının alınacağı **açık** (AS23).
+
+| Bully'de | Sabancı Race'te bugün |
+|---|---|
+| Bölümlü ana hikâye, yan görevler | Görev motoru var, hikâye yok |
+| Derse gir, geçince yeni beceri kazan | Dersler mini oyun olarak var, beceri vermiyor |
+| Günün saatine bağlı ders programı, gece yasağı | Akan saat var, program ve yasak yok |
+| Öğrenci grupları ve onlarla aranın iyi ya da kötü olması | Yok |
+| Kural çiğneyince peşine düşen görevliler | Yalnız ana kapıyı kırınca güvenlik |
+| Bölüm ilerledikçe açılan yerler ve özellikler | Yok (**karar**) |
+| Bisiklet, kaykay, para kazandıran küçük işler | Kuryelik ve fotoğraf işi var; bisiklet ve kaykay planlı (Z4) |
+| Kavga ve şaka | Yok |
+
 ### Hikâye
 
 **Karar:** Kayıttan mezuniyete giden bir ana hat, yanında yan ve günlük görevler.
@@ -327,6 +342,7 @@ Cevaplanan soru buradan silinir, cevabı ilgili bölüme ve karar defterine yaz�
 | AS19 | Arayüzün genel görünüşü ve örnek ekranı ne? | C8, C3 |
 | AS20 | Serbest lisanslı ses kaydı kullanılır mı? | S2 (#67) |
 | AS21 | Oyun önce kimin için: Sabancılılar mı, herkes mi? | Rehber, hikâye |
-| AS22 | Kampüs hayatında neler kapalı başlar, hangi sırayla ve neyle açılır: hikâye, para, oynanan süre? | G5, E2, ekonomi |
+| AS22 | Kampüs hayatında ışınlanma dışında neler kapalı başlar, hikâyede hangi sırayla açılır? | G4, G5 |
+| AS23 | Bully'nin hangi parçaları alınır: ders programı, derslerin beceri vermesi, öğrenci grupları, yasaklar, kavga? | G4, G5, C6, C7 |
 
-**Önce cevaplanması gerekenler:** AS2, AS5, AS6 ve AS22. Mod seçimi, kayıt ve bütün ekonomi görevleri (E1-E5) bunlara bağlı.
+**Önce cevaplanması gerekenler:** AS2, AS5, AS6 ve AS23. Mod seçimi, kayıt ve bütün ekonomi görevleri (E1-E5) bunlara bağlı.
