@@ -24,6 +24,7 @@ export const menuHtml=(seg,keys)=>`<section id="menu" data-e="ana" hidden>
  <div id="rtW"><label>Rota</label><div class="carsel"><button data-r="-1" aria-label="Önceki rota">‹</button><div><b id="rn"></b><span id="rd"></span></div><button data-r="1" aria-label="Sonraki rota">›</button></div><canvas id="rm" width="696" height="230"></canvas></div>
  <div data-m="sandbox oda"><div id="ygW"><label>Başlangıç yeri</label><div class="carsel"><button data-y="-1" aria-label="Önceki yer">‹</button><div><b id="yn"></b><span id="yd"></span></div><button data-y="1" aria-label="Sonraki yer">›</button></div>${seg('yaya',[[0,'Arabayla'],[1,'Yaya']])}</div>
  <label>Zaman</label>${seg('sky',[['day','Gündüz'],['sunset','Gün batımı'],['night','Gece']])}</div>
+ <div id="eleW"><label>Kural</label>${seg('eleme',[[0,'Klasik'],[1,'Eleme']])}</div>
  <div id="lapW"><label>Tur sayısı</label>${seg('laps',[[1,'1'],[3,'3'],[5,'5'],[10,'10']])}</div>
  <div id="diffW"><label>Rakipler</label>${seg('diff',[[0,'Kolay'],[1,'Orta'],[2,'Zor']])}</div>
  <button class="go" id="go">Yarışa başla</button></div>
