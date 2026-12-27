@@ -154,7 +154,7 @@ const adet=q=>q.yuz.length+q.cam.length;
 export function fark(yeni,eski){const{a,b}=esle(yeni,eski);return{eklenen:adet(a),cikan:adet(b)}}
 
 // ---- oyuna özel değişiklikler: blender/oyun/<ad>.z
-// Bazı binalar oyunda bilerek gerçeğinden farklıdır (FMAN'ın terası, Üniversite Merkezi'nin kapalı sundurması). Blender dosyası gerçekteki gibi kalır,
+// Bazı binalar oyunda bilerek gerçeğinden farklıdır (FMAN'ın terası, Üniversite Merkezi kuzey binasının kapalı sundurması). Blender dosyası gerçekteki gibi kalır,
 // fark burada durur ve her aktarmada yeniden uygulanır. '-' ile başlayan malzeme: .blend'den çıkarılacak yüz; camCik: çıkarılacak camlar
 const OYUN=ad=>join(KOK,'blender/oyun',ad+'.z');
 /** aktarılan bina + oyuna özel değişiklik; kayip: çıkarılacaktı ama .blend'de artık bulunmayan parça sayısı (o bölge elle değişmiş) */
