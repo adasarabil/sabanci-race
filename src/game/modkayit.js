@@ -3,7 +3,7 @@ import {D,net,opt,store} from './state.js';
 /** odadaki kayıt: Kampüs hayatı seçiliyse yalnız bu odanın kaydı, değilse Sandbox */
 const oda=()=>opt.odaKayit?'oda-'+(net.oda||'genel'):'sandbox';
 /** menüdeki ekran (anamenu.js): kayıt değiştiyse true */
-export function ekranKayit(e){if(e==='ana')return false;return sec(e==='oda'?oda():e)}
+export function ekranKayit(e){if(e==='ana')return false;return sec(e==='oda'?oda():e==='hazirlik'?'yaris':e)}
 /** oyun kurulurken. Odada Sandbox gezilirken açılan yarış Yarış'a, Kampüs hayatı içinden açılan yarış yine Kampüs hayatı'na yazılır */
 export function oyunKayit(){const yaris=opt.mode==='race'||opt.mode==='time';return sec(net.play||D.mod==='oda'?yaris&&!opt.odaKayit?'yaris':oda():D.mod||(yaris?'yaris':'hayat'))}
 /** araba her kayıtta başka parçalı olabilir: odadakiler de yenisini görür */

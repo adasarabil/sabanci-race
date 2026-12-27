@@ -651,3 +651,12 @@ Görev planında yazmayan her karar buraya girer. Yeni kayıt **en alta** ekleni
 - **Karar:** Odada elemenin finalinde çizgide "BİTİŞ" yazar, "KAZANDIN!" ya da "2. OLDUN" karar gelince çıkar. Yazı ile tablo artık ayrı şey söylemez.
 - **Karar:** Bilgisayara karşı eleme ve odadaki Klasik yarış değişmedi.
 - **Etkisi:** Y1 (#33); `src/eleme.js` (`hakemKarar`), `src/game/race.js`, `src/net.js` (`GECIKME`)
+
+## 2026-12-27 · Yarış kataloğu ve hazırlık ekranı (#119)
+- **Kim:** Claude önerdi, Batu onayladı
+- **Karar:** Haftanın yarışı katalogda en üstte geniş karttır ve doğrudan yarışa girer. Süreli tur ayrı kart değildir, rota seçilince "Rakiplerle / Süreli tur" diye sorulur.
+- **Karar:** Rota kartında harita, ad, uzunluk ve oyuncunun en iyi turu yazar. Ödül yalnız haftanın yarışında yazar, öbürleri para vermez.
+- **Karar:** Tur sayısı, rakip seviyesi ve saat, araba ve plakayla aynı ekranda seçilir. Son seçilenler hazır gelir.
+- **Karar:** Yarış'tan çıkınca dört mod değil katalog açılır.
+- **Karar (Claude, onaysız):** En iyi tur, hangi arabayla olursa olsun en hızlısıdır ve arabanın adı yanında yazar. Katalogda kart seçmeden Enter'a basınca son seçilen rotanın hazırlığı açılır.
+- **Etkisi:** Y4 (#119), O2 (#120), E2 (#20), B6 (#123); `src/game/katalog.js`, `src/game/anamenu.js`, `src/game/anamenu-html.js`, `src/css/katalog.css`

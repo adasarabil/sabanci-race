@@ -62,7 +62,7 @@ Menüde bu dört mod var (**var**). Birlikte oynamak şimdilik ayrı bir ekranda
 
 Birlikte oynanıyorsa odadakiler bu ekranların hepsinde görünür: kim aktif, kim hazır.
 
-**Var:** dört mod, karakter düzenleme ve her modun ilk ekranı (#117). Köşede "Arkadaşlarınla oyna" ve "Ayarlar" durur; "Devam et" Kampüs hayatı'nda, sıralama Yarış'tadır. Kataloglar, açılış sahnesi ve odadakilerin hazır olduğu daha yok. Oyunun ne zaman başladığı **açık** (AS29), açılış sahnesinin içeriği **açık** (AS30).
+**Var:** dört mod, karakter düzenleme ve her modun ilk ekranı (#117). Köşede "Arkadaşlarınla oyna" ve "Ayarlar" durur; "Devam et" Kampüs hayatı'nda, sıralama Yarış'tadır. Yarış kataloğu var (#119). Mini oyun kataloğu, açılış sahnesi ve odadakilerin hazır olduğu daha yok. Oyunun ne zaman başladığı **açık** (AS29), açılış sahnesinin içeriği **açık** (AS30).
 
 ### Kampüs hayatı ile Sandbox'ın farkı
 
@@ -141,6 +141,10 @@ Para değiştiren her yer `islem()` kullanır, hareketler telefondaki Banka'da g
 | Orman rallisi | 4,1 km | Toprak yol, en uzun ve en kaygan |
 | Çok AÇIM! | Tek tur | McDonald's'a gidiş ve dönüş |
 | Ziyafet | Tek tur | Akademi Gurme'ye gidiş ve dönüş |
+
+### Katalog ve hazırlık (var)
+
+Yarış'a girince katalog açılır: en üstte haftanın yarışı, altında rota başına bir kart. Kartta rotanın haritası, uzunluğu ve oyuncunun en iyi turu yazar. Karta basınca hazırlık ekranı gelir: rakiplerle ya da süreli tur, kural, tur sayısı, rakip seviyesi, saat, araba ve plaka. Yarıştan çıkınca kataloğa dönülür (#119).
 
 ### Yarış türleri (var)
 
