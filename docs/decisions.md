@@ -611,3 +611,13 @@ Görev planında yazmayan her karar buraya girer. Yeni kayıt **en alta** ekleni
 - **Karar:** "1-2 dakika sürer" yazısı kalktı. Çubuk biten işe göre değil, aşamaların ölçülen süresine göre ilerler. Altta beş ipucu döner.
 - **Karar:** Bu ekran #69'u kapatmaz: örnek ekranın hangisi olacağı ve arayüz kuralları hâlâ Batu'nun kararı.
 - **Etkisi:** C8 (#69); `src/yukleme.js`, `src/css/yukleme.css`, `src/css/acilis/`, `src/ui.js`, `tools/yukleme-filmi.mjs`
+
+## 2026-12-27 · Düz saha, yeni kale ve gol anı
+- **Kim:** İki kişilik denemede görüldü (#35), isteyen alpergun44; ayrıntılar Claude, onaysız
+- **Karar:** Halı saha ve büyük saha teraziye alındı. Halı sahada köşeler arasında 1,15 m, büyük sahada iki kenar arasında 6 m kot farkı vardı. Fark sahanın dışındaki çim şevde kapanır, yanlarındaki asfalt yerinde kalır.
+- **Karar:** Düzleme harita dosyasında değil, oyun açılırken yapılır. Harita dosyaları tek elde ve şu an Batu'nun zemin işinde (#71). Harita yeniden üretilirse bu adım aynen çalışır.
+- **Karar:** Kaleler yuvarlak direkli, arkası ve yanları fileli. Fileden artık geçilmez.
+- **Karar:** Gol olunca file topun girdiği yerden şişer, büyük "GOL!" yazısı çıkar, seyirci sesi gelir ve kamera filenin arkasına geçip sevinci gösterir. Gol sonrası bekleme bunun için 1,15 saniye uzadı, iki oyuncuda da aynı.
+- **Karar:** Direk, kurtarış ve dışarı giden top da kendi sesini ve yolunu aldı. Atışın zorluğu ve kurtarış kuralı değişmedi.
+- **Karar:** Bilgisayarda hareketi azaltma ayarı açıksa sarsıntı ve yakınlaşma olmaz.
+- **Etkisi:** B1 (#35); `src/world/ground.js` (`sahaDuz`), `src/world/kale.js`, `src/world/props.js`, `src/oyun/penalti.js`, `src/ses/sesler.js`, `tools/test-sim.mjs` (`saha`)

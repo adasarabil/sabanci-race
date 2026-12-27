@@ -30,8 +30,13 @@ export class Ground{
     const V=(C,[o,n])=>new C(bin,o,n);this.bin=bin;const q=V(Int16Array,m.H);const H=this.H=new Float32Array(q.length);for(let i=0;i<q.length;i++)H[i]=q[i]/500+26;
     {const q=AMP,C=(x,y)=>Math.round((-y-Z0)/CELL)*NX+Math.round((x-X0)/CELL),D=H.slice(),i0=Math.floor((q.x-60-X0)/CELL),i1=Math.ceil((q.x+60-X0)/CELL),j0=Math.floor((-q.y-60-Z0)/CELL),j1=Math.ceil((-q.y+60-Z0)/CELL);for(let j=j0;j<=j1;j++)for(let i=i0;i<=i1;i++){const x=X0+i*CELL-q.x,y=-(Z0+j*CELL)-q.y,r=Math.hypot(x,y);if(r>57)continue;const k=j*NX+i,h0=D[k],a=Math.atan2(y,x),da=Math.abs(Math.atan2(Math.sin(a-q.a),Math.cos(a-q.a))),R=Math.max(r,41),far=D[C(q.x+Math.cos(a)*R,q.y+Math.sin(a)*R)],st=r<13?q.y0:lerp(q.y0,far,smooth(13,41,r)),sd=smooth(0,1,(da-q.hw)*Math.max(r,1)/8),h=lerp(ampY(r,1)-(r>q.r0-1?.55:.35),st-(r<13.6?.35:0),sd);H[k]=lerp(h,h0,smooth(46.5,56,r))}}
     {const q=PAD,R0=q.R+1.4+CELL*1.5,R1=R0+11,i0=Math.floor((q.x-R1-X0)/CELL),i1=Math.ceil((q.x+R1-X0)/CELL),j0=Math.floor((-q.y-R1-Z0)/CELL),j1=Math.ceil((-q.y+R1-Z0)/CELL);let s=0,n=0;const each=f=>{for(let j=j0;j<=j1;j++)for(let i=i0;i<=i1;i++)f(j*NX+i,Math.hypot(X0+i*CELL-q.x,-(Z0+j*CELL)-q.y))};each((k,r)=>{if(r<q.R){s+=H[k];n++}});q.h=s/n;each((k,r)=>{if(r<R1)H[k]=lerp(q.h,H[k],smooth(R0,R1,r))})}
-    this.sA=V(Int8Array,m.sA);this.sU=V(Int8Array,m.sU);this.cls=V(Uint8Array,m.cls);this.lakes=m.water.map(l=>{const P=l.p.map(q=>[q[0],-q[1]]),x=P.map(q=>q[0]),z=P.map(q=>q[1]);return{P,y:l.y,big:l.big,b:[Math.min(...x),Math.max(...x),Math.min(...z),Math.max(...z)]}});this.kotKur();
+    this.sA=V(Int8Array,m.sA);this.sU=V(Int8Array,m.sU);this.cls=V(Uint8Array,m.cls);this.lakes=m.water.map(l=>{const P=l.p.map(q=>[q[0],-q[1]]),x=P.map(q=>q[0]),z=P.map(q=>q[1]);return{P,y:l.y,big:l.big,b:[Math.min(...x),Math.max(...x),Math.min(...z),Math.max(...z)]}});this.sahaDuz();this.kotKur();
   }
+  /** Spor sahaları terazide durur: saha tek kota iner, çevresi çim şevle araziye bağlanır. Asfalta yaklaşınca etki azalıp biter, yol yerinde kalır */
+  sahaDuz(){for(const q of this.m.pitch){if(q[0][1]>1000)continue;/* güney parçası kendi arazisini kullanır */const P=q.map(p=>[p[0],-p[1]]),x=P.map(p=>p[0]),z=P.map(p=>p[1]),H=this.H,L=[],buyuk=Math.max(...z)-Math.min(...z)>80,pay=buyuk?4.2:.8;let s=0,n=0;/* halı sahanın yanından yaya yolu geçer, payı dardır */
+    for(let j=Math.floor((Math.min(...z)-14-Z0)/CELL);j<=(Math.max(...z)+14-Z0)/CELL;j++)for(let i=Math.floor((Math.min(...x)-14-X0)/CELL);i<=(Math.max(...x)+14-X0)/CELL;i++){const X=X0+i*CELL,Z=Z0+j*CELL,ic=inPoly(X,Z,P),d=polyDist(X,Z,P)*(ic?-1:1);if(d>14)continue;const k=j*NX+i;if(ic){s+=H[k];n++}L.push([k,d,this.dA(X,Z)])}
+    const h=s/n;for(const[k,d,a]of L){const e=clamp(Math.abs(H[k]-h)*3.5,2.5,11);H[k]=lerp(H[k],h,(1-smooth(pay,pay+e,d))*(buyuk?smooth(2.2,5,a):smooth(.8,3,a)))}}}
+
   /** pürüzsüz (karesel B-spline) yükseklik */
   h(x,z){if(this.south&&z>Z0+GZ-1){const y=this.south.h(x,z),k=z-Z0-GZ;return k<SEAM?lerp(this.h0(x,z),y,smooth(0,SEAM,k)):y}return this.h0(x,z)}
   h0(x,z){let u=clamp((x-X0)/CELL,1,NX-2.01),v=clamp((z-Z0)/CELL,1,NZ-2.01);const i=Math.round(u),j=Math.round(v),a=u-i,b=v-j,H=this.H,k=j*NX+i,x0=.5*(.5-a)**2,x1=.75-a*a,x2=.5*(.5+a)**2;
@@ -131,7 +136,8 @@ export class Ground{
     const mat=this.mat=mk('');
     const cs=PHONE?80:40,g=new THREE.Group(),H=this.H;this.chunks=[];
     const Y=new Float32Array(NX*NZ);
-    for(let j=0;j<NZ;j++)for(let i=0;i<NX;i++){const x=X0+i*CELL,z=Z0+j*CELL,d=this.sd(this.sU,x,z);let y=this.h0(x,z);const c=this.c(x,z);if(c&64)y-=.03;else if(this.kot[j*NX+i])y+=CURB-.035-(c&2?.09*smooth(.6,1.6,-d):0);/* kaplamanın iyice altındaki köşe biraz aşağıda: çim kaplamayı delmesin */else if(!(c&32)){y+=this.off(d)}Y[j*NX+i]=y}
+    const sahaYan=(x,z)=>{for(let q=-CELL;q<=CELL;q+=CELL)for(let p=-CELL;p<=CELL;p+=CELL)if(this.c(x+p,z+q)&64)return true;return false};/* sahaya bitişik köşe: çim kenarı basamaklanmasın */
+    for(let j=0;j<NZ;j++)for(let i=0;i<NX;i++){const x=X0+i*CELL,z=Z0+j*CELL,d=this.sd(this.sU,x,z);let y=this.h0(x,z);const c=this.c(x,z);if(c&64)y-=.03+(i&&j&&i<NX-1&&j<NZ-1?.18*smooth(.04,.2,Math.hypot(H[j*NX+i+1]-H[j*NX+i-1],H[(j+1)*NX+i]-H[(j-1)*NX+i])/(2*CELL)):0);/* şevde çim yüzeyi kaba örülür, arazi onu delmesin */else if(this.kot[j*NX+i])y+=CURB-.035-(c&2?.09*smooth(.6,1.6,-d):0);/* kaplamanın iyice altındaki köşe biraz aşağıda: çim kaplamayı delmesin */else if(!(c&32))y+=sahaYan(x,z)?Math.min(.05,this.off(d)):this.off(d);Y[j*NX+i]=y}
     const nrm=(i,j)=>{const a=H[j*NX+Math.max(i-1,0)],b=H[j*NX+Math.min(i+1,NX-1)],c=H[Math.max(j-1,0)*NX+i],d=H[Math.min(j+1,NZ-1)*NX+i];const x=(a-b)/(2*CELL),z=(c-d)/(2*CELL),l=Math.hypot(x,1,z);return[x/l,1/l,z/l]};
     const mn=(i,j,r)=>{let m=1e9;for(let b=-r;b<=r;b+=2)for(let a=-r;a<=r;a+=2)m=Math.min(m,Y[clamp(j+b,0,NZ-1)*NX+clamp(i+a,0,NX-1)]);return m};
     const cache={};
