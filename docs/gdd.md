@@ -32,7 +32,7 @@ Açık bir yeri kendi başına doldurma: Batu ya da Kutlu ile konuşulur, karar 
 2. **Doğal, abartısız.** Animasyonlar komik ya da abartılı durmaz. Sürüş, koşma ve zıplama arcade kalır.
 3. **Birlikte oynanır.** Her mod arkadaşlarla da oynanabilir (**karar**).
 4. **Her cihazda aynı oyun.** Telefon ayrı bir sürüm değildir, masaüstünde ne varsa orada da vardır.
-5. **Yakında gerçekçi, uzakta sade.** Kazanç getirmeyen performans değişikliği geri alınır.
+5. **Yakında ayrıntılı, uzakta sade.** Kazanç getirmeyen performans değişikliği geri alınır.
 6. **Emoji yok.** Hiçbir ekranda, hiçbir yazıda.
 7. **Merak ettirir.** README oyunun içeriğini anlatmaz, gizli yerler haritada görünmez.
 
@@ -275,6 +275,27 @@ Mete yarışa çağırır, Onat kurye işi verir, Alper fotoğraf ister. Onat ve
 - İçine girilen mekânlar arasında FENS, FMAN (dört kat), kütüphane, yemekhane, B2 Yurdu, Spor ve Gösteri merkezleri bulunur.
 - Bilerek kurgu olanlar: festival ve parti alanları, FMAN'ın borsa salonu ile terası.
 - **Karar:** binalar Blender'da tek tek gerçeğine getirilir (N görevleri). İç mekânlar M görevlerinde.
+
+### Görsel dil (karar)
+
+**Boyanmış stilize gerçekçilik.** Kampüsün ölçüleri, oranları ve ışığı gerçektir; yüzeyleri elle boyanmış gibidir.
+
+- Fotoğraf doku kullanılmaz. Yüzeyde fırça izi ve ayrıntı olur, düz ve tekdüze kalmaz.
+- Bütün renkler ortak paletten gelir.
+- Dış çizgi yoktur; biçimi ışık ve renk ayırır. Güneş sıcak, gölge serindir.
+- Hızlı, Dengeli ve Yüksek aynı dili konuşur, yalnız ayrıntı değişir.
+- Yakında ayrıntılı, uzakta sade.
+
+| Palet | Taban tonları, koyudan açığa |
+|---|---|
+| Çim | `#46592c` `#6d8340` `#9cab58` `#bcbd70` |
+| Tuğla | `#6a3a3c` `#8a3d33` `#a95444` `#b9654f` |
+| Duvar ve taş | `#a3916d` `#c9bba5` `#d9cfbd` `#e0d1b0` |
+| Yol ve kaldırım | `#4a4c55` `#6b6c74` `#a59b8d` `#beb5a6` |
+| Gökyüzü | `#2f6db0` `#6fa3cf` `#a9afc2` `#f6f1e6` |
+| Işık ve gölge | `#2b3150` `#5a5c86` `#ffb46b` `#ffe3b0` |
+
+Bunlar boyanın tonlarıdır; ekrandaki renk güneşe, gölgeye ve saate göre değişir.
 
 ### Oyuncu (var)
 

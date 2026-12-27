@@ -297,6 +297,12 @@ Görev planında yazmayan her karar buraya girer. Yeni kayıt **en alta** ekleni
 - **Neden:** Üniversitede yurda dönme zorunluluğu tuhaf durur ve geceye özel şeyleri boşa çıkarır. Kavga ayrı bir dövüş sistemi ister, gerçek bir okulun adıyla da risklidir.
 - **Etkisi:** `docs/gdd.md` (AS23 daraldı, AS24-AS26 eklendi); G4 (#19), G5 (#25)
 
+## 2026-12-27 · Görsel dil: boyanmış stilize gerçekçilik
+- **Kim:** Batu; dili, paleti ve metni Claude önerdi, Batu onayladı
+- **Karar:** Ölçü, oran ve ışık gerçek kalır, yüzeyler elle boyanmış gibi olur. Fotoğraf dokular kalkar, renkler ortak paletten gelir, üç kalite de aynı dili kullanır. "Yakında gerçekçi, uzakta sade" kuralı "Yakında ayrıntılı, uzakta sade" oldu.
+- **Neden:** Life is Strange ile Firewatch'un karışımı seçildi. Yalnız düz renkli illüstrasyon ve art of rally sadeliği elendi: Batu gerçek görünümün kalmasını, dokuların tekdüze olmamasını istedi. Dokular ve ışık oyunun geçici kopyasında denendi, oyuna daha girmedi.
+- **Etkisi:** `docs/gdd.md` "Görsel dil", `PROJE.md`; bütün dokular, gökyüzü ve ışık. Görevleri daha açılmadı
+
 ## 2026-12-27 · Kahraman oyuncunun karakteri, kulüpler mesaj grubuyla çalışır
 - **Kim:** Batu
 - **Karar:** Hikâyeyi herkes kendi yarattığı karakterle yaşar.
