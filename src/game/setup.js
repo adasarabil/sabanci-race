@@ -25,7 +25,7 @@ export function setup(menu){if(D.S_ex)examEnd();oyun.close(true);motor.isBirak()
   else{gridPos(me,0);S.cars.push(me);const gh=store.get('ghost_'+rk(),null);S.best=store.get('best_'+rk(),null);const rq=D.rakip?.rota===opt.route?D.rakip:null;if(rq||gh)mkGhost(rq||gh)}
   S.ele=menu||!race||D.hafta?0:net.play?(S.eleN&&S.grid?.length>2?S.grid.length:0):opt.eleme?S.cars.length:0;S.eleU=S.eleG=0;S.eleK=null;S.sonB=false; // eleme yarışı: race.js
   if(Q.has('auto')&&!free)me.ai=new Driver(me.p,D.T,D.line,+Q.get('auto')||.95,1);
-  w.crowd.near=menu?49:0;w.crowd.last=null;S.t=0;S.raceT=0;D.acc=0;D.ghostRec=[];S.results=null;S.me.p.assist=true;S.me.p.destek=true;oyuncuCekisi(S.me.p);S.cars.forEach(e=>sync(e,0));camD.set(Math.cos(me.p.psi),0,Math.sin(me.p.psi));camP.set(0,0,0);w.forest.last=null;post.first=true;if(menu)yerles();else w.crowd.dirty=true;
+  w.crowd.near=menu?49:0;w.crowd.last=null;S.t=0;S.raceT=0;D.acc=0;D.ghostRec=[];S.results=null;S.me.p.assist=true;S.me.p.destek=S.me.p.denge=true;oyuncuCekisi(S.me.p);S.cars.forEach(e=>sync(e,0));camD.set(Math.cos(me.p.psi),0,Math.sin(me.p.psi));camP.set(0,0,0);w.forest.last=null;post.first=true;if(menu)yerles();else w.crowd.dirty=true;
 }
 /** Alper atak, Mete temkinli, Onat hızlı ama dalgın */
 const HUYLAR=[HUY.alper,HUY.mete,HUY.onat];

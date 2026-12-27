@@ -23,11 +23,13 @@ export const SPECS={
 };
 /** oyuncunun arabası kendi çekişiyle sürer. Rakipler ve trafik hep arkadan iter: yapay zekânın dengesi buna göre kuruldu */
 export const oyuncuCekisi=c=>{c.onden=!!c.sp.on};
+/** oyuncuda yüksek hız dengesi (docs/raporlar/158-donus-dalgalanmasi.md). pay: yolun tutabildiği dönüşün kaç katına izin var; guc: fazlasını sönümleme gücü; v: devreye girdiği hız aralığı (m/s); kay: viraja kırarken kayma yardımının açıldığı açı aralığı (radyan) */
+const DENGE={pay:1.1,guc:8,v:[18,30],kay:[.12,.26]};
 const DACI=.60; // yardımın tuttuğu kayma açısı (radyan), tam direksiyonda
 const WB=2.69,TR=1.60,HCG=.47,RW=.345;
 export class Car{
   constructor(spec,ground){this.sp=spec;this.g=ground;this.x=this.z=this.y=0;this.psi=0;this.speed=0;this.beta=0;this.vx=this.vy=this.r=0;this.vv=0;this.steer=0;this.thr=0;this.brk=0;this.hb=0;this.in={thr:0,brk:0,steer:0,hb:0};
-    this.gear=1;this.rpm=1000;this.shift=0;this.ax=this.ay=0;this.pitch=this.roll=0;this.pv=this.rv=0;this.gp=this.gr=0;this.hint=-1;this.load=1;this.sv=0;this.slip=[0,0,0,0];this.surf=[0,0,0,0];this.spin=0;this.fspin=0;this.assist=true;this.easy=false;this.kay=0;/* drift gösterisinde arka tutuş gevşer */this.onden=false;/* çekiş önde: oyuncuCekisi */this.destek=false;this.kd=0;/* el freniyle başlayan kaymada aynı kolaylık: driftDestek */this.hit=0;this.air=false;
+    this.gear=1;this.rpm=1000;this.shift=0;this.ax=this.ay=0;this.pitch=this.roll=0;this.pv=this.rv=0;this.gp=this.gr=0;this.hint=-1;this.load=1;this.sv=0;this.slip=[0,0,0,0];this.surf=[0,0,0,0];this.spin=0;this.fspin=0;this.assist=true;this.easy=false;this.kay=0;/* drift gösterisinde arka tutuş gevşer */this.onden=false;/* çekiş önde: oyuncuCekisi */this.denge=false;/* yüksek hızda savrulmayı sönümler, yalnız oyuncuda */this.destek=false;this.kd=0;/* el freniyle başlayan kaymada aynı kolaylık: driftDestek */this.hit=0;this.air=false;
     this.itil=0;/* başka araç iterken saniye: durma kilidi açılır */this.has=null;this.hasN=0;/* görsel hasar, src/car/hasar.js */this.a=WB*(1-spec.front);this.b=WB*spec.front;this.Iz=spec.m*1.62;this.q=[{},{},{},{}];this.c={};this.t={s:0,d:0,i:-1};this.T=null;this.tcAct=0}
   track(){if(!this.T)return;const t=this.T.find(this.x,this.z,this.hint,this.t);this.hint=t?t.i:-1;if(!t)this.t.i=-1}
   place(x,z,psi){this.x=x;this.z=z;this.psi=psi;this.vx=this.vy=this.r=this.vv=this.sv=this.steer=0;this.lm=undefined;this.load=1;this.air=false;this.gear=1;this.kd=0;const o=this.g.surface(x,z,-1,this.c);this.track();this.y=o.y;this.gp=this.gr=0;this.pitch=this.roll=this.pv=this.rv=0;for(let i=0;i<4;i++)this.wheelY(i)}
@@ -40,7 +42,9 @@ export class Car{
     this.thr+=clamp(I.thr-this.thr,-dt*9,dt*5);this.brk+=clamp(I.brk-this.brk,-dt*12,dt*7);this.hb=I.hb;
     const beta=sp>4?Math.atan2(this.vy,Math.abs(this.vx)+.5):0;
     // hıza duyarlı direksiyon + hafif karşı direksiyon desteği
-    const dm=Math.min(.60,Math.atan(WB*S.mu*HAVA.mu*G*1.12/Math.max(sp*sp,16))+.095);let st=I.steer*dm;if(this.assist&&sp>7&&this.vx>0)st+=clamp(beta*.62,-.32,.32)*smooth(.04,.16,Math.abs(beta));
+    const dm=Math.min(.60,Math.atan(WB*S.mu*HAVA.mu*G*1.12/Math.max(sp*sp,16))+.095);let st=I.steer*dm;if(this.assist&&sp>7&&this.vx>0){
+      // oyuncu viraja kırarken yardım ancak araba koparken açılır, yoksa tekerleği virajın dışına çevirir
+      const ic=this.denge&&!this.hb&&!this.kay&&!this.kd?Math.max(0,-I.steer*Math.sign(beta)):0;st+=clamp(beta*.62,-.32,.32)*smooth(lerp(.04,DENGE.kay[0],ic),lerp(.16,DENGE.kay[1],ic),Math.abs(beta))}
     st=clamp(st,-.62,.62);const rate=dt*(Math.abs(st)<Math.abs(this.steer)?5.2:lerp(3.6,1.9,smooth(10,45,sp)));this.steer+=clamp(st-this.steer,-rate,rate);
     if(this.destek)this.driftDestek(beta,sp);const kay=this.kay||this.kd;
     // zemin
@@ -86,6 +90,8 @@ export class Car{
     // drift gösterisi: direksiyon kayma açısını ister, gaz açıyı ve hızı ayakta tutar
     if(kay&&sp>5&&this.vx>0&&!this.air){const k=smooth(5,10,sp)*(.35+.65*this.thr),bt=(this.kay?-I.steer*.66:this.kd*Math.max(0,-I.steer*this.kd)*DACI)*k,rd=this.ay/Math.max(sp,6)+(beta-bt)*3.4;Mz-=(this.r-rd)*S.m*3.2*k;const g=S.m*G*S.mu*lerp(.80,.10,smooth(9,21,sp))*Math.abs(Math.sin(beta))*this.thr;Fx+=g*Math.cos(beta);Fy+=g*Math.sin(beta)}
     else if(this.assist&&sp>8&&!this.hb&&Math.abs(beta)>.13){const rt=clamp(this.vx*Math.tan(this.steer)/WB,-S.mu*G/sp,S.mu*G/sp);Mz-=(this.r-rt)*S.m*1.5*smooth(.13,.32,Math.abs(beta))}
+    // araba yolun tutabildiğinden hızlı dönüyorsa fazlası sönümlenir: arka savrulup geri gelmez, dönüş dalgalanmaz
+    if(this.denge&&!kay&&!this.hb&&this.vx>0){const enc=S.mu*HAVA.mu*G/Math.max(sp,8)*DENGE.pay;Mz-=(this.r-clamp(this.r,-enc,enc))*S.m*DENGE.guc*smooth(...DENGE.v,sp)}
     if(this.air){Fx=Fy=0;Mz*=.05}
     const ax=Fx/S.m,ay=Fy/S.m;this.ax+=(ax-this.ax)*Math.min(1,dt*22);this.ay+=(ay-this.ay)*Math.min(1,dt*22);
     this.vx+=(ax+this.vy*this.r)*dt;this.vy+=(ay-this.vx*this.r)*dt;this.r+=Mz/this.Iz*dt;this.r*=1-dt*.25;
