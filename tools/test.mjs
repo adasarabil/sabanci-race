@@ -4,6 +4,8 @@ import {tavlaTest} from './test-tavla.mjs';
 import {gorevTest} from './test-gorev.mjs';
 import {tepsiTest} from './test-tepsi.mjs';
 import {direksiyonTest} from './test-direksiyon.mjs';
+import {girdiTest} from './test-girdi.mjs';
+import {cekisTest} from './test-cekis.mjs';
 import {execFile} from 'node:child_process';
 import {existsSync,readFileSync,readdirSync} from 'node:fs';
 import {gunzipSync} from 'node:zlib';
@@ -24,6 +26,8 @@ import {createServer} from 'node:http';
 import {room} from './mp.mjs';
 import {Net,durusYaz,itilir,itilmis} from '../src/net.js';
 import {A,YEDEK} from '../src/world/durus.js';
+import {heroGeo} from '../src/world/hero.js';
+import {OPT,acik,ilk,oku as krOku,rastgele,yaz} from '../src/karakter/karakter.js';
 import {odaSunucu} from './oda.mjs';
 import {blenderBul,oku,ozet} from './bina.mjs';
 import {binaNode} from './binalar.mjs';
@@ -124,6 +128,14 @@ console.log('Kayıt');
   const L=[];(function g(u){for(const f of readdirSync(u,{withFileTypes:true}))f.isDirectory()?g(new URL(f.name+'/',u)):f.name.endsWith('.js')&&L.push([f.name,readFileSync(new URL(f.name,u),'utf8')])})(new URL('src/',root));
   const bilinen=new Set(Object.values(YERLER).flatMap(b=>Object.keys(b))),ad=new Set(L.flatMap(([,t])=>[...t.matchAll(/\b(?:store|depo\??|this\.s|s)\.[gs]et\('(\w+)'/g)].map(m=>m[1]))),yok=[...ad].filter(k=>!bilinen.has(k)&&!Object.keys(ONEKLER).some(o=>k.startsWith(o))&&!/^(ghost_|tune_|hasar_|dirt_|best_)$/.test(k)),dis=L.filter(([n,t])=>n!=='kayit.js'&&t.includes('localStorage')).map(q=>q[0]);ok(ad.size>30&&!yok.length&&!dis.length,'anahtar tablosu',yok.length||dis.length?'tabloda yok: '+yok.join()+' | doğrudan yazan: '+dis.join():ad.size+' anahtar kodda, hepsi tabloda; kayda başka yerden yazan yok')}
 
+console.log('Karakter');
+{const sec=k=>OPT.find(o=>o[0]===k)[3],L0={...ilk(),cins:0},kot=[];let n=0;
+  for(const k of['ust','alt','ayakT','canta'])sec(k).forEach((ad,i)=>{const L={...L0,[k]:i},g=heroGeo(L),ix=g.index.count/3;n++;if(yaz(krOku(yaz(L)))!==yaz(L)||[g.attributes.position,g.attributes.normal].some(a=>a.array.some(v=>!Number.isFinite(v)))||ix>42000)kot.push(ad);g.dispose()});
+  ok(!kot.length,'kıyafetler',kot.length?'bozuk: '+kot.join():n+' seçenek: kayıttan aynı okunur, örgüsü sağlam');
+  // yeni seçenek hep sona eklenir: eski kayıtlar kaymasın
+  ok(sec('ust').slice(0,13).join()==='Tişört,Uzun kol,Kapüşonlu,Şişme mont,Gömlek,Polo,Süveter,Kolej ceketi,Deri ceket,Blazer,Atlet,Kaban,Elbise'&&sec('alt').slice(0,9).join()==='Kot,Etek,Dar paça,Bol paça,Kargo,Eşofman,Şort,Uzun etek,Pileli etek'&&OPT.every(o=>o[3].length<=36),'eski karakterler','sıraları aynı');
+  const er=krOku(yaz({...ilk(),cins:1,ust:20,alt:8})),R_=Array.from({length:300},rastgele);ok(er.ust===0&&er.alt===0&&R_.every(L=>acik(L,'ust',L.ust)&&acik(L,'alt',L.alt))&&new Set(R_.map(L=>L.ust)).size>15,'rastgele','yalnız giyilebilenler, yeniler de gelir')}
+
 console.log('Saat ve yağmur');
 {ok(agir(12)==='day'&&agir(19)==='sunset'&&agir(0)==='night'&&agir(4.9)==='night'&&agir(6.45)==='sunset'&&agir(23.99)==='night'&&Object.entries(ILK).every(([k,s])=>gok(s).a===k&&!gok(s).b),'gökler','gündüz, akşam, gece, sabah');
   {const v=s=>{const g=gok(s),o={day:0,sunset:0,night:0};o[g.a]=1-g.m;if(g.b)o[g.b]+=g.m;return o};let m=0;for(let s=0;s<24;s+=.005){const a=v(s),b=v(s+.005);for(const k in a)m=Math.max(m,Math.abs(a[k]-b[k]))}ok(m<.01,'gök geçişi',`saatte sıçrama yok, en hızlı adım ${m.toFixed(4)}`)}
@@ -159,10 +171,11 @@ direksiyonTest(ok);
 
 // aşağıdaki dosyalar three.js'i de çağırır: tarayıcı olmadığı için boş bir tuval verilir
 globalThis.document={createElement:()=>({getContext:()=>new Proxy({},{get:()=>()=>{},set:()=>true})})};
-const {Car,Colliders,SPECS,carVsCar}=await import('../src/car/physics.js'),{Park}=await import('../src/car/park.js'),{darbe,hasarKur,hasarOku,hasarSoguma,hasarTop,hasarYaz}=await import('../src/car/hasar.js');
+const {Car,Colliders,SPECS,carVsCar,oyuncuCekisi}=await import('../src/car/physics.js'),{Park}=await import('../src/car/park.js'),{darbe,hasarKur,hasarOku,hasarSoguma,hasarTop,hasarYaz}=await import('../src/car/hasar.js');
 const {ODUL,hafta,isle,kalan:kalanH,secim,tarih}=await import('../src/hafta.js'),{konusmalar,serpistir}=await import('../src/ses/music.js');
 const DUZ={surface:(x,z,h,o)=>{o.y=0;o.m=0;return o}},H=1/240,arac=(k,x,z=0,psi=0)=>{const c=new Car(SPECS[k],DUZ);c.place(x,z,psi);return c};
 
+girdiTest(ok,{Car,SPECS});cekisTest(ok,{Car,SPECS,oyuncuCekisi});
 console.log('İtme ve hasar');
 {const it=(x,hb,gaz,v=0)=>{const a=arac('sahmeran',x),b=arac('i20',0);a.vx=v;b.in.hb=hb;for(let i=0;i<960;i++){a.in.thr=gaz;a.step(H);b.step(H);carVsCar(a,b)}return b.x},bos=it(-4.4,0,1),fren=it(-4.4,1,1),az=it(-4.4,0,.25),vur=it(-6,1,0,10);
   ok(bos>15&&fren>10&&fren<bos,'dayanıp itme',`4 sn'de ${bos.toFixed(1)} m, el freniyle ${fren.toFixed(1)} m`);ok(az>2,'hafif gazla itme',az.toFixed(1)+' m');ok(vur>5,'36 km/s çarpma',`el freni çekili araç ${vur.toFixed(1)} m gider`);
