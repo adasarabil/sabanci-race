@@ -131,7 +131,7 @@ export class Ground{
     const mat=this.mat=mk('');
     const cs=PHONE?80:40,g=new THREE.Group(),H=this.H;this.chunks=[];
     const Y=new Float32Array(NX*NZ);
-    for(let j=0;j<NZ;j++)for(let i=0;i<NX;i++){const x=X0+i*CELL,z=Z0+j*CELL,d=this.sd(this.sU,x,z);let y=this.h0(x,z);const c=this.c(x,z);if(c&64)y-=.03;else if(this.kot[j*NX+i])y+=CURB-.035;else if(!(c&32)){y+=this.off(d)}Y[j*NX+i]=y}
+    for(let j=0;j<NZ;j++)for(let i=0;i<NX;i++){const x=X0+i*CELL,z=Z0+j*CELL,d=this.sd(this.sU,x,z);let y=this.h0(x,z);const c=this.c(x,z);if(c&64)y-=.03;else if(this.kot[j*NX+i])y+=CURB-.035-(c&2?.09*smooth(.6,1.6,-d):0);/* kaplamanın iyice altındaki köşe biraz aşağıda: çim kaplamayı delmesin */else if(!(c&32)){y+=this.off(d)}Y[j*NX+i]=y}
     const nrm=(i,j)=>{const a=H[j*NX+Math.max(i-1,0)],b=H[j*NX+Math.min(i+1,NX-1)],c=H[Math.max(j-1,0)*NX+i],d=H[Math.min(j+1,NZ-1)*NX+i];const x=(a-b)/(2*CELL),z=(c-d)/(2*CELL),l=Math.hypot(x,1,z);return[x/l,1/l,z/l]};
     const mn=(i,j,r)=>{let m=1e9;for(let b=-r;b<=r;b+=2)for(let a=-r;a<=r;a+=2)m=Math.min(m,Y[clamp(j+b,0,NZ-1)*NX+clamp(i+a,0,NX-1)]);return m};
     const cache={};
