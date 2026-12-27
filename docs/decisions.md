@@ -267,6 +267,23 @@ Görev planında yazmayan her karar buraya girer. Yeni kayıt **en alta** ekleni
 - **Neden:** M2'de 100 bin üçgen kareyi 0,1-0,2 ms uzatıyor; sınıra kadar dolsalar bile toplam yarım milisaniyeyi geçmez. Telefonda ölçülmedi, orada yavaşlarsa iner.
 - **Etkisi:** N3-N26; `blender/README.md`
 
+## 2026-12-27 · Dokuları betik üretir, fotoğraflar depodan çıktı
+- **Kim:** Claude, onaysız (görünüşü Batu onayladı)
+- **Karar:** Bütün dokular ve iki gök `tools/boya.py` ile üretilir. Fotoğraf dokular ile onlardan yaprak yapan `tools/bake-foliage.py` silindi. Göklerin fotoğraf kaynağı depoda durmaz, `tools/fetch-assets.py` indirir. Dengeli kalite çim ve asfaltta 1024'lük dosya kullanır, Yüksek 2048'lik.
+- **Neden:** Elle boyanmış üç ayrı boy zamanla birbirinden ayrılırdı. Eski dosyalar git geçmişinde duruyor.
+- **Etkisi:** D5 (#115); `public/textures/`, `public/sky/`, `public/m/t/`, `src/device.js`, `src/core.js`, `src/world/gok.js`
+
+## 2026-12-27 · Ağaç tacı kapalı kabuk ve az sayıda karttan oluşur
+- **Kim:** Claude, onaysız (Batu düzgün, standart ve hafif ağaç istedi)
+- **Karar:** Rastgele yaprak levhaları kalktı. Her türün Blender'da yapılmış kapalı bir kabuğu var, üstündeki kartlar yalnız kenarı tüylendirir. Yaprak dokusunun sağ yarısı kabuğun örtüsüdür. Gölgeyi ayrı, çok sade bir taç düşürür.
+- **Neden:** Kabuk saydam olmadığı için arkasındaki yapraklar boyanmaz; biçim her yönden derli toplu kalır.
+- **Etkisi:** D6 (#116); `src/world/trees.js`, `tools/agac.py`, `tools/boya.py`
+
+## 2026-12-27 · Binanın arkasında kalan ağaç çizilmez
+- **Kim:** Batu istedi, yöntem Claude'un
+- **Karar:** Ağaç listesi yenilenirken binaların ufukta kapladığı yer hesaplanır, tamamen arkada kalan ağaç atlanır. Yakındakinin gölgesi yine düşer.
+- **Neden:** Bina çevresinde görüş açısındaki ağaçların yaklaşık %80'i arkada kalıyor. GTX 1050 Ti'de kare süresine etkisi ölçülemedi; yenileme başına 0,9 ms kadar işlemci süresi ekliyor. Zayıf ekran kartında da kazanç çıkmazsa kaldırılabilir (`perde.js`).
+- **Etkisi:** D6 (#116); `src/world/perde.js`, `src/world/buildings.js`
 ## 2026-12-27 · Oyun dört modla açılır, ilerlemeleri ayrıdır
 - **Kim:** Batu
 - **Karar:** Oyuncu başta Yarış, Mini oyunlar, Kampüs hayatı ve Sandbox'tan birini seçer. Her modun ilerlemesi ayrıdır, her mod arkadaşlarla da oynanır.

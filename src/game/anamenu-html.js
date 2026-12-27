@@ -1,7 +1,7 @@
 // Ana menünün iskeleti: açılışta dört mod, mod seçilince sol panel (seçimler) ve sağ panel (araba).
 // data-m: öğe hangi ekranlarda görünür (anamenu.js açar, kapatır). ui.js kurulurken okuduğu için oyunun başka dosyasını import etmez
 import {PHONE} from '../device.js';
-export const KAYNAK='Harita: © OpenStreetMap katkıcıları (ODbL). Dokular ve gökyüzü: Poly Haven (CC0). Yükseklik: EU-DEM, OpenTopoData. Ders sesi: Allan Adams, MIT OpenCourseWare 8.04 (CC BY-NC-SA). Bazı apartmanlar ve uzak yapılar temsilîdir.';
+export const KAYNAK='Harita: © OpenStreetMap katkıcıları (ODbL). Gökyüzünün kaynağı: Poly Haven (CC0). Yükseklik: EU-DEM, OpenTopoData. Ders sesi: Allan Adams, MIT OpenCourseWare 8.04 (CC BY-NC-SA). Bazı apartmanlar ve uzak yapılar temsilîdir.';
 /** [ekran, ad, karttaki cümle] */
 export const MODLAR=[
  ['yaris','Yarış','Rakiplere ya da kendi süresine karşı.'],

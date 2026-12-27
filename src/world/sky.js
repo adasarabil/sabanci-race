@@ -31,7 +31,7 @@ export class Sky{
   /** göğü indirir, açar ve ekran kartına parça parça yükler; ekranda bir şey değişmez */
   yukle(name){const key=this.key(name);if(this.cache[key])return Promise.resolve(this.cache[key]);if(this.akar&&performance.now()<(this.bekle??0))return Promise.reject(new Error('gök inmedi, birazdan yeniden denenecek'));
     return this.iner[key]??=this.kur(name,key).catch(e=>{this.bekle=performance.now()+1e4;throw e}).finally(()=>delete this.iner[key])}
-  async kur(name,key){const K=SKIES[name],small=PHONE||FILES.small,file=K.gen?'':small?'m/'+name+'.jpg':K.file,r=await hazirla({name,small,ew:PHONE?512:1024,url:new URL(file,document.baseURI).href});
+  async kur(name,key){const K=SKIES[name],small=PHONE||FILES.small,file=K.gen?'':small?'m/'+name+'.jpg':K.file,r=await hazirla({name,ew:PHONE?512:1024,url:new URL(file,document.baseURI).href});
     const dt=(d,w,h)=>{const t=new THREE.DataTexture(d,w,h,THREE.RGBAFormat,THREE.HalfFloatType);t.magFilter=t.minFilter=THREE.LinearFilter;t.colorSpace=THREE.LinearSRGBColorSpace;t.mapping=THREE.EquirectangularReflectionMapping;t.generateMipmaps=false;t.needsUpdate=true;return t},t=dt(r.d,r.w,r.h);
     if(this.akar){t.source.dataReady=false;this.ren.initTexture(t);t.source.dataReady=true;for(let y=0;y<r.h;){for(let i=0;i<128&&y<r.h;i++,y++)t.addUpdateRange(y*r.w*4,r.w*4);t.needsUpdate=true;this.ren.initTexture(t);await kare()}}
     const et=dt(r.e,r.ew,r.eh),rt=this.pm.fromEquirectangular(et);et.dispose();

@@ -328,8 +328,11 @@ Mete yarışa çağırır, Onat kurye işi verir, Alper fotoğraf ister. Onat ve
 | Palet | Taban tonları, koyudan açığa |
 |---|---|
 | Çim | `#46592c` `#6d8340` `#9cab58` `#bcbd70` |
+| Yaprak | `#35501f` `#5b8433` `#77a03f` `#97b850` |
+| Çiçek | `#c97a9c` `#e39ab6` `#f2b8cb` `#f9d6de` |
 | Tuğla | `#6a3a3c` `#8a3d33` `#a95444` `#b9654f` |
 | Duvar ve taş | `#a3916d` `#c9bba5` `#d9cfbd` `#e0d1b0` |
+| Çatı ve kabuk | `#4a3d36` `#8a7a6a` `#a3573f` `#ba7859` |
 | Yol ve kaldırım | `#4a4c55` `#6b6c74` `#a59b8d` `#beb5a6` |
 | Gökyüzü | `#2f6db0` `#6fa3cf` `#a9afc2` `#f6f1e6` |
 | Işık ve gölge | `#2b3150` `#5a5c86` `#ffb46b` `#ffe3b0` |
