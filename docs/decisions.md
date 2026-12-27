@@ -405,7 +405,7 @@ Görev planında yazmayan her karar buraya girer. Yeni kayıt **en alta** ekleni
 
 ## 2026-12-27 · N4 yemekhane ve büyük merdivenden başlıyor, zemin de kapsamda
 - **Kim:** Batu; Claude önerdi, Batu onayladı
-- **Karar:** N4 (#71) önce binanın güneydeki kubbeli bölümünü (yemekhane) ve büyük merdiveni yapar. Kuzey kanat ve `universite-merkezi-2` sonraya kalır, görev onlar bitmeden kapanmaz.
+- **Karar:** N4 (#71) önce binanın kuzeydeki kubbeli bölümünü (yemekhane) ve büyük merdiveni yapar. Güney kanat ve `universite-merkezi-2` sonraya kalır, görev onlar bitmeden kapanmaz.
 - **Karar:** #71 "zemine dokunma, ayrı görev aç" diyordu. Yemekhanenin çevresindeki zemin de bu görevde değişir.
 - **Neden:** Bina, merdiven ve zemin birbirine oturuyor; ayrı görevde yapılırsa duvar dibi ve basamaklar iki kez düzeltilir.
 - **Etkisi:** N4 (#71), M4 (#32), harita dosyaları; `tools/build-map.py`, `blender/universite-merkezi.blend`, `blender/buyuk-merdiven.blend`
