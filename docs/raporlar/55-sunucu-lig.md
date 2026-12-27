@@ -1,6 +1,8 @@
 # İnternet sunucusu, davet bağlantısı ve fakülteler ligi (#55)
 
-**Durum:** kod hazır, sunucu henüz kurulmadı. Kurulum [sunucu.md](../sunucu.md)'de.
+**Durum:** sunucu 27 Aralık 2026'da kuruldu (Ada'nın Render hesabı): https://sabanci-race-oda.onrender.com. Adres `.env.production` içinde, yeni derlenen site onu kendiliğinden kullanır; site yeniden yayınlanana kadar oyuncular görmez. Güncelleme elle: Render'da **Manual Deploy**. Kurulum [sunucu.md](../sunucu.md)'de.
+
+Gerçek sunucuda denenen: oda kurma, kodla girme, iki oyuncu arası ileti (Türkiye'den 47-64 ms), `/lig` cevabı, başka sitenin reddi.
 
 ## Davet bağlantısı
 
