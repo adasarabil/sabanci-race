@@ -69,3 +69,22 @@ Solda eski, sağda yeni. Yukarıdan aşağı: ana giriş, arka cephe, güneybat�
 Ölçüler Street View karelerinden hesaplandı, yerinde ölçülmedi. Bina oyunda 10.220 üçgen (eskiden 10.572, sınır 25.000).
 
 Kalan: güney kanat, `universite-merkezi-2` (üst meydandaki kapısı yarı gömülü) ve meydandaki cam zemin. `.blend` içindeki "Zemin (dokunma)" hâlâ eski araziyi gösteriyor.
+
+## Oyunda gezince çıkan sorunlar
+
+Batu 27 Aralık'ta oyunda gezdi, on ekran görüntüsü aldı. Hiçbiri daha düzeltilmedi, liste #71'de.
+
+**Zemin** (`tools/build-map.py`, `umKot`)
+- Dış merdivenin dibi dalgalı: batı meydanı merdivene gelirken yaklaşık 45 cm çukurlaşıp yeniden yükseliyor (x 94-102, y 14-23). Merdivene kadar düz gelmeli.
+- Merdivenin tepesindeki ayrı düz taş (`"d":1` olan son parça) meydanın üstüne biniyor, kiremit şeridi kesiyor. Kalkacak, meydan basamağın ağzına kadar gelecek.
+- Doğuda üst meydandan tenteli kapıya doğru zemin yaklaşık 80 cm çöküyor (x 136-146, y 4-10). Meydanla aynı kota çıkacak; iki kapı, tente ve masalar da yükselecek. Starbucks'ın önü yerinde kalır.
+
+**Salonun içi** (`src/world/interiors.js`, #130 birleşince yeni dosyası)
+- Güney camlarından güney kanadın içi ve gökyüzü görünüyor: duvarların arkası çizilmiyor. Gerçekte orada cam değil, iç merdiven ve lobi var. O camlar kapanacak.
+- Ana girişte 12 m genişliğinde, camsız koridor var, gerçekte yok. Yan duvarları kalkacak, camlar girişe kadar sürecek.
+
+**Güney kanat** (`blender/universite-merkezi.blend`)
+- Batı: büyük taş ayaklı, altından yürünen revak ve çelik destekler.
+- Güney, otopark cephesi: çizgili taş duvar, yükleme platformu, kapılar, basamak, sağda kırmızı tente.
+- Güneybatı köşesinde çatıdaki camlı kule.
+- Doğu cephesinin fotoğrafı yok, önce Street View'a bakılacak.
