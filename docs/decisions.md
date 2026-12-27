@@ -352,3 +352,12 @@ Görev planında yazmayan her karar buraya girer. Yeni kayıt **en alta** ekleni
 - **Karar:** C9, K4, Y4, O2, Z5, G7 ve B6 Sprint 1'e alındı, bu sırayla yapılır. Her görevden önce plan Batu'ya anlatılır, o onaylayınca başlanır.
 - **Neden:** Claude C9 ile K4'ü Sprint 2'ye, kalanını Sprint 3'e önermişti; Batu hepsini hemen yapacağı için öne aldı.
 - **Etkisi:** #117-#123, `docs/roadmap.md`
+
+## 2026-12-27 · Mini oyunlar modunda harita yok
+- **Kim:** Batu; ayrıntıları Claude önerdi, Batu onayladı
+- **Karar:** Bu modda haritada gezilmez: katalog, oyunun başlangıç ekranı, oyun, skor. Hareket isteyen oyunlarda oyuncu yalnız oyunun alanında hareket eder.
+- **Karar:** Rakipsiz sekiz oyunu herkes aynı anda oynar, skorlar yan yana gelir; yapay zekâ da skor çıkarır. Zorluğu oyuncu seçer.
+- **Karar:** Kaz kaçışı, Derse yetişme, Kuryelik, Drift ve Kampüs yarışı katalogda yoktur. Skor ekranında harf notu ve GNO görünmez.
+- **Açık:** üç ya da dört kişinin iki kişilik oyunu nasıl oynayacağı.
+- **Neden:** Yalnız mini oyun oynamak isteyen, kampüste gezmeden oynayabilsin.
+- **Etkisi:** O2 (#120), `docs/gdd.md` "Mini oyunlar modu"

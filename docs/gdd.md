@@ -56,7 +56,7 @@ Bugünkü menüde Yarış, Süreli, Gezinti ve Birlikte var. "Birlikte" ayrı bi
 | Seçilen | Sonraki ekran |
 |---|---|
 | Yarış | Yarış kataloğu, sonra araba ve plaka |
-| Mini oyunlar | Mini oyun kataloğu; oyuncu istediğini seçer |
+| Mini oyunlar | Mini oyun kataloğu, sonra seçilen oyunun başlangıç ekranı |
 | Kampüs hayatı | Seçim yok. Ekibin belirleyeceği açılış sahnesiyle başlar |
 | Sandbox | Araba, plaka ve doğulacak yer |
 
@@ -107,7 +107,7 @@ Bugün ışınlanma ve bütün arabalar herkese açık. **Karar:** Kampüs hayat
 - Oyuncunun önceden taktığı parça elinden alınmaz.
 - Hesap ve bulut kaydı sonraya kaldı.
 
-Kilit Kampüs hayatında var, Sandbox'ta yok. Yarış modunda Kalos, i20 ve Vitara baştan açıktır, kalanı kilitlidir (**karar**). Mini oyunlar'da kilit olup olmadığı **açık** (AS8).
+Kilit Kampüs hayatında var, Sandbox'ta yok. Yarış modunda Kalos, i20 ve Vitara baştan açıktır, kalanı kilitlidir (**karar**). Mini oyunlar'da araba kullanılmaz.
 
 ### Bugünkü durum (var)
 
@@ -218,9 +218,22 @@ Bugün her oyun transkriptte bir derstir: 60 ve üstü puan geçer, harf notuna 
 - 15 zorunlu dersin hepsi geçilince (44 kredi) mezun olunur ve Odeon'daki tören açılır. Seçmeliler ortalamaya girer, mezuniyet için gerekmez.
 - Bugün arkadaşa karşı oynananlar: kafa topu, penaltılar, tavla.
 
-**Karar:** Mini oyunlar modunda oyun katalogdan seçilir, yerine gidilmez.
+### Mini oyunlar modu (karar)
 
-**Açık:** transkript bu modun mu, kampüs hayatının mı (AS12); kalan oyunların birlikte nasıl oynanacağı (AS13).
+Yalnız mini oyun oynamak isteyenler içindir, haritada gezilmez. Akış: **katalog, oyunun başlangıç ekranı, oyun, skor**.
+
+- **Başlangıç ekranı** oyuna göre değişir: rakip ya da arkadaş, varsa oyunun ayarları ve "Başla". Yapay zekânın zorluğu burada seçilir: kolay, orta, zor.
+- **Hareket:** hareket isteyen oyunlarda, örneğin basketbolda, oyuncu yalnız oyunun alanında hareket eder.
+- **Skor ekranı:** maçın sonucu, oyuncunun rekoru ve arkadaşlarla galibiyet sayısı. Harf notu ve GNO bu modda görünmez. Düğmeler: "Tekrar oyna" ve "Kataloğa dön".
+
+| Oyunlar | Bu modda nasıl oynanır | Bugün |
+|---|---|---|
+| Tavla, Kafa topu, Penaltılar | Yapay zekâya ya da arkadaşa karşı | İkisi de var |
+| Basketbol, Yer kapma | Yapay zekâya ya da arkadaşa karşı | Yalnız yapay zekâya karşı |
+| Final sınavı, Ders kaydı, Barista, Tepsi, Dans, Balık tutma, Grup projesi, Gym | Herkes aynı anda oynar, sonunda skorlar yan yana gelir. Yapay zekâ da skor çıkarır | Tek kişilik, puanlı |
+| Kaz kaçışı, Derse yetişme, Kuryelik, Drift, Kampüs yarışı | Katalogda yok: haritaya bağlılar. Kampüs yarışı Yarış modunda, ötekiler Kampüs hayatında | Haritada |
+
+**Açık:** transkript ve mezuniyet hangi modun (AS12); üç ya da dört kişi iki kişilik oyunu nasıl oynar (AS31).
 
 ## 7. Kampüs hayatı
 
@@ -338,7 +351,7 @@ Bunlar boyanın tonlarıdır; ekrandaki renk güneşe, gölgeye ve saate göre d
 |---|---|---|
 | Oda | En çok 4 kişi. Aynı Wi‑Fi'da, ya da bir kişinin bilgisayarından internete açılarak | Kimsenin bilgisayarı açık kalmadan oynamak (B4, "Sonra" sprintinde) |
 | Yarış | Kurucu başlatır, bütün rotalar | Haftanın yarışı, süreli tur |
-| Mini oyunlar | Kafa topu, penaltı, tavla | Kalan oyunların birlikte biçimi (AS13) |
+| Mini oyunlar | Kafa topu, penaltı, tavla | Basketbol ve Yer kapma'da arkadaşa karşı oyun, sekiz oyunda skor yarışı, üç ve dört kişi (AS31) |
 | Kampüs hayatı | Yok | Görev ve hikâyenin odada kimin kaydında, nasıl ilerlediği (AS17) |
 | Sandbox | Gezinti, arkadaşın arabasına binme, sohbet, jetski | Trafik; kaldığın yerin kaydı |
 
@@ -389,11 +402,10 @@ Cevaplanan soru buradan silinir, cevabı ilgili bölüme ve karar defterine yaz�
 | AS5 | Her modun ana döngüsü ve uzun vadeli hedefi ne? | Ekonomi, G5 |
 | AS6 | Kampüs hayatında ve Yarış'ta para neyle kazanılır, neye harcanır? | E1, E3, E4, E5 |
 | AS7 | Ekonominin hızı ne, tekrar nasıl sınırlanır? | E1, E4 |
-| AS8 | Mini oyunlar'da araba kilidi var mı? Odada herkes kendi arabalarıyla mı? | E2 |
+| AS8 | Odada herkes kendi arabalarıyla mı? | E2 |
 | AS9 | Gerçek marka adları kalacak mı? | Y2 |
 | AS10 | Garaja hangi parçalar eklenecek? | E6 |
 | AS12 | Transkript ve mezuniyet hangi modun? | Kayıt, G4 |
-| AS13 | Tek kişilik mini oyunlar birlikte nasıl oynanır: sırayla, aynı anda, puan yarışı? | O1 |
 | AS14 | Bölümler ne kadar sürer, bölüm nasıl biter, yan karakterler kim? | G4, G5 |
 | AS15 | Kampüste kimlerle, ne konuşulur? | C7 |
 | AS17 | Birlikte oynanan görev kimin kaydında ilerler, biri çıkınca ne olur? | G5, G6 |
@@ -408,5 +420,6 @@ Cevaplanan soru buradan silinir, cevabı ilgili bölüme ve karar defterine yaz�
 | AS28 | Ayarlar, "Devam et", sıralama ve odaya katılma açılışta nerede durur? | Ana menü |
 | AS29 | Birlikte oynarken herkes hazır olmadan başlanır mı, modu ve oyunu kim seçer? | Menüde oda |
 | AS30 | Kampüs hayatının açılış sahnesinde ne olur? | Açılış sahnesi, G5 |
+| AS31 | Üç ya da dört kişi iki kişilik mini oyunu nasıl oynar: sırayla mı, kalanlar izler mi? | O2 |
 
 **Önce cevaplanması gerekenler:** AS5 ve AS6. Bütün ekonomi görevleri (E1-E5) bunlara bağlı.
