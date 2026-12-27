@@ -432,3 +432,11 @@ Görev planında yazmayan her karar buraya girer. Yeni kayıt **en alta** ekleni
 - **Karar:** Kulübedeki "GÜVENLİK" yazıları kalktı, gerçekte yok. Yerine sağ kanadın kampüs yüzüne ziyaretçi girişi tabelaları ve bank geldi.
 - **Karar:** Kapıların arkası boş, içeri girilmez. Tabanlar, zemin, bariyer ve kimlik kontrolü aynı kaldı.
 - **Etkisi:** N8 (#75); `blender/ana-giris*.blend`, `public/m/bina/ana-giris*.z`, `src/world/spots.js`; `src/world/landmarks.js`'teki eski çizimi kalktı
+
+## 2026-12-27 · Birlikte oyunda arkadaşın arabası itilir, "Tekrar" arkadaşa gider
+- **Kim:** İşi Batu tanımladı (B1, #35); ayrıntılar Claude, onaysız
+- **Sorun:** Arkadaşın arabası benim ekranımda duvar gibiydi. Çarpan araç orada durduğu için arkadaşa da "gelip duran bir araba" gidiyordu: 40 km/s ile çarpınca 9 cm oynuyordu.
+- **Karar:** Çarptığım araba, arkadaşın ekranındaki yanıt bana dönene kadar benim ekranımda itilmiş gibi yürür, sonra yumuşakça gerçek yerine oturur. Yeni ağ iletisi yok, eski sürümle aynı odada da çalışır.
+- **Karar:** Yalnız daha hızlı gelen çarpan sayılır. Arkadaş karşı gaz veriyorsa ya da arkası duvarsa araba itilmez.
+- **Karar:** Mini oyun bitince gelen "Tekrar" daveti sonuç ekranında da görünür. İkisi birden basarsa oyun kendiliğinden başlar.
+- **Etkisi:** B1 (#35); `src/net.js`, `src/game/multi.js`, `src/game/sim.js`, `src/car/physics.js`, `src/oyun/es.js`, `src/game/onfoot.js`

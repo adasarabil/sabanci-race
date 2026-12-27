@@ -74,7 +74,7 @@ Sıradaki işler: [roadmap.md](roadmap.md).
 | `src/game/korna.js` | Korna: kim çalıyor, trafiğin karşılığı (sesi `src/ses/audio.js` içinde) |
 | `public/radyosu/`, `tools/radyosu.mjs` | RadyoSU 102.4'ün anons ve program kayıtları; kayıt ekleme aracı |
 | `src/canta.js`, `src/game/bag.js` | Eşyalar, fiyatlar, etkiler; çanta ve dükkân ekranı |
-| `src/net.js`, `src/game/multi.js`, `tools/mp.mjs`, `tools/tunel.mjs`, `tools/oda.mjs` | Birlikte oyun: bağlantı, öbür oyuncular, tek odanın mantığı, odayı internete açan tünel, çok odalı sunucu. Oyuncunun durumu `net.js`'teki sıralı dizidir: alanın yeri ve anlamı değişmez, yenisi sona eklenir, yoksa eski sürümle aynı odada oynanamaz |
+| `src/net.js`, `src/game/multi.js`, `tools/mp.mjs`, `tools/tunel.mjs`, `tools/oda.mjs` | Birlikte oyun: bağlantı, öbür oyuncular, tek odanın mantığı, odayı internete açan tünel, çok odalı sunucu. Oyuncunun durumu `net.js`'teki sıralı dizidir: alanın yeri ve anlamı değişmez, yenisi sona eklenir, yoksa eski sürümle aynı odada oynanamaz. Çarptığın arkadaşın arabası, kendi ekranındaki yanıt sana dönene kadar senin ekranında itilmiş gibi yürür (`itilir`, `itilmis`) |
 | `src/gorev/` | Görev motoru, görevler, süreli kısa işler (kuryelik, derse yetişme, drift, kaz) ve oyuna bağlantısı ([gorevler.md](gorevler.md)) |
 | `src/oyun/` | Mini oyunlar, sınav, dinlenen dersler ve transkript |
 | `src/world/spor.js` | Spor Merkezi'ndeki potalar ve ağırlıklar, Fasshane'deki tavla masası ([salon-oyunlari.md](salon-oyunlari.md)) |
