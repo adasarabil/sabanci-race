@@ -506,6 +506,13 @@ Görev planında yazmayan her karar buraya girer. Yeni kayıt **en alta** ekleni
 - **Karar:** Depo herkese açık olduğu için oyuncu adı, sohbet ve plaka rapora yazılmaz. Görüntüde görünebilirler, göndermeden bakılır. Yalnız oyunun açık olduğu bilgisayar yazabilir.
 - **Etkisi:** A6 (#143); `src/hata/`, `tools/hatalar.mjs`, `CLAUDE.md`, `PROJE.md`
 
+## 2026-12-27 · Dış görünüm turu, ilk parça
+- **Kim:** İşi Batu tanımladı (D1, #23); ayrıntılar Claude, onaysız
+- **Karar:** Merdiven basamağı altındaki gerçek zemine oturur. Zemin sonradan değişip merdiven yarım metreden çok gömülürse basamakların kotu haritadaki eski veriden değil zeminden çıkar. FMAN'ın yamacındaki merdiven böyle geri geldi.
+- **Karar:** SUCool'un önünde koşu yolunun üstüne ikinci kez çizilen kırmızı şerit kalktı, terasın taşları zemini izliyor.
+- **Karar:** Bu turda harita dosyalarına dokunulmadı, N4'ün zemin işi onları kullanacak. Haritadan gelen kusurlar #23'te listelendi.
+- **Etkisi:** D1 (#23), N4 (#71); `src/world/landmarks.js` (`basamaklar`), `src/world/ground.js`, `src/world/spots.js`
+
 ## 2026-12-27 · Yeni kıyafetler
 - **Kim:** İşi Batu tanımladı (C2, #47); parça seçimi ve ayrıntılar Claude, onaysız
 - **Karar:** 8 üst (bol tişört, şişme yelek, fermuarlı kapüşonlu, boğazlı kazak, hırka, forma, trençkot, kısa üst), 5 alt (yırtık kot, tayt, bol kumaş, kot şort, kargo şort) ve 3 ayakkabı (kalın taban, uzun çizme, sandalet) eklendi. Hepsi bedava; satılması E5'in işi (#27).
