@@ -59,7 +59,7 @@ Sıradaki işler: [roadmap.md](roadmap.md).
 | `src/world/perde.js` | Binaların arkasında kalan ağaçları bulur, onlar çizilmez. Yeni bina kendiliğinden girer, revakın altı açık sayılır |
 | `src/world/bina-oku.js` | Bina dosyasının biçimi ve malzeme tablosu: oyun, aktarma ve test aynı kodu kullanır |
 | `src/world/fman.js` | FMAN'ın dört katı, avlusu, merdivenleri ve kazılan zemini. Ölçüler binanın kendi eksenlerinde (u doğu, v kuzey), kotlar mutlak. Çok katlı oda için: `icinde(x,y,h)` kişinin hangi katta olduğunu, `gor(x,y,h)` katın ne zaman çizileceğini söyler; engellere `y0,y1` verilmezse bütün katlara işler |
-| `src/saat.js`, `src/game/zaman.js` | Oyun saati: geçiş saatleri (`GECIS`), günün uzunluğu (`GUN`); saatin göğü sürmesi |
+| `src/saat.js`, `src/game/zaman.js` | Oyun saati: geçiş saatleri (`GECIS`), günün uzunluğu (`GUN`), yerlerin saate göre doluluğu (`YOGUN`); saatin göğü sürmesi. Hangi oda ve alanın hangi yere sayıldığı `src/world/people.js`'te (`ODA`, `ACIK`) |
 | `src/world/sky.js`, `src/world/gok.js`, `src/world/gokisci.js` | Gökyüzü, güneş, ortam ışığı ve uzak gölge; göklerin renk ayarları ve dosya açma; o işi oyunu dondurmadan arka planda yapan işçi. Gök adını (`opt.sky`) değil, geçişte de doğru olan `w.sky.K` değerlerini kullan |
 | `src/world/parca.js`, `public/m/parca.z` | Blender'da üretilen NPC araçları, bisiklet, skuter, çiçek ve çalılar: kopyalanarak çizilir, uzakta sadeleşir |
 | `src/world/durus.js` | Duruş ve kişi bayrağı sabitleri, hiçbir dosyayı içe aktarmaz. Yeni duruş 32'den devam eder ve `YEDEK`'e en yakın eski duruşu yazılır; kendisi `src/karakter/anim.js`'teki `DURUS` tablosuna eklenir. Unutulursa `npm test` geçmez |

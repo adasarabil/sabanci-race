@@ -9,7 +9,7 @@ import {promisify} from 'node:util';
 import {STEPS,karar} from '../src/goruntu/dynres.js';
 import {AY,kod,tusVer,tusSifirla,tusYaz} from '../src/ayar.js';
 import {ac,kisa,sikistir} from '../src/skor.js';
-import {GUN,ILK,agir,gok,nadir,ortak,sirada,yazi} from '../src/saat.js';
+import {GUN,ILK,SABIT,YOGUN,agir,gok,nadir,ortak,sirada,yazi,yogun} from '../src/saat.js';
 import {DERECE,KURAL,Stil,TUR} from '../src/stil/stil.js';
 import {BOLGE,KAMERA,Yerler,yerel} from '../src/stil/stil-yer.js';
 import {LISTE} from '../src/ses/sesler.js';
@@ -115,6 +115,9 @@ console.log('Saat ve yağmur');
 {ok(agir(12)==='day'&&agir(19)==='sunset'&&agir(0)==='night'&&agir(4.9)==='night'&&agir(6.45)==='sunset'&&agir(23.99)==='night'&&Object.entries(ILK).every(([k,s])=>gok(s).a===k&&!gok(s).b),'gökler','gündüz, akşam, gece, sabah');
   {const v=s=>{const g=gok(s),o={day:0,sunset:0,night:0};o[g.a]=1-g.m;if(g.b)o[g.b]+=g.m;return o};let m=0;for(let s=0;s<24;s+=.005){const a=v(s),b=v(s+.005);for(const k in a)m=Math.max(m,Math.abs(a[k]-b[k]))}ok(m<.01,'gök geçişi',`saatte sıçrama yok, en hızlı adım ${m.toFixed(4)}`)}
   ok(Math.abs(ortak(GUN*500)-12)<1e-9&&GUN===1800,'gün uzunluğu','30 dakika');
+  {const Y=Object.keys(YOGUN),S=[...Array(2400)].map((_,i)=>i/100),dz=Y.every(y=>{const L=YOGUN[y];return L[0][0]===0&&L.at(-1)[0]===24&&L[0][1]===L.at(-1)[1]&&L.every((q,i)=>(!i||q[0]>L[i-1][0])&&q[1]>=0&&q[1]<=1)}),sicra=Math.max(...Y.flatMap(y=>S.map(s=>Math.abs(yogun(y,s+.01)-yogun(y,s))))),top=s=>['yol','meydan','kahve','yemek','ders'].reduce((a,y)=>a+yogun(y,s),0);
+    ok(dz&&sicra<.05&&yogun('konser',3)===1&&Object.keys(SABIT).join()===Object.keys(ILK).join(),'saate göre doluluk','0-1 arası, gece yarısında da kesintisiz, etkinlikler saate bakmaz');
+    ok(yogun('yemek',12.7)>4*yogun('yemek',10)&&yogun('yol',10.6)>1.8*yogun('yol',10)&&top(3)<.15*top(12.5)&&yogun('kutuphane',20)>yogun('ders',20)&&yogun('yurt',22)>yogun('yurt',11),'günün akışı','öğlen yemekhane, ders arası yollar dolu; gece sakin')}
   ok(yazi(9.5)==='09:30'&&yazi(23.999)==='23:59'&&yazi(24)==='00:00'&&Math.abs(sirada(21.5).kalan-7.5)<1e-9,'saat yazısı','09:30, 23:59, 00:00');
   let y=0,bas=0,on=0;const N=GUN*200;for(let t=0;t<N;t++){const v=nadir(1.76e9+t)>0?1:0;y+=v;if(v&&!on)bas++;on=v}ok(y/N>.05&&y/N<.12&&bas>=199&&bas<=201,'seyrek yağmur',`sürenin %${(100*y/N).toFixed(1)}'i, 200 oyun gününde ${bas} kez`)}
 
