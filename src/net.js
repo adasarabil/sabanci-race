@@ -1,7 +1,9 @@
 // Birlikte oynayanlar (aynı Wi‑Fi ya da internet odası): bağlantı, durum gönderme, ara değerleme
 import {clamp,lerp} from './core.js';
 import {A,yedek} from './world/durus.js';
-const RATE=1/20,DELAY=110,wrap=a=>Math.atan2(Math.sin(a),Math.cos(a)),r2=v=>Math.round(v*100)/100,r3=v=>Math.round(v*1000)/1000;
+/** arkadaşın aracı bu kadar (ms) geriden gösterilir ki akıcı aksın */
+export const GECIKME=110;
+const RATE=1/20,wrap=a=>Math.atan2(Math.sin(a),Math.cos(a)),r2=v=>Math.round(v*100)/100,r3=v=>Math.round(v*1000)/1000;
 /** internet odalarının sunucusu: derlerken VITE_ODA ile verilir. Boşsa yalnız Wi‑Fi odası vardır (tools/oda.mjs) */
 export const UZAK=(import.meta.env?.VITE_ODA||'').replace(/\/*$/,'');
 export const COLORS=[0xb01116,0x1450b4,0xdfa400,0x0f6b3a];
@@ -50,6 +52,6 @@ export class Net{
   /** durumu saniyede 20 kez yolla */
   tick(dt,make){this.t+=dt;this.pt+=dt;if(this.pt>3){this.pt=0;this.ping()}if(!this.on||this.t<RATE)return;this.t%=RATE;const d=make();if(d)this.send({t:'s',d:[Math.round(performance.now()),...d.map((v,i)=>i===3||i===6||i===7||i>9&&i<15||i===19?r3(+v||0):r2(+v||0))]})}
   /** oyuncunun şu an gösterilecek durumu */
-  sample(p,o=p.o??={}){const B=p.B,n=B.length;if(!n)return null;const t=performance.now()-p.lag-DELAY;let i=n-1;while(i>0&&B[i][0]>t)i--;const a=B[i],b=B[Math.min(n-1,i+1)],w=b[0]-a[0],k=w>0?clamp((t-a[0])/w,0,1):0,q=j=>lerp(a[j],b[j],k),jump=Math.hypot(b[1]-a[1],b[2]-a[2])>25,ex=i===n-1?clamp((t-a[0])/1000,0,.25):0;
+  sample(p,o=p.o??={}){const B=p.B,n=B.length;if(!n)return null;const t=performance.now()-p.lag-GECIKME;let i=n-1;while(i>0&&B[i][0]>t)i--;const a=B[i],b=B[Math.min(n-1,i+1)],w=b[0]-a[0],k=w>0?clamp((t-a[0])/w,0,1):0,q=j=>lerp(a[j],b[j],k),jump=Math.hypot(b[1]-a[1],b[2]-a[2])>25,ex=i===n-1?clamp((t-a[0])/1000,0,.25):0;
     const z=jump&&k<1?j=>a[j]:q;o.x=z(1)+a[5]*ex;o.z=z(2)+a[6]*ex;o.y=z(3);o.psi=a[4]+wrap(b[4]-a[4])*(jump?0:k)+a[7]*ex;o.vx=q(5);o.vz=q(6);o.r=q(7);o.steer=q(8);o.rpm=q(9);o.thr=q(10);o.brk=q(11);o.gp=q(12);o.gr=q(13);o.pitch=q(14);o.roll=q(15);const f=(k<.5?a:b);o.foot=f[16];const fj=Math.hypot(b[17]-a[17],b[18]-a[18])>6;o.fx=fj?f[17]:q(17);o.fz=fj?f[18]:q(18);o.fy=fj?f[19]:q(19);o.fa=a[20]+wrap(b[20]-a[20])*k;o.an=durusOku(f);o.esya=f[21]>>5;o.race=f[22];o.prog=q(23);o.laps=f[24]|0;o.ride=f[25]|0;o.kor=f[26]|0;o.has=f[27]|0;o.kod=f[28]|0;o.bak=f[29];o.old=performance.now()-p.last;return o}
 }

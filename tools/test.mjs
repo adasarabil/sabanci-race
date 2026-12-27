@@ -31,7 +31,7 @@ import {OPT,acik,ilk,oku as krOku,rastgele,yaz} from '../src/karakter/karakter.j
 import {odaSunucu} from './oda.mjs';
 import {blenderBul,oku,ozet} from './bina.mjs';
 import {binaNode} from './binalar.mjs';
-import {elenen,kapi} from '../src/eleme.js';
+import {elenen,hakemKarar,kapi} from '../src/eleme.js';
 import {GAR,KAPI,garUzak} from '../src/world/garaj-yer.js';
 import {ROTA,ekle,kisa as kisaS,temiz} from './skor.mjs';
 const run=promisify(execFile),root=new URL('..',import.meta.url),bad=[];
@@ -96,7 +96,12 @@ console.log('Eleme yarışı');
 {const A=(...p)=>p.map((prog,i)=>({prog,i})),k=(L,n=4,yol=3000)=>elenen(L,n,yol)?.i??null;
   ok(kapi(1,4,3000)===1000&&kapi(3,4,3000)===3000&&kapi(1,3,1300)===650,'kapılar','yol, araç sayısının bir eksiğine bölünür');
   ok(k(A(1200,1100,1050,999))===3&&k(A(1200,1100,999,998))===null&&k(A(2500,2001,1999))===2&&k(A(3000,2900))===1&&k(A(3100))===null,'sona kalan','kapıyı tek geçemeyen elenir, son kalan kazanır');
-  ok(k(A(1001,1000,1003,1002))===1&&k(A(1200,1100,1050,NaN))===3&&k(A(900,800),2)===null,'sınır hâlleri','aynı anda geçişte en geri olan; iki kişide eleme yok')}
+  ok(k(A(1001,1000,1003,1002))===1&&k(A(1200,1100,1050,NaN))===3&&k(A(900,800),2)===null,'sınır hâlleri','aynı anda geçişte en geri olan; iki kişide eleme yok');
+  // odada hakem kurucudur (ben), konuk (net) gecikmeli görünür. f: [saat, benim ilerlemem, benim bitişim, konuğunki, konuğun bitişi]
+  const oda=(ara,f)=>{const ben={},ko={net:1},on={prog:2900},K=new Map();for(const[t,a,at,b,bt]of f){Object.assign(ben,{prog:a,done:!!at,total:at});Object.assign(ko,{prog:b,done:!!bt,total:bt});const e=hakemKarar(ara?[ben,ko,on]:[ben,ko],3,3000,t,K,.15,.5);if(e)return(e===ben?'ben ':'konuk ')+t}return'yok'};
+  ok(oda(0,[[70,2900,0,2985,69.9],[70.3,2950,0,2985,69.9],[70.6,2980,0,2985,69.9]])==='ben 70.6','finalde konuk önce bitirdi','son görünen yeri çizginin gerisinde kalsa da kazanır');
+  ok(oda(0,[[70.26,3001,70.26,2990,0],[70.4,3004,70.26,2995,70.2],[70.8,3010,70.26,2995,70.2]])==='ben 70.8'&&oda(0,[[70.26,3001,70.26,2990,0],[70.4,3004,70.26,2995,70.31],[70.8,3010,70.26,2995,70.31]])==='konuk 70.8','kafa kafaya bitiş','haber geç gelse de bitiş saati küçük olan kazanır');
+  ok(oda(1,[[30,1501,0,1490,0],[30.1,1505,0,1500,0],[30.4,1520,0,1515,0]])==='yok'&&oda(1,[[30,1501,0,1490,0],[30.1,1505,0,1500,0],[30.6,1530,0,1525,0]])==='ben 30.6'&&oda(1,[[30,1501,0,1400,0],[30.6,1530,0,1440,0]])==='konuk 30.6','ara kapı','ekrandaki gecikme hesaba katılır, karar yarım saniye sonra')}
 
 console.log('Skor tablosu ve ayarlar');
 {const R=ROTA(),r=kisa(camp.routes[0].n),t0=R.get(r)+20,g=o=>temiz({r,n:'Deneme',c:'sahmeran',m:'',t:t0,k:'a'.repeat(24),h:'',...o},R);
