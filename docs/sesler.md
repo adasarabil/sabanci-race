@@ -53,6 +53,12 @@ Her ses ailesinin bir çalgısı var: arayüz tahta çubuk, para metal, tabak ç
 |---|---|
 | `sayim` | geri sayım 3-2-1 |
 | `basla` | yarış başladı |
+| `direkKoptu` | direk dibinden koptu |
+| `direkEgildi` | direk eğildi ama kopmadı |
+| `sacDustu` | yıkılan direk ya da levha yere vurdu |
+| `levhaKoptu` | levha, çöp kutusu ya da bariyer gövdesi yerinden söküldü |
+| `esyaVurdu` | bank ya da plastik bariyer savruldu, yere vurdu |
+| `telCit` | tel çit yattı |
 
 **Oyun sonucu**
 

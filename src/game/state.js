@@ -47,6 +47,8 @@ loading(.85,'Işık hesaplanıyor');await new Promise(r=>setTimeout(r));
 w.forest.bakeImpostors(ren);export const skids=new Skids(scene),smoke=new Smoke(scene),cube=new LiveCube(ren),snd=new Sound(),nav=new Nav(M,G.far,G.south),foot=new Walker(w),raid=new Raid(scene,w,nav),net=new Net(),ski=new Ski(w,scene),planes=new Planes(scene),lec=new Lecture(w,ui,snd);net.play=false;Object.assign(w.spots.E,{foot,snd});w.hava=new Hava(scene,w.sky);M.routes.push(...foodRoutes(M,G,nav,w.yemek));opt.route=clamp(opt.route|0,0,M.routes.length-1);
 /** park etmiş araçların itilebilir hâli */
 export const park=scene.userData.parked.park;
+/** yıkılan direk, levha, bariyer ve eşyalar (car/yikim.js) */
+export const yikim=scene.userData.yikim;
 export const PL=()=>store.get('plate','34 SU 1999');export const isFree=()=>opt.mode==='free'||opt.mode==='net',saveOpt=()=>store.set('opt',net.play?{...opt,mode:'net'}:D.hafta?{...opt,...D.hafta.eski}:{...opt,...D.yerEski});
 export const lamp=new THREE.SpotLight(0xfff0d8,0,85,.52,.6,1.35);scene.add(lamp,lamp.target);
 export const LIV=[0x0f5e3a,0xe9e9e6,0x3d1f66],NAMES=['Alper','Mete','Onat'];
