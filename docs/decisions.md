@@ -521,3 +521,10 @@ Görev planında yazmayan her karar buraya girer. Yeni kayıt **en alta** ekleni
 - **Karar:** Elenen rakip yoldan kalkmaz, yavaşlayıp sağdan gider. Elenen oyuncunun yarışı biter.
 - **Karar:** Odada kimin elendiğine kurucu karar verir, herkes aynı sonucu görür. Kurucu yarıştan çıktıysa kararı yarışta kalan en küçük numaralı oyuncu verir. Bunu oda sunucusu denetler, başkasının bildirdiği eleme sayılmaz. İki kişide Klasik oynanır.
 - **Etkisi:** Y1 (#33); `src/eleme.js`, `src/game/race.js`, `src/game/setup.js`, `src/game/multi.js`, `src/game/hud.js`, `src/ui.js`, `tools/mp.mjs`
+## 2026-12-27 · Göl kıyısı
+- **Kim:** İşi Batu tanımladı (D3, #29); ayrıntılar Claude, onaysız
+- **Karar:** Kıyıdaki beton kutuların yerini kayalar aldı; çakıl ve çamur bandı, kamış kümeleri ve nilüfer eklendi. Suyun kendisi değişmedi.
+- **Karar:** Yalnız iki büyük gölde vardır; iç bahçedeki havuz ve küçük göletler olduğu gibi kaldı. İskeleler ve beton balkonun çevresi boş bırakıldı.
+- **Karar:** Harita dosyaları değişmedi, yerler kıyı çizgisinden türer. Hiçbiri engel değildir: jetski eskisi gibi kıyıda her yerde iner.
+- **Karar:** Kıyı ayrıntısı 280 metreden (telefonda 160) uzakta çizilmez.
+- **Etkisi:** D3 (#29); `src/world/kiyi.js`, `src/world/ground.js` (`yakin`), `src/world/landmarks.js`
