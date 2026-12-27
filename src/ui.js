@@ -31,9 +31,9 @@ export class UI{
  <div class="stats" id="st"></div>
  <div class="plr"><div class="plate mini"><i>TR</i><b id="pt"></b></div><button id="ptE">Plakayı değiştir</button></div><button id="krE">Karakterini düzenle</button><div class="uclu"><button data-a="siralama">Sıralama</button><button data-a="ayarlar">Ayarlar</button></div>
  <label>Zaman</label>${seg('sky',[['day','Gündüz'],['sunset','Gün batımı'],['night','Gece']])}
- <label>Görüntü kalitesi</label>${seg('quality',[[0,'Hızlı'],[1,'Dengeli'],[2,'Yüksek']])}<div id="oner" hidden></div>${PHONE?`<div id="tel1"></div><p class="kaynak">Harita: © OpenStreetMap katkıcıları (ODbL). Dokular ve gökyüzü: Poly Haven (CC0). Yükseklik: EU-DEM, OpenTopoData. Ders sesi: Allan Adams, MIT OpenCourseWare 8.04 (CC BY-NC-SA).</p>`:''}</div>
+ <label>Görüntü kalitesi</label>${seg('quality',[[0,'Hızlı'],[1,'Dengeli'],[2,'Yüksek']])}<div id="oner" hidden></div>${PHONE?`<div id="tel1"></div><p class="kaynak">Harita: © OpenStreetMap katkıcıları (ODbL). Gökyüzünün kaynağı: Poly Haven (CC0). Yükseklik: EU-DEM, OpenTopoData. Ders sesi: Allan Adams, MIT OpenCourseWare 8.04 (CC BY-NC-SA).</p>`:''}</div>
  ${PHONE?'':`<div class="keys">${short()}</div>`}</div>
- <p class="credit">Harita: © OpenStreetMap katkıcıları (ODbL). Dokular ve gökyüzü: Poly Haven (CC0). Yükseklik: EU-DEM, OpenTopoData. Ders sesi: Allan Adams, MIT OpenCourseWare 8.04 (CC BY-NC-SA). Bazı apartmanlar ve uzak yapılar temsilîdir.</p></section>
+ <p class="credit">Harita: © OpenStreetMap katkıcıları (ODbL). Gökyüzünün kaynağı: Poly Haven (CC0). Yükseklik: EU-DEM, OpenTopoData. Ders sesi: Allan Adams, MIT OpenCourseWare 8.04 (CC BY-NC-SA). Bazı apartmanlar ve uzak yapılar temsilîdir.</p></section>
 <section id="plk" hidden><div class="panel"><h2>Plakan ne olsun?</h2><div class="plate big2"><i>TR</i><input id="pt0" maxlength="11" autocomplete="off" spellcheck="false" aria-label="Plaka"></div><p class="hint">Harf ve rakam yazabilirsin.</p><div class="row"><button id="ptR">Rastgele</button><button class="go" id="ptK">Devam</button></div></div></section>
 <section id="hud" hidden><div class="tl"><div id="pos"><b></b><span></span></div><div id="lap"></div><ol id="ord"></ol></div>
  <div class="tr"><div class="big" id="lt"></div><div id="bt"></div><div id="dl"></div></div>

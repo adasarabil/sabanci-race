@@ -266,3 +266,9 @@ Görev planında yazmayan her karar buraya girer. Yeni kayıt **en alta** ekleni
 - **Karar:** Oyundaki üçgen büfe ve kulübede en çok 1.500, yurt ve lojmanda 6.000, büyük binada 25.000.
 - **Neden:** M2'de 100 bin üçgen kareyi 0,1-0,2 ms uzatıyor; sınıra kadar dolsalar bile toplam yarım milisaniyeyi geçmez. Telefonda ölçülmedi, orada yavaşlarsa iner.
 - **Etkisi:** N3-N26; `blender/README.md`
+
+## 2026-12-27 · Dokuları betik üretir, fotoğraflar depodan çıktı
+- **Kim:** Claude, onaysız (görünüşü Batu onayladı)
+- **Karar:** Bütün dokular ve iki gök `tools/boya.py` ile üretilir. Fotoğraf dokular ile onlardan yaprak yapan `tools/bake-foliage.py` silindi. Göklerin fotoğraf kaynağı depoda durmaz, `tools/fetch-assets.py` indirir. Dengeli kalite çim ve asfaltta 1024'lük dosya kullanır, Yüksek 2048'lik.
+- **Neden:** Elle boyanmış üç ayrı boy zamanla birbirinden ayrılırdı. Eski dosyalar git geçmişinde duruyor.
+- **Etkisi:** D5 (#115); `public/textures/`, `public/sky/`, `public/m/t/`, `src/device.js`, `src/core.js`, `src/world/gok.js`

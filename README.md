@@ -53,7 +53,7 @@ Kısa yoldan: ana menüdeki **Fikrin var mı?** butonu fikir formunu yeni sekmed
 - Kod ve oyun için üretilen müzikler: [MIT](LICENSE). Aşağıdakiler kendi lisanslarında kalır.
 - Harita: © OpenStreetMap katkıcıları, ODbL
 - Yükseklik: EU-DEM, OpenTopoData üzerinden
-- Dokular ve gökyüzü: Poly Haven, CC0
+- Gökyüzünün kaynağı: Poly Haven, CC0
 - Müzikler bu oyun için kodla üretildi, dışarıdan kayıt içermez. "Radyo Klasik" telif süresi dolmuş eserlerin yeniden seslendirilmesidir.
 - Kuantum mekaniği dersinin sesi ve altyazısı: Allan Adams, 8.04 Quantum Physics I, Lecture 1, MIT OpenCourseWare, CC BY-NC-SA 4.0. Bir bölümü kesilerek kullanıldı, ayrıntı `public/ders/LISANS.txt` içinde. MIT bu oyunu desteklemiş ya da onaylamış değildir.
 
