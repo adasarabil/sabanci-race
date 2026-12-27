@@ -30,7 +30,8 @@ export function buildKiyi(scene,G){const r=rng(9),adet={kaya:0,kamis:0,nilufer:0
       // çakıl ve çamur bandı
       const n=Math.max(1,Math.round(d/1.1));for(let j=0;j<n;j++){const t=j/n*d,[cx,cz]=at(t,0),en=.7+1.5*gur(cx,cz,7);[-.55,.05,.5*en,en].forEach((o,k)=>{const[x,z]=at(t,o);SP.push(x,Math.max(l.y-.10,G.h(x,z))+[.02,.035,.035,.012][k],z);SN.push(0,1,0);SA.push([.0,.35,.62,1][k],l.y)});son++}
       // kayalar: öbek öbek, araları seyrek
-      for(let t=0;t<d;){const[cx,cz]=at(t,0),s0=gur(cx,cz,11);t+=s0>.62?.55+r()*.9:1.9+r()*3.4;const o=r()*1.7-1.15,[x,z]=at(Math.min(t,d),o),s=(.24+r()*r()*.70)*(s0>.62?1.2:.85);if(bos(x,z))continue;Y.push([x,Math.max(l.y-.22,G.h(x,z)-.04)+s*.16,z,s*(1+r()*.5),s*(.7+r()*.5),s,r()*6.28,l.y,r()])}
+      for(let t=0;t<d;){const[cx,cz]=at(t,0),s0=gur(cx,cz,11);t+=s0>.62?.55+r()*.9:1.9+r()*3.4;const s=(.24+r()*r()*.70)*(s0>.62?1.2:.85),en=s*(1+r()*.5),o=Math.max(r()*1.7-1.15,en-.48),[x,z]=at(Math.min(t,d),o); // suya en çok .6 m uzanır: jetski kıyıya 1.15 m'den çok yaklaşmaz
+        if(bos(x,z)||inPoly(x,z,P)&&polyDist(x,z,P)+en>.6)continue;Y.push([x,Math.max(l.y-.22,G.h(x,z)-.04)+s*.16,z,en,s*(.7+r()*.5),s,r()*6.28,l.y,r()])}
       // kamış: suyun içinde ve kenarında, kümeler hâlinde
       for(let t=0;t<d;t+=.42){const[cx,cz]=at(t,0);if(gur(cx+40,cz-17,9)<.70||bos(cx,cz)||r()<.25)continue;const o=.35-r()*r()*2.3,[x,z]=at(t,o);K.push([x,Math.max(l.y-.35,G.h(x,z)-.05),z,.75+r()*.45,r()*6.28,r()])}
       yol+=d}
