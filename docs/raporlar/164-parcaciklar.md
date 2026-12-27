@@ -1,0 +1,62 @@
+# Arabadan çıkan parçacıklar: tasarım
+
+Durum: Çağdaş görünüşü 2026-12-27'de onayladı ("Bununla ilerle"). "Claude'un seçimi" yazan yerler onun onayından geçmedi. Görev: Y11 (#164), plan: [164-parcaciklar-plan.md](164-parcaciklar-plan.md).
+
+## Neden
+
+Bugün arabadan çıkan her şey aynı yuvarlak duman lekesi. Çim ile toprak aynı görünüyor, çarpmanın görüntüsü yok, drift dumanı 1,2 saniyede kayboluyor. Amaç, arabanın neyin üstünde gittiğinin ve ne kadar kaydığının dumana bakınca anlaşılması.
+
+## Ne görünecek
+
+| Durum | Görünen |
+|---|---|
+| Asfalt ve kaldırımda kayma | Kaymayla koyulaşan, büyüyerek arkada kalan, 3-4 saniyede dağılan duman |
+| Çim | Ot parçaları ve az toz |
+| Toprak yol | Arkadan süzülen toz bulutu |
+| Islak yol | Dört tekerden hızla artan su serpintisi; ön tekerlerde daha az |
+| Sert çarpma, duvara sürtünme | Kısa ömürlü kıvılcım |
+| Ağaca ve çalıya çarpma | Dökülen yapraklar |
+| Fena göçmüş ön | Bugünkü ince duman kalır |
+
+Rakiplerde, trafikte ve arkadaşın arabasında da aynı efektler görünür. "Hızlı"da ve telefonda parçacık daha azdır.
+
+## Ölçüm: duman ne zaman çıkıyor
+
+14 araba, düz asfalt, oyuncunun çekişi. Kayma değeri 0,75'i geçince duman çıkar.
+
+| Hareket | En yüksek kayma | Duman |
+|---|---|---|
+| Tam gaz kalkış | 0,00-0,15 | hiçbir arabada yok |
+| 100 km/s'ten tam fren | 0,09-0,27 | hiçbir arabada yok |
+| 60 km/s'te tam direksiyon, tam gaz | 0,48-1,15 | yalnız Poyraz ve Vitara |
+| 70 km/s'te el freniyle kayma | 2,18-3,28 | hepsinde |
+
+Çekiş yardımı patinajı, fren sınırı da tekerin kilitlenmesini önlüyor. Bu iş eşiği değiştirmez: duman esas olarak driftte çıkar. Kalkışta duman istenirse ayrı karar gerekir.
+
+## Kapsam dışı
+
+- Egzoz alevi ve kalkış dumanı
+- Stil puanının renkli ışık taneleri (`src/stil/stil-efekt.js`)
+- Jetskinin serpintisi ve araç yıkamanın köpüğü: bugünkü gibi görünür
+- Sürüşün kendisi: fizik sonucu bire bir aynı kalır
+- Yeni ağ alanı, kayıt anahtarı ya da ayar
+
+Bozulursa iş başarısız sayılır: efekt abartılı durur, sürerken yolu kapatır ya da "Hızlı" yavaşlar.
+
+## Yaklaşımlar
+
+Claude'un seçimi.
+
+1. **Bugünkü nokta sistemini türlere ayırmak (seçilen).** Tek kural tablosu, iki çizim: yumuşaklar (duman, toz, su) ve sertler (ot, yaprak, kıvılcım). Doku indirmez. Kısıtı: her parça kameraya dönük bir karedir.
+2. **Dokulu örnek kareler.** Duman daha ayrıntılı olur, ama yeni doku iner ve büyük saydam kareler daha pahalıdır.
+3. **Hesabı ekran kartına taşımak.** On binlerce parça için anlamlı. Burada en çok yaklaşık bin parça var, kazancı yok.
+
+Yumuşak ve sert ayrı havuzdadır, kıvılcım yağmuru driftin dumanını silmesin.
+
+## Birlikte oyun
+
+Arkadaşın arabasında yan kayma ve zemin zaten biliniyor, yeni duman ve toz kendiliğinden çalışır. Çarpma bilgisi gelmiyor, ama hasarı geliyor: hasar artınca artan bölgeden kıvılcım çıkar. Hasar ayarı kapalıysa arkadaşta kıvılcım görünmez.
+
+## Uygulayana kalan
+
+Renk ve yoğunluğun son değerleri oyunda bakılarak ayarlanır. Bütçe ve ömürler planda yazılı aralıkta kalır.
