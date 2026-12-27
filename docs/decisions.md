@@ -675,6 +675,7 @@ Görev planında yazmayan her karar buraya girer. Yeni kayıt **en alta** ekleni
 - **Karar:** Yarış'tan çıkınca dört mod değil katalog açılır.
 - **Karar (Claude, onaysız):** En iyi tur, hangi arabayla olursa olsun en hızlısıdır ve arabanın adı yanında yazar. Katalogda kart seçmeden Enter'a basınca son seçilen rotanın hazırlığı açılır.
 - **Etkisi:** Y4 (#119), O2 (#120), E2 (#20), B6 (#123); `src/game/katalog.js`, `src/game/anamenu.js`, `src/game/anamenu-html.js`, `src/css/katalog.css`
+
 ## 2026-12-27 · Direk, levha, bariyer ve yol eşyası yıkılır
 - **Kim:** Çağdaş (yarışta çarpılan her şey mantıklı yıkılsın, 2-3 dakikada düzelsin); ayrıntılar Claude, onaysız
 - **Karar:** Lambalar, viraj levhaları, su bariyerleri, tel çit, bank, çöp kutusu, hız kamerası, bölge levhaları ve ana kapının gövdesi, babası, DUR levhası yıkılır. Sokak lambası 20 km/s'nin altında arabayı durdurur, 20-38 arasında eğilir, üstünde kopar. Küçük eşya daha yavaşta savrulur. Ağır eşya arabayı daha çok yavaşlatır: 60 km/s ile lambaya vuran araç yaklaşık 44 ile sürer.
@@ -714,6 +715,15 @@ Görev planında yazmayan her karar buraya girer. Yeni kayıt **en alta** ekleni
 - **Karar:** Yansıma biraz yumuşak ve dikeyde uzatılmış okunur. Çağdaş suyu fazla hareketli buldu; keskin hâli kamera yürürken kıpırdıyordu.
 - **Neden:** Ekran uzayı yansıma ekran dışındaki ağacı ve kuleyi gösteremiyordu. Küp yansıma suda yanlış yere düşer.
 - **Etkisi:** D8 (#170); `src/goruntu/ayna.js` (yeni), `src/world/ground.js`, `src/goruntu/isik.js`, `src/game/quality.js`, `tools/test-ayna.mjs`. Harita dosyaları değişmedi.
+
+## 2026-12-27 · Rektörlük dıştan gerçeğine göre yenilendi
+- **Kim:** Claude, onaysız (N11, #78)
+- **Karar:** Bina Street View ve uydu görüntüsünden ölçülerek baştan çizildi. Kuzeye üç bölmeli cam kule, dışa açılan geniş saçak ve giriş sundurması; güneye derin revak ve ortasında iki kat yüksek cam giriş geldi.
+- **Karar:** Çatıdaki küçük fener kalktı, uydu görüntüsünde yok. Yerine güneş panelleri kondu.
+- **Karar:** Oyunun zemini kuzeyde gerçeğinden yüksek, güneybatıda alçak. Kirişin altı 21,2 m'ye kondu ki iki yanda da iki sıra pencere sığsın. Kuzeydeki bodrum pencereleri ve cam kulenin bir bandı bu yüzden yok.
+- **Karar:** Revağın altına Diller Okulu'ndaki yöntemle taş serildi (`TAS`). Harita dosyaları ve arazinin yüksekliği değişmedi.
+- **Karar:** `TAS` listesindeki geçitlerin altına sokak lambası konmaz.
+- **Etkisi:** N11 (#78); `blender/rektorluk.blend`, `public/m/bina/rektorluk.z`, `src/world/ground.js`, `src/world/lamba.js`, `docs/raporlar/78-rektorluk.md`
 
 ## 2026-12-27 · Arabadan çıkan parçacıklar türlere ayrıldı
 - **Kim:** İsteyen ve görünüşü onaylayan Çağdaş; Batu ve Kutlu başlanmasını onayladı (Çağdaş iletti). Ayrıntılar Claude, onaysız
@@ -771,3 +781,26 @@ Görev planında yazmayan her karar buraya girer. Yeni kayıt **en alta** ekleni
 - **Karar:** Arda siyah duvara yaslanır, sigara içer, elinde beyaz güller vardır. Saate bağlı değildir, hep oradadır. Görev vermez, yalnız sohbet eder.
 - **Karar:** Kalabalıktan ayrı, oyuncuların ayrıntılı modeliyle çizilir. Görünüşü için karakter ekranına üç seçenek eklendi: Krem renk, Sarmaşık desen, Siyah kısa çorap. Bunları herkes kullanabilir.
 - **Etkisi:** `src/world/arda.js` (yeni), `src/world/durus.js` (32 numaralı duruş), `src/world/hero.js`, `src/karakter/karakter.js`, `src/world/ic/uc-ogrenci-birligi.js`
+## 2026-12-27 · Yurtların önündeki yokuş iki düzlüğe ve iki merdivene ayrıldı
+- **Kim:** Zemine geçmeyi alpergun44 istedi, Batu serbest bıraktı; ayrıntılar Claude, onaysız
+- **Karar:** B2 ile B12'nin çevresi 28 m'de, B5'in önü 33 m'de düzleşti. Fark B2'nin ve B5'in güneydoğu ucundaki merdivenlerle çıkılır. Zemin en çok 5 m alçaldı. Yolların, otoparkların ve komşu binaların altı değişmedi.
+- **Karar:** Sokak 18'in 20 basamağı sokağın ortasından ucuna alındı ve dikleşti, gerçekte orada. Arabayla yine çıkılıyor.
+- **Karar:** B2'nin içindeki döşeme artık zeminden hesaplanmaz, bina modelindeki döşemeyle aynı kottadır (28,36 m).
+- **Karar:** F'nin tabanı 14,1 m'ye daraltıldı. `npm run bina`, haritadaki tabanı değişen binada köşeleri yeni tabandan alır.
+- **Neden:** Yükseklik verisi 25 m aralıklı, setleri yokuşa çeviriyor. B2 ile B12'nin alt iki katı bir uçta toprağın içindeydi.
+- **Etkisi:** N9 (#76), M5 (#43); `tools/build-map.py` (`zemOrt`, `yurtKot`), `tools/bina.mjs`, `tools/test.mjs`, `src/world/spots.js`, `src/world/ic/b2-yurdu.js`, harita dosyaları, `blender/yurt-b2`, `yurt-b12`, `yurt-b5`, `yurt-f`, `docs/raporlar/76-duz-yurtlar.md`
+
+## 2026-12-27 · Rektörlük'ün güneyi düzleşti, kuzey avlusu bir kat aşağı indi
+- **Kim:** Zemine geçmeyi alpergun44 istedi, Batu serbest bıraktı; ayrıntılar Claude, onaysız
+- **Karar:** Güney çimi ve revak 13,05 m'de, kuzey avlusu 9,35 m'de düz. Fark batıda dış merdivenle, revağın içinde doğu ucundaki merdivenle çıkılır. Zemin en çok 3,2 m değişti. Yolların, otoparkların ve göbeğin altı değişmedi.
+- **Karar:** Kuzey girişinin önü taş kaplandı. Revağın önü, kuzey duvarının dibi ve yamaçlar çim oldu, gerçekte öyle.
+- **Karar:** Ana nesnesinde `zemin` özelliği olan binada `npm run bina` köşe kotlarını dosyadaki araziden yeniden alır. Öteki binalar eskisi gibi kalır.
+- **Neden:** Yükseklik verisi 25 m aralıklı, setleri yokuşa çeviriyor. Kuzeyde bodrum pencereleri toprağın içindeydi.
+- **Etkisi:** N11 (#78); `tools/build-map.py` (`rekKot`), `tools/bina.py`, `tools/bina.mjs`, harita dosyaları, `blender/rektorluk`, `docs/raporlar/78-rektorluk.md`
+
+## 2026-12-27 · Diller Okulu'nun revağı düzleşti, doğu ucuna merdiven geldi
+- **Kim:** Zemine geçmeyi alpergun44 istedi, Batu serbest bıraktı; ayrıntılar Claude, onaysız
+- **Karar:** Güney çimi, revak, batı geçidi ve avlu 14,97 m'de düz. Doğudaki yola revağın ucundaki iki kol merdivenle çıkılır (5 m). Zemin en çok 4,1 m değişti. Yolların ve otoparkların altı değişmedi.
+- **Karar:** Revağın önü çim oldu, gerçekte öyle. Festival sahnesi zeminle birlikte 60 cm alçaldı.
+- **Neden:** Yükseklik verisi 25 m aralıklı, setleri yokuşa çeviriyor. Doğuya gidince sütunlar kısalıyor, alt pencereler toprağa giriyordu.
+- **Etkisi:** N10 (#77); `tools/build-map.py` (`slKot`), harita dosyaları, `blender/sl`, `docs/raporlar/77-diller-okulu.md`

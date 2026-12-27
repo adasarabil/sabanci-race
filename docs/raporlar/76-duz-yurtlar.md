@@ -44,10 +44,38 @@ Yürüme denemeleri oyunun kendi çarpışma kodunu adım adım çalıştıran b
 
 ## Gerçeğinden farklı kalanlar
 
-- Oyunda B2 ile B12'nin yanındaki yokuş gerçeğinden dik: güneydoğuya gidince alt iki kat toprağın içinde kalıyor. Zemin haritadan geldiği için burada düzeltilmedi.
-- F'nin tabanı haritada uydu görüntüsündekinden yaklaşık 4 m geniş. Dış çizgi değiştirilmedi.
+- B5'in zemini B2'ninkinden oyunda 4,7 m yüksek, gerçekte yaklaşık 3 m: B5 ve D1'in yeri haritanın yüksekliğine bağlı. Fark, merdivenden sonra B5'e doğru hafif yokuşla kapanıyor.
+- B12'nin güneydoğu ucunda gerçekte istinat duvarı var, oyunda yaya yolu o köşeye yokuşla iniyor.
 - B2'nin zemin katı uçta gerçekte hafif eğik, oyunda düz: içerideki oda haritadaki tabana göre kurulu.
 - Fotoğrafı bulunamayan yerler komşu cepheye göre çizildi: B12'nin kuzeydoğusu ve güneydoğu ucu, B5'in kuzeydoğusu, F'nin güneybatı ve G'nin güneydoğu ucu, G'nin ortadaki kapısı.
+
+## Zemin (ikinci parça)
+
+Solda eski hâli, sağda yenisi: B2-B12 arası, B5'in önü, B12 güneybatı, B2 kuzeydoğu, B12'nin güneydoğu ucu, F ile G.
+
+![Altı noktadan eski ve yeni zemin](76-yurt-zemini.webp)
+
+Yükseklik verisi 25 m aralıklı olduğundan burası oyunda düz bir yokuştu. Gerçekte iki düzlük var, aradaki fark iki merdivenle çıkılıyor.
+
+| Yer | Street View | Eskiden oyunda | Şimdi |
+|---|---|---|---|
+| B2 güneybatı duvarı boyu | [aç](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.892336,29.3805193&heading=310&pitch=0&fov=90) | 68 m'de 6,5 m yokuş | 57 m düz (28,1 m) |
+| B2'nin ucundaki merdiven | [aç](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.892336,29.3805193&heading=125&pitch=8&fov=90) | 20 m'ye yayılmış basamak | Son 10 m'de 20 basamak, 3,3 m |
+| B5'in önü | [aç](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.8920978,29.3808928&heading=310&pitch=0&fov=90) | 34,0'dan 35,8'e yokuş | 28 m düz (33,1 m) |
+| B5'in ucundaki merdiven | [aç](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.8920978,29.3808928&heading=130&pitch=0&fov=90) | Toplam 56 cm, birkaç geniş basamak | 8 m'de 2,9 m merdiven |
+| B12 güneybatı duvarı boyu | [aç](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.8922469,29.3798996&heading=60&pitch=0&fov=90) | 27,0'dan 33,0'a yokuş | 60 m düz, uçta dik yamaç |
+
+- 2014 karelerinde B12 henüz yok, o yüzden sokağın yerinde çim görünüyor. B12'nin çevresi 2021 karesinden ölçüldü.
+- B2-B5 bağlantısının girişi bir kat indi: fotoğrafta da B2'nin birinci katında.
+- F'nin tabanı iki yandan eşit daraltıldı, 18,4-19 m yerine 14,1 m. Uyduda F ile G'nin çatısı aynı genişlikte (15 m).
+- Yolların, otoparkların ve komşu binaların altındaki yükseklik değişmedi. Harita farkı #65'teki gibi işlendi: 2.180 yükseklik noktası, F'nin çevresinde birer asfalt ve taş karosu, `splat.png` 2.337 piksel.
+
+| Denenen | Sonuç |
+|---|---|
+| Yürüme ve çarpışma | 22 deneme, hepsi beklenen gibi |
+| Arabayla sokaktan ve B5 merdiveninden yukarı, sokaktan aşağı | Geçiyor, eskisi gibi |
+| Görüntü | Gündüz, gece ve kuşbakışı |
+| Oyundaki üçgen | B2 2.933, B12 3.008, B5 1.405, F 2.256 (sınır 6.000) |
 
 ## Denenmeyen
 
