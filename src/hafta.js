@@ -1,6 +1,6 @@
 // Haftanın yarışı: herkes aynı hafta aynı rotayı, aracı, saati ve havayı görür. Sunucu yoktur, hepsi haftanın numarasından türer.
 // Saf hesap: oyunu bilmez, tools/test.mjs dener. Hafta pazartesi 00.00'da (Türkiye saati, UTC+3) değişir.
-import {rng} from './core.js';
+import {rng} from './saf.js';
 import {HAFTA} from './denge.js';
 const GUN=864e5,TR=3*36e5;
 export const GOK={day:'Gündüz',sunset:'Gün batımı',night:'Gece'},ZOR=['Kolay','Orta','Zor'];
