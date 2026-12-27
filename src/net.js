@@ -11,11 +11,21 @@ export const COLORS=[0xb01116,0x1450b4,0xdfa400,0x0f6b3a];
 export const durusYaz=(an,esya)=>[yedek(an)+32*esya,an];
 /** 30. alan yoksa (eski sürüm yolladı) ya da bu sürümde öyle bir duruş yoksa 21'deki karşılığı gösterilir */
 const durusOku=f=>f[30]>31&&Object.values(A).includes(f[30])?f[30]:f[21]&31;
+/** Çarptığım arkadaş arabası, kendi ekranındaki yanıt bana dönene kadar burada itilmiş gibi yürür. Duvar gibi dursaydı çarpan araç da durur, karşı tarafa hiç itme gitmezdi.
+ *  Bana çarpan arkadaşın arabası ise benim ekranımda yavaşlatılmaz: yavaşlığı zaten kendi durumunda gelir. Yanıt gelecek kadar bekledim, araba hâlâ gerilemiyorsa (karşı gaz veriyor) yine duvar gibi durur.
+ *  ben(): benim arabam, bek(): yanıtın gelmesi için gereken saniye. e.it son itmeden, e.dk son dokunuştan beri geçen saniye (it<0: ağdaki yerinde), e.dy boşuna itilen saniye */
+export function itilir(e,ben,bek){const p=e.p,vur=p.impulse;e.it=-1;e.dk=9;e.dy=0;e.bek=bek;p.impulse=(x,z,nx,nz,jn,jt,b)=>{if(!b){if(e.it>=0)vur.call(p,x,z,nx,nz,jn,jt);return}if(b!==ben()||b.wvx*nx+b.wvz*nz+jn/b.sp.m<=-(p.wvx*nx+p.wvz*nz)*.5)return;e.dk=0;e.nx=nx;e.nz=nz;if(e.dy>bek())return;vur.call(p,x,z,nx,nz,jn,jt);e.it=0}}
+/** ağdan gelen durumu, itilmiş gibi yürüyen yerden başlayıp yumuşakça gerçeğe yaklaştırır */
+export function itilmis(e,o,dt){const p=e.p,d=Math.hypot(p.x-o.x,p.z-o.z);e.dk+=dt;if(e.dk>.3)e.dy=0;else if(o.vx*e.nx+o.vz*e.nz>.05)e.dy=Math.max(0,e.dy-dt);else if(d>.5&&e.it>=0)e.dy+=dt;if(!(e.it>=0))return;
+  e.it+=dt;const son=e.it>.35||e.dy>e.bek(),k=1-Math.exp(-dt*(son?7:1.2));if(d>6||son&&d<.03){e.it=-1;return}
+  const vx=lerp(p.wvx,o.vx,k),vz=lerp(p.wvz,o.vz,k),r=lerp(p.r,o.r,k);o.x=lerp(p.x+vx*dt,o.x,k);o.z=lerp(p.z+vz*dt,o.z,k);o.psi=p.psi+r*dt+wrap(o.psi-p.psi)*k;o.vx=vx;o.vz=vz;o.r=r}
 export class Net{
   constructor(){this.ws=null;this.on=false;this.slot=-1;this.L=[];this.peers=new Map();this.off=0;this.rtt=1e9;this.t=0;this.pt=0;this.cb={};this.links=[];this.err='';this.info={};this.jet='';this.jetK='';this.yeni=false;this.don=-1e9;this.key=(location.hash.slice(1).match(/^[A-Za-z]{4,5}$/)||[''])[0].toUpperCase()}
   get host(){return this.L.some(p=>p.i===this.slot&&p.h)}
   get hostName(){return this.L.find(p=>p.h)?.n||''}
   now(){return Date.now()+this.off}
+  /** yaptığım bir şeyin arkadaşta görünüp yanıtının bana dönmesi: iki ara değerleme, iki gidiş geliş, saniye */
+  get yanit(){return .3+Math.min(.6,this.rtt*.002)}
   /** oda bilgisi: davet bağlantısı, kod, Wi‑Fi'ya açılma durumu */
   async look(){if(UZAK){this.info={ok:1,uzak:1,code:this.on?this.key:''};const u=new URL(location.href);u.hash=this.key;u.search='';this.links=this.on?[u.href]:[];return this.info}try{const r=await fetch(new URL('mp-info',new URL('.',location.href)),{cache:'no-store'});const o=r.ok&&(r.headers.get('content-type')||'').includes('json')?await r.json():null;this.info=o||{};this.links=o?.links||[];return o}catch{this.info={};return null}}
   /** "Odayı Wi‑Fi'ya aç" ('1'), "Odayı internete aç" ('net') ve kapatma ('kapat'): sunucu işi yapar, bitene kadar durum izlenir */

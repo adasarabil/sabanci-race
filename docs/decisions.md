@@ -458,3 +458,18 @@ Görev planında yazmayan her karar buraya girer. Yeni kayıt **en alta** ekleni
 - **Karar:** Gerçekte binada yalnız "SABANCI ÜNİVERSİTESİ" yazıyor. Oyunda bulunabilsin diye "YEMEKHANE" küçük harflerle saçağın alnında kaldı.
 - **Karar:** Girişteki ayaklar duvarın önüne eklendi, kapı gerçekteki gibi içeri çekilmedi: taban çizgisi ve salon yerinde kalsın diye.
 - **Etkisi:** N4 (#71), M4; `blender/README.md`, `src/world/interiors.js`, `public/m/yaya.z`
+## 2026-12-27 · Birlikte oyunda arkadaşın arabası itilir, "Tekrar" arkadaşa gider
+- **Kim:** İşi Batu tanımladı (B1, #35); ayrıntılar Claude, onaysız
+- **Sorun:** Arkadaşın arabası benim ekranımda duvar gibiydi. Çarpan araç orada durduğu için arkadaşa da "gelip duran bir araba" gidiyordu: 40 km/s ile çarpınca 9 cm oynuyordu.
+- **Karar:** Çarptığım araba, arkadaşın ekranındaki yanıt bana dönene kadar benim ekranımda itilmiş gibi yürür, sonra yumuşakça gerçek yerine oturur. Yeni ağ iletisi yok, eski sürümle aynı odada da çalışır.
+- **Karar:** Yalnız daha hızlı gelen çarpan sayılır. Arkadaş karşı gaz veriyorsa ya da arkası duvarsa araba itilmez.
+- **Karar:** Mini oyun bitince gelen "Tekrar" daveti sonuç ekranında da görünür. İkisi birden basarsa oyun kendiliğinden başlar.
+- **Etkisi:** B1 (#35); `src/net.js`, `src/game/multi.js`, `src/game/sim.js`, `src/car/physics.js`, `src/oyun/es.js`, `src/game/onfoot.js`
+
+## 2026-12-27 · Kampüsün kalabalığı saate göre değişir
+- **Kim:** İşi Batu tanımladı (C6, #51); saatler ve sayılar Claude, onaysız
+- **Karar:** Yemekhane, lokantalar, kafeler, derslikler, kütüphane, yurt, Spor Merkezi, açık alanlar ve yollar kendi saatine göre dolar. Ders araları iki saatte bir: 08.30, 10.30, 12.30, 14.30, 16.30. Oyunda bir saat 75 saniye olduğu için gerçekteki 10 dakikalık aralar fark edilmezdi.
+- **Karar:** Festival, parti, maç, konser ve görevliler saate bakmaz, hep yerinde.
+- **Karar:** Kimse göz önünde belirmez ya da kaybolmaz. Yarışta ve menüde kalabalık eskisi gibi.
+- **Karar:** En dolu hâl önceki kalabalık; yalnız ders arasında yürüyenler 26'dan 150'ye çıkar ("Hızlı" ayarında 60, telefonda 40). Zaman akışı "Sabit" ise gündüz ders vakti, akşam 19.00, gece 22.30 sayılır.
+- **Etkisi:** C6 (#51); `src/saat.js`, `src/world/people.js`, `src/game/zaman.js`; ölçümler [raporda](raporlar/51-saate-gore-kalabalik.md)

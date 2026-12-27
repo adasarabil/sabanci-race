@@ -9,7 +9,7 @@ import {promisify} from 'node:util';
 import {STEPS,karar} from '../src/goruntu/dynres.js';
 import {AY,kod,tusVer,tusSifirla,tusYaz} from '../src/ayar.js';
 import {ac,kisa,sikistir} from '../src/skor.js';
-import {GUN,ILK,agir,gok,nadir,ortak,sirada,yazi} from '../src/saat.js';
+import {GUN,ILK,SABIT,YOGUN,agir,gok,nadir,ortak,sirada,yazi,yogun} from '../src/saat.js';
 import {DERECE,KURAL,Stil,TUR} from '../src/stil/stil.js';
 import {BOLGE,KAMERA,Yerler,yerel} from '../src/stil/stil-yer.js';
 import {LISTE} from '../src/ses/sesler.js';
@@ -19,7 +19,7 @@ import {ADIM,IPUCU,Rehber} from '../src/rehber.js';
 import {adresBul} from './tunel.mjs';
 import {createServer} from 'node:http';
 import {room} from './mp.mjs';
-import {Net,durusYaz} from '../src/net.js';
+import {Net,durusYaz,itilir,itilmis} from '../src/net.js';
 import {A,YEDEK} from '../src/world/durus.js';
 import {odaSunucu} from './oda.mjs';
 import {blenderBul,oku,ozet} from './bina.mjs';
@@ -115,6 +115,9 @@ console.log('Saat ve yağmur');
 {ok(agir(12)==='day'&&agir(19)==='sunset'&&agir(0)==='night'&&agir(4.9)==='night'&&agir(6.45)==='sunset'&&agir(23.99)==='night'&&Object.entries(ILK).every(([k,s])=>gok(s).a===k&&!gok(s).b),'gökler','gündüz, akşam, gece, sabah');
   {const v=s=>{const g=gok(s),o={day:0,sunset:0,night:0};o[g.a]=1-g.m;if(g.b)o[g.b]+=g.m;return o};let m=0;for(let s=0;s<24;s+=.005){const a=v(s),b=v(s+.005);for(const k in a)m=Math.max(m,Math.abs(a[k]-b[k]))}ok(m<.01,'gök geçişi',`saatte sıçrama yok, en hızlı adım ${m.toFixed(4)}`)}
   ok(Math.abs(ortak(GUN*500)-12)<1e-9&&GUN===1800,'gün uzunluğu','30 dakika');
+  {const Y=Object.keys(YOGUN),S=[...Array(2400)].map((_,i)=>i/100),dz=Y.every(y=>{const L=YOGUN[y];return L[0][0]===0&&L.at(-1)[0]===24&&L[0][1]===L.at(-1)[1]&&L.every((q,i)=>(!i||q[0]>L[i-1][0])&&q[1]>=0&&q[1]<=1)}),sicra=Math.max(...Y.flatMap(y=>S.map(s=>Math.abs(yogun(y,s+.01)-yogun(y,s))))),top=s=>['yol','meydan','kahve','yemek','ders'].reduce((a,y)=>a+yogun(y,s),0);
+    ok(dz&&sicra<.05&&yogun('konser',3)===1&&Object.keys(SABIT).join()===Object.keys(ILK).join(),'saate göre doluluk','0-1 arası, gece yarısında da kesintisiz, etkinlikler saate bakmaz');
+    ok(yogun('yemek',12.7)>4*yogun('yemek',10)&&yogun('yol',10.6)>1.8*yogun('yol',10)&&top(3)<.15*top(12.5)&&yogun('kutuphane',20)>yogun('ders',20)&&yogun('yurt',22)>yogun('yurt',11),'günün akışı','öğlen yemekhane, ders arası yollar dolu; gece sakin')}
   ok(yazi(9.5)==='09:30'&&yazi(23.999)==='23:59'&&yazi(24)==='00:00'&&Math.abs(sirada(21.5).kalan-7.5)<1e-9,'saat yazısı','09:30, 23:59, 00:00');
   let y=0,bas=0,on=0;const N=GUN*200;for(let t=0;t<N;t++){const v=nadir(1.76e9+t)>0?1:0;y+=v;if(v&&!on)bas++;on=v}ok(y/N>.05&&y/N<.12&&bas>=199&&bas<=201,'seyrek yağmur',`sürenin %${(100*y/N).toFixed(1)}'i, 200 oyun gününde ${bas} kez`)}
 
@@ -149,6 +152,19 @@ console.log('İtme ve hasar');
   ok(bos>15&&fren>10&&fren<bos,'dayanıp itme',`4 sn'de ${bos.toFixed(1)} m, el freniyle ${fren.toFixed(1)} m`);ok(az>2,'hafif gazla itme',az.toFixed(1)+' m');ok(vur>5,'36 km/s çarpma',`el freni çekili araç ${vur.toFixed(1)} m gider`);
   const d=arac('i20',0);for(let i=0;i<960;i++)d.step(H);ok(Math.hypot(d.x,d.z)<.001,'dokunulmayan araç','yerinde durur');
   const ga=arac('sahmeran',4.4),gb=arac('i20',0);gb.in.hb=1;for(let i=0;i<960;i++){ga.in.brk=1;ga.step(H);gb.step(H);carVsCar(ga,gb)}ok(gb.x<-3,'geri viteste itme',`4 sn'de ${(-gb.x).toFixed(1)} m`);
+  // iki bilgisayar: herkes kendi arabasını yürütür, öbürünü gecikmeyle görür. L: tek yön gecikme (ms), kb: arkadaşın gazı (bana dönük), dv: arkadaşın arkası duvar
+  {const ag=(L,{v=0,vb=0,ga=1,kb=0,dv=0,x=-4.4,yon=0}={})=>{let T=1e5;const gn=performance.now;performance.now=()=>T;globalThis.location??={hash:''};try{
+      const M=[0,1].map(i=>{const n=new Net,me=arac(i?'i20':'sahmeran',i?0:x,0,i?yon:0),e={p:arac(i?'sahmeran':'i20',i?x:0)};n.slot=i;n.on=true;n.rtt=L;n.L=[{i:1-i,n:'x'}];itilir(e,()=>me,()=>n.yanit);return{n,e,me,q:[],i}});M[0].me.vx=v;M[1].me.vx=vb;
+      const dur=c=>{if(dv&&c.x>.5){c.x=.5;c.setW(Math.min(0,c.wvx),c.wvz)}};let ic=9;for(const m of M)m.n.send=o=>{if(o.t==='s')M[1-m.i].q.push([T+L,{t:'s',i:m.i,d:o.d}])};
+      for(let f=0;f<276;f++){T+=1000/60;for(const m of M){while(m.q[0]?.[0]<=T)m.n.msg(m.q.shift()[1]);const k=m.n.peers.get(1-m.i),p=m.e.p,q=m.me;
+          if(k){const o=m.n.sample(k);itilmis(m.e,o,1/60);Object.assign(p,{x:o.x,z:o.z,psi:o.psi,r:o.r,speed:Math.hypot(o.vx,o.vz),thr:o.thr});p.setW(o.vx,o.vz)}
+          if(f>=36){q.in.thr=m.i?kb:ga;for(let j=0;j<4;j++){q.step(H);if(m.i)dur(q);if(k){if(!m.i&&m.e.it>=0)dur(p);carVsCar(q,p)}}}
+          m.n.tick(1/60,()=>[q.x,q.z,q.y,q.psi,q.wvx,q.wvz,q.r,0,0,q.thr,q.brk,...Array(19).fill(0)])}
+        ic=Math.min(ic,M[1].me.x-M[0].me.x)}
+      return{b:M[1].me.x,a:M[0].me.x,ic}}finally{performance.now=gn}},y=v=>v.toFixed(1);
+    const E=[5,60,140],it=E.map(L=>ag(L)),cz=E.map(L=>ag(L,{x:-6,v:10,ga:0})),kf=E.map(L=>ag(L,{x:-12,v:10,vb:10,ga:0,yon:Math.PI})),kr=E.map(L=>ag(L,{kb:1,yon:Math.PI})),dv=E.map(L=>ag(L,{dv:1}));
+    ok(it.every(q=>q.b>10)&&cz.every(q=>q.b>5),'arkadaşın arabasını itme',`gecikme ${E.join(', ')} ms: 4 sn'de ${it.map(q=>y(q.b)).join(', ')} m; 36 km/s çarpınca ${cz.map(q=>y(q.b)).join(', ')} m`);
+    ok(kf.every(q=>q.b-q.a<20&&q.ic>1.8)&&kr.every(q=>q.ic>2.2)&&dv.every(q=>q.b<=.5&&q.ic>4),'arkadaşla kafa kafaya','sekip gitmezler, karşılıklı gazda iç içe geçmezler, arkası duvar olan yerinde kalır')}
   const YK={surface:(x,z,h,o)=>{o.y=-x*.07;o.m=0;return o}},y=[0,4.3,8.6].map(x=>{const c=new Car(SPECS.i20,YK);c.place(x,0,0);return c});for(let i=0;i<240*6;i++){for(const c of y)c.step(H);carVsCar(y[0],y[1]);carVsCar(y[1],y[2])}const y0=y[2].x;for(let i=0;i<960;i++){for(const c of y)c.step(H);carVsCar(y[0],y[1]);carVsCar(y[1],y[2])}ok(Math.abs(y[2].x-y0)<.001,'yokuşta dayanan üç araç','birbirini itip kaymaz');
   const col=new Colliders(),L=[{kind:'sedan',x:0,z:0,psi:0},{kind:'party',x:0,z:30,psi:0}].map(l=>({...l,m:{clone(){return this},compose(){},copy(){}}})),n0=col.n,p=new Park(col,DUZ,L,null);
   const sur=(z,sn)=>{const a=arac('sahmeran',-5,z);for(let i=0;i<240*sn;i++){a.in.thr=1;a.in.steer=0;a.step(H);col.resolve(a);for(const l of p.A)carVsCar(a,l.p);p.adim(H);if(i%4===0)p.kare(1/60)}return a};let g=0;p.durdu=l=>{g=p.satir(l)};
