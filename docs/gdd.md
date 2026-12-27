@@ -301,6 +301,7 @@ Mete yarışa çağırır, Onat kurye işi verir, Alper fotoğraf ister. Onat ve
 ### Yaşayan kampüs
 
 - **Var:** oyuncunun çevresinde yürüyenler, sohbet eden gruplar, trafik, kediler, kazlar. İnsanlar bakar, el sallayana karşılık verir, dansı alkışlar, kornada irkilir. Kapıyı kıranın peşine güvenlik düşer.
+- **Var:** gece yaya yolları, merdivenler, otoparklar ve bina kapıları lambayla aydınlanır (D4).
 - **Var:** saate göre değişen kalabalık (C6): ders arası yollar, öğlen yemekhane dolar, gece kampüs sakinleşir.
 - **Karar:** konuşulan sıradan insanlar (C7). Kimlerle ne konuşulacağı **açık** (AS15).
 - **Yapılmayacak (şimdilik):** servisler ve etkinlikler seçilmedi, mevsimler görev değil.
