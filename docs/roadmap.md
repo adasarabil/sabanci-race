@@ -58,8 +58,11 @@ Herkesin üstüne kuracağı işler. Bunlar bitmeden kalan görevlerin çoğu ba
 | Z5 [#121](https://github.com/kutluhangok/sabanci-race/issues/121) | Sandbox başlangıcı: araba, plaka, doğulacak yer | belirli | C9 | - |
 | G7 [#122](https://github.com/kutluhangok/sabanci-race/issues/122) | Kampüs hayatının açılış sahnesi | belirli | C9, G4 | - |
 | B6 [#123](https://github.com/kutluhangok/sabanci-race/issues/123) | Menüde oda: kim aktif, kim hazır | belirli | C9 | - |
+| C10 [#178](https://github.com/kutluhangok/sabanci-race/issues/178) | **Kritik.** Yayında Kampüs hayatı kilitli | belirli | yok | A7 |
+| C11 [#179](https://github.com/kutluhangok/sabanci-race/issues/179) | Bağış: menüde düğme, kampüste panolar | belirli | yok | - |
+| A7 [#180](https://github.com/kutluhangok/sabanci-race/issues/180) | **Kritik.** Yayın: üç mod herkese açılıyor | belirli | C10, O2, Z5 | - |
 
-Mod ve menü işleri şu sırayla yapılır: C9, K4, Y4, O2, O3, O4, Z5, G7, B6.
+**28 Aralık yayını:** önce C10, O2, Z5, C11 ve A1, sonra A7. O3, O4, G7 ve B6 yayından sonra yapılır.
 
 ## Sprint 2 · Oynanan döngü
 
@@ -175,4 +178,4 @@ Birbirini beklemezler ama aynı dosyaya yazarlar. Sırayla yapılır ya da tek k
 
 ## Batu'dan cevap bekleyenler
 
-Şu görevlerde "Açık soru" var, başlamadan sorulur: G4, S2, C8, C3, C7, Y2, E6, B2, A3, O2, O3, O4, Z5, G7, B6.
+Şu görevlerde "Açık soru" var, başlamadan sorulur: G4, S2, C8, C3, C7, Y2, E6, B2, A3, O3, O4, G7, B6, C11.
