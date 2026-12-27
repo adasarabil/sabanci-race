@@ -1,0 +1,319 @@
+# Sabancı Race · Oyun tasarım belgesi
+
+Oyunun ne olduğunu ve nereye gittiğini anlatır. İşlerin sırası [roadmap.md](roadmap.md), kararların nedeni [decisions.md](decisions.md), kodun yapısı [gelistirme.md](gelistirme.md) içinde.
+
+Son güncelleme: 27 Aralık 2026.
+
+| İşaret | Anlamı |
+|---|---|
+| **Var** | Bugün oyunda çalışıyor |
+| **Karar** | Kararlaştırıldı, daha yapılmadı |
+| **Açık** | Kararlaştırılmadı. [Açık sorular](#14-açık-sorular) bölümünde numarası var |
+
+Açık bir yeri kendi başına doldurma: Batu ya da Kutlu ile konuşulur, karar defterine yazılır, sonra burası güncellenir.
+
+## 1. Özet
+
+| | |
+|---|---|
+| Oyun | Sabancı Üniversitesi'nin Tuzla kampüsünde geçen, arabayla ve yaya oynanan üç boyutlu oyun |
+| Modlar | Yarış, Mini oyunlar, Kampüs hayatı, Sandbox (**karar**) |
+| Oyuncu | Tek başına ya da arkadaşlarıyla, bir odada en çok 4 kişi |
+| Platform | Tarayıcı: bilgisayar, telefon, tablet. Klavye ve fare, dokunmatik, oyun kolu |
+| Dil | Türkçe |
+| Teknoloji | Three.js, Vite. Kurulum ve hesap gerekmez, kayıt tarayıcıda durur |
+| Ücret | Ücretsiz öğrenci projesi, kodu MIT lisanslı |
+
+Üniversitenin ya da adı geçen markaların resmî ürünü değildir.
+
+## 2. Değişmeyen ilkeler
+
+1. **Gerçek kampüs.** Yollar gerçek haritadan gelir, binalar fotoğraflara bakılarak gerçeğine yaklaştırılır. Kurgu yerler bilerek seçilir.
+2. **Doğal, abartısız.** Animasyonlar komik ya da abartılı durmaz. Sürüş, koşma ve zıplama arcade kalır.
+3. **Birlikte oynanır.** Her mod arkadaşlarla da oynanabilir (**karar**).
+4. **Her cihazda aynı oyun.** Telefon ayrı bir sürüm değildir, masaüstünde ne varsa orada da vardır.
+5. **Yakında gerçekçi, uzakta sade.** Kazanç getirmeyen performans değişikliği geri alınır.
+6. **Emoji yok.** Hiçbir ekranda, hiçbir yazıda.
+7. **Merak ettirir.** README oyunun içeriğini anlatmaz, gizli yerler haritada görünmez.
+
+## 3. Modlar
+
+**Karar:** Oyuncu oyuna girince dört moddan birini seçer. Her modun **ilerlemesi ayrıdır** ve her mod **arkadaşlarla da** oynanır.
+
+| Mod | Ne oynanır | Bugünkü karşılığı |
+|---|---|---|
+| **Yarış** | Rotalarda rakiplere ya da arkadaşlara karşı yarış | "Yarış" ve "Süreli" modları, haftanın yarışı |
+| **Mini oyunlar** | Kampüsteki oyunlar | Yalnız gezintide, yerine gidip E'ye basınca |
+| **Kampüs hayatı** | Kampüste öğrencilik | "Gezinti" modunun içinde |
+| **Sandbox** | Kampüste serbest oyun | "Gezinti" ve "Birlikte" modları |
+
+Bugünkü menüde Yarış, Süreli, Gezinti ve Birlikte var. "Birlikte" ayrı bir mod olmaktan çıkar, her modun içinde bir seçenek olur.
+
+### Bu kararın getirdikleri
+
+- **Kayıt:** bugün tek para, tek garaj, tek transkript var. Ayrı ilerleme için kayıt biçiminin sürümü artar (`src/kayit.js`, `SURUM` ve `GOC`). Eski oyuncunun kaydının hangi moda geçeceği **açık** (AS3).
+- **Ortak kalanlar:** ayarlar, oyuncunun adı ve plakası moda bağlı değildir. Karakterin görünüşünün ortak olup olmadığı **açık** (AS4).
+- **Birlikte oyun:** bugün odada haftanın yarışı, telefon mesajları ve kaldığın yerin kaydı çalışmıyor; mini oyunların yalnız üçü arkadaşa karşı oynanıyor. Eksiklerin dökümü [9. bölümde](#9-birlikte-oyun).
+- **Açık:** Kampüs hayatı ile Sandbox'ı neyin ayırdığı (AS1), bir modda kazanılanın ötekinde görünüp görünmediği (AS2).
+
+## 4. Oyun döngüsü ve ekonomi
+
+**Karar:** Oyun döngüsü ve ekonomi sıfırdan tasarlanacak. Aşağıdaki başlıkların içi bilerek boş; bugünkü sayılar yalnız başlangıç noktasını gösterir, hedef değildir.
+
+### Tasarlanacaklar
+
+| Başlık | Cevaplanacak soru | |
+|---|---|---|
+| Ana döngü | Oyuncu her modda dakika dakika ne yapar, neden bir tur daha oynar? | AS5 |
+| Uzun vadeli hedef | Her modda oyuncuyu haftalarca tutan ne? | AS5 |
+| Para | Hangi modlarda para var? Bir tane mi, birkaç çeşit mi? | AS6 |
+| Kazanma | Ne, ne kadar kazandırır? | AS6 |
+| Harcama | Araba, parça, kıyafet, oda ve yiyeceğin payı ne? | AS6 |
+| Hız | İlk araba ve bütün arabalar kaç saatte alınır? | AS7 |
+| Denge | Aynı kolay işi art arda yapmak nasıl sınırlanır? | AS7 |
+
+### Önceden verilmiş, geçerli kararlar
+
+- Arabalar kilitli başlar. Başlangıç arabaları **Chevrolet Kalos, Hyundai i20 ve Suzuki Vitara**: oyunun en zayıf günlük araçları arasındalar. Şahmeran, Poyraz ve Karaca sonradan kazanılır.
+- Parça, boya ve kıyafet paralı olur. Alınan parça bir daha para istemez, önizleme ücretsizdir.
+- Oyuncunun önceden taktığı parça elinden alınmaz.
+- Hesap ve bulut kaydı sonraya kaldı.
+
+Kilidin her modda geçerli olup olmadığı **açık** (AS8).
+
+### Bugünkü durum (var)
+
+| | |
+|---|---|
+| Başlangıç parası | 1.860 ₺ |
+| Haftanın yarışı | İlk üçe 300, 150, 75 ₺; haftada bir kez |
+| Mete'nin yarış daveti | Birinciye 200 ₺ |
+| Kuryelik | Paket başına 30-100 ₺, üç paket |
+| Fotoğraf işi | 80 ₺ |
+| Yurttaki kutu | Bir kez 500 ₺ |
+| Sıradan yarış, mini oyun, stil puanı | Para vermez |
+| Harcama | Yalnız yiyecek ve içecek, 10-260 ₺ |
+| Bütün arabalar, parçalar, boyalar | Açık ve ücretsiz |
+
+Para değiştiren her yer `islem()` kullanır, hareketler telefondaki Banka'da görünür.
+
+## 5. Yarış
+
+### Rotalar (var)
+
+| Rota | Uzunluk | Özelliği |
+|---|---|---|
+| Kampüs çevresi | 2,0 km | Klasik halka |
+| Göl turu | 1,3 km | Spor merkezi, halı saha, göl kıyısı |
+| Büyük kampüs | 3,2 km | Göl ve ana halka |
+| Opet kaçamağı | 2,7 km | Ana kapı ve benzinlik |
+| Tekel seferi | 3,8 km | Mahalle içi |
+| Orman rallisi | 4,1 km | Toprak yol, en uzun ve en kaygan |
+| Çok AÇIM! | Tek tur | McDonald's'a gidiş ve dönüş |
+| Ziyafet | Tek tur | Akademi Gurme'ye gidiş ve dönüş |
+
+### Yarış türleri (var)
+
+- **Yarış:** üç rakibe karşı, dördüncü sıradan başlanır. 1, 3, 5 ya da 10 tur; rakipler Kolay, Orta ya da Zor.
+- **Süreli tur:** kendi rekorunun ya da sıralamadan birinin hayaletine karşı.
+- **Haftanın yarışı:** rota, araba, saat, hava, tur ve zorluk tarihten seçilir, herkeste aynıdır. Araba fabrika ayarındadır.
+- **Kampüs sıralaması:** rota başına en iyi turlar. Paylaşım kapalı başlar; ortak tablo sunucu ister, bugün yayında yok.
+
+**Planlı:** yeni bir yarış türü ya da rota (Y1).
+
+### Rakipler (var)
+
+| Rakip | Sürüşü |
+|---|---|
+| Alper | Atak: erken ve dar yerden sollar |
+| Mete | Temkinli: mesafe bırakır, az hata yapar |
+| Onat | Hızlı ama dalgın: arada freni kaçırır |
+
+### Sürüş (var)
+
+- Arcade ile gerçekçi arası. El freniyle başlayan drift gazla sürer.
+- Zemin ve hava tutuşu değiştirir. Islak yolda tutuş en çok %20 azalır.
+- Hasar yalnız görüntüdür, sürüşü değiştirmez. Yarışa herkes sağlam başlar.
+- Üç kamera: arkadan, direksiyondan, tampondan.
+- **Stil puanı:** drift, kıl payı geçiş, yüksek hız ve uçuş bir zincirde toplanır; çarpınca zincir yanar. Çarpan en çok x6. Yarış sıralamasını etkilemez.
+- **Drift bölgeleri ve hız kameraları:** gezintide beş bölge ve dört kamera, her birinde üç ok.
+
+### Arabalar (var)
+
+| Araba | Beygir | Ağırlık | Karakteri |
+|---|---|---|---|
+| Poyraz | 470 | 1.510 kg | Düzlükte çok hızlı, virajda ağır |
+| Şahmeran | 395 | 1.390 kg | Dengeli |
+| Karaca | 335 | 1.230 kg | Hafif ve çevik |
+| BYD Seal U DM-i | 218 | 1.940 kg | SUV |
+| BMW 320 ED | 163 | 1.495 kg | Sedan |
+| Nissan Qashqai | 158 | 1.430 kg | SUV |
+| Peugeot 308 GT | 131 | 1.420 kg | Hatchback |
+| Opel Corsa | 130 | 1.230 kg | Hatchback |
+| Suzuki Vitara | 128 | 1.330 kg | Arazi aracı. Başlangıç arabası (**karar**) |
+| Volkswagen Jetta | 125 | 1.345 kg | Sedan |
+| BMW 216i | 122 | 1.420 kg | Gran Coupé |
+| Hyundai i20 | 100 | 1.165 kg | Hatchback. Başlangıç arabası (**karar**) |
+| Chevrolet Kalos | 94 | 1.080 kg | Sedan. Başlangıç arabası (**karar**) |
+
+Yeni oyuncuda bugün Şahmeran seçili gelir, kilitler gelince bu değişmeli. Gerçek marka adlarının kalıp kalmayacağı **açık** (AS9).
+
+### Garaj (var)
+
+Sabancı Motorsports'ta boya, şerit, jant, spoyler, süspansiyon, neon, motor ve lastik değişir, hasar onarılır. Motor gücü en çok %25 artar. Yeni parçalar **açık** (AS10).
+
+## 6. Mini oyunlar
+
+Bugün her oyun transkriptte bir derstir: 60 ve üstü puan geçer, harf notuna ve ortalamaya girer.
+
+| Kod | Oyun | Yer | Kredi |
+|---|---|---|---|
+| FIN 101 | Final sınavı | FENS | 4 |
+| REG 100 | Ders kaydı | Bilgi Merkezi | 3 |
+| BAR 115 | Barista vardiyası | Starbucks | 3 |
+| YMK 105 | Tepsi taşıma | Yemekhane | 2 |
+| PS 120 | Kafa topu | Piazza, B2 Yurdu | 3 |
+| FUT 130 | Penaltılar | Halı saha | 3 |
+| DNS 140 | Dans kapışması | Gösteri Merkezi, dans stüdyosu | 3 |
+| BIO 110 | Balık tutma | Göl balkonu | 2 |
+| LIB 210 | Yer kapma | Bilgi Merkezi | 3 |
+| PROJ 201 | Grup projesi | Küçükev | 3 |
+| ZOO 201 | Kaz kaçışı | Göl | 2 |
+| YET 151 | Derse yetişme | B2 Yurdu | 3 |
+| KUR 160 | Kuryelik | Köpüklü | 3 |
+| DRF 202 | Drift | Konteyner | 3 |
+| RACE 210 | Kampüs yarışı | Rotalar | 4 |
+| TAV 117 | Tavla (seçmeli) | FASSHANE | 2 |
+| BSK 130 | Basketbol (seçmeli) | Spor Merkezi | 3 |
+| GYM 101 | Gym (seçmeli) | Spor Merkezi | 2 |
+
+- 15 zorunlu dersin hepsi geçilince (44 kredi) mezun olunur ve Odeon'daki tören açılır. Seçmeliler ortalamaya girer, mezuniyet için gerekmez.
+- Bugün arkadaşa karşı oynananlar: kafa topu, penaltılar, tavla.
+
+**Açık:** Mini oyunlar modunda oyunlar listeden mi seçilir, yerine gidilerek mi (AS11); transkript bu modun mu, kampüs hayatının mı (AS12); kalan oyunların birlikte nasıl oynanacağı (AS13).
+
+## 7. Kampüs hayatı
+
+### Hikâye
+
+**Karar:** Kayıttan mezuniyete giden bir ana hat, yanında yan ve günlük görevler.
+
+**Açık (AS14):** bölümler, karakterler ve geçen süre. G4 görevinde Batu ile konuşulur, sonucu `docs/hikaye.md` dosyasına yazılır. Görev motoru hiçbir karakter adına bağlı değildir.
+
+### Görevler
+
+- **Var:** görev motoru. Görevler veriyle yazılır, adım türleri git, konuş, taşı ve yarış; ilk üçü süreli olabilir. Yalnız takip edilen görev ilerler. Yazımı [gorevler.md](gorevler.md) içinde. Oyuncunun göreceği görev daha yok, yalnız deneme görevleri var.
+- **Var, motorun dışında:** kuryelik, derse yetişme, drift ve telefondan gelen teklifler. Motora taşınacak (G2).
+- **Karar:** görev defteri (G3), günlük görevler (G6).
+
+### Telefondaki kişiler (var)
+
+Mete yarışa çağırır, Onat kurye işi verir, Alper fotoğraf ister. Onat ve Alper gidilmemiş yerleri de önerir. Hikâyede yer alıp almayacakları AS14'e bağlı.
+
+### Zaman ve hava (var)
+
+- Bir gün 30 dakika; akşam, gece ve sabah kesintisiz birbirine akar. Bazı şeyler yalnız gece olur.
+- Saat "Oyun saati", "Gerçek saat" ya da "Sabit" olabilir.
+- Yağmur varsayılan ayarda her oyun gününde bir kez, 80-150 saniye yağar.
+
+### Yaşayan kampüs
+
+- **Var:** oyuncunun çevresinde yürüyenler, sohbet eden gruplar, trafik, kediler, kazlar. İnsanlar bakar, el sallayana karşılık verir, dansı alkışlar, kornada irkilir. Kapıyı kıranın peşine güvenlik düşer.
+- **Karar:** saate göre değişen kalabalık (C6), konuşulan sıradan insanlar (C7). Kimlerle ne konuşulacağı **açık** (AS15).
+- **Yapılmayacak (şimdilik):** servisler ve etkinlikler seçilmedi, mevsimler görev değil.
+
+## 8. Dünya ve karakter
+
+### Kampüs
+
+- Gerçek yol ağı, yükseklik ve bina yerleri. Kampüsün dışında SU Tekel, McDonald's, Akademi Gurme ve orman var.
+- Keşfedilecek 58 yer ve haritada görünmeyen 5 gizli yer.
+- İçine girilen mekânlar arasında FENS, FMAN (dört kat), kütüphane, yemekhane, B2 Yurdu, Spor ve Gösteri merkezleri bulunur.
+- Bilerek kurgu olanlar: festival ve parti alanları, FMAN'ın borsa salonu ile terası.
+- **Karar:** binalar Blender'da tek tek gerçeğine getirilir (N görevleri). İç mekânlar M görevlerinde.
+
+### Oyuncu (var)
+
+- Karakter ekranında Kişi, Kıyafet ve Aksesuar sekmeleri. Başlangıç yeri altı noktadan, yaya ya da arabalı seçilir.
+- Yürür, koşar, zıplar, oturur; hareket tekerleğinde 10 hareket ve dans var. Jetskiye biner.
+- **Çanta:** 12 göz. Yiyecek ve içecek koşuyu bir süre hızlandırır. Gidilen bazı yerler hatıra bırakır.
+- **Telefon:** mesajlar, sohbet, kamera, galeri, harita, müzik, banka, görevler, SuCourse. Arabada araç ekranına dönüşür.
+
+**Planlı:** daha çok kıyafet (C2), kıyafet ve yurt odası dükkânı (E5), telefonu özelleştirme (C4). Bisiklet ve kaykayın kampüste mi bulunacağı, satın mı alınacağı **açık** (AS16).
+
+## 9. Birlikte oyun
+
+| | Var | Eksik (dört modun da birlikte oynanması için) |
+|---|---|---|
+| Oda | En çok 4 kişi. Aynı Wi‑Fi'da, ya da bir kişinin bilgisayarından internete açılarak | Kimsenin bilgisayarı açık kalmadan oynamak (B4, "Sonra" sprintinde) |
+| Yarış | Kurucu başlatır, bütün rotalar | Haftanın yarışı, süreli tur |
+| Mini oyunlar | Kafa topu, penaltı, tavla | Kalan oyunların birlikte biçimi (AS13) |
+| Kampüs hayatı | Yok | Görev ve hikâyenin odada kimin kaydında, nasıl ilerlediği (AS17) |
+| Sandbox | Gezinti, arkadaşın arabasına binme, sohbet, jetski | Trafik; kaldığın yerin kaydı |
+
+- **Karar:** oda sahibine yönetim menüsü: oyuncu atma, saat ve hava, yanına çağırma, yarış başlatma (B2).
+- **İleride:** yakındakiyle sesli konuşma (B3).
+- Birlikte oynayan herkes aynı sürümde olmalı.
+
+## 10. Kontroller
+
+| | Klavye | Dokunmatik |
+|---|---|---|
+| Sürüş | W A S D, Boşluk el freni | Sol çubuk, sağda pedallar |
+| Yürüme | W A S D, Shift koş, Boşluk zıpla | Sol çubuk, Koş, Zıpla |
+| Etkileşim | E | Ortadaki mavi düğme |
+| Bin, in / arabayı getir | F / T | Arabaya bin / Arabam |
+| Harita, telefon, çanta | M, X, B | Üstteki düğmeler |
+| Hareketler | G basılı | Hareket |
+
+Tuşlar ayarlardan değişir, oyun kolu desteklenir. Tam liste: [telefon.md](telefon.md).
+
+## 11. Arayüz ve yönlendirme
+
+- **Var:** ilk iki dakikada yedi kısa adım; sonra yeri gelince bir kez çıkan ipuçları. Adımlar atlanabilir, daha önce oynamış kişiye gösterilmez.
+- **Karar:** rehber görev motoruna taşınır (A2). Bütün ekranlar tek görünüşe getirilir (C8, C3).
+- Mod seçimi ilk ekran olacağı için rehberin her modda ayrı mı olacağı **açık** (AS18). Genel görünüş ve örnek ekran da **açık** (AS19).
+
+## 12. Ses ve müzik
+
+- **Var:** 11 radyo kanalı; ilki RadyoSU 102.4. Müzikler bu oyun için kodla üretildi. Kısa sesler tek listeden çalar ([sesler.md](sesler.md)), motor ve lastik sesi oyunda üretilir.
+- RadyoSU'nun gerçek kayıtları kulüpten bekleniyor, bugün yalnız üretilmiş bir cıngıl var.
+- **Açık:** serbest lisanslı kayıt kullanılacak mı (AS20).
+
+## 13. Teknik sınırlar
+
+- **Kalite:** Hızlı, Dengeli, Yüksek. Oyun Dengeli başlar, uygun olanı yalnız önerir. Ölçümler [batu-dev.md](batu-dev.md) içinde.
+- **İndirme:** "Hızlı" yaklaşık 8 MB, "Dengeli" yaklaşık 60 MB, telefon yaklaşık 6 MB (müzik ve kod hariç).
+- **Üçgen sınırı:** büfe ve kulübe 1.500, yurt ve lojman 6.000, büyük bina 25.000.
+- **Kayıt:** yalnız tarayıcıda. İndirme ve yükleme düğmesi yok (denendi, kaldırıldı).
+- **Gerçek telefonda denenmedi**, yalnız bilgisayarda telefon düzeniyle (A1).
+
+## 14. Açık sorular
+
+Cevaplanan soru buradan silinir, cevabı ilgili bölüme ve karar defterine yazılır. Numaralar değişmez.
+
+| No | Soru | Beklettiği iş |
+|---|---|---|
+| AS1 | Kampüs hayatı ile Sandbox'ı ne ayırır? | Mod seçimi, G5, G6 |
+| AS2 | Bir modda kazanılan ötekinde hiç görünmez mi (rekor, keşfedilen yer gibi)? | Kayıt |
+| AS3 | Eski oyuncunun parası, transkripti ve garajı hangi moda geçer? | Kayıt, E2 |
+| AS4 | Karakterin görünüşü bütün modlarda ortak mı? | Kayıt, E5 |
+| AS5 | Her modun ana döngüsü ve uzun vadeli hedefi ne? | Ekonomi, G5 |
+| AS6 | Hangi modlarda para var, neyle kazanılır, neye harcanır? | E1, E3, E4, E5 |
+| AS7 | Ekonominin hızı ne, tekrar nasıl sınırlanır? | E1, E4 |
+| AS8 | Araba kilidi hangi modlarda geçerli? Odada herkes kendi arabalarıyla mı? | E2 |
+| AS9 | Gerçek marka adları kalacak mı? | Y2 |
+| AS10 | Garaja hangi parçalar eklenecek? | E6 |
+| AS11 | Mini oyunlar modunda oyun listeden mi, yerinden mi başlar? | Mod seçimi |
+| AS12 | Transkript ve mezuniyet hangi modun? | Kayıt, G4 |
+| AS13 | Tek kişilik mini oyunlar birlikte nasıl oynanır: sırayla, aynı anda, puan yarışı? | O1 |
+| AS14 | Hikâyenin bölümleri, süresi ve karakterleri ne? | G4, G5 |
+| AS15 | Kampüste kimlerle, ne konuşulur? | C7 |
+| AS16 | Bisiklet ve kaykay bulunur mu, satın mı alınır? | Z4 |
+| AS17 | Birlikte oynanan görev kimin kaydında ilerler, biri çıkınca ne olur? | G5, G6 |
+| AS18 | Rehber her modda ayrı mı? | A2 |
+| AS19 | Arayüzün genel görünüşü ve örnek ekranı ne? | C8, C3 |
+| AS20 | Serbest lisanslı ses kaydı kullanılır mı? | S2 (#67) |
+| AS21 | Oyun önce kimin için: Sabancılılar mı, herkes mi? | Rehber, hikâye |
+
+**Önce cevaplanması gerekenler:** AS1, AS2, AS5 ve AS6. Mod seçimi, kayıt ve bütün ekonomi görevleri (E1-E5) bunlara bağlı.

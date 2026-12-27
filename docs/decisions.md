@@ -266,3 +266,15 @@ Görev planında yazmayan her karar buraya girer. Yeni kayıt **en alta** ekleni
 - **Karar:** Oyundaki üçgen büfe ve kulübede en çok 1.500, yurt ve lojmanda 6.000, büyük binada 25.000.
 - **Neden:** M2'de 100 bin üçgen kareyi 0,1-0,2 ms uzatıyor; sınıra kadar dolsalar bile toplam yarım milisaniyeyi geçmez. Telefonda ölçülmedi, orada yavaşlarsa iner.
 - **Etkisi:** N3-N26; `blender/README.md`
+
+## 2026-12-27 · Oyun dört modla açılır, ilerlemeleri ayrıdır
+- **Kim:** Batu
+- **Karar:** Oyuncu başta Yarış, Mini oyunlar, Kampüs hayatı ve Sandbox'tan birini seçer. Her modun ilerlemesi ayrıdır, her mod arkadaşlarla da oynanır.
+- **Neden:** Ortak ilerleme ve yalnız Sandbox'ı ayırmak elendi. Tek bir ana kimlik seçilmedi, dördü de yan yana duruyor.
+- **Etkisi:** `docs/gdd.md`; menü, `src/kayit.js` (sürüm artar), birlikte oyun. Görevleri daha açılmadı
+
+## 2026-12-27 · Ekonomi ve oyun döngüsü sıfırdan tasarlanacak
+- **Kim:** Batu
+- **Karar:** GDD'de yalnız sorular ve bugünkü sayılar durur, içi açık bırakıldı. Kilitli başlangıç arabaları Kalos, i20 ve Vitara'dır. Hikâyenin çatısı ve gerçek marka adları da açık kaldı.
+- **Neden:** Hazır önerilen hızlar (ilk araba 20 dakika, 1 saat ya da 2 saat) seçilmedi, önce döngü tasarlanacak.
+- **Etkisi:** E1 (#13), E2 (#20), E3 (#21), E4 (#22), E5 (#27), G4 (#19), Y2 (#44); `docs/gdd.md` "Açık sorular"
