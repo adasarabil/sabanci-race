@@ -3,7 +3,8 @@ import {Sound} from '../ses/audio.js';
 import {Colliders,SPECS} from '../car/physics.js';
 import {clamp} from '../core.js';
 import {PHONE} from '../device.js';
-import {Skids,Smoke,LiveCube} from '../goruntu/fx.js';
+import {Skids,LiveCube} from '../goruntu/fx.js';
+import {Parcacik} from '../goruntu/parcacik.js';
 import {Lecture} from '../oyun/lecture.js';
 import {STATIONS} from '../ses/music.js';
 import {Nav} from '../nav.js';
@@ -44,7 +45,7 @@ export const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(62,1,.14,90
 export const loading=(a,b)=>{performance.mark('acilis:'+b);window.HATA?.ilerledi();ui.load(a,b)};
 export const w=await loadWorld(ren,scene,opt.sky,loading),G=w.ground,M=w.map,col=w.col;
 loading(.85,'Işık hesaplanıyor');await new Promise(r=>setTimeout(r));
-w.forest.bakeImpostors(ren);export const skids=new Skids(scene),smoke=new Smoke(scene),cube=new LiveCube(ren),snd=new Sound(),nav=new Nav(M,G.far,G.south),foot=new Walker(w),raid=new Raid(scene,w,nav),net=new Net(),ski=new Ski(w,scene),planes=new Planes(scene),lec=new Lecture(w,ui,snd);net.play=false;Object.assign(w.spots.E,{foot,snd});w.hava=new Hava(scene,w.sky);M.routes.push(...foodRoutes(M,G,nav,w.yemek));opt.route=clamp(opt.route|0,0,M.routes.length-1);
+w.forest.bakeImpostors(ren);export const skids=new Skids(scene),smoke=new Parcacik(scene),cube=new LiveCube(ren),snd=new Sound(),nav=new Nav(M,G.far,G.south),foot=new Walker(w),raid=new Raid(scene,w,nav),net=new Net(),ski=new Ski(w,scene),planes=new Planes(scene),lec=new Lecture(w,ui,snd);net.play=false;Object.assign(w.spots.E,{foot,snd});w.hava=new Hava(scene,w.sky);M.routes.push(...foodRoutes(M,G,nav,w.yemek));opt.route=clamp(opt.route|0,0,M.routes.length-1);
 /** park etmiş araçların itilebilir hâli */
 export const park=scene.userData.parked.park;
 /** yıkılan direk, levha, bariyer ve eşyalar (car/yikim.js) */
