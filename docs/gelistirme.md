@@ -59,6 +59,7 @@ Sıradaki işler: [roadmap.md](roadmap.md).
 | `src/yukleme.js`, `src/css/yukleme.css`, `src/css/acilis/`, `tools/yukleme-filmi.mjs` | Yükleme ekranı, arkasındaki film ve filmi oyundan çeken araç. Açılış aşamalarının adı ya da süresi değişince `ASAMA` tablosu da değişir, yoksa çubuk takılır |
 | `src/game/katalog.js` | Yarış kataloğu: haftanın yarışı ve rota kartları. Rota haritasını `ui.js` içindeki `rotaCiz` çizer |
 | `src/kilit.js` | Yayında kapalı duran modlar: Kampüs hayatı derlenmiş sürümde kilitli, `npm start` ile açık. Kilit buradan kalkar |
+| `src/destek.js`, `src/world/destek-pano.js` | Bağış bağlantısı ve kampüsteki üç pano. Bağlantı (`PAYPAL`) bir PayPal havuzu, 1 Mart 2027'de kapanır; o tarihten önce yenilenir. Boşken menüdeki düğme de panolar da görünmez. Başka bağlantı denemek için `npm start` ile `?dev&destek=https://example.com` |
 | `src/game/modkayit.js` | Hangi modun kaydı açık: menü ekranına, oynanan moda ve odaya göre seçer. Sandbox'ın kendi havasını da o takar, çıkınca geri alır |
 | `src/karakter/karakter.js` | Karakter seçenekleri ve kayıt biçimi |
 | `src/game/foto.js`, `src/game/mesaj.js` | Telefonun kamerası ve galerisi; Mete, Onat ve Alper'in mesajları ve teklifleri |
