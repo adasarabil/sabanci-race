@@ -3,6 +3,7 @@
 Görev planında yazmayan her karar buraya girer. Yeni kayıt **en alta** eklenir, eskisi silinmez; fikir değişirse yeni kayıt açılıp eskisine değinilir. Birleştirirken çakışırsa iki kayıt da kalır.
 
 ```
+
 ## YYYY-AA-GG · Kısa başlık
 - **Kim:** kararı veren (Claude önerdiyse "Claude, onaylayan ...", kimse onaylamadıysa "Claude, onaysız")
 - **Karar:** ne yapıyoruz
@@ -745,12 +746,14 @@ Görev planında yazmayan her karar buraya girer. Yeni kayıt **en alta** ekleni
 - **Karar:** Kampüs hayatı şimdilik Kalos ile başlar: ilk arabanın 2. sınıfta gelmesi sınıf sistemini bekliyor.
 - **Karar:** Kampüs hayatında dersler de para verir, yoksa araba almak yalnız kuryeliğe kalıyordu.
 - **Etkisi:** E1 (#13), E2 (#20), E4 (#22), AS7 ve AS8 kapandı; `src/denge.js`, `src/galeri.js`, `src/game/galeri.js` (yeni), `docs/raporlar/13-ekonomi.md`
+
 ## 2026-12-27 · Bina görevlerinde "zemine dokunma" kuralı kalktı
 - **Kim:** Batu
 - **Karar:** Binayı yapan, oturduğu ve çevresindeki zemini, taban şeklini, taş ve yaya yollarını aynı görevde düzeltir. Ayrı görev açılmaz, izin beklenmez. Açık 22 bina görevinin notu değişti.
 - **Neden:** Zemin ayrı göreve kalınca aynı yer iki kez yapılıyordu (#65, #70, #71 ve #78'de kural zaten delinmişti).
 - **Kalan sınır (teknik):** `campus.json`, `map.bin` ve ortak `public/m/` dosyaları elle birleştirilemez. Değiştiren önce açık PR'lara bakar ve işi çabuk gönderir.
 - **Etkisi:** N4-N26 (#71-#93), D1 (#23); `PROJE.md`
+
 ## 2026-12-27 · Düz yurtlar fotoğrafa göre yeniden çizildi
 - **Kim:** Yurtlara geçmeyi alpergun44 istedi; ayrıntılar Claude, onaysız
 - **Karar:** B2'nin döşemeleri kapının açıldığı kata indirildi, saçağı 3,6 m alçaldı. Aynı ölçüyle B12 2,7 m, B5 2,6 m, G 0,8 m, F 0,5 m alçaldı.
@@ -767,6 +770,7 @@ Görev planında yazmayan her karar buraya girer. Yeni kayıt **en alta** ekleni
 - **Karar:** Sandbox'ta altı başlangıç yeri kalır, saat ve hava da başta seçilir.
 - **Karar:** Mezunların bağışı için menüye "Destek ol" düğmesi, kampüse iki üç pano konur; ikisi de PayPal'ı açar. Yazı oyunun ekibi adınadır, üniversite adına değil.
 - **Etkisi:** C10 (#178), C11 (#179), A7 (#180), O2 (#120), Z5 (#121), A1 (#36)
+
 ## 2026-12-27 · Tek internet sunucusu, davet bağlantısı ve fakülteler ligi
 - **Kim:** Ada istedi, sunucuyu kendisi açacak. Lig kuralını (haftanın yarışı fazla puan, günlük sınır, kişi başına ortalama) Ada seçti; puan sayıları onaysız
 - **Karar:** Oda, skor ve lig aynı ücretsiz sunucuda çalışır, kart gerekmez. Kayıt Upstash'te durur çünkü ücretsiz Render diski siliyor.
@@ -781,6 +785,7 @@ Görev planında yazmayan her karar buraya girer. Yeni kayıt **en alta** ekleni
 - **Karar:** Skor yarışında rakibin puanı oyun sürerken görünmez, bitirince görünür. Erken bitiren sonuç ekranında bekler ya da çıkar.
 - **Karar:** Yarışta herkese aynı içerik çıkar. Çağrılan oyuncu oyunun yerine getirilir.
 - **Etkisi:** O3 (#125), O4 (#126); katalogdan açılma ve yapay zekânın zorluğu O2'de (#120). `src/oyun/skor-yaris.js`, `src/oyun/yer-mac.js` (yeni), `src/oyun/basket-mac.js`, `src/oyun/es.js`, `src/game/minigames.js`
+
 ## 2026-12-27 · Güvenlik peşine düşer, tutanak telefona mail olarak gelir
 - **Kim:** Ada istedi: hız yapınca ve güvenliğe çarpınca kovalasın, ekranda orta boy bir uyarı çıksın, tutanak telefona mail gelsin, kaçmak hafif zor olsun. Drift ve korna sebepleri, ceza tutarları ve hız sınırı (50) Claude'un önerisi, onaysız
 - **Karar:** Güvenlik yalnız gördüğüne kızar: devriye aracı 42 m içinde ve arada duvar yokken, kapıdaki kulübe 24 m içinde. Önce uyarı çıkar, sürerse kovalar.
@@ -795,6 +800,7 @@ Görev planında yazmayan her karar buraya girer. Yeni kayıt **en alta** ekleni
 - **Karar:** Oyunda adı yazmaz, isimsizdir: düğmede "Konuş" çıkar, altyazıda yalnız sözü görünür. Dosyalarda `arda` diye geçer.
 - **Karar:** Kalabalıktan ayrı, oyuncuların ayrıntılı modeliyle çizilir. Görünüşü için karakter ekranına üç seçenek eklendi: Krem renk, Sarmaşık desen, Siyah kısa çorap. Bunları herkes kullanabilir.
 - **Etkisi:** `src/world/arda.js` (yeni), `src/ui.js` (adsız altyazı), `src/world/durus.js` (32 numaralı duruş), `src/world/hero.js`, `src/karakter/karakter.js`, `src/world/ic/uc-ogrenci-birligi.js`
+
 ## 2026-12-27 · Yurtların önündeki yokuş iki düzlüğe ve iki merdivene ayrıldı
 - **Kim:** Zemine geçmeyi alpergun44 istedi, Batu serbest bıraktı; ayrıntılar Claude, onaysız
 - **Karar:** B2 ile B12'nin çevresi 28 m'de, B5'in önü 33 m'de düzleşti. Fark B2'nin ve B5'in güneydoğu ucundaki merdivenlerle çıkılır. Zemin en çok 5 m alçaldı. Yolların, otoparkların ve komşu binaların altı değişmedi.
@@ -857,6 +863,7 @@ Görev planında yazmayan her karar buraya girer. Yeni kayıt **en alta** ekleni
 - **Karar:** Oyunun adı Sureal oldu (Kutlu). Ana palet Kehribar, arayüz yazısı Helvetica Neue, slogan yok. Kurallar `docs/marka.md`'de.
 - **Neden:** Yeni ad ve onaylanan marka panosu. Depo adı, site ve sunucu adresleri, kayıt anahtarları eski adla kaldı; değiştirmek bağlantıları ve oyuncu kayıtlarını bozardı.
 - **Etkisi:** `src/marka.js`, `src/css/`, `index.html`, `public/simge*`, menü, yükleme ekranı, pist köprüsü.
+
 ## 2026-12-28 · Üniversite Merkezi: salon cepheye kadar açıldı, tenteli köşe yükseldi (#71)
 - **Kim:** Sorunları Batu buldu, çözümler Claude, onaysız
 - **Karar:** Yemekhanenin batısındaki koridor kalktı, kolonların arkası üç batı cephesine kadar salonun parçası oldu. Pencerelerin yeri `uc-yemekhane.js` içindeki `CAM` listesinde; Blender'da batı penceresi taşınırsa orası da değişir.
@@ -912,6 +919,25 @@ Görev planında yazmayan her karar buraya girer. Yeni kayıt **en alta** ekleni
 - **Karar:** Bırakılan araç yerinde kalır. 60 saniye sahipsiz ve oyuncudan 70 metreden uzaksa durağına döner.
 - **Karar:** Her araca tek kişi biner (Batu). Biri binince araç herkesin ekranında duraktan kalkar, inince bıraktığı yerde açılır. İkisi aynı anda alırsa odada önce gelenin olur. Ağ iletisi değişmedi: her ekran, arkadaşın bindiği yere en yakın aracı onun sayar. Odaya sonradan giren, önceden taşınıp bırakılmış araçları durağında görür; eski sürümdeki arkadaş bisikletliyi oturur, kaykaycıyı ayakta görür.
 - **Etkisi:** Z4 (#42), G5; kurye süreleri bisiklete göre henüz ayarlanmadı; `src/karakter/binek.js`, `src/karakter/binek-durus.js`, `src/world/binek-model.js`, `src/game/binek.js` (yeni), `src/karakter/walk.js`, `src/world/durus.js` (33-35), `src/game/multi.js`, `src/game/onfoot.js`, `src/game/roam.js`, `src/game/hud.js`
+
+## 2026-12-28 · Yurt odasına eşya alınır, kıyafet satışı soruldu (#27)
+- **Kim:** Claude, onaysız; işi #27 istedi, nasılı açıktı
+- **Karar:** Oda, karakter ekranının geçtiği 004 numara. Sekiz eşyanın yeri sabittir, oyuncu yalnız alır, kaldırır ya da geri koyar. Eşyalar karakter ekranında da görünür.
+- **Karar:** Telefona "Odam" uygulaması geldi, odadayken E de onu açar. Satın alma 200-1.200 ₺, araba parçaları gibi yalnız Kampüs hayatı'nda paralı.
+- **Karar:** Eşyalar her modda ayrıdır ve odadaki arkadaşlar birbirininkini görmez: ağ iletisi eklenmedi.
+- **Karar (Batu):** Kıyafetlerin hepsi şimdilik açık, ileride bir kısmı kilitlenecek. Hangileri ve hangi modun parasıyla, o zaman seçilir. Kıyafet satışı yapılmadı. Karakter bütün modlarda ortak, para her modda ayrı; bugün ücretsiz olan kıyafetler de kilitlenmiş olurdu.
+- **Etkisi:** E5 (#27), M5 (#43); `src/odam.js`, `src/game/odam.js`, `src/world/ic/oda-esya.js` (yeni), `src/world/ic/ortak.js` (`parca`), `src/world/ic/b2-yurdu.js`, `src/game/phone.js`, `src/denge.js` (`ODA`), `src/kayit.js` (`odaEsya`)
+
+## 2026-12-28 · Her gün üç görev: bir mini oyun, bir iş, bir yarış (#26)
+- **Kim:** Claude, onaysız; işi #26 istedi, nasılı açıktı
+- **Karar:** Görevler tarihten türer, sunucu yok. O gün herkeste aynıdır, bir gruptaki görevler bitmeden aynısı yeniden gelmez. Gün gece yarısı (Türkiye saati) değişir.
+- **Karar:** Üç grup seçildi, çünkü oyuncuyu her gün başka bir şeye götürüyor: hep yarışan bir mini oyun, hep mini oyun oynayan bir yarış görüyor.
+- **Karar:** Her biri 150 ₺, üçü birden 250 ₺ daha. Batu bu tutarlarla girmesini kabul etti, sonra ayarlanacak. Günlük seri (üst üste gün sayma) yok: bir gün oynamayan bir şey kaybetmesin.
+- **Karar:** Oyun görevi alınmadan da sayılır. Oyuncu oyunu geçtikten sonra listede görüp yeniden oynamak zorunda kalmasın.
+- **Karar:** Yalnız Kampüs hayatı'nda. O mod yayında kilitli olduğu için oyuncular şimdilik görmez.
+- **Karar:** Görev motoruna "mini oyunu geç" adımı (`oyun`) eklendi. Ana hikâye de kullanabilir.
+- **Etkisi:** G6 (#26), G5 (#25); `src/gorev/gunluk.js` (yeni), `src/gorev/motor.js`, `src/gorev/liste.js`, `src/gorev/oyunda.js`, `src/gorev/defter.js`, `src/gorev/calisan.js`, `src/denge.js` (`GUNLUK`), `src/hafta.js`, `src/game/mesaj.js`, `src/game/minigames.js`
+
 ## 2026-12-28 · FASS zemine göre alçaldı, FENS'ten gelen çatılı yol düzleşti (#73)
 - **Kim:** Claude, onaysız; işi #73 istedi
 - **Karar:** Çatı kenarı 36,9 yerine 33,7 m. Kat yükseklikleri gerçekteki gibi ve FENS ile aynı; bina, batısındaki ve kuzeyindeki zemine oturacak kadar alçaltıldı.
@@ -1114,3 +1140,15 @@ Görev planında yazmayan her karar buraya girer. Yeni kayıt **en alta** ekleni
 - **Karar:** Starbucks'ın önü tek düzgün eğim, düz değil.
 - **Neden:** Doğudaki yol 1,2 m yukarıda ve gerçekte de meydan oraya yükseliyor.
 - **Etkisi:** D10 (#229), N3 (#70), N2 (#65); `tools/build-map.py` (`BMF`, `bilgiKot`, `starbucksKot`, `fassKot`), harita dosyaları, `blender/bilgi-merkezi.blend`, `blender/coffy.blend`, `src/world/ic/bilgi-merkezi.js`, `src/world/ic/ortak.js`, `src/world/spots.js`, `public/m/yaya.z`
+
+## 2026-12-28 · İşletme Merkezi'nin avlusu düz, servis bölümünde park yeri yok
+- **Kim:** Claude, onaysız; binaları #92 istedi
+- **Karar:** Avlu ve otopark 15,8 m kotunda düz. Eskiden batıdan doğuya 9 m yükseliyordu.
+- **Neden:** Fotoğraflarda düz, bina kuzeyde ve doğuda toprağa gömülü.
+- **Karar:** Jeneratörlerin ve soğutma ünitelerinin durduğu bölümde park çizgisi ve araç yok. Batıdaki otopark kaldı.
+- **Neden:** Gerçekte orası servis avlusu. Araçlar yeni eşyanın içinde kalırdı.
+- **Karar:** Gözlem Kulesi oyunun kodundan Blender'a taşındı, balkonu 33 m'den 27 m'ye indi. Kapının önündeki küçük pano kalktı.
+- **Neden:** Fotoğraftan ölçülen yükseklik bu. Pano fotoğraflarda yok.
+- **Karar:** Oyunun malzeme listesine koyu yeşil boya (`Boya_yesil`) eklendi.
+- **Neden:** Marangozhane'nin kapıları yeşil, listede yalnız çalı yeşili vardı.
+- **Etkisi:** N25 (#92); `blender/` altında beş dosya, `src/world/landmarks.js` (`rotunda`), `src/world/buildings.js`, `src/world/spots.js`, `src/world/props.js`, `src/world/bina-oku.js`, `tools/build-map.py` (`SERVIS`, `isletmeKot`), harita dosyaları, `public/m/yaya.z`

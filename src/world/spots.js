@@ -405,7 +405,7 @@ export function buildSpots(scene,m,ground,col,bld){
     const n=48,Pz=[];for(let i=0;i<=n;i++)Pz.push(at(q.a-q.hw+2*q.hw*i/n,q.R));for(let i=n;i>=0;i--)Pz.push(at(q.a-q.hw+2*q.hw*i/n,q.r0));ground.setZones([...(ground.zones||[]),{P:Pz,y:(x,y)=>ampY(Math.hypot(x-q.x,y-q.y))},{P:Array.from({length:32},(_,i)=>at(i/32*TAU,q.r0+.4)),y:()=>q.y0+.04}]);S.done();sounds.push({x:q.x,y:q.y,k:null,n:20})}
 
   // KULE: kapıdaki asansörle balkona çıkılır
-  {const y=TOWER.g,go=(foot,x,yy,h)=>{Object.assign(foot,{x,z:-yy,y:h,vx:0,vz:0,vy:0,air:0,cy:undefined,d:undefined});foot.put()};acts.add({x:TOWER.x+6.4,y:TOWER.y0,r:2.6,t:'kuleye çık',fn:({foot,ui})=>{go(foot,TOWER.x+4.1,TOWER.y0,TOWER.y+.02);foot.yaw=foot.a=0;ui.msg('Kule balkonu','33 metre yukarıdasın',2.4)}});acts.add({x:TOWER.x+4.1,y:TOWER.y0,h:TOWER.y,r:1.6,t:'aşağı in',fn:({foot})=>go(foot,TOWER.x+6.6,TOWER.y0,E.sf(TOWER.x+6.6,TOWER.y0))})}
+  {const y=TOWER.g,go=(foot,x,yy,h)=>{Object.assign(foot,{x,z:-yy,y:h,vx:0,vz:0,vy:0,air:0,cy:undefined,d:undefined});foot.put()};acts.add({x:TOWER.x+6.4,y:TOWER.y0,r:2.6,t:'kuleye çık',fn:({foot,ui})=>{go(foot,TOWER.x+4.1,TOWER.y0,TOWER.y+.02);foot.yaw=foot.a=0;ui.msg('Kule balkonu','27 metre yukarıdasın',2.4)}});acts.add({x:TOWER.x+4.1,y:TOWER.y0,h:TOWER.y,r:1.6,t:'aşağı in',fn:({foot})=>go(foot,TOWER.x+6.6,TOWER.y0,E.sf(TOWER.x+6.6,TOWER.y0))})}
 
   // ANA KAPI: kollu bariyer, kulübe önünde iki görevli, kimlik ve bagaj kontrolü
   {const S=new Spot(E),a=GATEP.a,f=S.fr(GATEP.x,GATEP.y,a,E.sf(GATEP.x,GATEP.y)),YL=[.92,.60,.04,FL];
