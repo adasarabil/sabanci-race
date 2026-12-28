@@ -1007,3 +1007,13 @@ Görev planında yazmayan her karar buraya girer. Yeni kayıt **en alta** ekleni
 - **Neden:** Fotoğrafların hiçbirinde görünmüyor; kuzey ve batıda olmadığı kesin, uyduda yaya yolu güneye çıkıyor.
 - **Karar:** İki binanın arasına uyduda görünen beton yollar eklendi.
 - **Etkisi:** N21 (#88); `blender/yurt-b13.blend`, `blender/lojman-h.blend`, `tools/build-map.py` (`DUZB`), `public/m/yaya.z`, harita dosyaları
+
+## 2026-12-28 · Sağlık Merkezi: Medline'ın kapısı güneye alındı, batısına çim yamaç kondu
+- **Kim:** Claude, onaysız; işi #90 istedi
+- **Karar:** Medline'ın kapısı, sundurması ve ambulansı güney yüzün zemin katına taşındı, danışma masası yeni kapıya göre döndü.
+- **Neden:** Fotoğraflarda "H" tabelalı kapı orada; eski kapı yeni tabanda duvarın içinde kalıyordu.
+- **Karar:** Batıdaki yaya yolu iki binanın ortasından Sağlık Merkezi'nin dibine alındı, yurda inen yer çim yamaç oldu.
+- **Neden:** Gerçekte arası düz; oyunda yurt 2 m aşağıda ve pencereleri yere iniyor, meydan ortadan geçince yana yatıyordu.
+- **Karar:** Binanın doğusundaki taş kaplama kaldırıldı, çim duvara dayanıyor.
+- **Neden:** Fotoğrafta taş yok.
+- **Etkisi:** N23 (#90); `blender/d2-saglik-merkezi.blend`, `tools/build-map.py` (`DUZB`, `D2X`, `d2Kot`), `src/world/ic/medline.js`, `src/world/spots.js`, `src/world/landmarks.js`, `public/m/yaya.z`, harita dosyaları
