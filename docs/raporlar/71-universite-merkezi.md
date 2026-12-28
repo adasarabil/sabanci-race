@@ -84,7 +84,30 @@ Solda önce, sağda sonra: batı meydanı, merdivenin dibi, merdivenin başı, t
 
 Denenen: 15 yürüyüş (merdiven iki yönde ve kenarından, tenteli köşe, Starbucks, ana kapıdan camlara ve bankoya, duvarlardan geçilmediği). Gündüz ve gece bakıldı.
 
-Kalan: aşağıdaki güney kanat, `universite-merkezi-2` ve üst meydanın cam zemini. Salondaki yeni bölümün fotoğrafı yoktu; masaların yeri tahmin.
+Kalan: aşağıdaki güney kanat. Salondaki yeni bölümün fotoğrafı yoktu; masaların yeri tahmin.
+
+## 5. adım: ikinci bina ve cam zemin
+
+Solda önce, sağda sonra: doğudan, pergolanın altı, batı meydanı. En altta gece.
+
+![Önce ve sonra](71-ikinci-bina.webp)
+
+| Yön | Street View |
+|---|---|
+| Doğudan | [aç](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.8916909,29.3803584&heading=290&pitch=3&fov=80) |
+| Pergolanın altı | [aç](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.8917500,29.3799500&heading=290&pitch=-10&fov=90) |
+| Batı meydanından | [aç](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.8918500,29.3793500&heading=100&pitch=3&fov=80) |
+
+- **Taş duvar:** 55,7 m uzunluğunda, 1 m kalın, üstü 41,9 kotunda (meydandan 9,6 m). Eskiden binanın düz sıvalı cephesiydi ve 35,8'de bitiyordu. İki geçidi var; doğudakinin altından yürünür, batıdakinin arkası tuğla duvar.
+- **Gömülü kapı** binanın doğu cephesinde meydan kotuna çıktı, yanına üç cam bölme geldi. Basamakların içine giren öbür kapı pergolanın altına, gerçekteki yerine taşındı.
+- **Batıdaki kemer** (x 73-86) kalktı: uyduda orada duvar yok, geçit duvarın kendi içinde.
+- **Cam zemin:** merdivenin başından mazgala kadar cam tuğla. Gece alttan hafif ışık verir; geceleri gerçekte yanıp yanmadığı bilinmiyor.
+
+Ölçüler iki Street View noktası ve uydudan çıkarıldı, birbirini 1 metre içinde tutuyor. Yerinde ölçülmedi. Bina oyunda 5.023 üçgen (eskiden 1.675, sınır 25.000).
+
+Denenen: 15 yürüyüş (doğu geçidinden iki yönde, duvarın ucundan, haritadaki yaya yolundan, cam zeminden, duvar dibinden merdivene, binanın kapısından içeri; taş duvardan, dış ayaktan ve kapalı kapılardan geçilmediği). Gündüz ve gece bakıldı.
+
+Kalan: binanın batı cephesi (gerçekte çizgili taş ayaklı revak) ve çatısı (gerçekte yaklaşık 38,4, oyunda 35,8). Doğu cephesinin önü gerçekte düz, oyunda kuzeye 2 m iniyor.
 
 ## Oyunda gezince çıkan sorunlar
 

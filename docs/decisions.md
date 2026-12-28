@@ -858,3 +858,11 @@ Görev planında yazmayan her karar buraya girer. Yeni kayıt **en alta** ekleni
 - **Karar:** Tenteli köşedeki kapı 2,1 m'ye kısaldı, üstündeki pencere daraldı. Saçağı yükseltmek kubbenin altındaki bandı bozardı.
 - **Karar:** 23 numaralı görevde düzlenen kısa yol ayrı bir yokuş değil, meydanın parçası. Oradaki özel düzleme kalktı.
 - **Etkisi:** N4 (#71), M4 (#32); `tools/build-map.py` (`umKot`, `yolDuz`), `src/world/ground.js` (`duzTas`), `src/world/landmarks.js`, `src/world/ic/uc-yemekhane.js`, `blender/universite-merkezi.blend`, `tools/test.mjs`
+
+## 2026-12-28 · Üniversite Merkezi: meydandaki taş duvar gerçek yerine kondu (#71)
+- **Kim:** Claude, onaysız; işi Batu'nun listesi istedi
+- **Karar:** Gömülü kapıyı yükseltmek yerine cephenin kendisi düzeltildi: gerçekte kapı düz duvarda değil, meydan boyunca uzanan taş duvarın geçidinden sonra geliyor.
+- **Karar:** Haritadaki taban değişmedi. Duvar tabandan taştığı için çarpışması `Carpisma` nesnesinden gelir.
+- **Karar:** Batıdaki kemer silindi. Uydu görüntüsünde yok; büyük olasılıkla duvarın kendi geçidi yanlış yere konmuştu.
+- **Karar:** Cam zemin gece alttan hafif ışık verir. Gerçekte yanıp yanmadığı bilinmiyor, istenmezse tek satır silinir.
+- **Etkisi:** N4 (#71); `blender/universite-merkezi-2.blend`, `src/world/cam-zemin.js`, `src/world/index.js`, `src/core.js` (lamba ışığı alan malzemeler)

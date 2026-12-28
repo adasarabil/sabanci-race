@@ -70,6 +70,7 @@ On özel durum:
 - **`rektorluk`:** güney revağının altından yürünür, çizgisi `Carpisma` nesnesinde. Taş zemini `src/world/ground.js` içindeki `TAS` listesinden gelir. Çevresindeki zemin haritada da değişti (`rekKot`), ikisi birlikte düzeltilir.
 - **`yurt-b2`, `yurt-b5`:** B2'nin kuzeybatı kapısı ve içerisi `src/world/ic/b2-yurdu.js` içindedir; zemin katın o ucu bu yüzden haritadaki tabanda durur, burun ve teras üst katlardadır. Zemin kat döşemesinin kotu (28,36 m) o dosyada da yazılıdır. B2-B5 bağlantısı `yurt-b2`, B5-D1 bağlantısı `yurt-b5` dosyasındadır: komşu yurt taşınır ya da alçalırsa birlikte bakılır.
 - **`universite-merkezi`:** girişteki ayak ve sütunların, dış merdiven korkuluğunun ve tentenin çarpışması `Carpisma` nesnesinde. Ana kapının yeri, iki yazı ve içerisi `src/world/interiors.js` içindedir; dış merdiven ve üst meydan `tools/build-map.py` içinde (`umKot`).
+- **`universite-merkezi-2`:** meydan boyunca uzanan taş duvar (`Taş duvar`) haritadaki tabandan 1 m güneye ve 10,6 m doğuya taşar; iki geçidin çizgisi `Carpisma` nesnesinde. Duvarın dibindeki cam zemin `src/world/cam-zemin.js`, pergola `universite-merkezi` dosyasındadır.
 - **`coffy`:** gövde, harfler ve raf Blender'dan gelir. Işık, "COFFY" yazısı, ekran, çalışan, satış yeri, rafın ve bankların çarpışması `src/world/spots.js` içindedir. Büfenin yeri değişirse `src/world/kiosks.js` (`COFFY`), `tools/build-map.py` ve `.blend` birlikte değişir; ilk ikisini `npm test` karşılaştırır.
 - **`ana-giris-3`:** ziyaretçi girişindeki üç mavi tabela ve bank `src/world/spots.js` içindedir. Duvardaki SABANCI ve ÜNİVERSİTESİ harfleri Blender'dadır. Kapıdaki kollu bariyer ve görevliler de oyundadır, kulübe taşınırsa birlikte değişir.
 - **Bu yolla aktarılmayanlar:** `buyuk-merdiven` harita dosyasından gelir, `shuttle-alani-barakalari-2` (araba yıkama) oyunda ayrı çizilir. Komut bunu söyleyip durur.
@@ -98,7 +99,7 @@ Dayanağı (N2, MacBook Air M2, "Hızlı"): ekrana giren her 100 bin üçgen kar
 |---|---|---|
 | N2 [#65](https://github.com/kutluhangok/sabanci-race/issues/65) | `coffy` | 679 |
 | N3 [#70](https://github.com/kutluhangok/sabanci-race/issues/70) | `bilgi-merkezi` | 12.978 |
-| N4 [#71](https://github.com/kutluhangok/sabanci-race/issues/71) | `universite-merkezi`, `universite-merkezi-2`, `buyuk-merdiven` | 21.080, 3.700, 300 |
+| N4 [#71](https://github.com/kutluhangok/sabanci-race/issues/71) | `universite-merkezi`, `universite-merkezi-2`, `buyuk-merdiven` | 21.080, 7.400, 300 |
 | N5 [#72](https://github.com/kutluhangok/sabanci-race/issues/72) | `fens` | 40.253 |
 | N6 [#73](https://github.com/kutluhangok/sabanci-race/issues/73) | `fass` | 44.641 |
 | N7 [#74](https://github.com/kutluhangok/sabanci-race/issues/74) | `fman` | 39.001 |
