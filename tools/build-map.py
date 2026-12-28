@@ -665,6 +665,25 @@ def starbucksKot():
     for y,a,b in[(25,147,177),(22.5,147,177),(20,147,177),(17.5,147,177),(14.5,147,174),(11.5,147,172.5)]+[(y,145 if y>-14 else 144,172.5-(y-8)*.29 if y>-13 else 172-(-13-y)*.25) for y in(8.5,6,3.5,1,-1.5,-4,-6.5,-9,-11.5,-14,-16.5,-19,-21.5,-24)]:L+=[(a,y,32.4,149,y,32.4),(149,y,32.4,b,y,T(b))]
     f=zemOrt(Polygon([(143,31),(143,3),(140,-1),(145,-14),(141,-20),(147,-35),(171,-34),(176,-22),(183,-12),(180,10),(186,14),(186,29),(170,34),(150,34)]),unary_union([buf(r).buffer(2.6) for r in hard]+[p.buffer(1) for p in parks]+[b['g'].buffer(1) for b in blds if b['t'].get('name')!='University Center' and b['t']['building']!='roof']),L)
     log('Starbucks meydanı: %d hücre, %.2f..%.2f m'%((np.abs(f)>.05).sum(),f.min(),f.max()))
+SERVIS=[[[117.5,-322],[116,-338],[125,-366],[190,-398],[222,-366],[246,-332],[240,-309],[125.5,-346.5]]] # İşletme Merkezi'nin servis avlusu: otopark asfaltının park yeri çizilmeyen bölümü
+def isletmeKot():
+    """İşletme Merkezi'nin çevresi (Street View ve uydu, docs/raporlar/92-isletme-atolyeler.md): güneydeki servis avlusu ve otopark baştan sona düzdür, doğusunda yeşil şev vardır.
+    Kuzeyde çim duvara doğru yükselir, bina toprağa gömülüdür. Yükseklik verisi avluyu batıdan doğuya 7 m eğmişti."""
+    Z=15.8;L=[];cx,cy=124.4,-346.9;YR=lambda u,v:(cx+.9573*u-.2891*v,cy+.2891*u+.9573*v);iz=lambda *q:[L.append((*a,*b)) for a,b in zip(q,q[1:])]
+    lot=min(parks,key=lambda p:p.distance(Point(150,-350)));evler=[b['g'] for b in blds if b['i'] in(339364945,339364949)];avlu=unary_union([lot,evler[0],evler[1]]).buffer(.8);ev=max(evler,key=lambda g:g.area);zb=lambda x:float(np.interp(x,[64,90],[15.4,Z]))
+    for v in np.arange(-66,26,2.5):
+        k=LineString([YR(-62,v),YR(1 if v>0 else 134,v)]).intersection(avlu).difference(ev.buffer(-1.5))
+        for g in getattr(k,'geoms',[k]):
+            if g.length>1:a,b=g.coords[0],g.coords[-1];iz((*a,zb(a[0])),(*b,zb(b[0])))
+    for v in(1.2,-.6):iz((*YR(.5,v),Z),(*YR(129,v),Z))
+    KD=[(69.3,-314.9,16.1),(78,-309.9,16.2),(87.2,-304.6,16.4),(95,-301.3,16.5),(105.4,-296.8,16.8),(113,-294.6,17.2),(121,-292.4,18.1),(128.6,-290.2,19.0),(133,-289.3,19.5),(143,-287.4,20.6),(158.5,-284.4,21.8),(163,-284.1,22.0),(170.1,-283.5,22.9),(185,-284.1,24.1),(195.2,-284.5,24.4),(199.5,-297.6,24.2),(220,-291.6,24.4),(241.3,-285.3,24.7),(245.1,-297.3,21.6),(248.9,-309.3,15.9)]
+    for d in(.8,-1.):q=[(*ev.exterior.interpolate(ev.exterior.project(Point(x,y))).coords[0],z) for x,y,z in KD];o=Point(158,-312);iz(*[(x+(x-o.x)/math.hypot(x-o.x,y-o.y)*d,y+(y-o.y)/math.hypot(x-o.x,y-o.y)*d,z) for x,y,z in q])
+    iz((203,-291,24.0),(214,-289,24.1),(228,-285,24.2),(241,-281.5,24.4));iz((186,-279,23.7),(196,-280,23.8))
+    yol=min((r for r in hard),key=lambda r:r['l'].distance(Point(61,-311)));c=yol['l'];t0=c.project(Point(53.5,-283));t1=c.project(Point(69,-338.7))
+    for o in(-3,0,3):g=c.parallel_offset(abs(o),'left' if o>0 else 'right') if o else c;iz(*[(*g.interpolate(g.project(Point(*c.interpolate(t0+(t1-t0)*k).coords[0]))).coords[0],float(np.interp(k,[0,.35,1],[16.2,15.7,15.45]))) for k in(0,.17,.35,.6,.8,1)])
+    B=Polygon([(40,-282),(50,-279.5),(70,-274),(100,-269.5),(130,-265),(160,-261),(186,-257),(194,-262),(207,-270),(222,-276),(262,-276),(262,-300),(262,-330),(250,-350),(236,-374),(222,-396),(206,-406),(190,-399),(172,-385),(150,-377),(120,-371),(95,-371),(66,-374),(50,-368),(42,-340)])
+    f=zemOrt(B,unary_union([buf(r).buffer(2.6) for r in hard if r is not yol]+[p.buffer(1) for p in parks if p is not lot]+[b['g'].buffer(1) for b in blds if b['i'] not in(339364945,339364949) and b['t']['building']!='roof']),L)
+    log('İşletme Merkezi çevresi: %d hücre, %.2f..%.2f m'%((np.abs(f)>.05).sum(),f.min(),f.max()))
 def umGecitKot():
     """Üniversite Merkezi'nin batısındaki sütunlu geçit enine düzdür: her yerde yanındaki taş yolun kotunda, kuzeyden güneye 1 m kadar yükselir (docs/raporlar/71-universite-merkezi.md)."""
     t=np.arange(0,36.1,2.);z=np.array([float(map_coordinates(H,[[(UMB(k,-1)[1]-Y0)/CELL],[(UMB(k,-1)[0]-X0)/CELL]],order=1)[0]) for k in t]);z=np.interp(t,*np.array([(0,z[0]),(12,z[6]),(36,z[18])]).T)
@@ -746,7 +765,7 @@ def yolDuz():
     enineDuz([(165.49,19.25),(164.28,58.25)],[(18,32.77),(22,32.55),(26,31.9),(30,31.1),(34,30.35),(36.5,30)],2,3)
     enineDuz([(137.63,28.77),(164.28,58.25),(181.05,76.78),(203.02,101.08)],[(0,32.35),(3,32.2),(12,31.45),(18,31.35),(25,30.9),(31,30.4),(37,30),(43,29.75),(48,29.8),(52,30.15),(58,30.75),(64,31.2),(70,31.3),(80,31.3),(84,31.7),(89,33.1),(95,34.75)],4.6,5,(339374529,339374530,1420944145))
     enineDuz([(264,-255.2),(274.3,-255.2),(275.2,-250)],[(0,26.77),(4,27.05),(8,27.4),(10.3,27.65),(15.5,28.05)],2,3);enineDuz([(246,-250),(289.4,-250)],[(20,27.2),(26,27.6),(29,28.05),(34,28.8),(38,29.3),(43.4,29.6)],2,3) # B13 ile H'nin arası
-STAIR=yayaKot();otoparkKot();fmanKot();umKot();yurtKot();rekKot();slKot();fensKot();fassKot();sunumKot();gosteriKot();sporKot();yurtLKot();lojKot();d2Kot();kresKot();rektorEviKot();susamKot();sucoolKot();umGecitKot();gobekKot();bilgiKot();starbucksKot();yolDuz()
+STAIR=yayaKot();otoparkKot();fmanKot();umKot();yurtKot();rekKot();slKot();fensKot();fassKot();sunumKot();gosteriKot();sporKot();yurtLKot();lojKot();d2Kot();kresKot();rektorEviKot();susamKot();sucoolKot();umGecitKot();gobekKot();bilgiKot();starbucksKot();isletmeKot();yolDuz()
 for s in STAIR:
     if abs(s['p'][0][0]-59.1)<.5 and abs(s['p'][0][1]+30.3)<.5:s['r']=1 # çimdeki renkli merdiven, src/world/renkli.js çizer
 Hf=lambda x,y:map_coordinates(H,[(np.asarray(y)-Y0)/CELL,(np.asarray(x)-X0)/CELL],order=1,mode='nearest')
@@ -964,7 +983,7 @@ for r in chains:
         s=r['l'].project(g);a=r['l'].interpolate(max(0,s-14));b=r['l'].interpolate(min(r['l'].length,s+14));m_=a if IN.contains(a) else b;o_=b if m_ is a else a;bl.append([round(m_.x,1),round(m_.y,1),round(math.atan2(o_.y-m_.y,o_.x-m_.x),3),r['w'],int(r['h']=='motorway')])
 H16=np.round((H[::-1]-26)*500).clip(-32767,32767).astype(np.int16)
 JS.update({'cep':CEPL,'rail':RAIL,'pylon':PYL,'roundabout':[round(float(c[0]),2),round(float(c[1]),2),24.5],'routes':RT,'buildings':out,'roads':rl,'closed':bl,'foot':[{'w':q['w'],'k':q['h'],'p':f2(q['p'])} for q in foot if LineString(q['p']).intersects(IN)],
- 'stair':STAIR,'parking':[f2(p.exterior.coords[:-1]) for p in parks if IN.contains(p)],'water':lakes,'pitch':[f2(p.exterior.coords[:-1]) for p in pitch],'forest':[f2(p.exterior.simplify(1).coords[:-1]) for p in getattr(FU,'geoms',[FU])],
+ 'stair':STAIR,'parking':[f2(p.exterior.coords[:-1]) for p in parks if IN.contains(p)],'servis':SERVIS,'water':lakes,'pitch':[f2(p.exterior.coords[:-1]) for p in pitch],'forest':[f2(p.exterior.simplify(1).coords[:-1]) for p in getattr(FU,'geoms',[FU])],
  'nodes':[[round(a,1),round(b,1)] for a,b in nodes],'edges':edges,'mesh':meta,'H':put(H16),'sA':put(np.round(sA*20).clip(-127,127).astype(np.int8)),'sU':put(np.round(sU*20).clip(-127,127).astype(np.int8)),'cls':put(cls)})
 json.dump(JS,open('public/campus.json','w'),separators=(',',':'),ensure_ascii=False);builtins.open('public/map.bin','wb').write(bin_)
 log(collections.Counter(b['s'] for b in out),{f:'%d KB'%(os.path.getsize('public/'+f)//1024) for f in('campus.json','map.bin','splat.png')},'kapalı uç',len(bl))
