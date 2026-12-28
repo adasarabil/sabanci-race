@@ -1027,3 +1027,13 @@ Görev planında yazmayan her karar buraya girer. Yeni kayıt **en alta** ekleni
 - **Karar:** Bahçeye bakan yüz camlı sınıf kapılarıyla kuruldu.
 - **Neden:** Fotoğrafı yok, tahmin.
 - **Etkisi:** N23 (#90); `blender/kres.blend`, `tools/build-map.py` (`KRES`, `DUZB`, `kresKot`), harita dosyaları
+
+## 2026-12-28 · Rektör Evi: taş avlu ve düz zemin
+- **Kim:** Claude, onaysız; işi #90 istedi
+- **Karar:** Evin güneyine, doğusuna ve kuzeyine uyduda görünen taş avlu konuldu.
+- **Neden:** Araba yolu çimin ortasında bitiyordu.
+- **Karar:** Ev ile avlu 46,6 m kotunda düz; iki merdiven gerçek yerine ve eğimine alındı.
+- **Neden:** Fotoğrafta ev caddeden 3,1 m yukarıda, avluyla aynı düzlükte.
+- **Karar:** Kuzey ve doğu yüzünün pencereleri tahminle dizildi.
+- **Neden:** Fotoğrafı yok; kuzeydeki kavisli salon uydudan belli.
+- **Etkisi:** N23 (#90); `blender/rektor-evi.blend`, `tools/build-map.py` (`REV`, `REVT`, `DUZB`, `rektorEviKot`), `public/m/yaya.z`, harita dosyaları
