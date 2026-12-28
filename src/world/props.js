@@ -1,3 +1,4 @@
+import {KUBBE,CIZGI} from '../marka.js';
 // Yol çizgileri, lambalar, bariyerler, çitler, saha çizgileri, park etmiş araçlar ve rotaya özel yarış donanımı
 import * as THREE from 'three';
 import {U,patch,Geo,rng,canvasTex,inPoly,segDist} from '../core.js';
@@ -99,7 +100,9 @@ export function buildRouteProps(scene,m,T,G,col){
   {const p=at(START+1.2,0),A=-p.a,off=d=>[p.x-p.tz*d,p.z+p.tx*d],D=Math.max(p.wl,p.wr)+2.2,c=[.13,.135,.145,0],y=p.y;
     for(const d of[-D,D]){const[x,z]=off(d),g=G.h(x,z);for(const o of[-.28,.28])for(const q of[-.28,.28])geo.box(x+p.tx*o-p.tz*q,(y+6.5+g-.3)/2,z+p.tz*o+p.tx*q,.07,y+6.8-g,.07,A,c);for(let h=g+.2;h<y+6.4;h+=.62){geo.box(x,h,z,.62,.05,.05,A,c);geo.box(x,h+.3,z,.05,.05,.62,A,c)}geo.box(x,g+.12,z,1.3,.3,1.3,A,[.35,.35,.36,0]);col.circle(x,z,.7)}
     geo.box(p.x,y+5.0,p.z,.5,.09,D*2,A,c);geo.box(p.x,y+6.55,p.z,.5,.09,D*2,A,c);
-    const tx=canvasTex(2048,220,(g,w,h)=>{const q=g.createLinearGradient(0,0,w,0);q.addColorStop(0,'#0c2c66');q.addColorStop(.5,'#124a9e');q.addColorStop(1,'#0c2c66');g.fillStyle=q;g.fillRect(0,0,w,h);g.fillStyle='#fff';g.font='800 138px "Avenir Next Condensed","Arial Narrow",Arial';g.textAlign='center';g.textBaseline='middle';g.fillText('SABANCI RACE',w/2,h/2+8);for(const s of[0,1])for(let i=0;i<10;i++)for(let j=0;j<5;j++){g.fillStyle=(i+j)%2?'#fff':'#111';g.fillRect(s?w-440+i*44:i*44,j*44,44,44)}});
+    const tx=canvasTex(2048,220,(g,w,h)=>{g.fillStyle='#201A2C';g.fillRect(0,0,w,h);
+      {g.save();g.translate(w/2-420,h/2);g.scale(.8,.8);g.translate(-128,-130);const d=g.createLinearGradient(0,29,0,230);d.addColorStop(0,'#FFF4DF');d.addColorStop(.46,'#FFD3A0');d.addColorStop(1,'#D97969');g.fillStyle=d;g.fill(new Path2D(KUBBE));for(const r of CIZGI)g.fillRect(...r);g.restore()}
+      g.fillStyle='#FFF4DF';g.font='500 160px "Helvetica Neue",Helvetica,Arial';g.textAlign='center';g.textBaseline='middle';g.fillText('sureal',w/2+100,h/2+4);for(const s of[0,1])for(let i=0;i<10;i++)for(let j=0;j<5;j++){g.fillStyle=(i+j)%2?'#fff':'#111';g.fillRect(s?w-440+i*44:i*44,j*44,44,44)}});
     for(const s of[1,-1]){const b=new THREE.Mesh(new THREE.PlaneGeometry(D*2-.2,1.42),new THREE.MeshStandardMaterial({map:tx,roughness:.6,emissive:0xffffff,emissiveMap:tx,emissiveIntensity:.12}));b.position.set(p.x+p.tx*.27*s,y+5.78,p.z+p.tz*.27*s);b.rotation.y=Math.atan2(p.tx*s,p.tz*s);b.castShadow=s>0;grp.add(b)}
     const g2=new Geo,sq=(s0,s1,d0,d1,c)=>{const q=(s,d)=>{const u=T.pos(s,d);return[u.x,G.h(u.x,u.z)+.02,u.z]};g2.quad(q(s0,d0),q(s0,d1),q(s1,d1),q(s1,d0),[0,1,0],[[0,0],[1,0],[1,1],[0,1]],c)};const wl=p.wl-.2,wr=p.wr-.2;for(let i=0;i<4;i++)for(let d=-wl,j=0;d<wr;d+=.4,j++)sq(-.8+i*.4,-.4+i*.4,d,Math.min(wr,d+.4),(i+j)%2?[.82,.82,.80,0]:[.015,.015,.017,0]);
     for(let g=0;g<4;g++){const d=(g%2?1:-1)*1.7,s=-4.4-g*8;sq(s-.14,s,d-1.05,d+1.05,[.8,.8,.78,0]);for(const e of[-1.05,1.0])sq(s-1.5,s,d+e,d+e+.1,[.8,.8,.78,0])}
