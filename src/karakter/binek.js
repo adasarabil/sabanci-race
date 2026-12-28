@@ -16,5 +16,7 @@ export function sur(b,k,m,egim,dt){const T=TUR[b.tur],f=cl(k.f||0,-1,1),s=cl((k.
   const w=s*Math.min(T.don,T.yan/Math.max(b.v,.1))*(b.v<.4?.6:1);b.r=(b.r||0)+(w-(b.r||0))*(1-Math.exp(-dt*9));b.a+=b.r*dt;
   // kaykay: hız düşünce ayakla itilir, dolunca kayılır
   b.gaz=f>0&&b.v>.1&&b.v<=hedef+.05;b.it=f>0&&hedef>.5&&(b.it?b.v<hedef*.97:b.v<hedef*.8);return b}
+/** arkadaşın bindiği araç: aynı türden, sahipsiz, bindiği noktaya en yakın olan. yer(b): aracın durduğu nokta, binilemeyecekse null */
+export function sahipSec(L,tur,x,z,uzak,yer=b=>b){let s=null,sd=uzak;for(const b of L){if(b.tur!==tur||b.sahip)continue;const y=yer(b);if(!y)continue;const d=Math.hypot(y.x-x,y.z-z);if(d<=sd){sd=d;s=b}}return s}
 /** saniyede kaç pedal turu */
 export const kadans=v=>v<.15?0:.55+v*.13;

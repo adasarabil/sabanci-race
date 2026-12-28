@@ -910,7 +910,7 @@ Görev planında yazmayan her karar buraya girer. Yeni kayıt **en alta** ekleni
 - **Karar:** Hız: bisiklet 5,4 (Shift 7,8), kaykay 4,6 (Shift 6,6) m/sn; koşu 5,6. Çimde bisiklet yarıya, kaykay dörtte bire iner. Yokuş çıkarken yavaşlar, inerken hızlanır.
 - **Karar:** E biner, F iner. Sürerken bir şeyin yanında E'ye basınca önce inilir, sonra o iş yapılır. Binaya girilmez, merdiven çıkılmaz, zıplanmaz.
 - **Karar:** Bırakılan araç yerinde kalır. 60 saniye sahipsiz ve oyuncudan 70 metreden uzaksa durağına döner.
-- **Karar:** Park etmiş araçlar her oyuncunun kendi ekranındadır, sürülenler herkeste görünür. İki arkadaş aynı duraktaki aynı bisiklete binebilir. Ağ iletisi değişmedi, eski sürümdeki arkadaş bisikletliyi oturur, kaykaycıyı ayakta görür.
+- **Karar:** Her araca tek kişi biner (Batu). Biri binince araç herkesin ekranında duraktan kalkar, inince bıraktığı yerde açılır. İkisi aynı anda alırsa odada önce gelenin olur. Ağ iletisi değişmedi: her ekran, arkadaşın bindiği yere en yakın aracı onun sayar. Odaya sonradan giren, önceden taşınıp bırakılmış araçları durağında görür; eski sürümdeki arkadaş bisikletliyi oturur, kaykaycıyı ayakta görür.
 - **Etkisi:** Z4 (#42), G5; kurye süreleri bisiklete göre henüz ayarlanmadı; `src/karakter/binek.js`, `src/karakter/binek-durus.js`, `src/world/binek-model.js`, `src/game/binek.js` (yeni), `src/karakter/walk.js`, `src/world/durus.js` (33-35), `src/game/multi.js`, `src/game/onfoot.js`, `src/game/roam.js`, `src/game/hud.js`
 ## 2026-12-28 · FASS zemine göre alçaldı, FENS'ten gelen çatılı yol düzleşti (#73)
 - **Kim:** Claude, onaysız; işi #73 istedi
