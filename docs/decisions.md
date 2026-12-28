@@ -1148,6 +1148,7 @@ Görev planında yazmayan her karar buraya girer. Yeni kayıt **en alta** ekleni
 - **Kim:** Batu; ayrıntılar Claude
 - **Karar (Batu):** Egzoz patlaması canlı hesaplanmaz. Oyun açılırken altı kısa ses üretilir, gaz kesilince onlar çalınır.
 - **Neden:** Eski hesap sıfıra çok yaklaşıp hiç sıfırlanmıyordu. İşlemci bu sayılarla çok yavaş çalıştığı için gaz kesildikten birkaç saniye sonra motor sesinin yükü üç katına çıkıyordu.
+- **Karar (Batu):** Patlamanın sıklığı ileride garajdan değiştirilecek (E6, #45). Şimdilik eskisi gibi.
 - **Karar:** Yaklaşık 95 metreden uzaktaki araçların motoru ve yayayken kendi motorumuz hesaplanmaz. Yakındakilerin ses düzeyi değişmedi.
 - **Karar:** Kare gecikirse kendi motorumuzun devri son gidişine göre 0,2 saniye daha ilerler.
 - **Karar:** Hazır motor döngüleri ve daha büyük tampon şimdilik yapılmadı; bu yetmezse sıradaki adım.
