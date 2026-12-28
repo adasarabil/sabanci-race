@@ -74,7 +74,12 @@ for w in W.values():
         foot.append({'p':p,'w':wd,'h':h})
 # B4 yurdunun kuzeydoğu ucundan geçen yol: OSM duvarın dibine çizmiş, uyduda 3 m açıkta
 _yk={(324.9,25.06):(326,25.06),(325.36,18.1):(327.2,18.6),(327.28,14.71):(331,14.6),(337.21,4.59):(339,6.2)}
+# Lojmanların arasındaki yollar: OSM duvarların içinden geçirmiş. İki sıranın arasındaki aralık 3,8 m, geçen yol da dar (docs/raporlar/87-lojmanlar.md)
+_yk|={(165.68,-195.41):(165.34,-194.19),(196.42,-186.87):(196.08,-185.65),(169.1,-102.52):(168.68,-101.17),(198.11,-93.4):(197.69,-92.05)}
 for f in foot:f['p']=[_yk.get((round(float(q[0]),2),round(float(q[1]),2)),q) for q in f['p']]
+f=next(f for f in foot if f['p'][:2]==[(165.34,-194.19),(196.08,-185.65)]);foot.append({**f,'p':f['p'][1:]});f['p']=f['p'][:2];f['w']=2.6
+# dört katlı iki lojmanın dört girişi caddeye bağlanır (uyduda görünüyor, OSM'de çizilmemiş)
+foot+=[{'p':p,'w':3.4,'h':'footway'} for p in([(310.69,-140.23),(298.1,-136.6)],[(317.65,-116.11),(305.5,-112.6)],[(283.42,-207.29),(270.9,-201.17)],[(294.43,-184.73),(284.6,-179.93)])]
 # ana kapının önündeki iki şeridi bağlayan açıklık (OSM'de çizilmemiş, uyduda görünüyor)
 _un=[n for r in roads if r['h']=='unclassified' for n in r['n']];_nn=lambda x,y:min(_un,key=lambda n:math.dist(xy(n),(x,y)))
 roads.append({'id':0,'n':[_nn(-392,-224),_nn(-384,-250)],'w':6,'h':'unclassified','camp':True,'one':True,'name':''})
@@ -196,6 +201,28 @@ for b in blds:
 D1GEC=P_([(255.72,17.47),(251.84,13.3),(261.73,4.08),(265.62,8.25)])
 for b in blds:
     if b['i']==339370491:b['g']=P_([(259.08,25.26),(258.2,21.12),(256.91,18.23),(255.12,15.62),(251.97,12.64),(247.97,10.43),(244.87,9.52),(239.85,9.2),(244.75,-7.42),(258.05,-3.66),(256.65,1.11),(259.22,2.81),(261.6,4.77),(263.77,6.96),(265.7,9.36),(267.37,11.95),(268.78,14.69),(275.95,14.59),(274.45,28.13),(259.36,27.18)])
+# Lojmanlar (docs/raporlar/87-lojmanlar.md). Dört uzun sıra tek kalıp: 10,3 m'lik yarım birimler, aralarında 4,55 m'lik merdiven çekirdekleri. OSM çizgisi yer yer 4 m yandaydı.
+# no:[(balkonlu cephenin başı, yönü (derece), birimlerin boyu, zemin katın kotu)]; aynı sıradaki öbekleri haritada ince bir boyun bağlar, oyunda aradan geçilir (Carpisma)
+LOJS={1050637258:[((218.29,-121.08),-73,(10.3,10.3),33.2),((194.45,-43.09),-73,(12.3,20.6,20.6,10.3),34.6)],1050637259:[((222.81,-200.35),107,(12.05,20.6,10.3),29.9),((207.59,-150.57),107,(10.3,10.6),31.7),((198.75,-121.64),107,(10.3,10.3),32.6)],1050637260:[((155.38,-142.79),-72.8,(10.3,20.6,10.3),28.1)],1050637261:[((171.26,-194.97),-72.9,(10.3,20.6,10.3),25.6)]}
+def lojS(q):
+    (x,y),a,T,_=q;c,s=math.cos(math.radians(a)),math.sin(math.radians(a));A=[];B=[];u=0
+    for i,l in enumerate(T):
+        A+=([(u,1.25),(u+2.86,1.25),(u+2.86,0)] if i else [(u,0)])+([(u+l-2.86,0),(u+l-2.86,1.25),(u+l,1.25)] if i<len(T)-1 else [(u+l,0)]);B+=[(u,15.2),(u+l,15.2)];u+=l
+        if i<len(T)-1:A+=[(u,3.3),(u+4.55,3.3)];B+=[(u,10.4),(u+.78,10.4),(u+.78,13.2),(u+3.77,13.2),(u+3.77,10.4),(u+4.55,10.4)];u+=4.55
+    return P_([(x+c*u-s*v,y+s*u+c*v) for u,v in A+B[::-1]])
+# dört katlı iki lojman: kuzeyden güneye dört blok, komşu bloklar yarım kat (1,6 m) kaçık
+LOJN={549545798:((321.72,-104.54),-106.1,33.9),549545799:((300.42,-174.02),-116,30.9)}
+def lojN(q,p=None):
+    (x,y),a,_=q;c,s=math.cos(math.radians(a)),math.sin(math.radians(a))
+    if p:return P_([(x+c*u-s*v,y+s*u+c*v) for u,v in((p[0],0),(p[1],0),(p[1],11.5),(p[0],11.5))])
+    return P_([(x+c*u-s*v,y+s*u+c*v) for u,v in((0,2.2),(1.5,2.2),(1.5,0),(8.4,0),(8.4,2.2),(10,2.2),(10,3.4),(14.5,3.4),(14.5,2.2),(16.2,2.2),(16.2,0),(23.2,0),(23.2,2.2),(26.5,2.2),(26.5,0),(33.15,0),(33.15,2.2),(34.85,2.2),(34.85,3.4),(39.6,3.4),(39.6,2.2),(41.3,2.2),(41.3,0),(48.2,0),(48.2,2.2),(49.4,2.2),(49.4,10.2),(46.7,10.2),(46.7,11.5),(26.3,11.5),(26.3,9),(23.4,9),(23.4,11.5),(2.8,11.5),(2.8,10.2),(0,10.2))])
+for b in blds:
+    if b['i'] in LOJS:
+        g=[lojS(q) for q in LOJS[b['i']]]
+        for p,q in zip(g,g[1:]):
+            if p.distance(q)>.3:a,c=shapely.shortest_line(p.centroid,q.centroid).coords;g.append(LineString([a,c]).buffer(.15,cap_style='flat'))
+        b['g']=P_(unary_union([k.buffer(.05,join_style='mitre') for k in g]).buffer(-.05,join_style='mitre'))
+    if b['i'] in LOJN:b['g']=lojN(LOJN[b['i']])
 log('kırpılan bina',kirp)
 BU=unary_union([b['g'] for b in blds if b['t']['building']!='roof'])
 # ---------------------------------------------------------------- alanlar
@@ -571,11 +598,18 @@ def yurtLKot():
         for q,k in Q:w=sm(1-(shapely.distance(q,pp)-2.5)/7.5);T+=w*.7*(k-H0)*np.clip((shapely.distance(unary_union([r for r,_ in Q if r is not q]),pp)-8)/14,0,1);G+=w
         H=H+T/np.maximum(G,1)*ym*ob;f=H-H0;log('L yurtların çevresi: %d hücre, %.2f..%.2f m'%((np.abs(f)>.05).sum(),f.min(),f.max()))
     STAIR=[s for s in STAIR if not any(math.dist(s['p'][0][:2],q)<1 for q in((327.3,148),(293.8,149.4),(309.6,34)))] # A5'in kuzeyindeki ve batı ucundaki, B4'ün kuzey girişindeki basamaklar: orası artık yokuş
+def lojKot():
+    """Lojmanların dibi: her öbeğin katı boydan boya aynı kotta, 25 m aralıklı yükseklik verisi ise sıra boyunca 3 m iniyor. Zemin katın üstüne çıkan toprak kat kotuna iner,
+    1,8 m'den aşağıda kalan yükselir; 8 m'de eski zemine döner, yollar yerinde kalır."""
+    global H;sm=lambda t:(lambda q:q*q*(3-2*q))(np.clip(t,0,1));pp=shapely.points(gx,gy);ym=np.full(NY*NX,99.);ym[np.flatnonzero(ok)]=e;ym=np.minimum(ym.reshape(NY,NX),shapely.distance(unary_union([LineString(f['p']).buffer(f['w']/2) for f in foot]),pp));ym=np.clip((ym-1.4)/3.5,0,1);H0=H.copy();T=np.zeros_like(H);G=T.copy()
+    for g,a,b in [(lojS(q),q[3]-1.8,q[3]-.1) for k in LOJS.values() for q in k]+[(lojN(q,p),q[2]+z-1.8,q[2]+z-.1) for q in LOJN.values() for z,p in((3.2,(0,14)),(1.6,(14,37.5)),(0,(37.5,49.4)))]:
+        w=sm(1-(shapely.distance(g,pp)-1.5)/6.5);T+=w*(np.clip(H0,a,b)-H0);G+=w
+    H=H0+T/np.maximum(G,1)*ym;f=H-H0;log('Lojmanların dibi: %d hücre, %.2f..%.2f m'%((np.abs(f)>.05).sum(),f.min(),f.max()))
 def yolDuz():
     """Yana yatan yollar (#23): B12 ile B2'nin ucundan geçen yol iki düzlüğün arasında kalmıştı, öbürü ona inen patika."""
     enineDuz([(165.49,19.25),(164.28,58.25)],[(18,32.77),(22,32.55),(26,31.9),(30,31.1),(34,30.35),(36.5,30)],2,3)
     enineDuz([(137.63,28.77),(164.28,58.25),(181.05,76.78),(203.02,101.08)],[(0,32.35),(3,32.2),(12,31.45),(18,31.35),(25,30.9),(31,30.4),(37,30),(43,29.75),(48,29.8),(52,30.15),(58,30.75),(64,31.2),(70,31.3),(80,31.3),(84,31.7),(89,33.1),(95,34.75)],4.6,5,(339374529,339374530,1420944145))
-STAIR=yayaKot();otoparkKot();fmanKot();umKot();yurtKot();rekKot();slKot();fensKot();fassKot();sunumKot();gosteriKot();sporKot();yurtLKot();yolDuz()
+STAIR=yayaKot();otoparkKot();fmanKot();umKot();yurtKot();rekKot();slKot();fensKot();fassKot();sunumKot();gosteriKot();sporKot();yurtLKot();lojKot();yolDuz()
 for s in STAIR:
     if abs(s['p'][0][0]-59.1)<.5 and abs(s['p'][0][1]+30.3)<.5:s['r']=1 # çimdeki renkli merdiven, src/world/renkli.js çizer
 Hf=lambda x,y:map_coordinates(H,[(np.asarray(y)-Y0)/CELL,(np.asarray(x)-X0)/CELL],order=1,mode='nearest')
