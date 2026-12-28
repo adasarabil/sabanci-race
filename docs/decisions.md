@@ -932,3 +932,14 @@ Görev planında yazmayan her karar buraya girer. Yeni kayıt **en alta** ekleni
 - **Karar:** Revağın önü 4,75 m'de düzlendi, iki yanda zemin duvar dibinde giriş kotuna yaklaştırıldı. Göl yolu ve otopark yerinde.
 - **Karar:** "GÖSTERİ MERKEZİ" yazısı batı duvarından ön kuşağa geçti. Gerçek cephede yazı görünmüyor.
 - **Etkisi:** N13 (#80); `blender/sabanci-gosteri-merkezi.blend`, `src/world/ic/gosteri-merkezi.js`, `src/world/landmarks.js`, `tools/build-map.py` (`gosteriKot`), harita dosyaları
+
+## 2026-12-28 · Spor Merkezi'ne revak eklendi, otopark düzlendi (#81)
+- **Kim:** Claude, onaysız; işi #81 istedi
+- **Karar:** Ayaklı revak binanın önüne eklendi, kapı ve cam cephe eski yerinde kaldı.
+- **Neden:** Görev kapı yerlerinin değişmemesini istiyor. Revağı gerçekteki gibi binanın içinden kesmek kapıyı, spor salonunu ve sahayı 4,7 m geriye iterdi. Bunun bedeli: bina gerçektekinden yaklaşık 5 m uzun.
+- **Karar:** Batıdaki otoparkın bina tarafı en çok 2,6 m yükseldi, önündeki meydan 2,8 m'de düzlendi. Otoparkın batı ucu ve çevre yolları yerinde.
+- **Neden:** Fotoğraflarda bina, meydan ve otopark aynı düzlükte; yükseklik verisi orayı çukur göstermişti.
+- **Karar:** Spor salonunun göle bakan boydan boya camı, fotoğraftaki dörtlü pencerelere bölündü.
+- **Karar:** Ana salonun arka duvarı 3,2 m öne alındı. Saha ve tribün yerinde, çatı bu yüzden daha az uzadı.
+- **Karar:** Eski spor salonu iki katlı bina yerine fotoğraftaki sac hangar oldu, adı aynı kaldı.
+- **Etkisi:** N14 (#81); `blender/spor-merkezi.blend`, `blender/kapali-tenis-kortu.blend`, `src/world/ic/spor-merkezi.js`, `src/world/landmarks.js`, `src/world/ground.js` (`TAS`), `tools/build-map.py` (`sporKot`), `public/m/yaya.z`, harita dosyaları
