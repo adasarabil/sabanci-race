@@ -1160,3 +1160,14 @@ Görev planında yazmayan her karar buraya girer. Yeni kayıt **en alta** ekleni
 - **Karar:** Oyunun malzeme listesine koyu yeşil boya (`Boya_yesil`) eklendi.
 - **Neden:** Marangozhane'nin kapıları yeşil, listede yalnız çalı yeşili vardı.
 - **Etkisi:** N25 (#92); `blender/` altında beş dosya, `src/world/landmarks.js` (`rotunda`), `src/world/buildings.js`, `src/world/spots.js`, `src/world/props.js`, `src/world/bina-oku.js`, `tools/build-map.py` (`SERVIS`, `isletmeKot`), harita dosyaları, `public/m/yaya.z`
+
+## 2026-12-28 · Motor sesi hafifledi, egzoz patlaması hazır sesten çalıyor (#225)
+- **Kim:** Batu; ayrıntılar Claude
+- **Karar (Batu):** Egzoz patlaması canlı hesaplanmaz. Oyun açılırken altı kısa ses üretilir, gaz kesilince onlar çalınır.
+- **Neden:** Eski hesap sıfıra çok yaklaşıp hiç sıfırlanmıyordu. İşlemci bu sayılarla çok yavaş çalıştığı için gaz kesildikten birkaç saniye sonra motor sesinin yükü üç katına çıkıyordu.
+- **Karar (Batu):** Patlamanın sıklığı ileride garajdan değiştirilecek (E6, #45). Şimdilik eskisi gibi.
+- **Karar:** Yaklaşık 95 metreden uzaktaki araçların motoru ve yayayken kendi motorumuz hesaplanmaz. Yakındakilerin ses düzeyi değişmedi.
+- **Karar:** Kare gecikirse kendi motorumuzun devri son gidişine göre 0,2 saniye daha ilerler.
+- **Karar:** Hazır motor döngüleri ve daha büyük tampon şimdilik yapılmadı.
+- **Neden:** Yarışta bilgisayar yoğunken 9 saniyede eski ses 72 ve 26 kez koptu, yenisi iki turda da hiç kopmadı. Büyük tampon sesi geciktirirdi.
+- **Etkisi:** S3 (#225); `src/ses/motor-ses.js`, `src/ses/audio.js`, `tools/test-motor.mjs` (yeni)
