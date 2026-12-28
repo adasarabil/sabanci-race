@@ -72,6 +72,9 @@ for w in W.values():
         p=[xy(n) for n in ids];wd=FW[h]
         if h=='footway' and CAMP.contains(Point(p[0])) and LineString(p).length>90:wd=4.6
         foot.append({'p':p,'w':wd,'h':h})
+# B4 yurdunun kuzeydoğu ucundan geçen yol: OSM duvarın dibine çizmiş, uyduda 3 m açıkta
+_yk={(324.9,25.06):(326,25.06),(325.36,18.1):(327.2,18.6),(327.28,14.71):(331,14.6),(337.21,4.59):(339,6.2)}
+for f in foot:f['p']=[_yk.get((round(float(q[0]),2),round(float(q[1]),2)),q) for q in f['p']]
 # ana kapının önündeki iki şeridi bağlayan açıklık (OSM'de çizilmemiş, uyduda görünüyor)
 _un=[n for r in roads if r['h']=='unclassified' for n in r['n']];_nn=lambda x,y:min(_un,key=lambda n:math.dist(xy(n),(x,y)))
 roads.append({'id':0,'n':[_nn(-392,-224),_nn(-384,-250)],'w':6,'h':'unclassified','camp':True,'one':True,'name':''})
@@ -185,6 +188,10 @@ def yurtL(i):
     return P_([(x+c*u-g*s*v,y+s*u+g*c*v) for u,v in(((-1.25,-1.25),(3.5,-1.25),(4.35,0),(38.1,0),(38.1,4),(41.5,4),(41.5,9.7),(17.2,9.7),(9.7,15.7),(9.7,31.8),(4,31.8),(4,28.3),(0,28.3),(0,4.6),(-1.25,4.2)) if i in YURTA else ((-1.9,-0.2),(2.65,-2.2),(4,0),(41.3,0),(41.3,4),(44.7,4),(44.7,9.7),(17.2,9.7),(9.7,15.7),(9.7,34.5),(4,34.5),(4,31),(0,31),(0,3.6)))])
 for b in blds:
     if b['i'] in YURTL:b['g']=yurtL(b['i'])
+# Tuğla yurtlar B3 ve B4: iki kanat, köşe holü, kuleler (uydudaki kiremit izi ve Street View, docs/raporlar/85-tugla-yurtlar.md). Kanatları bağlayan geçitlerin altı açık, tabana girmez.
+YURTT={339374534:([(259.44,-12.15),(248.91,-15.33),(258.07,-45.68),(258.36,-45.59),(259.05,-47.89),(264.3,-46.31),(262.49,-48.71),(266.8,-52.59),(268.07,-51.18),(269.71,-52.65),(266.03,-56.74),(274.2,-64.1),(302.37,-32.81),(294.2,-25.45),(274.36,-47.48),(268.6,-42.5)],36.5),339374533:([(285.5,17),(313.93,18.94),(319.6,14.6),(325.22,8.83),(300.13,-19.04),(308.3,-26.4),(336.27,4.66),(328.1,12.02),(328.63,12.62),(324.17,16.63),(321.2,19.4),(323.6,20.5),(323.6,31.3),(317.9,31),(317.9,30.2),(284.75,27.97)],((285.5,17),3.9,1,(36.6,.008,.035)))}
+for b in blds:
+    if b['i'] in YURTT:b['g']=P_(YURTT[b['i']][0])
 log('kırpılan bina',kirp)
 BU=unary_union([b['g'] for b in blds if b['t']['building']!='roof'])
 # ---------------------------------------------------------------- alanlar
@@ -554,12 +561,12 @@ def yurtLKot():
     İki yurdun arasındaki dar geçitlerde zemin yerinde bırakılır (yoksa yol yana yatar); yollar ve öbür binaların dibi de öyle."""
     global H,STAIR;sm=lambda t:(lambda q:q*q*(3-2*q))(np.clip(t,0,1));pp=shapely.points(gx,gy)
     ym=np.full(NY*NX,99.);ym[np.flatnonzero(ok)]=e;ym=np.clip((ym.reshape(NY,NX)-1.2)/5,0,1)
-    for K in(YURTA,YURTB):
-        H0=H.copy();T=np.zeros_like(H);G=T.copy();Q=[(b['g'],yurtLK(K[b['i']])) for b in blds if b['i'] in K]
+    for K in(YURTA,YURTB,YURTT):
+        H0=H.copy();T=np.zeros_like(H);G=T.copy();Q=[(b['g'],yurtLK(K[b['i']]) if K is not YURTT else (lambda k:yurtLK(k) if isinstance(k,tuple) else k)(YURTT[b['i']][1])) for b in blds if b['i'] in K]
         ob=np.clip(shapely.distance(unary_union([b['g'] for b in blds if b['i'] not in K and any(b['g'].distance(q)<25 for q,_ in Q)]+[p for p in parks if any(p.distance(q)<25 for q,_ in Q)]),pp)/6,0,1)
         for q,k in Q:w=sm(1-(shapely.distance(q,pp)-2.5)/7.5);T+=w*.7*(k-H0)*np.clip((shapely.distance(unary_union([r for r,_ in Q if r is not q]),pp)-8)/14,0,1);G+=w
         H=H+T/np.maximum(G,1)*ym*ob;f=H-H0;log('L yurtların çevresi: %d hücre, %.2f..%.2f m'%((np.abs(f)>.05).sum(),f.min(),f.max()))
-    STAIR=[s for s in STAIR if not any(math.dist(s['p'][0][:2],q)<1 for q in((327.3,148),(293.8,149.4)))] # A5'in kuzeyindeki ve batı ucundaki basamaklar: orası artık yokuş
+    STAIR=[s for s in STAIR if not any(math.dist(s['p'][0][:2],q)<1 for q in((327.3,148),(293.8,149.4),(309.6,34)))] # A5'in kuzeyindeki ve batı ucundaki, B4'ün kuzey girişindeki basamaklar: orası artık yokuş
 def yolDuz():
     """Yana yatan yollar (#23): B12 ile B2'nin ucundan geçen yol iki düzlüğün arasında kalmıştı, öbürü ona inen patika."""
     enineDuz([(165.49,19.25),(164.28,58.25)],[(18,32.77),(22,32.55),(26,31.9),(30,31.1),(34,30.35),(36.5,30)],2,3)
