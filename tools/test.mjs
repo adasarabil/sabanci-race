@@ -8,6 +8,7 @@ import {girdiTest} from './test-girdi.mjs';
 import {cekisTest} from './test-cekis.mjs';
 import {aynaTest} from './test-ayna.mjs';
 import {yikimTest} from './test-yikim.mjs';
+import {motorTest} from './test-motor.mjs';
 import {savrulmaTest} from './test-savrulma.mjs';
 import {parcacikTest} from './test-parcacik.mjs';
 import {execFile} from 'node:child_process';
@@ -306,7 +307,7 @@ const {Car,Colliders,SPECS,carVsCar,oyuncuCekisi}=await import('../src/car/physi
 const {ODUL,hafta,isle,kalan:kalanH,secim,tarih}=await import('../src/hafta.js'),{konusmalar,serpistir}=await import('../src/ses/music.js');
 const DUZ={surface:(x,z,h,o)=>{o.y=0;o.m=0;return o}},H=1/240,arac=(k,x,z=0,psi=0)=>{const c=new Car(SPECS[k],DUZ);c.place(x,z,psi);return c};
 
-girdiTest(ok,{Car,SPECS});cekisTest(ok,{Car,SPECS,oyuncuCekisi});savrulmaTest(ok,{Car,SPECS,oyuncuCekisi});await yikimTest(ok,{Car,SPECS,Colliders});
+girdiTest(ok,{Car,SPECS});cekisTest(ok,{Car,SPECS,oyuncuCekisi});savrulmaTest(ok,{Car,SPECS,oyuncuCekisi});await yikimTest(ok,{Car,SPECS,Colliders});await motorTest(ok);
 await parcacikTest(ok,{Car,Colliders,SPECS,carVsCar});
 console.log('İtme ve hasar');
 {const it=(x,hb,gaz,v=0)=>{const a=arac('sahmeran',x),b=arac('i20',0);a.vx=v;b.in.hb=hb;for(let i=0;i<960;i++){a.in.thr=gaz;a.step(H);b.step(H);carVsCar(a,b)}return b.x},bos=it(-4.4,0,1),fren=it(-4.4,1,1),az=it(-4.4,0,.25),vur=it(-6,1,0,10);
