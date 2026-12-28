@@ -1096,3 +1096,13 @@ Görev planında yazmayan her karar buraya girer. Yeni kayıt **en alta** ekleni
 - **Karar:** Göbeğin doğusundaki çatalda yan yollar, asfaltları ayrılana kadar ana yolun kotunda kalır.
 - **Neden:** Göle inen yol erken alçalıp ana yolu yana yatırıyordu.
 - **Etkisi:** D9 (#228); `tools/build-map.py` (`GOB`, `gobekKot`), harita dosyaları
+
+## 2026-12-28 · Kütüphane FASS'ın alt katıyla aynı kotta, bina 2,3 m yükseldi
+- **Kim:** Claude, onaysız; aynı seviyeyi Batu istedi (#229)
+- **Karar:** Ortak kot 17,30 m. FASS yerinde kaldı, kütüphane, önündeki meydan ve Coffy ona yükseldi.
+- **Neden:** FASS'ın iki katı ve FENS'e giden yol zaten bu kota göre kurulu (#73). Kütüphanenin kapısı 0,8 m gömülüydü.
+- **Karar:** Kütüphanenin güneyi, kuzeybatısı ve göl tarafı bir kat aşağıda kaldı, yalnız doğusu düzlendi.
+- **Neden:** Fotoğraflarda alt kat o yönlerde açıkta. "Binanın tamamı" katın kendisi olarak anlaşıldı.
+- **Karar:** Starbucks'ın önü tek düzgün eğim, düz değil.
+- **Neden:** Doğudaki yol 1,2 m yukarıda ve gerçekte de meydan oraya yükseliyor.
+- **Etkisi:** D10 (#229), N3 (#70), N2 (#65); `tools/build-map.py` (`BMF`, `bilgiKot`, `starbucksKot`, `fassKot`), harita dosyaları, `blender/bilgi-merkezi.blend`, `blender/coffy.blend`, `src/world/ic/bilgi-merkezi.js`, `src/world/ic/ortak.js`, `src/world/spots.js`, `public/m/yaya.z`
