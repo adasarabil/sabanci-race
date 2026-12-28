@@ -34,12 +34,14 @@ export function buildLambalar(scene,m,G,col,{walk,yikim,mat,rooms}){
   const dolu=(x,y,r)=>{const z=-y,C=col.C,I=Math.floor(x/C),J=Math.floor(z/C);for(let i=I-1;i<=I+1;i++)for(let j=J-1;j<=J+1;j++)for(const o of col.h.get(i*7919+j)||[])if(o.s?segDist(x,z,[o.a,o.b],[o.c,o.d])<r:Math.hypot(o.x-x,o.z-z)<r+o.r)return true;return false};
   /** yer boş mu. tas: meydanın taş zemini de olur */
   const bos=(x,y,r,tas)=>{for(const[u,v]of[[0,0],[r,0],[-r,0],[0,r],[0,-r]])if(G.c(x+u,-y-v)&(tas?1|8|16|32|64|128:1|2|8|16|32|64|128))return false;return G.dA(x,-y)>.7&&!dolu(x,y,r+.25)&&!yarisa(x,y)};
+  /** çatılı yolun altı: iki sütunun arasına ya da çaprazına yakın yer */
+  const catili=(x,y)=>(col.gecit||[]).some(S=>S.some((a,i)=>S.some((b,j)=>j>i&&Math.hypot(a[0]-b[0],a[1]-b[1])<7&&segDist(x,y,a,b)<1.3)));
   // --- otoparklar: kenarda, içeri bakan direkler
   for(const P of m.parking){const Q=[...P,P[0]];walk(Q,6,(x,y,ux,uy)=>{const s=inPoly(x-uy*2,y+ux*2,P)?1:-1,px=x+uy*s*.9,py=y-ux*s*.9;if(yakin(L,px,py,26)||!bos(px,py,.3))return;L.push([px,py,Math.atan2(ux*s,-uy*s)])})}
   // --- kampüsün yaya yolları ve merdivenleri: küre lambalar, bir solda bir sağda
   const Y=[],B=[],ayak=(x,y)=>m.foot.some(f=>f.p.some((p,i)=>i&&segDist(x,y,f.p[i-1],p)<f.w/2+.3));let sira=0;
   for(const f of m.foot){let sd=1;walk(f.p,3,(x,y,ux,uy,s)=>{if(s<2||yakin(Y,x,y,16)||yakin(L,x,y,11))return;
-    for(const tas of[false,true])for(const k of[sd,-sd]){const o=(f.w/2+.65)*k,px=x-uy*o,py=y+ux*o;if(!bos(px,py,.25,tas)||tas&&(ayak(px,py)||TAS.some(q=>inPoly(px,py,q))))continue; // geçitlerin altına lamba konmaz
+    for(const tas of[false,true])for(const k of[sd,-sd]){const o=(f.w/2+.65)*k,px=x-uy*o,py=y+ux*o;if(!bos(px,py,.25,tas)||catili(px,py)||tas&&(ayak(px,py)||TAS.some(q=>inPoly(px,py,q))))continue; // geçitlerin altına lamba konmaz
      Y.push([px,py]);sd=-k;
       // her üç lambadan birinin yanında yola bakan bank ve çöp kutusu
       if(f.k!=='steps'&&sira++%3===0){const e=(f.w/2+.75)*k,bx=x+ux*2.3-uy*e,by=y+uy*2.3+ux*e,cx=x-ux*.9-uy*e,cy=y-uy*.9+ux*e;if(bos(bx,by,.95)&&Math.abs(G.h(bx+ux*.8,-by-uy*.8)-G.h(bx-ux*.8,-by+uy*.8))<.22)B.push([bx,by,Math.atan2(uy,ux)+(k>0?0:Math.PI),bos(cx,cy,.3)?[cx,cy]:null])}
