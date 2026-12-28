@@ -890,3 +890,10 @@ Görev planında yazmayan her karar buraya girer. Yeni kayıt **en alta** ekleni
 - **Karar:** Revağın içine, fotoğrafta görünmeyen iki kot arasına merdiven kondu.
 - **Karar:** "FENS" yazısı gerçek binada yok, oyunda bulunabilsin diye kaldı.
 - **Etkisi:** N5 (#72), N6 (#73), N15 (#82), M3 (#31); `blender/fens.blend`, `tools/build-map.py` (`fensKot`), `src/world/ground.js` (`TAS`), harita dosyaları
+
+## 2026-12-28 · FASS zemine göre alçaldı, FENS'ten gelen çatılı yol düzleşti (#73)
+- **Kim:** Claude, onaysız; işi #73 istedi
+- **Karar:** Çatı kenarı 36,9 yerine 33,7 m. Kat yükseklikleri gerçekteki gibi ve FENS ile aynı; bina, batısındaki ve kuzeyindeki zemine oturacak kadar alçaltıldı.
+- **Neden:** Eski yükseklikte kalsaydı batı revağı 10 m yüksek olurdu. Batıdaki zemini yükseltmek ise Bilgi Merkezi'ni (#70) de değiştirirdi.
+- **Karar:** Çatılı yol FASS-FENS (`catili-yol-fass-fens`) düz oldu, altındaki zemin 23 m'ye dolduruldu. Modeline dokunulmadı, ayrıntısı #82'nin işi.
+- **Etkisi:** N6 (#73), N15 (#82), M3 (#31); `blender/fass.blend`, `blender/catili-yol-fass-fens.blend`, `tools/build-map.py` (`fassKot`), `src/world/ground.js` (`TAS`), harita dosyaları, `public/m/yaya.z`
