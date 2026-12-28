@@ -1062,3 +1062,11 @@ Görev planında yazmayan her karar buraya girer. Yeni kayıt **en alta** ekleni
 - **Karar:** Çizgili ahşap sundurma kalktı, yerine camlı kış bahçesi ve ahşap teras geldi. Teras masaları yeni terasa taşındı.
 - **Neden:** Fotoğraflarda ve uyduda böyle.
 - **Etkisi:** N24 (#91); `blender/sucool.blend`, `src/world/kiosks.js` (`COOL`, `sucoolCevre`), `src/world/spots.js`, `src/world/bina-oku.js`, `tools/build-map.py` (`COO`, `DUZB`, `sucoolKot`), harita dosyaları
+
+## 2026-12-28 · Üniversite Merkezi'nin batı geçidi açıldı, dükkânlar içeri alındı
+- **Kim:** Claude, onaysız; geri çekmeyi #227 istedi
+- **Karar:** Yalnız boşluğun arkası değil, binanın bütün batı yüzü 7,9 m geri çekildi. Şok Market, Akbank ve koridor da o kadar içeri girdi; Şok Market koridora 3,5 m yaklaştı.
+- **Neden:** Gerçekte orada boydan boya sütunlu bir geçit var. Oyunda kapalıydı, çünkü arkasında dükkânlar duruyordu.
+- **Karar:** Taş duvarın batı ucu 3,4 m uzadı, boşluk 3,3 m batıya kaydı.
+- **Neden:** Uyduda böyle. Eski yerinde boşluğun yarısı iç duvara bakardı.
+- **Etkisi:** N28 (#227), N4 (#71); `blender/universite-merkezi-2.blend`, `src/world/ic/uc-kuzey.js`, `tools/build-map.py` (`UMREV`, `umGecitKot`), `public/m/yaya.z`, harita dosyaları. `blender/oyun/universite-merkezi-2.z` silindi, kapalı sundurma farkına gerek kalmadı
