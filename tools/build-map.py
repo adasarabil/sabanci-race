@@ -502,11 +502,23 @@ def fassKot():
     log('FASS çevresi: %d hücre, %.2f..%.2f m'%((np.abs(f)>.05).sum(),f.min(),f.max()))
     P2=lambda q,h:[round(float(o[0]+U[0]*(LA-q)+V[0]*(LB-2.25)),2),round(float(o[1]+U[1]*(LA-q)+V[1]*(LB-2.25)),2),round(h,2)] # revağın içindeki merdiven
     STAIR.append({'w':1.8,'d':2,'p':[P2(8.6,UST),P2(5.7,UST)]});STAIR.append({'w':1.8,'p':[P2(16.4,ALT),P2(8.6,UST)]})
+def sunumKot():
+    """SUNUM'un batısı (Street View, docs/raporlar/79-sunum.md): camın önü ve kuzeyden gelen yol salonla aynı düzlükte, batı kaldırımından geniş merdivenle çıkılır.
+    Yükseklik verisi burayı güneye tek yokuş yapmıştı. Güneydeki istinat duvarı ve çalılık binanın dosyasında."""
+    global H,STAIR;UST,ALT=24.1,20.7;sm=lambda t:(lambda q:q*q*(3-2*q))(np.clip(t,0,1));pp=shapely.points(gx,gy);H0=H.copy()
+    ym=np.full(NY*NX,99.);ym[np.flatnonzero(ok)]=e;ym=np.clip((ym.reshape(NY,NX)-1.2)/4,0,1)
+    for q,z,l in(([(45.5,-191.5),(50,-189.5),(57,-190.5),(66,-192),(84,-200),(84,-250),(72,-252),(61,-251.5),(57,-245.5),(54,-237),(49.4,-232),(49.8,-219.6),(49.7,-212),(47,-203),(43.6,-192.5)],UST,7),):
+        H=H+(z-H)*sm(1-shapely.distance(Polygon(q),pp)/l)*ym
+    A_,B_=np.array([44.,-223.6]),np.array([50.3,-224.9]);L=np.hypot(*(B_-A_));u=(B_-A_)/L;a=(gx-A_[0])*u[0]+(gy-A_[1])*u[1];b=-(gx-A_[0])*u[1]+(gy-A_[1])*u[0]
+    # merdivenin altı basamakların altında kalır; dibi bir hücre boyunca düz
+    k=sm((7.4-np.abs(b))/1.8)*sm((a+2.6)/2.4)*(a<L+1.5);H=H+(np.where(a>L,UST,np.interp(a,[1.6,L],[ALT,UST-.12]))-H)*k
+    STAIR=[s for s in STAIR if not(38<s['p'][0][0]<54 and -230<s['p'][0][1]<-223)]+[{'w':11,'p':[[*map(float,A_),ALT],[*map(float,B_),UST]]},{'w':11,'d':2,'p':[[*map(float,B_),UST],[*(round(float(v),2) for v in B_+u*2.4),UST]]}] # sondaki taş, ızgaranın yuvarladığı üst ağzı örter
+    f=H-H0;log('SUNUM çevresi: %d hücre, %.2f..%.2f m'%((np.abs(f)>.05).sum(),f.min(),f.max()))
 def yolDuz():
     """Yana yatan yollar (#23): B12 ile B2'nin ucundan geçen yol iki düzlüğün arasında kalmıştı, öbürü ona inen patika."""
     enineDuz([(165.49,19.25),(164.28,58.25)],[(18,32.77),(22,32.55),(26,31.9),(30,31.1),(34,30.35),(36.5,30)],2,3)
     enineDuz([(137.63,28.77),(164.28,58.25),(181.05,76.78),(203.02,101.08)],[(0,32.35),(3,32.2),(12,31.45),(18,31.35),(25,30.9),(31,30.4),(37,30),(43,29.75),(48,29.8),(52,30.15),(58,30.75),(64,31.2),(70,31.3),(80,31.3),(84,31.7),(89,33.1),(95,34.75)],4.6,5,(339374529,339374530,1420944145))
-STAIR=yayaKot();otoparkKot();fmanKot();umKot();yurtKot();rekKot();slKot();fensKot();fassKot();yolDuz()
+STAIR=yayaKot();otoparkKot();fmanKot();umKot();yurtKot();rekKot();slKot();fensKot();fassKot();sunumKot();yolDuz()
 for s in STAIR:
     if abs(s['p'][0][0]-59.1)<.5 and abs(s['p'][0][1]+30.3)<.5:s['r']=1 # çimdeki renkli merdiven, src/world/renkli.js çizer
 Hf=lambda x,y:map_coordinates(H,[(np.asarray(y)-Y0)/CELL,(np.asarray(x)-X0)/CELL],order=1,mode='nearest')
