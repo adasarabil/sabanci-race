@@ -998,3 +998,12 @@ Görev planında yazmayan her karar buraya girer. Yeni kayıt **en alta** ekleni
 - **Karar:** Dört katlıların dört girişinden caddeye taş yol eklendi.
 - **Neden:** Uyduda görünüyor, OSM'de çizilmemiş.
 - **Etkisi:** N20 (#87); `blender/lojman-1.blend` … `lojman-6.blend`, `tools/build-map.py` (`LOJS`, `LOJN`, `lojKot`), `public/m/yaya.z`, harita dosyaları
+
+## 2026-12-28 · B13 ve Lojman H: çukur açılmadı, H'nin girişi güneye kondu
+- **Kim:** Claude, onaysız; işi #88 istedi
+- **Karar:** B13'ün çevresindeki ışık çukuru yapılmadı, toprak duvara dayandı. Çukuru kapatan parmaklık güneyde duruyor.
+- **Neden:** Zemin 2 m'lik karelerden kurulu, 1,9 m enindeki dik kenarlı çukuru taşımıyor.
+- **Karar:** H'nin girişi güney yüzün ortasındaki girintiye kondu.
+- **Neden:** Fotoğrafların hiçbirinde görünmüyor; kuzey ve batıda olmadığı kesin, uyduda yaya yolu güneye çıkıyor.
+- **Karar:** İki binanın arasına uyduda görünen beton yollar eklendi.
+- **Etkisi:** N21 (#88); `blender/yurt-b13.blend`, `blender/lojman-h.blend`, `tools/build-map.py` (`DUZB`), `public/m/yaya.z`, harita dosyaları
