@@ -1017,3 +1017,13 @@ Görev planında yazmayan her karar buraya girer. Yeni kayıt **en alta** ekleni
 - **Karar:** Binanın doğusundaki taş kaplama kaldırıldı, çim duvara dayanıyor.
 - **Neden:** Fotoğrafta taş yok.
 - **Etkisi:** N23 (#90); `blender/d2-saglik-merkezi.blend`, `tools/build-map.py` (`DUZB`, `D2X`, `d2Kot`), `src/world/ic/medline.js`, `src/world/spots.js`, `src/world/landmarks.js`, `public/m/yaya.z`, harita dosyaları
+
+## 2026-12-28 · Kreş: taban uydudan, bina düz setin üstünde
+- **Kim:** Claude, onaysız; işi #90 istedi
+- **Karar:** Taban OSM'den değil uydudaki yaylardan çizildi, güneybatı ucu 10 m kısaldı.
+- **Neden:** Uyduda bina orada bitiyor.
+- **Karar:** Zemin kotu 34,6 m. Ana kapı kuzeyde, önünde taş meydan var.
+- **Neden:** Fotoğraflar 34,6 ile 35,5 arasını veriyor; küçük olanı otoparkla aynı düzlükte kalıyor.
+- **Karar:** Bahçeye bakan yüz camlı sınıf kapılarıyla kuruldu.
+- **Neden:** Fotoğrafı yok, tahmin.
+- **Etkisi:** N23 (#90); `blender/kres.blend`, `tools/build-map.py` (`KRES`, `DUZB`, `kresKot`), harita dosyaları
