@@ -324,6 +324,14 @@ def row(ix,vx,b):
     for i,v in zip(ix,vx):rows.append(nr);cols.append(i);vals.append(v)
     rhs.append(b);nr+=1
 for i in range(n):row([i],[.10],.10*Z[i])
+GOB=(-188.77,87.33,8.4) # göbek: ortası ve kotu. Adası, halka yolu ve kaldırımı düz (Street View); bağlanan yollar 31 m'den sonra kendi eğimine geçer
+for i in np.flatnonzero(np.hypot(PXa[:,0]-GOB[0],PXa[:,1]-GOB[1])<31):row([i],[40],40*GOB[2])
+# göbeğin doğusundaki çatal: yan yol, asfaltı ana yoldan ayrılana kadar onun kotunda kalır (yoksa ana yolun yarısı göle doğru yatar)
+_a=next(r for r in chains if r['w']>9 and LineString(r['p']).distance(Point(-134.3,104.6))<.5);_l=LineString(_a['q'][:40] if math.dist(_a['q'][0],GOB[:2])<40 else _a['q'][-40:]);_k=_a['k'][:40] if math.dist(_a['q'][0],GOB[:2])<40 else _a['k'][-40:];_s=np.r_[0,np.cumsum(np.hypot(*np.diff(np.array(_l.coords),axis=0).T))]
+for r in chains:
+    if r is _a:continue
+    for i,q in zip(r['k'],r['q']):
+        if -152<q[0]<-112 and 92<q[1]<126 and i not in _k and _l.distance(Point(*q))<(r['w']+_a['w'])/2+1:v=_l.project(Point(*q));j=min(int(np.searchsorted(_s,v,'right'))-1,len(_k)-2);t=(v-_s[j])/(_s[j+1]-_s[j]);row([i,_k[j],_k[j+1]],[20,-20*(1-t),-20*t],0)
 for r in chains:
     k=r['k'];sm=3.2 if r['h']!='track' else 1.2
     for a,b,c in zip(k,k[1:],k[2:]):row([a,b,c],[sm,-2*sm,sm],0)
@@ -628,6 +636,14 @@ def sucoolKot():
     F=4.14;L=[(*COO(-3.8,v),F,*COO(14.8,v),F) for v in(-5,-8,-11,-14,-17,-18.4)]+[(*COO(-1.6,v),F+.02,*COO(2.2,v),F+.02) for v in(-1,3.6)]
     f=zemOrt(Polygon([COO(*q) for q in((-9,-24.5),(18.5,-24.5),(20,-10),(20,-4.6),(2.39,-4.6),(2.39,8),(-7,8))]),unary_union([LineString(f['p']).buffer(f['w']/2+.3) for f in foot]+[buf(r).buffer(2.6) for r in hard]),L)
     log('SuCool terası: %d hücre, %.2f..%.2f m'%((np.abs(f)>.05).sum(),f.min(),f.max()))
+def gobekKot():
+    """Göbek dümdüzdür (Street View, docs/raporlar/228-gobek.md); yükseklik verisi göle doğru 3 m eğmişti. Kaldırımın dış kenarından sonra zemin 20 m içinde, göl tarafında kıyıya kadar eski yerine iner."""
+    global H;r=np.hypot(gx-GOB[0],gy-GOB[1]);k=r<60;pp=shapely.points(gx[k],gy[k]);r=r[k];ds=shapely.distance(WU,pp);ym=np.full(NY*NX,99.);ym[np.flatnonzero(ok)]=e;ym=ym.reshape(NY,NX)[k]
+    by=1-(1-np.clip((ym-1.2)/3.5,0,1))*np.clip((r-27.4-ym)/2,0,1) # başka bir yolun dibinde o yolun kotu geçerli
+    w=np.where(r<=31,1,np.clip(1-(r-31)/np.minimum(20,r-31+ds+1e-6),0,1)*np.where(ds>0,1,0)*by);f=(GOB[2]-H[k])*w;H[k]+=f
+    # göl kıyısı doğudan gelen yolun bir yanını aşağı çekiyordu: asfalt kendi kotuna döner, eğim kaldırımdan sonra başlar
+    y_=np.full(NY*NX,0.);y_[np.flatnonzero(ok)]=RH;y_=y_.reshape(NY,NX);r=np.hypot(gx-GOB[0],gy-GOB[1]);ym=np.full(NY*NX,99.);ym[np.flatnonzero(ok)]=e;ym=ym.reshape(NY,NX);w=np.clip((r-30)/3,0,1)*np.clip((95-r)/10,0,1)*np.clip(1-(ym-2.6)/3,0,1)*(gx>-170)*(gy>70)
+    b=(y_-H)*w;H=H+b;log('göbeğin doğusundaki yol: %.2f..%.2f m'%(b.min(),b.max()));log('göbek: %d hücre, %.2f..%.2f m, kot %.2f'%((np.abs(f)>.05).sum(),f.min(),f.max(),GOB[2]))
 def umGecitKot():
     """Üniversite Merkezi'nin batısındaki sütunlu geçit enine düzdür: her yerde yanındaki taş yolun kotunda, kuzeyden güneye 1 m kadar yükselir (docs/raporlar/71-universite-merkezi.md)."""
     t=np.arange(0,36.1,2.);z=np.array([float(map_coordinates(H,[[(UMB(k,-1)[1]-Y0)/CELL],[(UMB(k,-1)[0]-X0)/CELL]],order=1)[0]) for k in t]);z=np.interp(t,*np.array([(0,z[0]),(12,z[6]),(36,z[18])]).T)
@@ -709,7 +725,7 @@ def yolDuz():
     enineDuz([(165.49,19.25),(164.28,58.25)],[(18,32.77),(22,32.55),(26,31.9),(30,31.1),(34,30.35),(36.5,30)],2,3)
     enineDuz([(137.63,28.77),(164.28,58.25),(181.05,76.78),(203.02,101.08)],[(0,32.35),(3,32.2),(12,31.45),(18,31.35),(25,30.9),(31,30.4),(37,30),(43,29.75),(48,29.8),(52,30.15),(58,30.75),(64,31.2),(70,31.3),(80,31.3),(84,31.7),(89,33.1),(95,34.75)],4.6,5,(339374529,339374530,1420944145))
     enineDuz([(264,-255.2),(274.3,-255.2),(275.2,-250)],[(0,26.77),(4,27.05),(8,27.4),(10.3,27.65),(15.5,28.05)],2,3);enineDuz([(246,-250),(289.4,-250)],[(20,27.2),(26,27.6),(29,28.05),(34,28.8),(38,29.3),(43.4,29.6)],2,3) # B13 ile H'nin arası
-STAIR=yayaKot();otoparkKot();fmanKot();umKot();yurtKot();rekKot();slKot();fensKot();fassKot();sunumKot();gosteriKot();sporKot();yurtLKot();lojKot();d2Kot();kresKot();rektorEviKot();susamKot();sucoolKot();umGecitKot();yolDuz()
+STAIR=yayaKot();otoparkKot();fmanKot();umKot();yurtKot();rekKot();slKot();fensKot();fassKot();sunumKot();gosteriKot();sporKot();yurtLKot();lojKot();d2Kot();kresKot();rektorEviKot();susamKot();sucoolKot();umGecitKot();gobekKot();yolDuz()
 for s in STAIR:
     if abs(s['p'][0][0]-59.1)<.5 and abs(s['p'][0][1]+30.3)<.5:s['r']=1 # çimdeki renkli merdiven, src/world/renkli.js çizer
 Hf=lambda x,y:map_coordinates(H,[(np.asarray(y)-Y0)/CELL,(np.asarray(x)-X0)/CELL],order=1,mode='nearest')
