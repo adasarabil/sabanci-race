@@ -1,3 +1,4 @@
+import {logo} from '../marka.js';
 // Ana menünün iskeleti: açılışta dört mod, mod seçilince sol panel (seçimler) ve sağ panel (araba).
 // data-m: öğe hangi ekranlarda görünür (anamenu.js açar, kapatır). ui.js kurulurken okuduğu için oyunun başka dosyasını import etmez
 import {PHONE} from '../device.js';
@@ -12,7 +13,7 @@ export const MODLAR=[
  ['hayat','Kampüs hayatı','Öğrenciliğin kampüste baştan başlıyor.'],
  ['sandbox','Sandbox','Bütün kampüs açık, istediğin gibi gez.']];
 export const menuHtml=(seg,keys)=>`<section id="menu" data-e="ana" hidden>
-<div id="ana" data-m="ana"><header><div><h1>SABANCI RACE</h1><p class="sub">Tuzla kampüsü ve çevresi, gerçek ölçülerle.</p></div></header>
+<div id="ana" data-m="ana"><header><div><h1 class="logo">${logo('mk-menu')}</h1><p class="sub">Tuzla kampüsü ve çevresi, gerçek ölçülerle.</p></div></header>
  <div id="oner" class="panel" hidden></div>
  <div id="mK">${MODLAR.map(([k,n,t])=>`<button class="kart" data-git="${k}"${k==='hayat'&&!HAYAT?' disabled':''}><i class="g-${k}"></i><b>${n}</b><span>${k==='hayat'&&!HAYAT?'Yakında':t}</span></button>`).join('')}</div>
  <button id="krE">Karakteri düzenle</button>

@@ -852,6 +852,11 @@ Görev planında yazmayan her karar buraya girer. Yeni kayıt **en alta** ekleni
 - **Neden:** #121'in notu "para, hikâye ve görev yok" diyor, para sınırsızken "birinciye 200 ₺" teklifi boşa düşüyordu.
 - **Etkisi:** Z5 (#121), A7 (#180); `src/game/modkayit.js` (`havaMod`), `src/game/galeri.js`, `src/game/mesaj.js`, `src/gorev/defter.js`, `src/game/state.js`, `src/kayit.js`, `src/game/anamenu-html.js`, `tools/acilis.mjs`
 
+## 2026-12-28 · Oyunun adı Sureal
+
+- **Karar:** Oyunun adı Sureal oldu (Kutlu). Ana palet Kehribar, arayüz yazısı Helvetica Neue, slogan yok. Kurallar `docs/marka.md`'de.
+- **Neden:** Yeni ad ve onaylanan marka panosu. Depo adı, site ve sunucu adresleri, kayıt anahtarları eski adla kaldı; değiştirmek bağlantıları ve oyuncu kayıtlarını bozardı.
+- **Etkisi:** `src/marka.js`, `src/css/`, `index.html`, `public/simge*`, menü, yükleme ekranı, pist köprüsü.
 ## 2026-12-28 · Üniversite Merkezi: salon cepheye kadar açıldı, tenteli köşe yükseldi (#71)
 - **Kim:** Sorunları Batu buldu, çözümler Claude, onaysız
 - **Karar:** Yemekhanenin batısındaki koridor kalktı, kolonların arkası üç batı cephesine kadar salonun parçası oldu. Pencerelerin yeri `uc-yemekhane.js` içindeki `CAM` listesinde; Blender'da batı penceresi taşınırsa orası da değişir.
