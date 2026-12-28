@@ -1052,3 +1052,13 @@ Görev planında yazmayan her karar buraya girer. Yeni kayıt **en alta** ekleni
 - **Karar:** Sergiden iki pano ve bir tablo kalktı.
 - **Neden:** Bina gerçekte 8 m daha kısa, doğudaki girinti yerlerini aldı.
 - **Etkisi:** N24 (#91); `blender/susam.blend`, `blender/fass.blend`, `src/world/ic/susam.js`, `tools/build-map.py` (`SUS`, `SUST`, `DUZB`, `CIMDIP`, `susamKot`), `public/m/yaya.z`, harita dosyaları
+
+## 2026-12-28 · SuCool'un renkleri, tabelası ve çevresi
+- **Kim:** Claude, onaysız; işi #91 istedi
+- **Karar:** Çatıdaki yuvarlak kırmızı tabelada "SUCool" yazar.
+- **Neden:** Gerçekte orada bir kafenin adı yazıyor. Oyuna o işletmenin adı konmadı.
+- **Karar:** Malzeme listesine dokuz boya eklendi (`DC_Boya_…`).
+- **Neden:** Batı yüzü gökkuşağı şeritli, listede renkli boya yoktu.
+- **Karar:** Çizgili ahşap sundurma kalktı, yerine camlı kış bahçesi ve ahşap teras geldi. Teras masaları yeni terasa taşındı.
+- **Neden:** Fotoğraflarda ve uyduda böyle.
+- **Etkisi:** N24 (#91); `blender/sucool.blend`, `src/world/kiosks.js` (`COOL`, `sucoolCevre`), `src/world/spots.js`, `src/world/bina-oku.js`, `tools/build-map.py` (`COO`, `DUZB`, `sucoolKot`), harita dosyaları

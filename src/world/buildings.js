@@ -1,6 +1,6 @@
 // Kampüs binaları: ayak izinden cephe, pencere, saçak ve çatı üretimi
 import {modelPerdesi} from './perde.js';
-import {sucool,susimit,coolAt,COOL,SIMIT} from './kiosks.js';
+import {sucoolCevre,susimit,SIMIT} from './kiosks.js';
 import * as THREE from 'three';
 import {U,patch,Geo,rng,clamp,segDist} from '../core.js';
 import {LM,POST,extras,Signs} from './landmarks.js';
@@ -25,8 +25,8 @@ export async function buildBuildings(scene,m,ground,col,plan){
   const cells=new Map(),R=rng(42),segs=[],signs=new Signs(scene);
   const cell=(x,y)=>{const k=Math.floor(x/170)+','+Math.floor(y/170);let c=cells.get(k);if(!c)cells.set(k,c={w:new Geo,g:new Geo});return c};
   const V=(x,h,y)=>[x,h,-y];
-  Object.assign(LM,{sucool,susimit});for(const[sira,b]of m.buildings.entries()){
-    if(yeni.has(sira)&&(b.n==='SuCool'||b.n==='Sabanci Simit')){/* oyun bu ikisini başka tabana çizer; kendi dosyası gelince haritadaki tabanda durur */}else if(b.n==='SuCool'){b.s='sucool';b.o=[coolAt(0,0),coolAt(COOL.w,0),coolAt(COOL.w,COOL.d),coolAt(0,COOL.d)]}else if(b.n==='Sabanci Simit'){b.s='susimit';b.o=SIMIT.o}else if(b.n==='Hangar')b.l=1;
+  Object.assign(LM,{susimit});for(const[sira,b]of m.buildings.entries()){
+    if(yeni.has(sira)&&b.n==='Sabanci Simit'){/* oyun bunu başka tabana çizer; kendi dosyası gelince haritadaki tabanda durur */}else if(b.n==='Sabanci Simit'){b.s='susimit';b.o=SIMIT.o}else if(b.n==='Hangar')b.l=1;
     const P=clean(b.o);if(P.length<3)continue;
     const cx=P.reduce((s,p)=>s+p[0],0)/P.length,cy=P.reduce((s,p)=>s+p[1],0)/P.length,C=cell(cx,cy),W=C.w,G=C.g;
     const far=b.f===1&&Math.hypot(cx+390,cy-1140)>170;
@@ -123,7 +123,7 @@ export async function buildBuildings(scene,m,ground,col,plan){
   }
   // haritada olmayan, yalnız Blender'dan gelen yapılar
   for(const{kur,P,c}of yeni.ek||[]){const C=cell(...c);kur({W:C.w,G:C.g,gh:p=>ground.h(p[0],-p[1])});P.forEach((a,i)=>{const q=P[(i+1)%P.length];segs.push([a[0],-a[1],q[0],-q[1]])})}
-  const EX={w:new Geo,g:new Geo};extras({W:EX.w,G:EX.g,V,signs,col,ground,R,scene,m,gecit:yeni.gecit});cells.set('ex',EX);
+  const EX={w:new Geo,g:new Geo};extras({W:EX.w,G:EX.g,V,signs,col,ground,R,scene,m,gecit:yeni.gecit});sucoolCevre({W:EX.w,ground,signs,col});cells.set('ex',EX);
   if(plan)for(const c of cells.values()){c.w.carve(plan.cuts);c.g.carve(plan.cuts)}
   let tris=0;
   for(const c of cells.values()){for(const k of['w','g']){if(!c[k].count)continue;const me=new THREE.Mesh(c[k].build(),mats[k]);me.castShadow=k==='w';me.receiveShadow=true;me.matrixAutoUpdate=false;scene.add(me);tris+=c[k].i.length/3}}

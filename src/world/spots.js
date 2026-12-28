@@ -358,12 +358,7 @@ export function buildSpots(scene,m,ground,col,bld){
     {const a=p(4.05,1.85),b=p(4.9,1.85),c=p(5.52,1.55),d=p(5.52,.95);for(const[q,w]of[[a,b],[b,c],[c,d]])col.seg(q[0],-q[1],w[0],-w[1])}
     S.done();const q=p(2,2.5);sounds.push({x:q[0],y:q[1],k:null,n:8})}
   // SUCool terası ve önündeki koşu yolunda koşanlar -------------------------
-  {const S=new Spot(E);for(const[U,v,k]of[[3.5,-3.4,3],[8.6,-3.2,2],[14.6,-3.5,3],[20,-3.2,2]]){const p=coolAt(U,v);cafe(S,C,p[0],p[1],{n:k,wood:[.55,.38,.22]})}for(const[U,v,c]of[[4.4,-10.6,[.92,.90,.84]],[10.4,-11.4,[.92,.90,.84]],[16.6,-10.4,[.92,.90,.84]]]){const p=coolAt(U,v);cafe(S,C,p[0],p[1],{um:c,n:3})}
-    // taş döşeme zemini izler (düz taşlar yamaçta çime gömülüyordu). Koşu yoluna gelen köşe yolun altına iner, kenarı temiz kalır
-    {const nx=15,ny=13,V=[],q=(i,j)=>V[j*(nx+1)+i];for(let j=0;j<=ny;j++)for(let i=0;i<=nx;i++){const p=coolAt(.33+i*1.55,-.02-j*1.05),tas=ground.c(p[0],-p[1])&2,yol=tas&&i>8&&j>8;V.push([p[0],E.sf(...p)+(yol?-.12:tas?.03:.06),-p[1],yol])}
-      const yuz=(A,B,C2,D,n,c)=>S.w.quad(A,B,C2,D,n,[[A[0],A[2]],[B[0],B[2]],[C2[0],C2[2]],[D[0],D[2]]],c),kenar=(A,B)=>{if(!A[3]&&!B[3]){const l=Math.hypot(B[0]-A[0],B[2]-A[2]),n=[(A[2]-B[2])/l,0,(B[0]-A[0])/l];yuz([A[0],A[1]-.35,A[2]],[B[0],B[1]-.35,B[2]],B,A,n,[.50,.47,.43,PL])}};
-      for(let j=0;j<ny;j++)for(let i=0;i<nx;i++){const K=[q(i,j+1),q(i+1,j+1),q(i+1,j),q(i,j)];if(K.every(k=>k[3]))continue;{const t=.90+.16*((i*7+j*11+i*j)%5)/4;yuz(...K,[0,1,0],[.60*t,.565*t,.51*t,PL])}}
-      for(let i=0;i<nx;i++)kenar(q(i,ny),q(i+1,ny));for(let j=0;j<ny;j++){kenar(q(0,j),q(0,j+1));kenar(q(nx,j+1),q(nx,j))}}
+  {const S=new Spot(E),h=COOL.teras;for(const[u,v,n]of[[.2,-8.6,3],[4.6,-7.6,2],[9.2,-8.4,3],[13,-7.4,2]]){const p=coolAt(u,v);cafe(S,C,p[0],p[1],{n,wood:[.55,.38,.22],h})}for(const[u,v]of[[-.4,-14.2],[5,-13.2],[10.6,-14.4]]){const p=coolAt(u,v);cafe(S,C,p[0],p[1],{um:[.80,.72,.58],n:3,h})}
     for(let q=0;q<2;q++){const p=[[-250.5,353.6],[-258.6,322.4]][q];C.add(p[0],p[1],q?-1.75:2.35,{an:A.RUN,no:PF.SKIRT|PF.BAG|PF.PACK|PF.HOOD|PF.PUFF|PF.GLASS})}S.done();sounds.push({x:coolAt(12,-8)[0],y:coolAt(12,-8)[1],k:null,n:16})}
 
   // BÜYÜK HALISAHA: bir yarıda amerikan futbolu, öbür yarıda kadın flag futbol antrenmanı
