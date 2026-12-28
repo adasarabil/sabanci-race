@@ -192,6 +192,10 @@ for b in blds:
 YURTT={339374534:([(259.44,-12.15),(248.91,-15.33),(258.07,-45.68),(258.36,-45.59),(259.05,-47.89),(264.3,-46.31),(262.49,-48.71),(266.8,-52.59),(268.07,-51.18),(269.71,-52.65),(266.03,-56.74),(274.2,-64.1),(302.37,-32.81),(294.2,-25.45),(274.36,-47.48),(268.6,-42.5)],36.5),339374533:([(285.5,17),(313.93,18.94),(319.6,14.6),(325.22,8.83),(300.13,-19.04),(308.3,-26.4),(336.27,4.66),(328.1,12.02),(328.63,12.62),(324.17,16.63),(321.2,19.4),(323.6,20.5),(323.6,31.3),(317.9,31),(317.9,30.2),(284.75,27.97)],((285.5,17),3.9,1,(36.6,.008,.035)))}
 for b in blds:
     if b['i'] in YURTT:b['g']=P_(YURTT[b['i']][0])
+# D1'in güney yurdu: avluya bakan yüz 1,2 m içeride (OSM saçağı çizmiş), ortasından iki kat yüksek bir geçit avluya çıkar, altı taş (docs/raporlar/86-d1-yurtlari.md)
+D1GEC=P_([(255.72,17.47),(251.84,13.3),(261.73,4.08),(265.62,8.25)])
+for b in blds:
+    if b['i']==339370491:b['g']=P_([(259.08,25.26),(258.2,21.12),(256.91,18.23),(255.12,15.62),(251.97,12.64),(247.97,10.43),(244.87,9.52),(239.85,9.2),(244.75,-7.42),(258.05,-3.66),(256.65,1.11),(259.22,2.81),(261.6,4.77),(263.77,6.96),(265.7,9.36),(267.37,11.95),(268.78,14.69),(275.95,14.59),(274.45,28.13),(259.36,27.18)])
 log('kırpılan bina',kirp)
 BU=unary_union([b['g'] for b in blds if b['t']['building']!='roof'])
 # ---------------------------------------------------------------- alanlar
@@ -248,7 +252,7 @@ _h=unary_union([A,S,P]);_ar=[g for g in geo(_h.buffer(.4,quad_segs=4).buffer(-.4
 S=unary_union([S]+[g.buffer(.03).difference(A) for g in _ar if g.distance(S)<=g.distance(P)]);P=unary_union([P]+[g.buffer(.03).difference(A) for g in _ar if g.distance(S)>g.distance(P)]).difference(S);S=unary_union([g for g in geo(S) if g.area>.5]);P=unary_union([g for g in geo(P) if g.area>.5]);log('kapatılan aralık %.0f m²'%sum(g.area for g in _ar))
 # revak altı ve FASSHANE'nin açık bölümü: akademik binaların dış çizgisinin 4,2 m içi de taş, sütunların arkasından yürünüyor
 KREV=P_([(-85.4,-134.7),(-88.6,-130),(-91.6,-126.4),(-96.2,-122.8),(-96.3,-123.1),(-91.6,-138.4),(-90.3,-138)]) # kütüphanenin revakı daha derin (blender/bilgi-merkezi.blend)
-_rv=unary_union([b['g'].intersection(b['g'].boundary.buffer(4.2)) for b in blds if b['i'] in AKA]+[b['g'] for b in blds if b['t'].get('name')=='FASSHANE']+[KREV]).difference(unary_union([A,S,WU]));P=unary_union([P,_rv.buffer(.03).difference(unary_union([A,S]))]);P=unary_union([g for g in geo(P) if g.area>.5])
+_rv=unary_union([b['g'].intersection(b['g'].boundary.buffer(4.2)) for b in blds if b['i'] in AKA]+[b['g'] for b in blds if b['t'].get('name')=='FASSHANE']+[KREV,D1GEC]).difference(unary_union([A,S,WU]));P=unary_union([P,_rv.buffer(.03).difference(unary_union([A,S]))]);P=unary_union([g for g in geo(P) if g.area>.5])
 log('asfalt %.0f m², kaldırım %.0f m², taş %.0f m², toprak %.0f m²'%(A.area,S.area,P.area,D.area))
 # ---------------------------------------------------------------- yol kotları: kavşaklarda ortak, boyunca yumuşak
 key={};PX=[];rows=[];cols=[];vals=[];rhs=[];nr=0
