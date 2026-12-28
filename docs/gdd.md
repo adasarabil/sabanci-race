@@ -1,4 +1,4 @@
-# Sabancı Race · Oyun tasarım belgesi
+# Sureal · Oyun tasarım belgesi
 
 Oyunun ne olduğunu ve nereye gittiğini anlatır. İşlerin sırası [roadmap.md](roadmap.md), kararların nedeni [decisions.md](decisions.md), kodun yapısı [gelistirme.md](gelistirme.md) içinde.
 

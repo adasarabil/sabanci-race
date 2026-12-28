@@ -59,6 +59,7 @@ Sıradaki işler: [roadmap.md](roadmap.md).
 | `src/yukleme.js`, `src/css/yukleme.css`, `src/css/acilis/`, `tools/yukleme-filmi.mjs` | Yükleme ekranı, arkasındaki film ve filmi oyundan çeken araç. Açılış aşamalarının adı ya da süresi değişince `ASAMA` tablosu da değişir, yoksa çubuk takılır |
 | `src/game/katalog.js` | Yarış kataloğu: haftanın yarışı ve rota kartları. Rota haritasını `ui.js` içindeki `rotaCiz` çizer |
 | `src/kilit.js` | Yayında kapalı duran modlar: Kampüs hayatı derlenmiş sürümde kilitli, `npm start` ile açık. Kilit buradan kalkar |
+| `src/destek.js`, `src/world/destek-pano.js` | Bağış bağlantısı ve kampüsteki üç pano. Bağlantı (`PAYPAL`) bir PayPal havuzu, 1 Mart 2027'de kapanır; o tarihten önce yenilenir. Boşken menüdeki düğme de panolar da görünmez. Başka bağlantı denemek için `npm start` ile `?dev&destek=https://example.com` |
 | `src/game/modkayit.js` | Hangi modun kaydı açık: menü ekranına, oynanan moda ve odaya göre seçer. Sandbox'ın kendi havasını da o takar, çıkınca geri alır |
 | `src/karakter/karakter.js` | Karakter seçenekleri ve kayıt biçimi |
 | `src/game/foto.js`, `src/game/mesaj.js` | Telefonun kamerası ve galerisi; Mete, Onat ve Alper'in mesajları ve teklifleri |
@@ -66,7 +67,7 @@ Sıradaki işler: [roadmap.md](roadmap.md).
 | `src/karakter/anim.js`, `src/game/teker.js` | Oyuncu animasyonları ve hareket tekerleği |
 | `src/karakter/mocap.js`, `tools/mocap.py` | Yürüme, koşma ve dansların gerçek hareket kayıtları. Üretilen dosya, elle değiştirme. Veri mocap.cs.cmu.edu'dan (NSF EIA-0196217) |
 | `src/world/yeni.js`, `public/m/bina.z` | Blender haritasından gelen binalar ve hangi parçaların açık olduğu (`PARCA`). `?harita=eski` hepsini kapatır |
-| `public/m/bina/`, `tools/bina.mjs`, `tools/bina.py`, `tools/binalar.mjs` | Bina başına dosya, `bina.z` içindeki eski hâlin yerine geçer. `npm run bina <ad>` üretir, elle değiştirme ([blender/README.md](../blender/README.md)). Oyunda bilerek farklı duran dört yapının farkı `blender/oyun/` içinde. Klasörün listesini derleme çıkarır (`virtual:binalar`) |
+| `public/m/bina/`, `tools/bina.mjs`, `tools/bina.py`, `tools/binalar.mjs` | Bina başına dosya, `bina.z` içindeki eski hâlin yerine geçer. `npm run bina <ad>` üretir, elle değiştirme ([blender/README.md](../blender/README.md)). Oyunda bilerek farklı duran yapının (FMAN) farkı `blender/oyun/` içinde. Klasörün listesini derleme çıkarır (`virtual:binalar`) |
 | `src/world/agac.json`, `blender/agaclar.blend`, `tools/agac.py` | Ağaç modelleri. Blender'da elle düzelttiysen `blender -b --python tools/agac.py -- aktar`; `aktar` yazmazsan modeller baştan kurulur ve elle yapılan iş silinir |
 | `src/world/perde.js` | Binaların arkasında kalan ağaçları bulur, onlar çizilmez. Yeni bina kendiliğinden girer, revakın altı açık sayılır |
 | `src/world/bina-oku.js` | Bina dosyasının biçimi ve malzeme tablosu: oyun, aktarma ve test aynı kodu kullanır |
