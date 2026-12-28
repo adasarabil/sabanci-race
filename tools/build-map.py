@@ -305,7 +305,9 @@ _h=unary_union([A,S,P]);_ar=[g for g in geo(_h.buffer(.4,quad_segs=4).buffer(-.4
 S=unary_union([S]+[g.buffer(.03).difference(A) for g in _ar if g.distance(S)<=g.distance(P)]);P=unary_union([P]+[g.buffer(.03).difference(A) for g in _ar if g.distance(S)>g.distance(P)]).difference(S);S=unary_union([g for g in geo(S) if g.area>.5]);P=unary_union([g for g in geo(P) if g.area>.5]);log('kapatılan aralık %.0f m²'%sum(g.area for g in _ar))
 # revak altı ve FASSHANE'nin açık bölümü: akademik binaların dış çizgisinin 4,2 m içi de taş, sütunların arkasından yürünüyor
 KREV=P_([(-85.4,-134.7),(-88.6,-130),(-91.6,-126.4),(-96.2,-122.8),(-96.3,-123.1),(-91.6,-138.4),(-90.3,-138)]) # kütüphanenin revakı daha derin (blender/bilgi-merkezi.blend)
-_rv=unary_union([b['g'].intersection(b['g'].boundary.buffer(4.2)) for b in blds if b['i'] in AKA]+[b['g'] for b in blds if b['t'].get('name')=='FASSHANE']+[KREV,D1GEC]).difference(unary_union([A,S,WU]));P=unary_union([P,_rv.buffer(.03).difference(unary_union([A,S]))]);P=unary_union([g for g in geo(P) if g.area>.5])
+UMB=lambda t,v:(74.69+.3317*t+.9434*v,56.73-.9434*t+.3317*v) # Üniversite Merkezi'nin batı yüzü: t kuzey köşesinden güneye, v içeri
+UMREV=P_([UMB(*q) for q in((0,0),(23.5,0),(23.5,-7),(36.4,-7),(38,0),(37.8,9.5),(.9,9.5))]) # batısındaki sütunlu geçit ve Susimit ile taş duvarın dibi (blender/universite-merkezi-2.blend)
+_rv=unary_union([b['g'].intersection(b['g'].boundary.buffer(4.2)) for b in blds if b['i'] in AKA]+[b['g'] for b in blds if b['t'].get('name')=='FASSHANE']+[KREV,D1GEC,UMREV]).difference(unary_union([A,S,WU]));P=unary_union([P,_rv.buffer(.03).difference(unary_union([A,S]))]);P=unary_union([g for g in geo(P) if g.area>.5])
 log('asfalt %.0f m², kaldırım %.0f m², taş %.0f m², toprak %.0f m²'%(A.area,S.area,P.area,D.area))
 # ---------------------------------------------------------------- yol kotları: kavşaklarda ortak, boyunca yumuşak
 key={};PX=[];rows=[];cols=[];vals=[];rhs=[];nr=0
@@ -626,6 +628,11 @@ def sucoolKot():
     F=4.14;L=[(*COO(-3.8,v),F,*COO(14.8,v),F) for v in(-5,-8,-11,-14,-17,-18.4)]+[(*COO(-1.6,v),F+.02,*COO(2.2,v),F+.02) for v in(-1,3.6)]
     f=zemOrt(Polygon([COO(*q) for q in((-9,-24.5),(18.5,-24.5),(20,-10),(20,-4.6),(2.39,-4.6),(2.39,8),(-7,8))]),unary_union([LineString(f['p']).buffer(f['w']/2+.3) for f in foot]+[buf(r).buffer(2.6) for r in hard]),L)
     log('SuCool terası: %d hücre, %.2f..%.2f m'%((np.abs(f)>.05).sum(),f.min(),f.max()))
+def umGecitKot():
+    """Üniversite Merkezi'nin batısındaki sütunlu geçit enine düzdür: her yerde yanındaki taş yolun kotunda, kuzeyden güneye 1 m kadar yükselir (docs/raporlar/71-universite-merkezi.md)."""
+    t=np.arange(0,36.1,2.);z=np.array([float(map_coordinates(H,[[(UMB(k,-1)[1]-Y0)/CELL],[(UMB(k,-1)[0]-X0)/CELL]],order=1)[0]) for k in t]);z=np.interp(t,*np.array([(0,z[0]),(12,z[6]),(36,z[18])]).T)
+    L=[(*UMB(a,v),h,*UMB(b,v),k) for v in(1,3,5,7,8.6) for a,b,h,k in zip(t,t[1:],z,z[1:])]
+    f=zemOrt(Polygon([UMB(*q) for q in((-.2,.2),(37,.2),(38.5,12),(1.5,12))]),unary_union([A.buffer(.6)]),L);log('Üniversite Merkezi geçidi: %d hücre, %.2f..%.2f m, kot %.2f-%.2f'%((np.abs(f)>.05).sum(),f.min(),f.max(),z[0],z[-1]))
 def rektorEviKot():
     """Rektör Evi'nin çevresi (Street View, docs/raporlar/90-rektor-evi.md): ev, avlusu ve batı kapısının önü tek düzlükte; caddeden buraya iki geniş merdivenle çıkılır, aralarında bitkili yamaç var."""
     global H;Z=46.6;L=[];iz=lambda *q:[L.append((*REV(*a[:2]),a[2],*REV(*b[:2]),b[2])) for a,b in zip(q,q[1:])];M=((-29.7,44.0),(-13.8,46.5))
@@ -702,7 +709,7 @@ def yolDuz():
     enineDuz([(165.49,19.25),(164.28,58.25)],[(18,32.77),(22,32.55),(26,31.9),(30,31.1),(34,30.35),(36.5,30)],2,3)
     enineDuz([(137.63,28.77),(164.28,58.25),(181.05,76.78),(203.02,101.08)],[(0,32.35),(3,32.2),(12,31.45),(18,31.35),(25,30.9),(31,30.4),(37,30),(43,29.75),(48,29.8),(52,30.15),(58,30.75),(64,31.2),(70,31.3),(80,31.3),(84,31.7),(89,33.1),(95,34.75)],4.6,5,(339374529,339374530,1420944145))
     enineDuz([(264,-255.2),(274.3,-255.2),(275.2,-250)],[(0,26.77),(4,27.05),(8,27.4),(10.3,27.65),(15.5,28.05)],2,3);enineDuz([(246,-250),(289.4,-250)],[(20,27.2),(26,27.6),(29,28.05),(34,28.8),(38,29.3),(43.4,29.6)],2,3) # B13 ile H'nin arası
-STAIR=yayaKot();otoparkKot();fmanKot();umKot();yurtKot();rekKot();slKot();fensKot();fassKot();sunumKot();gosteriKot();sporKot();yurtLKot();lojKot();d2Kot();kresKot();rektorEviKot();susamKot();sucoolKot();yolDuz()
+STAIR=yayaKot();otoparkKot();fmanKot();umKot();yurtKot();rekKot();slKot();fensKot();fassKot();sunumKot();gosteriKot();sporKot();yurtLKot();lojKot();d2Kot();kresKot();rektorEviKot();susamKot();sucoolKot();umGecitKot();yolDuz()
 for s in STAIR:
     if abs(s['p'][0][0]-59.1)<.5 and abs(s['p'][0][1]+30.3)<.5:s['r']=1 # çimdeki renkli merdiven, src/world/renkli.js çizer
 Hf=lambda x,y:map_coordinates(H,[(np.asarray(y)-Y0)/CELL,(np.asarray(x)-X0)/CELL],order=1,mode='nearest')
