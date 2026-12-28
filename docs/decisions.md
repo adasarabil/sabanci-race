@@ -900,3 +900,16 @@ Görev planında yazmayan her karar buraya girer. Yeni kayıt **en alta** ekleni
 - **Karar:** Yalnız Kampüs hayatı'nda. O mod yayında kilitli olduğu için oyuncular şimdilik görmez.
 - **Karar:** Görev motoruna "mini oyunu geç" adımı (`oyun`) eklendi. Ana hikâye de kullanabilir.
 - **Etkisi:** G6 (#26), G5 (#25); `src/gorev/gunluk.js` (yeni), `src/gorev/motor.js`, `src/gorev/liste.js`, `src/gorev/oyunda.js`, `src/gorev/defter.js`, `src/gorev/calisan.js`, `src/denge.js` (`GUNLUK`), `src/hafta.js`, `src/game/mesaj.js`, `src/game/minigames.js`
+## 2026-12-28 · FASS zemine göre alçaldı, FENS'ten gelen çatılı yol düzleşti (#73)
+- **Kim:** Claude, onaysız; işi #73 istedi
+- **Karar:** Çatı kenarı 36,9 yerine 33,7 m. Kat yükseklikleri gerçekteki gibi ve FENS ile aynı; bina, batısındaki ve kuzeyindeki zemine oturacak kadar alçaltıldı.
+- **Neden:** Eski yükseklikte kalsaydı batı revağı 10 m yüksek olurdu. Batıdaki zemini yükseltmek ise Bilgi Merkezi'ni (#70) de değiştirirdi.
+- **Karar:** Çatılı yol FASS-FENS (`catili-yol-fass-fens`) düz oldu, altındaki zemin 23 m'ye dolduruldu. Modeline dokunulmadı, ayrıntısı #82'nin işi.
+- **Etkisi:** N6 (#73), N15 (#82), M3 (#31); `blender/fass.blend`, `blender/catili-yol-fass-fens.blend`, `tools/build-map.py` (`fassKot`), `src/world/ground.js` (`TAS`), harita dosyaları, `public/m/yaya.z`
+
+## 2026-12-28 · FMAN'ın orta katı dışa alındı, iç mekân yerinde kaldı (#74)
+- **Kim:** Claude, onaysız; işi #74 istedi
+- **Karar:** Güney ve batıda çelik çerçeveli orta kat ayakların hizasına kondu. Birinci katın kendi duvarı ve pencereleri 3 m içeride duruyor, aradaki boşluğa girilmez.
+- **Neden:** Görev iç katların kotlarını değiştirmemeyi istiyor. İçerideki duvarı dışarı almak odaları yeniden kurmak demek.
+- **Karar:** Revak ayakları artık engel, 29,8 m'ye kadar; üstlerindeki terasta yürünmeye devam edilir.
+- **Etkisi:** N7 (#74), #31; `blender/fman.blend`, `src/world/buildings.js`
