@@ -63,7 +63,7 @@ Komut şunları da yazar: oyundaki hâlinden kaç yüz farklı, üçgen sayısı
 
 On özel durum:
 
-- **Oyunun özel kodla çizdiği yapılar** (`fasshane`, `gozlem-kulesi`, `sabanci-gosteri-merkezi`, `sabanci-simit`, `sera-ve-binasi-2`, `sera-ve-binasi-3`, `sera-ve-binasi-4`, `shuttle-alani-barakalari-5`, `spor-merkezi`, `sucool`): kendi dosyası gelince o kod çalışmaz, tabelası ve önündeki eşya kaybolur. Görevinde bunlar ayrıca taşınır. Bugünkü `gozlem-kulesi` dosyası oyundaki kuleden kısadır; `sucool` ile `sabanci-simit` oyunda haritadakinden farklı bir tabana çizilir, kendi dosyaları gelince haritadaki yerlerinde dururlar.
+- **Oyunun özel kodla çizdiği yapılar** (`fasshane`, `gozlem-kulesi`, `sabanci-simit`, `sera-ve-binasi-2`, `sera-ve-binasi-3`, `sera-ve-binasi-4`, `shuttle-alani-barakalari-5`, `spor-merkezi`, `sucool`): kendi dosyası gelince o kod çalışmaz, tabelası ve önündeki eşya kaybolur. Görevinde bunlar ayrıca taşınır. Bugünkü `gozlem-kulesi` dosyası oyundaki kuleden kısadır; `sucool` ile `sabanci-simit` oyunda haritadakinden farklı bir tabana çizilir, kendi dosyaları gelince haritadaki yerlerinde dururlar.
 - **Oyunda bilerek gerçeğinden farklı duranlar:** `fman` (teras, avluya 4,5 m çıkan üst kat), `universite-merkezi-2` (kapalı sundurma). Blender dosyası gerçekteki gibi kalır, fark `blender/oyun/<ad>.z` içindedir ve her aktarmada kendiliğinden uygulanır. O bölgeyi Blender'da da değiştirdiysen komut uyarır: üst üste binen parça var mı, oyunda bak. Farkı tamamen bırakmak için o dosyayı sil.
 - **`bilgi-merkezi`:** revak ve çerçevenin altından geçilir, çizgisi `Carpisma` nesnesinde. İki kapının yeri ve içerisi `src/world/interiors.js` içindedir. Revakın taşı `tools/build-map.py` içinde (`KREV`), yaya tarifinin çerçeveden geçen iki noktası `public/m/yaya.z` içindedir.
 - **`sl`:** güney revağı ve batı geçidinin altından yürünür, çizgisi `Carpisma` nesnesinde. Bu geçitlerin taş zemini `src/world/ground.js` içindeki `TAS` listesinden gelir, yaya tarifinin kapı önündeki beş noktası `public/m/yaya.z` içindedir. Çevresindeki zemin haritada da değişti (`slKot`), ikisi birlikte düzeltilir.
@@ -112,7 +112,7 @@ Dayanağı (N2, MacBook Air M2, "Hızlı"): ekrana giren her 100 bin üçgen kar
 | N10 [#77](https://github.com/kutluhangok/sabanci-race/issues/77) | `sl` | 9.285 |
 | N11 [#78](https://github.com/kutluhangok/sabanci-race/issues/78) | `rektorluk` | 6.748 |
 | N12 [#79](https://github.com/kutluhangok/sabanci-race/issues/79) | `sunum` | 10.088 |
-| N13 [#80](https://github.com/kutluhangok/sabanci-race/issues/80) | `sabanci-gosteri-merkezi` | 6.904 |
+| N13 [#80](https://github.com/kutluhangok/sabanci-race/issues/80) | `sabanci-gosteri-merkezi` | 8.044 |
 | N14 [#81](https://github.com/kutluhangok/sabanci-race/issues/81) | `spor-merkezi`, `kapali-tenis-kortu` | 7.429, 3.498 |
 | N15 [#82](https://github.com/kutluhangok/sabanci-race/issues/82) | `catili-yol-fass-fens`, `catili-yol-fens-universite-merkezi`, `catili-yol-fman-sinema`, `catili-yol-rektorluk-sl`, `catili-yol-sl-fman` | 1.450, 1.214, 1.214, 1.446, 1.450 |
 | N16 [#83](https://github.com/kutluhangok/sabanci-race/issues/83) | `yurt-a1`, `yurt-a2`, `yurt-a3`, `yurt-a4`, `yurt-a5`, `yurt-a6` | 15.100, 13.533, 14.810, 14.818, 15.822, 15.580 |

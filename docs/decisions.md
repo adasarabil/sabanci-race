@@ -922,3 +922,13 @@ Görev planında yazmayan her karar buraya girer. Yeni kayıt **en alta** ekleni
 - **Karar:** "SUNUM" yazısı duvardan merdivenin yanındaki levhaya geçti. Gerçek binada duvar yazısı yok, oyunda bulunabilsin diye yazı kaldı.
 - **Karar:** Çalılık için `Cali` malzemesi eklendi.
 - **Etkisi:** N12 (#79); `blender/sunum.blend`, `tools/build-map.py` (`sunumKot`), `src/world/ground.js` (`TAS`), `src/world/bina-oku.js`, `src/world/landmarks.js`, harita dosyaları
+
+## 2026-12-28 · Gösteri Merkezi'nin girişi iki kapıya ayrıldı, önü düzlendi (#80)
+- **Kim:** Claude, onaysız; işi #80 istedi
+- **Karar:** Tek geniş kapının yerine, gerçekteki gibi orta ayağın iki yanına iki kapı kondu. Fuaye, salon ve sahne 80 cm geriye alındı, planları değişmedi.
+- **Karar:** Salonun tavanı 65 cm, sahnenin üstü 1,7 m alçaldı.
+- **Neden:** İçerideki duvarlar alçak çatının üstünden dışarı taşıyordu.
+- **Karar:** Büyük çatı gerçektekinden her yanda yaklaşık 2,3 m geniş tutuldu. Salonu gerçek ölçüye daraltmak koltukları ve sahneyi yeniden kurmak demek.
+- **Karar:** Revağın önü 4,75 m'de düzlendi, iki yanda zemin duvar dibinde giriş kotuna yaklaştırıldı. Göl yolu ve otopark yerinde.
+- **Karar:** "GÖSTERİ MERKEZİ" yazısı batı duvarından ön kuşağa geçti. Gerçek cephede yazı görünmüyor.
+- **Etkisi:** N13 (#80); `blender/sabanci-gosteri-merkezi.blend`, `src/world/ic/gosteri-merkezi.js`, `src/world/landmarks.js`, `tools/build-map.py` (`gosteriKot`), harita dosyaları
