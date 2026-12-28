@@ -956,3 +956,13 @@ Görev planında yazmayan her karar buraya girer. Yeni kayıt **en alta** ekleni
 - **Neden:** Düzlenen zeminde yürüyeni durduran 30-50 cm'lik eşikler bırakıyorlardı.
 - **Karar:** Avluya bakan cephelerin fotoğrafı bulunamadı, pencereleri dış cepheden türetildi.
 - **Etkisi:** N16 (#83); `blender/yurt-a1.blend` - `yurt-a6.blend`, `tools/build-map.py` (`YURTL`, `yurtLKot`), `public/m/yaya.z`, harita dosyaları
+
+## 2026-12-28 · Köşeli B yurtları A kalıbının uzunundan kuruldu (#84)
+- **Kim:** Claude, onaysız; işi #84 istedi
+- **Karar:** Yedi yurt tek ölçüden kuruldu: kollar 41,3 ve 31 m, en 9,7 m. Kapı uzun yüzde, merdiven penceresi kısa yüzde.
+- **Neden:** B6, B7 ve B10'un fotoğrafları ile uydudaki çatılar aynı kalıbı gösteriyor.
+- **Karar:** Yurtların yeri OSM çizgisi yerine uydudaki kiremit izinden alındı, 1-6 m kaydılar.
+- **Neden:** OSM çizimi güney cepheyi de tabana katmış, B6 ve B10'un fotoğrafları uydudaki yeri doğruladı.
+- **Karar:** Duvar dipleri A yurtlarındaki gibi düzlendi. B1, B6, B8 ve B9'da bu düzlük kol boyunca metrede 2,5-8 cm eğimli.
+- **Neden:** Yurtlar yamaçta; dibi tam düz yapınca yanlarından geçen yollar yana yatıyordu.
+- **Etkisi:** N17 (#84); `blender/yurt-b1.blend`, `yurt-b6.blend` - `yurt-b11.blend`, `tools/build-map.py` (`YURTB`, `yurtLKot`), `public/m/yaya.z`, harita dosyaları

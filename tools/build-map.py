@@ -175,12 +175,14 @@ for b in blds:
 # F yurdu: OSM'deki en 18,4-19 m, uyduda çatı saçaklarıyla 15 m (yanındaki G de öyle). İki yandan eşit daraltıldı
 for b in blds:
     if b['i']==339374538:b['g']=P_([(408.45,-44.77),(419.24,-53.85),(442.47,-25.77),(431.69,-16.69)])
-# L biçimli yurtlar: hepsi aynı kalıp (Street View ve uydu, docs/raporlar/83-a-yurtlari.md). OSM kolları 13-15 m çizmiş, gerçekte 9,7 m; köşe çıkması, uçlardaki merdiven kuleleri ve avlu köşesi de yok.
-# no:(dış köşe, uzun kolun yönü (derece), kısa kol solda mı (1) sağda mı (-1), çevresindeki zemin kotu)
-YURTL={339370483:((276,40.2),106,-1,37.1),339370492:((349.6,63.2),106,1,41),339372958:((390,78.1),106.7,1,42.9),339372957:((362.2,167.2),-73.9,-1,41.7),339372956:((321,156),-72.8,-1,39.6),339370485:((249.3,133.4),-72.6,1,36.4)}
+# L biçimli yurtlar: A1-A6 bir kalıp, köşeli B'ler onun uzunu (Street View ve uydu, docs/raporlar/83-a-yurtlari.md ve 84-koseli-b-yurtlari.md). OSM kolları 13-15 m çizmiş, gerçekte 9,7 m; köşe çıkması, uçlardaki merdiven kuleleri ve avlu köşesi de yok.
+# no:(dış köşe, uzun kolun yönü (derece), kısa kol solda mı (1) sağda mı (-1), çevresindeki zemin kotu; yamaçtaki B1, B6, B8 ve B9'da köşedeki kot, uzun ve kısa kol boyunca metredeki iniş)
+YURTA={339370483:((276,40.2),106,-1,37.1),339370492:((349.6,63.2),106,1,41),339372958:((390,78.1),106.7,1,42.9),339372957:((362.2,167.2),-73.9,-1,41.7),339372956:((321,156),-72.8,-1,39.6),339370485:((249.3,133.4),-72.6,1,36.4)}
+YURTB={339372968:((205.4,109.5),106,-1,(34.6,-.035,0)),339372969:((246.8,182.5),-163.5,1,(34,0,.025)),339372971:((302.3,199.2),-163.9,1,36.1),339374519:((212.7,233),108.8,1,(33.9,0,-.04)),339374520:((182.8,328.7),-74,-1,(31,0,-.08)),339374536:((375.2,-32.7),-39,-1,39.5),339374535:((376.3,-107.5),140.6,-1,37.5)}
+YURTL={**YURTA,**YURTB}
 def yurtL(i):
     (x,y),a,g,_=YURTL[i];c,s=math.cos(math.radians(a)),math.sin(math.radians(a))
-    return P_([(x+c*u-g*s*v,y+s*u+g*c*v) for u,v in((-1.25,-1.25),(3.5,-1.25),(4.35,0),(38.1,0),(38.1,4),(41.5,4),(41.5,9.7),(17.2,9.7),(9.7,15.7),(9.7,31.8),(4,31.8),(4,28.3),(0,28.3),(0,4.6),(-1.25,4.2))])
+    return P_([(x+c*u-g*s*v,y+s*u+g*c*v) for u,v in(((-1.25,-1.25),(3.5,-1.25),(4.35,0),(38.1,0),(38.1,4),(41.5,4),(41.5,9.7),(17.2,9.7),(9.7,15.7),(9.7,31.8),(4,31.8),(4,28.3),(0,28.3),(0,4.6),(-1.25,4.2)) if i in YURTA else ((-1.9,-0.2),(2.65,-2.2),(4,0),(41.3,0),(41.3,4),(44.7,4),(44.7,9.7),(17.2,9.7),(9.7,15.7),(9.7,34.5),(4,34.5),(4,31),(0,31),(0,3.6)))])
 for b in blds:
     if b['i'] in YURTL:b['g']=yurtL(b['i'])
 log('kırpılan bina',kirp)
@@ -542,17 +544,22 @@ def sporKot():
     for q,z,l in(([P(-3,2),P(0,2),P(0,71),P(-3,71)],2.5,7),([P(-2,64),P(74,64),P(74,67),P(7,71),P(-2,71)],np.interp(t,[0,73],[2.5,2.75]),15),([P(73,2),P(76,2),P(76,66),P(73,66)],2.75,6),([P(-1,-10),P(74,-10),P(74,2),P(-1,2)],2.8,13)):
         H=H+(z-H)*sm(1-shapely.distance(Polygon(q),pp)/l)*su
     f=H-H0;log('Spor Merkezi çevresi: %d hücre, %.2f..%.2f m'%((np.abs(f)>.05).sum(),f.min(),f.max()))
+def yurtLK(q):
+    (x,y),a,g,k=q
+    if not isinstance(k,tuple):return k
+    c,s=math.cos(math.radians(a)),math.sin(math.radians(a));return k[0]+k[1]*np.clip((gx-x)*c+(gy-y)*s,0,45)+k[2]*np.clip((gx-x)*-g*s+(gy-y)*g*c,0,35)
 def yurtLKot():
     """L biçimli yurtların çevresi: gerçekte her biri kendi düzlüğünde durur, duvar diplerindeki tuğla kaide boydan boya aynı yükseklikte görünür. Yükseklik verisi 25 m aralıklı
     olduğundan yurtlar 1-2 m'lik yokuşların üstünde kalmıştı. Duvardan 2,5 m'ye kadar eğimin üçte biri kalır, 10 m'de eski zemine döner.
     İki yurdun arasındaki dar geçitlerde zemin yerinde bırakılır (yoksa yol yana yatar); yollar ve öbür binaların dibi de öyle."""
-    global H,STAIR;sm=lambda t:(lambda q:q*q*(3-2*q))(np.clip(t,0,1));pp=shapely.points(gx,gy);H0=H.copy();T=np.zeros_like(H);G=T.copy()
-    ym=np.full(NY*NX,99.);ym[np.flatnonzero(ok)]=e;ym=np.clip((ym.reshape(NY,NX)-1.2)/5,0,1);Q=[(b['g'],YURTL[b['i']][3]) for b in blds if b['i'] in YURTL]
-    ob=np.clip(shapely.distance(unary_union([b['g'] for b in blds if b['i'] not in YURTL and any(b['g'].distance(q)<25 for q,_ in Q)]+[p for p in parks if any(p.distance(q)<25 for q,_ in Q)]),pp)/6,0,1)
-    for q,k in Q:w=sm(1-(shapely.distance(q,pp)-2.5)/7.5);T+=w*.7*(k-H0)*np.clip((shapely.distance(unary_union([r for r,_ in Q if r is not q]),pp)-8)/14,0,1);G+=w
-    H=H+T/np.maximum(G,1)*ym*ob
-    STAIR=[s for s in STAIR if not any(math.dist(s['p'][0][:2],q)<1 for q in((327.3,148),(293.8,149.4)))] # A5'in kuzeyindeki ve batı ucundaki basamaklar: orası artık %12'yi geçmeyen yokuş
-    f=H-H0;log('L yurtların çevresi: %d hücre, %.2f..%.2f m'%((np.abs(f)>.05).sum(),f.min(),f.max()))
+    global H,STAIR;sm=lambda t:(lambda q:q*q*(3-2*q))(np.clip(t,0,1));pp=shapely.points(gx,gy)
+    ym=np.full(NY*NX,99.);ym[np.flatnonzero(ok)]=e;ym=np.clip((ym.reshape(NY,NX)-1.2)/5,0,1)
+    for K in(YURTA,YURTB):
+        H0=H.copy();T=np.zeros_like(H);G=T.copy();Q=[(b['g'],yurtLK(K[b['i']])) for b in blds if b['i'] in K]
+        ob=np.clip(shapely.distance(unary_union([b['g'] for b in blds if b['i'] not in K and any(b['g'].distance(q)<25 for q,_ in Q)]+[p for p in parks if any(p.distance(q)<25 for q,_ in Q)]),pp)/6,0,1)
+        for q,k in Q:w=sm(1-(shapely.distance(q,pp)-2.5)/7.5);T+=w*.7*(k-H0)*np.clip((shapely.distance(unary_union([r for r,_ in Q if r is not q]),pp)-8)/14,0,1);G+=w
+        H=H+T/np.maximum(G,1)*ym*ob;f=H-H0;log('L yurtların çevresi: %d hücre, %.2f..%.2f m'%((np.abs(f)>.05).sum(),f.min(),f.max()))
+    STAIR=[s for s in STAIR if not any(math.dist(s['p'][0][:2],q)<1 for q in((327.3,148),(293.8,149.4)))] # A5'in kuzeyindeki ve batı ucundaki basamaklar: orası artık yokuş
 def yolDuz():
     """Yana yatan yollar (#23): B12 ile B2'nin ucundan geçen yol iki düzlüğün arasında kalmıştı, öbürü ona inen patika."""
     enineDuz([(165.49,19.25),(164.28,58.25)],[(18,32.77),(22,32.55),(26,31.9),(30,31.1),(34,30.35),(36.5,30)],2,3)
