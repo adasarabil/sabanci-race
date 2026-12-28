@@ -28,6 +28,7 @@ import {tc,pause} from './input.js';
 import {titre} from './kol.js';
 import {unlock,lock,getOut} from './onfoot.js';
 import {gpsTo} from './roam.js';
+import {in_} from './binek.js';
 import {ui,snd,D,foot,store,lec,kc,S,seen,scene,w,opt,post,net,keys,ski,M} from './state.js';
 import * as THREE from 'three';
 
@@ -42,7 +43,7 @@ export function mini(id,arg){if(oyun.on&&(oyun.id==='kim'||oyun.id==='lobi'))oyu
 // --- odadakilerle aynı oyun (skor-yaris.js): sekiz oyunda skor yarışı, Yer kapma'da ortak salon
 const yerler=id=>w.spots.acts.L.filter(a=>a.mg===id);let gec=null;
 /** oyunu haritadaki yerinden başlat, lobiye uğramadan; oyuncu E'ye basmış gibi olur */
-const basla=(id,yer)=>{const a=yerler(id)[yer]||yerler(id)[0];if(!a)return false;if(!foot.on)getOut();if(!foot.on)return false;/* çağrılan oyuncu, arkadaşının yanına, oyunun yerine gelir */if(Math.hypot(foot.x-a.x,foot.z+a.y)>12){Object.assign(foot,{x:a.x,z:-a.y,y:a.h??w.ground.surface(a.x,-a.y,0,{}).y,vx:0,vz:0,vy:0,air:0,cy:undefined});foot.put();oyun.cut()}gec=id;try{a.fn({foot,ui,snd,S,store,music:D.music,lec,study,exam:examStart,oyun:mini})}finally{gec=null}return oyun.on||!!D.S_ex};
+const basla=(id,yer)=>{const a=yerler(id)[yer]||yerler(id)[0];if(!a)return false;in_(true);if(!foot.on)getOut();if(!foot.on)return false;/* çağrılan oyuncu, arkadaşının yanına, oyunun yerine gelir */if(Math.hypot(foot.x-a.x,foot.z+a.y)>12){Object.assign(foot,{x:a.x,z:-a.y,y:a.h??w.ground.surface(a.x,-a.y,0,{}).y,vx:0,vz:0,vy:0,air:0,cy:undefined});foot.put();oyun.cut()}gec=id;try{a.fn({foot,ui,snd,S,store,music:D.music,lec,study,exam:examStart,oyun:mini})}finally{gec=null}return oyun.on||!!D.S_ex};
 /** odadayken yarışılabilen oyun önce lobiyi açar */
 function lobiAc(id,arg){if(gec===id||!SKOR.includes(id)||!yaris.odada||S.state!=='race'||D.paused)return false;if(oyun.on)return true;const L=yerler(id),yer=Math.max(0,arg?.ilk?ALET.indexOf(arg.ilk):typeof arg==='string'?L.findIndex(a=>(arg==='studyo')===a.t.startsWith('aynanın')):0);yaris.ac(id,yer);return true}
 export const yaris=new Yaris({net,ui,cal:s=>snd.cal(s),baslat:basla,uygun:()=>es.uygun()||S.state==='race'&&opt.mode==='free'&&!D.paused&&!S.pz&&!S.map&&!motor.is&&(oyun.on?!!oyun.res&&!oyun.arg?.ag:!!D.S_ex&&!!exam.fin),kapat:()=>{if(D.S_ex)examEnd();oyun.close(true)},lobi:L=>{mini('lobi',{yaris,L,tek:()=>{const{id,yer}=L;yaris.L=null;oyun.close(true);basla(id,yer)}});if(!(oyun.on&&oyun.id==='lobi'))yaris.birak()},in:()=>{if(!foot.on)getOut();if(!foot.on)ui.msg('Önce arabayı durdur','',2);return foot.on},lobiKapa:()=>{if(oyun.on&&oyun.id==='lobi')oyun.close(true)},sor:(i,yazi,kabul,ret)=>{if(es.gel)return false;es.goster({i,kabul,ret},yazi);return true},sorKapa:i=>{if(es.gel?.i===i&&es.gel.kabul)es.kapat()},ayrildi:i=>{if(oyun.on&&!oyun.res)oyun.g?.ayril?.(i)}});
