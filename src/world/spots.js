@@ -428,8 +428,12 @@ export function buildSpots(scene,m,ground,col,bld){
     const q=p(5.1,.5);bench(S,q[0],q[1],Math.atan2(n[1],n[0]),{l:1.6,h:E.sf(...q)});col.circle(q[0],-q[1],.6);S.done()}
 
   // OTOPARKTA YIKAMA: Üniversite Merkezi'nin yanındaki otoparkta seyyar ekip
-  {const S=new Spot(E),x=-78,y=70,a=1.27,h=E.sf(x,y),f=S.fr(x,y,a,h),BL=[.05,.28,.62,FL];WASHES.push({x,z:-y,y:h,a:-a});f.box(0,.03,0,5.6,.012,3.2,[.22,.25,.28,FL]);for(const s of[-1,1]){f.box(0,.045,s*1.6,5.6,.03,.08,BL);f.box(s*2.8,.045,0,.08,.03,3.2,BL)}
-    for(const u of[-2.7,2.7])for(const v of[2.4,4.6])f.box(u,1.35,v,.07,2.7,.07,ALU);{const p=f.at(0,3.5);taper(S.w,p[0],p[1],h+2.65,h+3.5,5.8,2.6,.4,.3,a,BL)}f.box(-1.8,.55,3.6,1.0,1.1,1.1,[.93,.94,.95,FL]);f.box(-.3,.35,3.7,.7,.6,.5,[.90,.62,.04,FL]);for(let i=0;i<4;i++)f.box(.7+i*.42,.18,3.6,.28,.34,.28,i%2?[.75,.06,.05,FL]:BL);f.box(1.9,.85,4.5,1.6,.05,.4,WOOD);
+  // otopark eğimli: örtü asfaltı izler, eşya ve direkler altlarındaki asfalta oturur, yalnız çadırın üstü yataydır
+  {const S=new Spot(E),x=-78,y=70,a=1.27,h=E.sf(x,y),f=S.fr(x,y,a,h),BL=[.05,.28,.62,FL],yer=(u,v)=>E.sf(...f.at(u,v))-h,kutu=(u,z,v,su,sh,sv,cl)=>f.box(u,yer(u,v)+z,v,su,sh,sv,cl);WASHES.push({x,z:-y,y:h,a:-a});
+    const ortu=(u0,u1,v0,v1,z,cl)=>{const n=Math.ceil((u1-u0)/.8),m=Math.ceil((v1-v0)/.8),P=(i,j)=>{const u=lerp(u0,u1,i/n),v=lerp(v0,v1,j/m),p=f.at(u,v);return[p[0],h+yer(u,v)+z,-p[1]]};for(let i=0;i<n;i++)for(let j=0;j<m;j++)S.w.quad(P(i,j),P(i+1,j),P(i+1,j+1),P(i,j+1),[0,1,0],[[i,j],[i+1,j],[i+1,j+1],[i,j+1]],cl)};
+    ortu(-2.8,2.8,-1.6,1.6,.045,[.22,.25,.28,FL]);for(const s of[-1,1]){ortu(-2.84,2.84,s*1.6-.04,s*1.6+.04,.07,BL);ortu(s*2.8-.04,s*2.8+.04,-1.6,1.6,.07,BL)}
+    for(const u of[-2.7,2.7])for(const v of[2.4,4.6]){const z=yer(u,v)-.03;f.box(u,(z+2.7)/2,v,.07,2.7-z,.07,ALU)}{const p=f.at(0,3.5);taper(S.w,p[0],p[1],h+2.65,h+3.5,5.8,2.6,.4,.3,a,BL)}kutu(-1.8,.52,3.6,1.0,1.1,1.1,[.93,.94,.95,FL]);kutu(-.3,.28,3.7,.7,.6,.5,[.90,.62,.04,FL]);for(let i=0;i<4;i++)kutu(.7+i*.42,.16,3.6,.28,.34,.28,i%2?[.75,.06,.05,FL]:BL);
+    {const z=yer(1.9,4.5)+.85;f.box(1.9,z,4.5,1.6,.05,.4,WOOD);for(const u of[1.2,2.6])for(const v of[4.36,4.64]){const q=yer(u,v)-.02;f.box(u,(q+z)/2,v,.05,z-q,.05,ALU)}}
     const p=f.at(0,2.32);sign('OTO YIKAMA',[p[0],h+2.5,p[1]],f.n(0,-1),4.2,.5,{bg:'#0a3f8f',fg:'#ffffff',em:.6});for(const[u,v,w,an]of[[-2.1,2.5,-1.4,A.SERVE],[1.6,2.6,-1.7,A.CROSS]]){const q=f.at(u,v);C.add(q[0],q[1],a+w,{an,top:0x0a3f8f,flags:PF.CAP})}for(const u of[-2.7,2.7]){const q=f.at(u,3.5);col.seg(f.at(u,2.4)[0],-f.at(u,2.4)[1],f.at(u,4.6)[0],-f.at(u,4.6)[1])}(E.noPark??=[]).push([x,y,8]);S.done()}
 
   // GECE: Gösteri Merkezi'nin göl tarafındaki otoparkında büyük parti (yalnız gece kurulur)
