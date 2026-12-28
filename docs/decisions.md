@@ -1123,3 +1123,15 @@ Görev planında yazmayan her karar buraya girer. Yeni kayıt **en alta** ekleni
 - **Karar:** Starbucks'ın önü tek düzgün eğim, düz değil.
 - **Neden:** Doğudaki yol 1,2 m yukarıda ve gerçekte de meydan oraya yükseliyor.
 - **Etkisi:** D10 (#229), N3 (#70), N2 (#65); `tools/build-map.py` (`BMF`, `bilgiKot`, `starbucksKot`, `fassKot`), harita dosyaları, `blender/bilgi-merkezi.blend`, `blender/coffy.blend`, `src/world/ic/bilgi-merkezi.js`, `src/world/ic/ortak.js`, `src/world/spots.js`, `public/m/yaya.z`
+
+## 2026-12-28 · İşletme Merkezi'nin avlusu düz, servis bölümünde park yeri yok
+- **Kim:** Claude, onaysız; binaları #92 istedi
+- **Karar:** Avlu ve otopark 15,8 m kotunda düz. Eskiden batıdan doğuya 9 m yükseliyordu.
+- **Neden:** Fotoğraflarda düz, bina kuzeyde ve doğuda toprağa gömülü.
+- **Karar:** Jeneratörlerin ve soğutma ünitelerinin durduğu bölümde park çizgisi ve araç yok. Batıdaki otopark kaldı.
+- **Neden:** Gerçekte orası servis avlusu. Araçlar yeni eşyanın içinde kalırdı.
+- **Karar:** Gözlem Kulesi oyunun kodundan Blender'a taşındı, balkonu 33 m'den 27 m'ye indi. Kapının önündeki küçük pano kalktı.
+- **Neden:** Fotoğraftan ölçülen yükseklik bu. Pano fotoğraflarda yok.
+- **Karar:** Oyunun malzeme listesine koyu yeşil boya (`Boya_yesil`) eklendi.
+- **Neden:** Marangozhane'nin kapıları yeşil, listede yalnız çalı yeşili vardı.
+- **Etkisi:** N25 (#92); `blender/` altında beş dosya, `src/world/landmarks.js` (`rotunda`), `src/world/buildings.js`, `src/world/spots.js`, `src/world/props.js`, `src/world/bina-oku.js`, `tools/build-map.py` (`SERVIS`, `isletmeKot`), harita dosyaları, `public/m/yaya.z`
