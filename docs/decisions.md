@@ -863,3 +863,182 @@ Görev planında yazmayan her karar buraya girer. Yeni kayıt **en alta** ekleni
 - **Karar:** Tenteli köşedeki kapı 2,1 m'ye kısaldı, üstündeki pencere daraldı. Saçağı yükseltmek kubbenin altındaki bandı bozardı.
 - **Karar:** 23 numaralı görevde düzlenen kısa yol ayrı bir yokuş değil, meydanın parçası. Oradaki özel düzleme kalktı.
 - **Etkisi:** N4 (#71), M4 (#32); `tools/build-map.py` (`umKot`, `yolDuz`), `src/world/ground.js` (`duzTas`), `src/world/landmarks.js`, `src/world/ic/uc-yemekhane.js`, `blender/universite-merkezi.blend`, `tools/test.mjs`
+
+## 2026-12-28 · Üniversite Merkezi: meydandaki taş duvar gerçek yerine kondu (#71)
+- **Kim:** Claude, onaysız; işi Batu'nun listesi istedi
+- **Karar:** Gömülü kapıyı yükseltmek yerine cephenin kendisi düzeltildi: gerçekte kapı düz duvarda değil, meydan boyunca uzanan taş duvarın geçidinden sonra geliyor.
+- **Karar:** Haritadaki taban değişmedi. Duvar tabandan taştığı için çarpışması `Carpisma` nesnesinden gelir.
+- **Karar:** Batıdaki kemer silindi. Uydu görüntüsünde yok; büyük olasılıkla duvarın kendi geçidi yanlış yere konmuştu.
+- **Karar:** Cam zemin gece alttan hafif ışık verir. Gerçekte yanıp yanmadığı bilinmiyor, istenmezse tek satır silinir.
+- **Etkisi:** N4 (#71); `blender/universite-merkezi-2.blend`, `src/world/cam-zemin.js`, `src/world/index.js`, `src/core.js` (lamba ışığı alan malzemeler)
+
+## 2026-12-28 · Üniversite Merkezi'nin güney kanadı fotoğrafa göre yeniden çizildi (#71)
+- **Kim:** Claude, onaysız; işi Batu'nun listesi istedi
+- **Karar:** Güney duvarı haritadaki çizgiden 3,2 m içeri alındı, haritadaki taban değişmedi. Gerçekte 6 m içeride; tamamı alınsa otoparkla bina arasında boş bir şerit kalırdı.
+- **Karar:** Kanadın yüksekliği oyundaki 7 metrede kaldı, gerçekte yaklaşık 9,5. Tek başına yükselse kubbeli bölümün çatısından ayrılırdı.
+- **Karar:** Doğu cephesi ağaçların arkasında kaldığı için camların yeri tahmin edildi.
+- **Etkisi:** N4 (#71), M4 (#32); `blender/universite-merkezi.blend`, `src/world/ground.js` (`TAS`)
+
+## 2026-12-28 · Garajdaki parça, boya ve plaka paralı (#21)
+- **Kim:** Claude, onaysız; işi #21 istedi
+- **Karar:** Parça araba başına bir kez ödenir. Oyuncu takıp bakar, ödeme yalnız "Satın al" düğmesiyle olur; garajdaki eylem tuşu (E) para harcamaz.
+- **Karar:** O an takılı olan her parça oyuncunun sayılır. Böylece ücret gelmeden takılanlar kimsenin elinden alınmaz.
+- **Karar:** Fiyatlar 250-7.500 ₺, plaka 300 ₺. Başlangıç parası boya, şerit ve janta yetsin, turbo ise ucuz bir araba kadar tutsun diye. Oyuncuyla denenmedi.
+- **Karar:** Sandbox ve odalarda parça ücretsiz, arabalar gibi.
+- **Karar:** Plaka moda bağlı olmadığı için menüden ücretsiz değiştirme durdu. Garajdaki ücret bu yüzden atlatılabilir; istenmezse menüdeki düğme de paralı yapılır.
+- **Etkisi:** E3 (#21), E6 (#45); `src/denge.js` (`PARCA`, `PLAKA`), `src/parca.js`, `src/game/garage.js`, `src/ui.js`
+
+## 2026-12-28 · FENS gerçek yüksekliğine çıktı, kuzeyindeki zemin düzlendi (#72)
+- **Kim:** Claude, onaysız; işi #72 istedi
+- **Karar:** Çatı kenarı 36,9 yerine 40,1 m. Üniversite Merkezi'nde yükseklik korunmuştu, çünkü orada tek kanat değişiyordu; burada bütün bina yeniden çizildi.
+- **Karar:** Kuzey cephesinin önü zemin kat kotuna (25,8 m) indirildi. Giriş holü de onunla birlikte 2 m alçaldı, kapının yeri değişmedi.
+- **Karar:** Revağın içine, fotoğrafta görünmeyen iki kot arasına merdiven kondu.
+- **Karar:** "FENS" yazısı gerçek binada yok, oyunda bulunabilsin diye kaldı.
+- **Etkisi:** N5 (#72), N6 (#73), N15 (#82), M3 (#31); `blender/fens.blend`, `tools/build-map.py` (`fensKot`), `src/world/ground.js` (`TAS`), harita dosyaları
+
+## 2026-12-28 · FASS zemine göre alçaldı, FENS'ten gelen çatılı yol düzleşti (#73)
+- **Kim:** Claude, onaysız; işi #73 istedi
+- **Karar:** Çatı kenarı 36,9 yerine 33,7 m. Kat yükseklikleri gerçekteki gibi ve FENS ile aynı; bina, batısındaki ve kuzeyindeki zemine oturacak kadar alçaltıldı.
+- **Neden:** Eski yükseklikte kalsaydı batı revağı 10 m yüksek olurdu. Batıdaki zemini yükseltmek ise Bilgi Merkezi'ni (#70) de değiştirirdi.
+- **Karar:** Çatılı yol FASS-FENS (`catili-yol-fass-fens`) düz oldu, altındaki zemin 23 m'ye dolduruldu. Modeline dokunulmadı, ayrıntısı #82'nin işi.
+- **Etkisi:** N6 (#73), N15 (#82), M3 (#31); `blender/fass.blend`, `blender/catili-yol-fass-fens.blend`, `tools/build-map.py` (`fassKot`), `src/world/ground.js` (`TAS`), harita dosyaları, `public/m/yaya.z`
+
+## 2026-12-28 · FMAN'ın orta katı dışa alındı, iç mekân yerinde kaldı (#74)
+- **Kim:** Claude, onaysız; işi #74 istedi
+- **Karar:** Güney ve batıda çelik çerçeveli orta kat ayakların hizasına kondu. Birinci katın kendi duvarı ve pencereleri 3 m içeride duruyor, aradaki boşluğa girilmez.
+- **Neden:** Görev iç katların kotlarını değiştirmemeyi istiyor. İçerideki duvarı dışarı almak odaları yeniden kurmak demek.
+- **Karar:** Revak ayakları artık engel, 29,8 m'ye kadar; üstlerindeki terasta yürünmeye devam edilir.
+- **Etkisi:** N7 (#74), #31; `blender/fman.blend`, `src/world/buildings.js`
+
+## 2026-12-28 · Çatılı yollar bina girişlerine oturdu, oyuna özel farkları kalktı (#82)
+- **Kim:** Claude, onaysız; işi #82 istedi
+- **Karar:** Beş çatılı yolun uçları haritadaki yerinden en çok 3 m kaydırılıp bina girişlerinin ortasına alındı.
+- **Neden:** Binalar yeniden çizilince (#71-#78) girişler belli oldu; eski çizgide çatının üçü bir taş ayağa çarpıyordu.
+- **Karar:** `catili-yol-fman-sinema` ve `catili-yol-sl-fman` için tutulan oyuna özel fark dosyaları silindi. Blender dosyası oyundakiyle aynı.
+- **Karar:** Çatılı yolda kolonların çarpışma yeri artık .blend'deki `M_kolon` nesnelerinden okunur.
+- **Karar:** Işık geçiren çatı için `Cam_cati_alt` malzemesi eklendi. Gerçek saydamlık yok: çizim yükü artmasın diye alt yüz yalnız açık renk.
+- **Karar:** FMAN'ın güneydoğu sahanlığının önündeki görünmez engel sahanlığın batı ucuna alındı.
+- **Etkisi:** N15 (#82), N7 (#74); `blender/catili-yol-*.blend`, `tools/bina.mjs`, `src/world/bina-oku.js`, `ground.js`, `lamba.js`, `landmarks.js`, `ic/fman.js`
+
+## 2026-12-28 · SUNUM'un önü düzlendi, yazısı levhaya alındı (#79)
+- **Kim:** Claude, onaysız; işi #79 istedi
+- **Karar:** Camın önü ve kuzeyden gelen yol 24,1 m'de tek düzlük oldu, batı kaldırımından geniş merdivenle çıkılıyor. Kaldırımın ve araba yolunun kotu değişmedi.
+- **Neden:** Yükseklik verisi burayı güneye tek yokuş yapmıştı, cam yerden 5 m yukarıda kalıyordu.
+- **Karar:** "SUNUM" yazısı duvardan merdivenin yanındaki levhaya geçti. Gerçek binada duvar yazısı yok, oyunda bulunabilsin diye yazı kaldı.
+- **Karar:** Çalılık için `Cali` malzemesi eklendi.
+- **Etkisi:** N12 (#79); `blender/sunum.blend`, `tools/build-map.py` (`sunumKot`), `src/world/ground.js` (`TAS`), `src/world/bina-oku.js`, `src/world/landmarks.js`, harita dosyaları
+
+## 2026-12-28 · Gösteri Merkezi'nin girişi iki kapıya ayrıldı, önü düzlendi (#80)
+- **Kim:** Claude, onaysız; işi #80 istedi
+- **Karar:** Tek geniş kapının yerine, gerçekteki gibi orta ayağın iki yanına iki kapı kondu. Fuaye, salon ve sahne 80 cm geriye alındı, planları değişmedi.
+- **Karar:** Salonun tavanı 65 cm, sahnenin üstü 1,7 m alçaldı.
+- **Neden:** İçerideki duvarlar alçak çatının üstünden dışarı taşıyordu.
+- **Karar:** Büyük çatı gerçektekinden her yanda yaklaşık 2,3 m geniş tutuldu. Salonu gerçek ölçüye daraltmak koltukları ve sahneyi yeniden kurmak demek.
+- **Karar:** Revağın önü 4,75 m'de düzlendi, iki yanda zemin duvar dibinde giriş kotuna yaklaştırıldı. Göl yolu ve otopark yerinde.
+- **Karar:** "GÖSTERİ MERKEZİ" yazısı batı duvarından ön kuşağa geçti. Gerçek cephede yazı görünmüyor.
+- **Etkisi:** N13 (#80); `blender/sabanci-gosteri-merkezi.blend`, `src/world/ic/gosteri-merkezi.js`, `src/world/landmarks.js`, `tools/build-map.py` (`gosteriKot`), harita dosyaları
+
+## 2026-12-28 · Spor Merkezi'ne revak eklendi, otopark düzlendi (#81)
+- **Kim:** Claude, onaysız; işi #81 istedi
+- **Karar:** Ayaklı revak binanın önüne eklendi, kapı ve cam cephe eski yerinde kaldı.
+- **Neden:** Görev kapı yerlerinin değişmemesini istiyor. Revağı gerçekteki gibi binanın içinden kesmek kapıyı, spor salonunu ve sahayı 4,7 m geriye iterdi. Bunun bedeli: bina gerçektekinden yaklaşık 5 m uzun.
+- **Karar:** Batıdaki otoparkın bina tarafı en çok 2,6 m yükseldi, önündeki meydan 2,8 m'de düzlendi. Otoparkın batı ucu ve çevre yolları yerinde.
+- **Neden:** Fotoğraflarda bina, meydan ve otopark aynı düzlükte; yükseklik verisi orayı çukur göstermişti.
+- **Karar:** Spor salonunun göle bakan boydan boya camı, fotoğraftaki dörtlü pencerelere bölündü.
+- **Karar:** Ana salonun arka duvarı 3,2 m öne alındı. Saha ve tribün yerinde, çatı bu yüzden daha az uzadı.
+- **Karar:** Eski spor salonu iki katlı bina yerine fotoğraftaki sac hangar oldu, adı aynı kaldı.
+- **Etkisi:** N14 (#81); `blender/spor-merkezi.blend`, `blender/kapali-tenis-kortu.blend`, `src/world/ic/spor-merkezi.js`, `src/world/landmarks.js`, `src/world/ground.js` (`TAS`), `tools/build-map.py` (`sporKot`), `public/m/yaya.z`, harita dosyaları
+
+## 2026-12-28 · A yurtlarının tabanı daraltıldı, dipleri düzlendi (#83)
+- **Kim:** Claude, onaysız; işi #83 istedi
+- **Karar:** Altı yurt tek ölçüden kuruldu, her birine döndürülerek ya da aynalanarak uygulandı.
+- **Neden:** Uyduda ve fotoğraflarda aynı kalıptan çıktıkları görülüyor.
+- **Karar:** Haritada 13-15 m çizilen kollar 9,7 m oldu, avlular genişledi.
+- **Neden:** Fotoğraftan ve uydudan ölçülen en 9,7 m; haritadaki çizim eğik uydu görüntüsünden fazla geniş çıkmış.
+- **Karar:** Duvar diplerindeki zemin düzlendi, yurtların arasındaki dar geçitler olduğu gibi bırakıldı.
+- **Neden:** Geçitler de düzlenince yollar yana yatıyordu.
+- **Karar:** A5'in kuzeyindeki ve batısındaki iki kısa basamak dizisi kalktı, yerlerinde yokuş var.
+- **Neden:** Düzlenen zeminde yürüyeni durduran 30-50 cm'lik eşikler bırakıyorlardı.
+- **Karar:** Avluya bakan cephelerin fotoğrafı bulunamadı, pencereleri dış cepheden türetildi.
+- **Etkisi:** N16 (#83); `blender/yurt-a1.blend` - `yurt-a6.blend`, `tools/build-map.py` (`YURTL`, `yurtLKot`), `public/m/yaya.z`, harita dosyaları
+
+## 2026-12-28 · Köşeli B yurtları A kalıbının uzunundan kuruldu (#84)
+- **Kim:** Claude, onaysız; işi #84 istedi
+- **Karar:** Yedi yurt tek ölçüden kuruldu: kollar 41,3 ve 31 m, en 9,7 m. Kapı uzun yüzde, merdiven penceresi kısa yüzde.
+- **Neden:** B6, B7 ve B10'un fotoğrafları ile uydudaki çatılar aynı kalıbı gösteriyor.
+- **Karar:** Yurtların yeri OSM çizgisi yerine uydudaki kiremit izinden alındı, 1-6 m kaydılar.
+- **Neden:** OSM çizimi güney cepheyi de tabana katmış, B6 ve B10'un fotoğrafları uydudaki yeri doğruladı.
+- **Karar:** Duvar dipleri A yurtlarındaki gibi düzlendi. B1, B6, B8 ve B9'da bu düzlük kol boyunca metrede 2,5-8 cm eğimli.
+- **Neden:** Yurtlar yamaçta; dibi tam düz yapınca yanlarından geçen yollar yana yatıyordu.
+- **Etkisi:** N17 (#84); `blender/yurt-b1.blend`, `yurt-b6.blend` - `yurt-b11.blend`, `tools/build-map.py` (`YURTB`, `yurtLKot`), `public/m/yaya.z`, harita dosyaları
+
+## 2026-12-28 · Tuğla yurtlar B3 ve B4: üç kat, altı açık geçitler
+- **Kim:** Claude, onaysız; işi #85 istedi
+- **Karar:** B3 ve B4 dört yerine üç katlı kuruldu: iki kat tuğla, bir kat beyaz sıva.
+- **Neden:** Görev kat sayısını yerinde bakmaya bırakmıştı; Street View'da iki yurdun bütün yüzlerinde üç pencere sırası görünüyor.
+- **Karar:** B3-B4, B3-D1 ve B4-D1 geçitleri B3 ile B4'ün dosyasında duruyor ve haritadaki tabana girmiyor; altlarından yürünüyor. Yaya izleri merdiven kulesinin yanından geçiyor.
+- **Neden:** Gerçekte de altları açık, yaya yolu oradan geçiyor.
+- **Karar:** B4'ün kuzey girişindeki üç basamak kaldırıldı, B4'ün kuzeydoğusundan geçen yol 1-4 m dışarı alındı.
+- **Neden:** Yurdun dibi düzlenince basamaklar havada kaldı; OSM yolu duvarın dibine çizmiş.
+- **Etkisi:** N18 (#85); `blender/yurt-b3.blend`, `blender/yurt-b4.blend`, `tools/build-map.py` (`YURTT`, `yurtLKot`), `public/m/yaya.z`, harita dosyaları
+
+## 2026-12-28 · D1 yurtları: geçit açıldı, dükkânların önü açık saçak
+- **Kim:** Claude, onaysız; işi #86 istedi
+- **Karar:** D1'in güney yurdunun ortasına iki kat yüksek geçit açıldı, meydandan avluya içinden yürünüyor. Yurt haritada tek taban kaldı, çarpışması iki parça.
+- **Neden:** Gerçekte yol oradan geçiyor. Köpüklü'nün içi binanın tabanına bağlı olduğu için taban ikiye bölünmedi.
+- **Karar:** Köpüklü ve Piazza'nın önüne kapalı camekân yerine direkli saçak kondu, meydana bakan duvar yerinde bırakıldı.
+- **Neden:** Görevler ve kafa topu bu iki kapıdan giriyor; duvar gerçekteki gibi 1 m geri alınsa dükkânların içi yeniden kurulacaktı.
+- **Karar:** İki yurt üç katlı.
+- **Neden:** Street View'da bütün yüzlerde üç pencere sırası var.
+- **Etkisi:** N19 (#86); `blender/yurt-d1.blend`, `blender/yurt-d1-2.blend`, `tools/build-map.py` (`D1GEC`), `src/world/ic/kopuklu.js` (binayı köşe sırasına bakmadan bulur), `public/m/yaya.z`, harita dosyaları
+
+## 2026-12-28 · Lojmanlar uydudaki yerine alındı, iki kalıptan kuruldu
+- **Kim:** Claude, onaysız; işi #87 istedi
+- **Karar:** Altı lojmanın tabanı OSM yerine uydudaki çatı izinden çizildi (en çok 4 m kaydı). Dört uzun sıra tek birimin tekrarı, dört katlı ikisi aynı bina.
+- **Neden:** OSM düz dikdörtgen çizmiş; gerçekte öbekler arasında boşluk, cephelerde girinti var.
+- **Karar:** Her öbeğin katı tek kotta, duvar dibindeki toprak ona yaklaştırıldı; yollara dokunulmadı.
+- **Neden:** Yükseklik verisi 25 m aralıklı, sıra boyunca 3 m iniyor; zemin kat pencereleri toprağın altında kalıyordu.
+- **Karar:** İki sıranın arasından geçen yaya yolu 4,6 m yerine 2,6 m.
+- **Neden:** Aralık 3,8 m; OSM yolu duvarın içinden geçirmiş.
+- **Karar:** Dört katlıların dört girişinden caddeye taş yol eklendi.
+- **Neden:** Uyduda görünüyor, OSM'de çizilmemiş.
+- **Etkisi:** N20 (#87); `blender/lojman-1.blend` … `lojman-6.blend`, `tools/build-map.py` (`LOJS`, `LOJN`, `lojKot`), `public/m/yaya.z`, harita dosyaları
+
+## 2026-12-28 · B13 ve Lojman H: çukur açılmadı, H'nin girişi güneye kondu
+- **Kim:** Claude, onaysız; işi #88 istedi
+- **Karar:** B13'ün çevresindeki ışık çukuru yapılmadı, toprak duvara dayandı. Çukuru kapatan parmaklık güneyde duruyor.
+- **Neden:** Zemin 2 m'lik karelerden kurulu, 1,9 m enindeki dik kenarlı çukuru taşımıyor.
+- **Karar:** H'nin girişi güney yüzün ortasındaki girintiye kondu.
+- **Neden:** Fotoğrafların hiçbirinde görünmüyor; kuzey ve batıda olmadığı kesin, uyduda yaya yolu güneye çıkıyor.
+- **Karar:** İki binanın arasına uyduda görünen beton yollar eklendi.
+- **Etkisi:** N21 (#88); `blender/yurt-b13.blend`, `blender/lojman-h.blend`, `tools/build-map.py` (`DUZB`), `public/m/yaya.z`, harita dosyaları
+
+## 2026-12-28 · Sağlık Merkezi: Medline'ın kapısı güneye alındı, batısına çim yamaç kondu
+- **Kim:** Claude, onaysız; işi #90 istedi
+- **Karar:** Medline'ın kapısı, sundurması ve ambulansı güney yüzün zemin katına taşındı, danışma masası yeni kapıya göre döndü.
+- **Neden:** Fotoğraflarda "H" tabelalı kapı orada; eski kapı yeni tabanda duvarın içinde kalıyordu.
+- **Karar:** Batıdaki yaya yolu iki binanın ortasından Sağlık Merkezi'nin dibine alındı, yurda inen yer çim yamaç oldu.
+- **Neden:** Gerçekte arası düz; oyunda yurt 2 m aşağıda ve pencereleri yere iniyor, meydan ortadan geçince yana yatıyordu.
+- **Karar:** Binanın doğusundaki taş kaplama kaldırıldı, çim duvara dayanıyor.
+- **Neden:** Fotoğrafta taş yok.
+- **Etkisi:** N23 (#90); `blender/d2-saglik-merkezi.blend`, `tools/build-map.py` (`DUZB`, `D2X`, `d2Kot`), `src/world/ic/medline.js`, `src/world/spots.js`, `src/world/landmarks.js`, `public/m/yaya.z`, harita dosyaları
+
+## 2026-12-28 · Kreş: taban uydudan, bina düz setin üstünde
+- **Kim:** Claude, onaysız; işi #90 istedi
+- **Karar:** Taban OSM'den değil uydudaki yaylardan çizildi, güneybatı ucu 10 m kısaldı.
+- **Neden:** Uyduda bina orada bitiyor.
+- **Karar:** Zemin kotu 34,6 m. Ana kapı kuzeyde, önünde taş meydan var.
+- **Neden:** Fotoğraflar 34,6 ile 35,5 arasını veriyor; küçük olanı otoparkla aynı düzlükte kalıyor.
+- **Karar:** Bahçeye bakan yüz camlı sınıf kapılarıyla kuruldu.
+- **Neden:** Fotoğrafı yok, tahmin.
+- **Etkisi:** N23 (#90); `blender/kres.blend`, `tools/build-map.py` (`KRES`, `DUZB`, `kresKot`), harita dosyaları
+
+## 2026-12-28 · Rektör Evi: taş avlu ve düz zemin
+- **Kim:** Claude, onaysız; işi #90 istedi
+- **Karar:** Evin güneyine, doğusuna ve kuzeyine uyduda görünen taş avlu konuldu.
+- **Neden:** Araba yolu çimin ortasında bitiyordu.
+- **Karar:** Ev ile avlu 46,6 m kotunda düz; iki merdiven gerçek yerine ve eğimine alındı.
+- **Neden:** Fotoğrafta ev caddeden 3,1 m yukarıda, avluyla aynı düzlükte.
+- **Karar:** Kuzey ve doğu yüzünün pencereleri tahminle dizildi.
+- **Neden:** Fotoğrafı yok; kuzeydeki kavisli salon uydudan belli.
+- **Etkisi:** N23 (#90); `blender/rektor-evi.blend`, `tools/build-map.py` (`REV`, `REVT`, `DUZB`, `rektorEviKot`), `public/m/yaya.z`, harita dosyaları

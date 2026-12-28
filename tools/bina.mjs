@@ -129,7 +129,9 @@ export function kur(s,ozelle){
   let b;const D=ana.dunya,[a,z]=kutu(D);
   if(eski){const{f,g,...k}=eski.b;b={...k,r:g[0]};
     // haritadaki taban ya da zemin sonradan değiştiyse (tools/build-map.py; zeminde ana nesnenin `zemin` özelliği söyler) köşeler ve kotları yeniden alınır
-    if(e.oyun&&(ana.zemin||!b.P.every(p=>kenar(p,e.oyun.o)<.2))){const Q=e.oyun.o.map(p=>[p,yerKotu(s,p)]).filter(q=>q[1]!==undefined);if(Q.length){b.P=Q.map(q=>q[0]);b.y=Q.map(q=>+q[1].toFixed(2))}}}
+    if(e.oyun&&(ana.zemin||!b.P.every(p=>kenar(p,e.oyun.o)<.2))){const Q=e.oyun.o.map(p=>[p,yerKotu(s,p)]).filter(q=>q[1]!==undefined);if(Q.length){b.P=Q.map(q=>q[0]);b.y=Q.map(q=>+q[1].toFixed(2))}}
+    // çatılı yolda köşe yerine sütunlar durur: ana nesnede `zemin` varsa yerleri de dosyadaki "M_kolon" nesnelerinden alınır
+    if(b.b===-1&&ana.zemin){const Q=s.nesne.filter(o=>o.ad.startsWith('M_kolon')).map(o=>{const[p,r]=kutu(s.orgu[o.orgu].V.map(v=>carp(o.M,v)));return[+((p[0]+r[0])/2).toFixed(2),+((p[1]+r[1])/2).toFixed(2)]}).map(p=>[p,yerKotu(s,p)]).filter(q=>q[1]!==undefined);if(Q.length){b.P=Q.map(q=>q[0]);b.y=Q.map(q=>+q[1].toFixed(2))}}}
   else{
     const alt=a[2]+1.5,P=(e.oyun?e.oyun.o:kabuk(D.filter(p=>p[2]<alt))).map(p=>[+p[0].toFixed(2),+p[1].toFixed(2)]),Q=P.map(p=>[p,yerKotu(s,p)]).filter(q=>q[1]!==undefined);
     if(!Q.length)throw new Error('binanın altında "Zemin Arazi" bulunamadı, yüksekliği bilinemiyor');

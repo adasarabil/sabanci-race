@@ -76,6 +76,7 @@ Sıradaki işler: [roadmap.md](roadmap.md).
 | `src/world/sky.js`, `src/world/gok.js`, `src/world/gokisci.js` | Gökyüzü, güneş, ortam ışığı ve uzak gölge; göklerin renk ayarları ve dosya açma; o işi oyunu dondurmadan arka planda yapan işçi. Gök adını (`opt.sky`) değil, geçişte de doğru olan `w.sky.K` değerlerini kullan |
 | `src/world/parca.js`, `public/m/parca.z` | Blender'da üretilen NPC araçları, bisiklet, skuter, çiçek ve çalılar: kopyalanarak çizilir, uzakta sadeleşir |
 | `src/world/lamba.js` | Gece ışığı ve yol boyu: sokak ve yaya yolu lambaları, otopark direkleri, kapı önleri, bank ve çöp kutuları. Işık yüklenirken tek haritaya işlenir, malzemeler onu `src/core.js` içindeki `LAMBA` ile okur |
+| `src/world/cam-zemin.js` | Üniversite Merkezi'nin üst meydanında, pergolanın altındaki cam tuğla döşeme ve mazgal. Yalnız kaplama: yürünen kot haritadan gelir |
 | `src/world/gobek.js` | Rektörlük'ün önündeki göbek: zemini, çiti, çiçeği, çimi ve ezilmeleri. Adanın yüzey türlerini arazi örülmeden önce kendisi yazar (`gobekZemin`), `map.bin`'deki kaldırım halkası çizilmez. Bitkilerin eğimi işlemcide, çimin izi küçük bir dokuda tutulur |
 | `src/world/durus.js` | Duruş ve kişi bayrağı sabitleri, hiçbir dosyayı içe aktarmaz. Yeni duruş 32'den devam eder ve `YEDEK`'e en yakın eski duruşu yazılır; kendisi `src/karakter/anim.js`'teki `DURUS` tablosuna eklenir. Unutulursa `npm test` geçmez |
 | `src/world/arda.js` | Öğrenci Birliği'ndeki Arda: görünüşü, yaslanma duruşu, sözleri. Ayrıntılı modelle duran NPC örneği: `crowd.avatar` ile eklenir, `giydir` ile giydirilir, elindekini `p.esya` işlevi yalnız onun örgüsüne ekler (grup 28) |
@@ -95,7 +96,7 @@ Sıradaki işler: [roadmap.md](roadmap.md).
 | `src/rehber.js`, `src/game/rehber.js` | İlk iki dakikanın adımları ve bir kez çıkan ipuçları; ekranı ve ölçümü |
 | `src/game/korna.js` | Korna: kim çalıyor, trafiğin karşılığı (sesi `src/ses/audio.js` içinde) |
 | `public/radyosu/`, `tools/radyosu.mjs` | RadyoSU 102.4'ün anons ve program kayıtları; kayıt ekleme aracı |
-| `src/denge.js`, `src/galeri.js`, `src/game/galeri.js`, `tools/denge.mjs` | Bütün fiyat ve ödüller; araba kilidi ve satın alma; menü ve garajdaki ekranı; kaç dakikada ne alınır (`raporlar/13-ekonomi.md`). Para kazandıran yeni bir şey `kazan()` ile öder, tekrar payı orada düşer |
+| `src/denge.js`, `src/galeri.js`, `src/parca.js`, `src/game/galeri.js`, `tools/denge.mjs` | Bütün fiyat ve ödüller; araba kilidi ve satın alma; garajdaki parçaların fiyatı ve kimde olduğu (yeni seçenek `src/car/tune.js` ile `PARCA` tablosuna birlikte eklenir); menü ve garajdaki ekranı; kaç dakikada ne alınır (`raporlar/13-ekonomi.md`). Para kazandıran yeni bir şey `kazan()` ile öder, tekrar payı orada düşer |
 | `src/oyun/skor-yaris.js`, `src/oyun/yer-mac.js` | Odadakilerle aynı mini oyun: lobi, ortak tohum, yan yana skorlar; Yer kapma'nın ekransız kuralları (`raporlar/125-arkadasa-karsi.md`) |
 | `src/lig.js`, `src/game/lig.js`, `tools/lig.mjs`, `tools/depo.mjs`, `tools/istek.mjs` | Fakülteler ligi: kurallar, katalogdaki kart, sunucu; sunucunun kalıcı kaydı ve istek denetimi (`raporlar/55-sunucu-lig.md`) |
 | `src/canta.js`, `src/game/bag.js` | Eşyalar, fiyatlar, etkiler; çanta ve dükkân ekranı |

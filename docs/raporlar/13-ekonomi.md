@@ -5,6 +5,7 @@ Oyuncu yarışıp iş yaparak para kazanıyor, kilitli arabaları alıyor. Kalos
 ## Nerede ne var
 
 - `src/denge.js`: bütün fiyat ve ödüller, tekrar payı. Sayı değişecekse yalnız burası.
+- `src/parca.js`: garajdaki parça hangi arabada alınmış, yenisi kaça.
 - `src/galeri.js`: araba kimde, satın alma, sıradaki hedef. `src/game/galeri.js`: menüdeki kilit, garajda araba değiştirme, yarış, ders ve madalya parası.
 - `tools/denge.mjs`: aşağıdaki tabloları üretir (`node tools/denge.mjs`). `npm test` aynı hesabın makul aralıkta kaldığını dener.
 - Kayıt: `arabalar`, `araba`, `tekrar` (para bölümünde), `madalya` (ilerlemede). Kayıt sürümü değişmedi.
@@ -40,6 +41,26 @@ Yarış süreleri yapay zekânın aynı arabayla attığı turlardan, yarış ba
 
 "Tek başına": yalnız o araba için biriktirince. "Sırayla": Yarış'ta ucuzdan pahalıya hepsini alınca; altı bronz madalya baştan gelir sayıldı. Hepsi yaklaşık 18 saat.
 
+## Parçalar (#21)
+
+Garaj yalnız Kampüs hayatı, Sandbox ve odalarda var; para yalnız Kampüs hayatı'nda istenir. Parça araba başına bir kez ödenir, söküp takmak ücretsizdir. Dakikalar Kampüs hayatı işlerinin geliriyle (saatte 2.850 ₺).
+
+![Garaj, telefonda](13-parcalar.webp)
+
+| Parça | ₺ | Dakika |
+|---|---|---|
+| Şerit | 250 | 5 |
+| Plaka (her değiştirmede) | 300 | 6 |
+| Boya | 400 | 8 |
+| Spoyler: dudak / yarış kanadı | 500 / 1.500 | 11 / 32 |
+| Süspansiyon: 3 cm / 5 cm | 700 / 1.200 | 15 / 25 |
+| Jant | 900 | 19 |
+| Neon | 1.200 | 25 |
+| Lastik: spor / yarı slick | 1.200 / 2.600 | 25 / 55 |
+| Motor: yazılım / turbo | 3.000 / 7.500 | 63 / 158 |
+
+Başlangıç parası (1.860 ₺) boya, şerit ve janta yeter. Bir arabanın en pahalı hâli 15.550 ₺, yaklaşık beş buçuk saat.
+
 ## Madalya süreleri
 
 Bronz Kalos'la rahat alınır, altın hızlı araba ister. Ölçü: `node tools/test-sim.mjs tur <rota> <araba> <hız payı>`. Ödünç arabayla ve odada verilmez.
@@ -47,5 +68,6 @@ Bronz Kalos'la rahat alınır, altın hızlı araba ister. Ölçü: `node tools/
 ## Açık kalanlar
 
 - Sayılar gerçek oyuncuyla denenmedi. Oynayınca yavaş ya da hızlı gelirse `src/denge.js`.
-- Parça, boya ve plaka hâlâ ücretsiz (#21).
+- Plaka bütün modlarda ortak: garajda paralı, menüden (Yarış, Sandbox) ücretsiz.
+- Yarış'ta garaj yok, orada parça takılamıyor.
 - Kampüs hayatının ilk arabası 2. sınıfta gelmeli; sınıf sistemi yok, Kalos şimdilik baştan veriliyor.

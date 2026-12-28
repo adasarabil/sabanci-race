@@ -130,7 +130,8 @@ Bütün sayılar `src/denge.js`'te durur, kaç dakikada ne alındığı [raporda
 | Odalar | Bütün arabalar herkese açık |
 | Eski oyuncu | O modda parçasını, kirini, hasarını ya da rekorunu bıraktığı arabalar onda kalır |
 | Yiyecek | 10-260 ₺ |
-| Parça, boya, plaka | Hâlâ ücretsiz (#21) |
+| Parça ve boya | Kampüs hayatı'nın garajında 250-7.500 ₺; araba başına bir kez ödenir, denemek ve fabrika çıkışına dönmek ücretsiz. Sandbox ve odalarda ücretsiz |
+| Plaka | Garajda 300 ₺, her değiştirmede. Menüden (Yarış, Sandbox) hâlâ ücretsiz |
 
 Para değiştiren her yer `islem()` kullanır, hareketler telefondaki Banka'da görünür.
 
