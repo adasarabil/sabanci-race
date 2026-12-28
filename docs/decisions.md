@@ -904,3 +904,11 @@ Görev planında yazmayan her karar buraya girer. Yeni kayıt **en alta** ekleni
 - **Neden:** Görev iç katların kotlarını değiştirmemeyi istiyor. İçerideki duvarı dışarı almak odaları yeniden kurmak demek.
 - **Karar:** Revak ayakları artık engel, 29,8 m'ye kadar; üstlerindeki terasta yürünmeye devam edilir.
 - **Etkisi:** N7 (#74), #31; `blender/fman.blend`, `src/world/buildings.js`
+
+## 2026-12-28 · Telefonda "Neler var": yapılabilecekler dört grupta (#37)
+- **Kim:** Basit bir sınıflandırmayı Kutlu istedi, ayrıntılı hikâye sonraya kaldı; ekranı ve grupları Claude seçti, onaysız
+- **Karar:** Dört grup: mini oyunlar, işler, yarış ve sürüş, gezi. Her satırda yeri, uzaklığı ve notu yazar, dokununca yol tarifi başlar. Hiçbir şey kilitlenmez, sıra zorunlu değildir.
+- **Karar:** En üstte her gruptan bir öneri durur: denenmemiş en yakını, hepsi denendiyse notu en düşük olan. 40 metreden yakını önerilmez.
+- **Karar:** Görülmemiş yerlerin adı burada açıkça yazar, SuCourse'taki gibi soru işareti konmaz. Gizli yerlerin yalnız sayısı yazar.
+- **Karar:** Hedefi, işi ve takip ettiği görev olmadan 75 saniye gezen oyuncuya uygulama bir kez hatırlatılır. İlk adımların kapanış yazısı da buraya yönlendirir.
+- **Etkisi:** A2 (#37), hikâye ağacı (G5); `src/neler.js`, `src/game/neler.js` (yeni), `src/rehber.js`, `src/game/rehber.js`, `src/game/phone.js`

@@ -97,6 +97,7 @@ Sıradaki işler: [roadmap.md](roadmap.md).
 | `src/game/korna.js` | Korna: kim çalıyor, trafiğin karşılığı (sesi `src/ses/audio.js` içinde) |
 | `public/radyosu/`, `tools/radyosu.mjs` | RadyoSU 102.4'ün anons ve program kayıtları; kayıt ekleme aracı |
 | `src/denge.js`, `src/galeri.js`, `src/parca.js`, `src/game/galeri.js`, `tools/denge.mjs` | Bütün fiyat ve ödüller; araba kilidi ve satın alma; garajdaki parçaların fiyatı ve kimde olduğu (yeni seçenek `src/car/tune.js` ile `PARCA` tablosuna birlikte eklenir); menü ve garajdaki ekranı; kaç dakikada ne alınır (`raporlar/13-ekonomi.md`). Para kazandıran yeni bir şey `kazan()` ile öder, tekrar payı orada düşer |
+| `src/neler.js`, `src/game/neler.js` | Telefondaki Neler var: yapılabilecekler dört grupta (mini oyun, iş, yarış ve sürüş, gezi). Yeni mini oyun `DERS`'ten kendiliğinden gelir, iş ya da yarışsa `SINIF`'a da yazılır |
 | `src/oyun/skor-yaris.js`, `src/oyun/yer-mac.js` | Odadakilerle aynı mini oyun: lobi, ortak tohum, yan yana skorlar; Yer kapma'nın ekransız kuralları (`raporlar/125-arkadasa-karsi.md`) |
 | `src/lig.js`, `src/game/lig.js`, `tools/lig.mjs`, `tools/depo.mjs`, `tools/istek.mjs` | Fakülteler ligi: kurallar, katalogdaki kart, sunucu; sunucunun kalıcı kaydı ve istek denetimi (`raporlar/55-sunucu-lig.md`) |
 | `src/canta.js`, `src/game/bag.js` | Eşyalar, fiyatlar, etkiler; çanta ve dükkân ekranı |
