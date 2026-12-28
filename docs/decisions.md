@@ -882,3 +882,11 @@ Görev planında yazmayan her karar buraya girer. Yeni kayıt **en alta** ekleni
 - **Karar:** Sandbox ve odalarda parça ücretsiz, arabalar gibi.
 - **Karar:** Plaka moda bağlı olmadığı için menüden ücretsiz değiştirme durdu. Garajdaki ücret bu yüzden atlatılabilir; istenmezse menüdeki düğme de paralı yapılır.
 - **Etkisi:** E3 (#21), E6 (#45); `src/denge.js` (`PARCA`, `PLAKA`), `src/parca.js`, `src/game/garage.js`, `src/ui.js`
+
+## 2026-12-28 · FENS gerçek yüksekliğine çıktı, kuzeyindeki zemin düzlendi (#72)
+- **Kim:** Claude, onaysız; işi #72 istedi
+- **Karar:** Çatı kenarı 36,9 yerine 40,1 m. Üniversite Merkezi'nde yükseklik korunmuştu, çünkü orada tek kanat değişiyordu; burada bütün bina yeniden çizildi.
+- **Karar:** Kuzey cephesinin önü zemin kat kotuna (25,8 m) indirildi. Giriş holü de onunla birlikte 2 m alçaldı, kapının yeri değişmedi.
+- **Karar:** Revağın içine, fotoğrafta görünmeyen iki kot arasına merdiven kondu.
+- **Karar:** "FENS" yazısı gerçek binada yok, oyunda bulunabilsin diye kaldı.
+- **Etkisi:** N5 (#72), N6 (#73), N15 (#82), M3 (#31); `blender/fens.blend`, `tools/build-map.py` (`fensKot`), `src/world/ground.js` (`TAS`), harita dosyaları

@@ -61,7 +61,9 @@ for(const n of['map','guney']){const z=readFileSync(new URL(`public/m/${n}.z`,ro
   yatik.sort((a,c)=>c[0]-a[0]);const y=yatik[0];ok(say>5000&&!y,'yaya yolları',y?`yana yatıyor: ${yatik.length} m, en çok %${(y[0]*100).toFixed(0)}, yol ${y[1]}, yeri ${y[2].toFixed(0)},${y[3].toFixed(0)}`:'yana yatan yok');
   // büyük merdivenin dibi (#71): meydan basamağa çukurlaşmadan gelir, tepedeki meydan tenteli köşeye kadar aynı düzlükte
   {const[a,b]=camp.stair.find(q=>Math.hypot(q.p[0][0]-101.07,q.p[0][1]-17.24)<.5)?.p||[[0,0,0],[1,0,0]],l=Math.hypot(b[0]-a[0],b[1]-a[1]),u=(b[0]-a[0])/l,v=(b[1]-a[1])/l;let alt=0,ust=0;for(let d=.5;d<8;d+=.5)for(let e=-6;e<=6;e++)alt=Math.max(alt,Math.abs(h(a[0]-u*d-v*e,a[1]-v*d+u*e)+26-a[2]));for(const[x,y]of[[118,20],[128,12],[136,10],[140,6],[142,4],[143,9]])ust=Math.max(ust,Math.abs(h(x,y)+26-32.35));
-    ok(alt<.3&&ust<.08,'Üniversite Merkezi meydanları',`merdivenin dibi en çok ${(alt*100).toFixed(0)} cm, üstü ${(ust*100).toFixed(0)} cm oynuyor`)}}
+    ok(alt<.3&&ust<.08,'Üniversite Merkezi meydanları',`merdivenin dibi en çok ${(alt*100).toFixed(0)} cm, üstü ${(ust*100).toFixed(0)} cm oynuyor`)}
+  // FENS'in kuzeyi (#72): girişin önü zemin kat kotunda düz, çatılı yolun geldiği doğu ucu bir kat yukarıda. Çim yeniden kapıya doğru tepe yaparsa hol toprağa gömülür
+  {const N=(t,d)=>h(88.6-.9606*t-.2778*d,-54.2-.2778*t+.9606*d)+26;let on=0,ust=0;for(let t=16;t<=44;t+=2)for(const d of[-2,0,3,6])on=Math.max(on,Math.abs(N(t,d)-25.8));for(const t of[2,4,6])ust=Math.max(ust,Math.abs(N(t,-1.5)-29.45));ok(on<.35&&ust<.15,"FENS'in önü",`giriş ${(on*100).toFixed(0)} cm, doğu ucu ${(ust*100).toFixed(0)} cm oynuyor`)}}
 // Blender'dan gelen binalar campus.json'daki sıraya bağlıdır: bina eklenip çıkarılırsa cephe yanlış binaya oturur
 const bas=f=>{const b=gunzipSync(readFileSync(new URL('public/m/'+f,root)));return JSON.parse(b.subarray(4,4+b.readUInt32LE(0)))};
 const yerinde=q=>{const o=camp.buildings[q.b]?.o;return!!o&&q.P.every(p=>o.some((r,i)=>{const e=o[(i+1)%o.length],u=e[0]-r[0],v=e[1]-r[1],t=Math.max(0,Math.min(1,((p[0]-r[0])*u+(p[1]-r[1])*v)/(u*u+v*v||1)));return Math.hypot(r[0]+u*t-p[0],r[1]+v*t-p[1])<.2}))};

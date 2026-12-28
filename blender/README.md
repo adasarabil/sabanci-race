@@ -71,6 +71,7 @@ On özel durum:
 - **`yurt-b2`, `yurt-b5`:** B2'nin kuzeybatı kapısı ve içerisi `src/world/ic/b2-yurdu.js` içindedir; zemin katın o ucu bu yüzden haritadaki tabanda durur, burun ve teras üst katlardadır. Zemin kat döşemesinin kotu (28,36 m) o dosyada da yazılıdır. B2-B5 bağlantısı `yurt-b2`, B5-D1 bağlantısı `yurt-b5` dosyasındadır: komşu yurt taşınır ya da alçalırsa birlikte bakılır.
 - **`universite-merkezi`:** girişteki ayak ve sütunların, dış merdiven korkuluğunun ve tentenin çarpışması `Carpisma` nesnesinde. Ana kapının yeri, iki yazı ve içerisi `src/world/interiors.js` içindedir; dış merdiven ve üst meydan `tools/build-map.py` içinde (`umKot`). Güney kanadın batı revağının altından yürünür, çizgisi yine `Carpisma` nesnesinde; güney duvarı haritadaki tabandan 3,2 m içeridedir. İkisinin taş zemini `src/world/ground.js` içindeki `TAS` listesinden gelir.
 - **`universite-merkezi-2`:** meydan boyunca uzanan taş duvar (`Taş duvar`) haritadaki tabandan 1 m güneye ve 10,6 m doğuya taşar; iki geçidin çizgisi `Carpisma` nesnesinde. Duvarın dibindeki cam zemin `src/world/cam-zemin.js`, pergola `universite-merkezi` dosyasındadır.
+- **`fens`:** kuzey ve batı revağının altından yürünür, çizgisi `Carpisma` nesnesinde. Taş zemini `src/world/ground.js` içindeki `TAS` listesinden, kuzeyindeki düzlük ve revağın içindeki merdiven haritadan gelir (`tools/build-map.py`, `fensKot`): ikisi birlikte düzeltilir. Yaya tarifinin köşe girişlerinden geçen iki noktası `public/m/yaya.z` içindedir. Kapının yeri ve içerisi `src/world/ic/fens.js` içindedir; kapı kuzey cephesinde, köşeden 33,2 m içeride, iki ayağın ortasında durmalı.
 - **`coffy`:** gövde, harfler ve raf Blender'dan gelir. Işık, "COFFY" yazısı, ekran, çalışan, satış yeri, rafın ve bankların çarpışması `src/world/spots.js` içindedir. Büfenin yeri değişirse `src/world/kiosks.js` (`COFFY`), `tools/build-map.py` ve `.blend` birlikte değişir; ilk ikisini `npm test` karşılaştırır.
 - **`ana-giris-3`:** ziyaretçi girişindeki üç mavi tabela ve bank `src/world/spots.js` içindedir. Duvardaki SABANCI ve ÜNİVERSİTESİ harfleri Blender'dadır. Kapıdaki kollu bariyer ve görevliler de oyundadır, kulübe taşınırsa birlikte değişir.
 - **Bu yolla aktarılmayanlar:** `buyuk-merdiven` harita dosyasından gelir, `shuttle-alani-barakalari-2` (araba yıkama) oyunda ayrı çizilir. Komut bunu söyleyip durur.
@@ -100,7 +101,7 @@ Dayanağı (N2, MacBook Air M2, "Hızlı"): ekrana giren her 100 bin üçgen kar
 | N2 [#65](https://github.com/kutluhangok/sabanci-race/issues/65) | `coffy` | 679 |
 | N3 [#70](https://github.com/kutluhangok/sabanci-race/issues/70) | `bilgi-merkezi` | 12.978 |
 | N4 [#71](https://github.com/kutluhangok/sabanci-race/issues/71) | `universite-merkezi`, `universite-merkezi-2`, `buyuk-merdiven` | 13.140, 7.400, 300 |
-| N5 [#72](https://github.com/kutluhangok/sabanci-race/issues/72) | `fens` | 40.253 |
+| N5 [#72](https://github.com/kutluhangok/sabanci-race/issues/72) | `fens` | 36.040 |
 | N6 [#73](https://github.com/kutluhangok/sabanci-race/issues/73) | `fass` | 44.641 |
 | N7 [#74](https://github.com/kutluhangok/sabanci-race/issues/74) | `fman` | 39.001 |
 | N8 [#75](https://github.com/kutluhangok/sabanci-race/issues/75) | `ana-giris`, `ana-giris-2`, `ana-giris-3` | 786, 2.215, 2.162 |
