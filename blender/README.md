@@ -10,7 +10,7 @@ Kampüsteki 83 yapının Blender modeli, her biri ayrı dosyada ve yalnızca alt
 
 - `Bina`: düzenlenecek koleksiyon. Ana gövde, ona bağlı pencere, kapı ve sütun parçaları.
 - `Zemin (dokunma)`: yalnız görmek için, seçilemez ve oyuna gitmez.
-- Blender 5.2 ile kaydedildi (`coffy`, `bilgi-merkezi`, `sl`, `rektorluk`, `ana-giris` düz yurt (N9), A yurdu (N16), köşeli B yurdu (N17), tuğla yurt (N18) ve D1 (N19) dosyaları 5.3 ile), aynı ya da yeni sürümle aç. Bina ekranda yoksa **Home** tuşuna bas.
+- Blender 5.2 ile kaydedildi (`coffy`, `bilgi-merkezi`, `sl`, `rektorluk`, `ana-giris` düz yurt (N9), A yurdu (N16), köşeli B yurdu (N17), tuğla yurt (N18), D1 (N19) ve lojman (N20) dosyaları 5.3 ile), aynı ya da yeni sürümle aç. Bina ekranda yoksa **Home** tuşuna bas.
 
 ## Bozulmaması gerekenler
 
@@ -120,7 +120,7 @@ Dayanağı (N2, MacBook Air M2, "Hızlı"): ekrana giren her 100 bin üçgen kar
 | N17 [#84](https://github.com/kutluhangok/sabanci-race/issues/84) | `yurt-b1`, `yurt-b6`, `yurt-b7`, `yurt-b8`, `yurt-b9`, `yurt-b10`, `yurt-b11` | 4.363, 4.411, 4.395, 4.347, 4.393, 4.347, 4.411 |
 | N18 [#85](https://github.com/kutluhangok/sabanci-race/issues/85) | `yurt-b3`, `yurt-b4` | 5.083, 4.161 |
 | N19 [#86](https://github.com/kutluhangok/sabanci-race/issues/86) | `yurt-d1`, `yurt-d1-2` | 2.351, 3.053 |
-| N20 [#87](https://github.com/kutluhangok/sabanci-race/issues/87) | `lojman-1`, `lojman-2`, `lojman-3`, `lojman-4`, `lojman-5`, `lojman-6` | 16.918, 16.484, 26.568, 26.376, 12.994, 10.698 |
+| N20 [#87](https://github.com/kutluhangok/sabanci-race/issues/87) | `lojman-1`, `lojman-2`, `lojman-3`, `lojman-4`, `lojman-5`, `lojman-6` | 4.716, 4.704, 8.008, 8.054, 3.976, 3.982 |
 | N21 [#88](https://github.com/kutluhangok/sabanci-race/issues/88) | `yurt-b13`, `lojman-h` | 12.254, 11.016 |
 | N22 [#89](https://github.com/kutluhangok/sabanci-race/issues/89) | `fasshane`, `sabanci-simit` | 1.292, 778 |
 | N23 [#90](https://github.com/kutluhangok/sabanci-race/issues/90) | `d2-saglik-merkezi`, `kres`, `rektor-evi` | 6.201, 4.039, 3.791 |

@@ -986,3 +986,15 @@ Görev planında yazmayan her karar buraya girer. Yeni kayıt **en alta** ekleni
 - **Karar:** İki yurt üç katlı.
 - **Neden:** Street View'da bütün yüzlerde üç pencere sırası var.
 - **Etkisi:** N19 (#86); `blender/yurt-d1.blend`, `blender/yurt-d1-2.blend`, `tools/build-map.py` (`D1GEC`), `src/world/ic/kopuklu.js` (binayı köşe sırasına bakmadan bulur), `public/m/yaya.z`, harita dosyaları
+
+## 2026-12-28 · Lojmanlar uydudaki yerine alındı, iki kalıptan kuruldu
+- **Kim:** Claude, onaysız; işi #87 istedi
+- **Karar:** Altı lojmanın tabanı OSM yerine uydudaki çatı izinden çizildi (en çok 4 m kaydı). Dört uzun sıra tek birimin tekrarı, dört katlı ikisi aynı bina.
+- **Neden:** OSM düz dikdörtgen çizmiş; gerçekte öbekler arasında boşluk, cephelerde girinti var.
+- **Karar:** Her öbeğin katı tek kotta, duvar dibindeki toprak ona yaklaştırıldı; yollara dokunulmadı.
+- **Neden:** Yükseklik verisi 25 m aralıklı, sıra boyunca 3 m iniyor; zemin kat pencereleri toprağın altında kalıyordu.
+- **Karar:** İki sıranın arasından geçen yaya yolu 4,6 m yerine 2,6 m.
+- **Neden:** Aralık 3,8 m; OSM yolu duvarın içinden geçirmiş.
+- **Karar:** Dört katlıların dört girişinden caddeye taş yol eklendi.
+- **Neden:** Uyduda görünüyor, OSM'de çizilmemiş.
+- **Etkisi:** N20 (#87); `blender/lojman-1.blend` … `lojman-6.blend`, `tools/build-map.py` (`LOJS`, `LOJN`, `lojKot`), `public/m/yaya.z`, harita dosyaları
