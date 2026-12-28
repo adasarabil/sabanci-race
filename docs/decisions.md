@@ -1037,3 +1037,13 @@ Görev planında yazmayan her karar buraya girer. Yeni kayıt **en alta** ekleni
 - **Karar:** Kuzey ve doğu yüzünün pencereleri tahminle dizildi.
 - **Neden:** Fotoğrafı yok; kuzeydeki kavisli salon uydudan belli.
 - **Etkisi:** N23 (#90); `blender/rektor-evi.blend`, `tools/build-map.py` (`REV`, `REVT`, `DUZB`, `rektorEviKot`), `public/m/yaya.z`, harita dosyaları
+
+## 2026-12-28 · SUSAM'ın çevresi ve FASS'ın güney yüzü
+- **Kim:** Claude, onaysız; işi #91 istedi
+- **Karar:** SUSAM'ın önü, FASS ile arası ve doğusundaki alan 18 m kotunda düz; doğudaki alana otoparktan merdivenle inilir.
+- **Neden:** Fotoğraflarda hepsi aynı düzlükte. Haritadaki yokuş FASS'ın alt katını 4 m gömüyordu.
+- **Karar:** FASS'ın güney duvarı yeni zemine indirildi, alt katına altı bölme pencere kondu.
+- **Neden:** Zemin düzleşince duvarın altı boşta kalıyordu. Pencerelerin nerede bittiği fotoğrafta görünüyor.
+- **Karar:** Sergiden iki pano ve bir tablo kalktı.
+- **Neden:** Bina gerçekte 8 m daha kısa, doğudaki girinti yerlerini aldı.
+- **Etkisi:** N24 (#91); `blender/susam.blend`, `blender/fass.blend`, `src/world/ic/susam.js`, `tools/build-map.py` (`SUS`, `SUST`, `DUZB`, `CIMDIP`, `susamKot`), `public/m/yaya.z`, harita dosyaları
