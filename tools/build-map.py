@@ -525,11 +525,20 @@ def gosteriKot():
     for q,z,l in(([P(-1,8),P(-3,8),P(-3,66),P(-1,66)],np.interp(a,[8,30,66],[4.8,5.2,6.2]),9),([P(58,8),P(61,8),P(60,40),P(58,40)],4.7,6),([P(-10,-10),P(68,-10),P(68,10),P(-10,10)],KOT,11)):
         H=H+(z-H)*sm(1-shapely.distance(Polygon(q),pp)/l)*ym*ot
     f=H-H0;log('Gösteri Merkezi çevresi: %d hücre, %.2f..%.2f m'%((np.abs(f)>.05).sum(),f.min(),f.max()))
+def sporKot():
+    """Spor Merkezi'nin çevresi (Street View, docs/raporlar/81-spor-merkezi.md): bina, önündeki meydan ve batıdaki otopark gerçekte aynı düzlükte.
+    Yükseklik verisi otoparkı binaya doğru 2,8 m çukurda bırakmıştı. t ön cephe boyunca doğuya, a cepheden kuzeye; otoparkın batı ucu ve yollar yerinde kalır."""
+    global H;SW=np.array([-349.3,193.15]);u=np.array([.95088,.30956]);v=np.array([-.30956,.95088]);H0=H.copy();P=lambda t,a:tuple(SW+u*t+v*a);pp=shapely.points(gx,gy)
+    sm=lambda t:(lambda q:q*q*(3-2*q))(np.clip(t,0,1));t=(gx-SW[0])*u[0]+(gy-SW[1])*u[1];su=np.clip((shapely.distance(WU,pp)-1)/4,0,1)
+    ot=min(parks,key=lambda q:q.centroid.distance(Point(-392,215)));H=H+(2.4-H)*np.clip((t+62)/56,0,1)*sm(1-shapely.distance(ot,pp)/11)
+    for q,z,l in(([P(-3,2),P(0,2),P(0,71),P(-3,71)],2.5,7),([P(-2,64),P(74,64),P(74,67),P(7,71),P(-2,71)],np.interp(t,[0,73],[2.5,2.75]),15),([P(73,2),P(76,2),P(76,66),P(73,66)],2.75,6),([P(-1,-10),P(74,-10),P(74,2),P(-1,2)],2.8,13)):
+        H=H+(z-H)*sm(1-shapely.distance(Polygon(q),pp)/l)*su
+    f=H-H0;log('Spor Merkezi çevresi: %d hücre, %.2f..%.2f m'%((np.abs(f)>.05).sum(),f.min(),f.max()))
 def yolDuz():
     """Yana yatan yollar (#23): B12 ile B2'nin ucundan geçen yol iki düzlüğün arasında kalmıştı, öbürü ona inen patika."""
     enineDuz([(165.49,19.25),(164.28,58.25)],[(18,32.77),(22,32.55),(26,31.9),(30,31.1),(34,30.35),(36.5,30)],2,3)
     enineDuz([(137.63,28.77),(164.28,58.25),(181.05,76.78),(203.02,101.08)],[(0,32.35),(3,32.2),(12,31.45),(18,31.35),(25,30.9),(31,30.4),(37,30),(43,29.75),(48,29.8),(52,30.15),(58,30.75),(64,31.2),(70,31.3),(80,31.3),(84,31.7),(89,33.1),(95,34.75)],4.6,5,(339374529,339374530,1420944145))
-STAIR=yayaKot();otoparkKot();fmanKot();umKot();yurtKot();rekKot();slKot();fensKot();fassKot();sunumKot();gosteriKot();yolDuz()
+STAIR=yayaKot();otoparkKot();fmanKot();umKot();yurtKot();rekKot();slKot();fensKot();fassKot();sunumKot();gosteriKot();sporKot();yolDuz()
 for s in STAIR:
     if abs(s['p'][0][0]-59.1)<.5 and abs(s['p'][0][1]+30.3)<.5:s['r']=1 # çimdeki renkli merdiven, src/world/renkli.js çizer
 Hf=lambda x,y:map_coordinates(H,[(np.asarray(y)-Y0)/CELL,(np.asarray(x)-X0)/CELL],order=1,mode='nearest')
