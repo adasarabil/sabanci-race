@@ -866,3 +866,10 @@ Görev planında yazmayan her karar buraya girer. Yeni kayıt **en alta** ekleni
 - **Karar:** Batıdaki kemer silindi. Uydu görüntüsünde yok; büyük olasılıkla duvarın kendi geçidi yanlış yere konmuştu.
 - **Karar:** Cam zemin gece alttan hafif ışık verir. Gerçekte yanıp yanmadığı bilinmiyor, istenmezse tek satır silinir.
 - **Etkisi:** N4 (#71); `blender/universite-merkezi-2.blend`, `src/world/cam-zemin.js`, `src/world/index.js`, `src/core.js` (lamba ışığı alan malzemeler)
+
+## 2026-12-28 · Üniversite Merkezi'nin güney kanadı fotoğrafa göre yeniden çizildi (#71)
+- **Kim:** Claude, onaysız; işi Batu'nun listesi istedi
+- **Karar:** Güney duvarı haritadaki çizgiden 3,2 m içeri alındı, haritadaki taban değişmedi. Gerçekte 6 m içeride; tamamı alınsa otoparkla bina arasında boş bir şerit kalırdı.
+- **Karar:** Kanadın yüksekliği oyundaki 7 metrede kaldı, gerçekte yaklaşık 9,5. Tek başına yükselse kubbeli bölümün çatısından ayrılırdı.
+- **Karar:** Doğu cephesi ağaçların arkasında kaldığı için camların yeri tahmin edildi.
+- **Etkisi:** N4 (#71), M4 (#32); `blender/universite-merkezi.blend`, `src/world/ground.js` (`TAS`)

@@ -11,8 +11,9 @@ const YANSI=['#include <opaque_fragment>','#include <opaque_fragment>\ngl_FragCo
 /** Açık amfi: sahne düzlüğü, iki oturma kademesi, aradaki gezinti yolu ve en üstteki revaklı yürüyüş yolu */
 export const AMP={x:54.38,y:188.41,a:-.62,hw:1.72,y0:14.7,rise:.48,rows:10,s:1.2,r0:12,r1:24,r2:27.5,r3:39.5,R:47.5,top:24.3};
 /** Haritada bina altında kaldığı için çim görünen, ama üstü açık duran yerler: çevresindeki kampüs taşı buraya da serilir. Dörtgenler, [doğu, kuzey].
- *  Diller Okulu: güney revağı, batı geçidi, avluda cam girişin iki yanı (duvarları blender/sl.blend çizer). Rektörlük: güney revağı ve ortasındaki girinti (blender/rektorluk.blend) */
-export const TAS=[[[-103.4,0.5],[-38.6,18.8],[-39.8,23.4],[-104.7,5.0]],[[-104.6,4.8],[-100.7,5.9],[-110.8,41.5],[-114.7,40.4]],[[-89.6,23.0],[-62.7,30.6],[-63.3,32.8],[-90.2,25.2]],[[-195.8,1.9],[-139.8,18.2],[-140.9,21.9],[-196.8,5.7]],[[-175.2,11.7],[-162.1,15.5],[-163.0,18.4],[-176.0,14.6]]];
+ *  Diller Okulu: güney revağı, batı geçidi, avluda cam girişin iki yanı (duvarları blender/sl.blend çizer). Rektörlük: güney revağı ve ortasındaki girinti (blender/rektorluk.blend).
+ *  Üniversite Merkezi: güney kanadın batı revağı ve haritadakinden içeride duran güney duvarının önü (blender/universite-merkezi.blend) */
+export const TAS=[[[-103.4,0.5],[-38.6,18.8],[-39.8,23.4],[-104.7,5.0]],[[-104.6,4.8],[-100.7,5.9],[-110.8,41.5],[-114.7,40.4]],[[-89.6,23.0],[-62.7,30.6],[-63.3,32.8],[-90.2,25.2]],[[-195.8,1.9],[-139.8,18.2],[-140.9,21.9],[-196.8,5.7]],[[-175.2,11.7],[-162.1,15.5],[-163.0,18.4],[-176.0,14.6]],[[107.5,-52.6],[119.7,-87.2],[128.2,-85.1],[115.8,-49.6]],[[106.2,-46.6],[107.5,-52.6],[115.8,-49.6],[113.8,-44.1]],[[128.2,-85.1],[150.7,-79.7],[150.3,-74.9],[126.8,-81.2]],[[150.7,-79.7],[160.6,-76.4],[159.5,-72.4],[150.3,-74.9]]];
 /** Helikopter pisti: arazi burada düzlenir */
 export const PAD={x:-62.4,y:217.8,R:10.4,h:0};
 /** r yarıçapında basamak kotu; düz: eğim çizgisi */
