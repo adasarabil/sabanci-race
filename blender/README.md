@@ -111,7 +111,7 @@ Dayanağı (N2, MacBook Air M2, "Hızlı"): ekrana giren her 100 bin üçgen kar
 | N9 [#76](https://github.com/kutluhangok/sabanci-race/issues/76) | `yurt-b2`, `yurt-b12`, `yurt-b5`, `yurt-f`, `yurt-g` | 4.091, 4.028, 1.925, 2.982, 3.054 |
 | N10 [#77](https://github.com/kutluhangok/sabanci-race/issues/77) | `sl` | 9.285 |
 | N11 [#78](https://github.com/kutluhangok/sabanci-race/issues/78) | `rektorluk` | 6.748 |
-| N12 [#79](https://github.com/kutluhangok/sabanci-race/issues/79) | `sunum` | 15.400 |
+| N12 [#79](https://github.com/kutluhangok/sabanci-race/issues/79) | `sunum` | 10.088 |
 | N13 [#80](https://github.com/kutluhangok/sabanci-race/issues/80) | `sabanci-gosteri-merkezi` | 6.904 |
 | N14 [#81](https://github.com/kutluhangok/sabanci-race/issues/81) | `spor-merkezi`, `kapali-tenis-kortu` | 7.429, 3.498 |
 | N15 [#82](https://github.com/kutluhangok/sabanci-race/issues/82) | `catili-yol-fass-fens`, `catili-yol-fens-universite-merkezi`, `catili-yol-fman-sinema`, `catili-yol-rektorluk-sl`, `catili-yol-sl-fman` | 1.450, 1.214, 1.214, 1.446, 1.450 |

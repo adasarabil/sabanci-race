@@ -914,3 +914,11 @@ Görev planında yazmayan her karar buraya girer. Yeni kayıt **en alta** ekleni
 - **Karar:** Işık geçiren çatı için `Cam_cati_alt` malzemesi eklendi. Gerçek saydamlık yok: çizim yükü artmasın diye alt yüz yalnız açık renk.
 - **Karar:** FMAN'ın güneydoğu sahanlığının önündeki görünmez engel sahanlığın batı ucuna alındı.
 - **Etkisi:** N15 (#82), N7 (#74); `blender/catili-yol-*.blend`, `tools/bina.mjs`, `src/world/bina-oku.js`, `ground.js`, `lamba.js`, `landmarks.js`, `ic/fman.js`
+
+## 2026-12-28 · SUNUM'un önü düzlendi, yazısı levhaya alındı (#79)
+- **Kim:** Claude, onaysız; işi #79 istedi
+- **Karar:** Camın önü ve kuzeyden gelen yol 24,1 m'de tek düzlük oldu, batı kaldırımından geniş merdivenle çıkılıyor. Kaldırımın ve araba yolunun kotu değişmedi.
+- **Neden:** Yükseklik verisi burayı güneye tek yokuş yapmıştı, cam yerden 5 m yukarıda kalıyordu.
+- **Karar:** "SUNUM" yazısı duvardan merdivenin yanındaki levhaya geçti. Gerçek binada duvar yazısı yok, oyunda bulunabilsin diye yazı kaldı.
+- **Karar:** Çalılık için `Cali` malzemesi eklendi.
+- **Etkisi:** N12 (#79); `blender/sunum.blend`, `tools/build-map.py` (`sunumKot`), `src/world/ground.js` (`TAS`), `src/world/bina-oku.js`, `src/world/landmarks.js`, harita dosyaları
