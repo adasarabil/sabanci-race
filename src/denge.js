@@ -10,6 +10,11 @@ export const BASTA={yaris:['kalos','i20','vitara'],hayat:['kalos']};
 /** baştan açık arabaların Kampüs hayatı'ndaki fiyatı */
 const HAYAT={i20:1500,vitara:2000};
 export const fiyat=(k,mod)=>mod==='hayat'&&HAYAT[k]||ARABA[k]||0;
+/** garajdaki parçalar (src/car/tune.js PARTS), araba başına bir kez ödenir; fabrika çıkışına dönmek ücretsizdir. Tek sayı: her seçenek aynı fiyat. Dizi: seçenek sırasıyla */
+export const PARCA={c:400,s:250,r:900,w:[0,500,1500],h:[0,700,1200],n:1200,e:[0,3000,7500],t:[0,1200,2600]};
+/** garajda yeni plaka, her değiştirmede */
+export const PLAKA=300;
+export const parcaFiyat=(k,i)=>i?(Array.isArray(PARCA[k])?PARCA[k][i]:PARCA[k])??0:0;
 
 /** yarış: birinciye kilometre başına, orta zorlukta. sira: ilk dördün payı; zor: rakip seviyesi (kolay, orta, zor) */
 export const YARIS={km:100,sira:[1,.6,.4,.2],zor:[.7,1,1.35]};

@@ -873,3 +873,12 @@ Görev planında yazmayan her karar buraya girer. Yeni kayıt **en alta** ekleni
 - **Karar:** Kanadın yüksekliği oyundaki 7 metrede kaldı, gerçekte yaklaşık 9,5. Tek başına yükselse kubbeli bölümün çatısından ayrılırdı.
 - **Karar:** Doğu cephesi ağaçların arkasında kaldığı için camların yeri tahmin edildi.
 - **Etkisi:** N4 (#71), M4 (#32); `blender/universite-merkezi.blend`, `src/world/ground.js` (`TAS`)
+
+## 2026-12-28 · Garajdaki parça, boya ve plaka paralı (#21)
+- **Kim:** Claude, onaysız; işi #21 istedi
+- **Karar:** Parça araba başına bir kez ödenir. Oyuncu takıp bakar, ödeme yalnız "Satın al" düğmesiyle olur; garajdaki eylem tuşu (E) para harcamaz.
+- **Karar:** O an takılı olan her parça oyuncunun sayılır. Böylece ücret gelmeden takılanlar kimsenin elinden alınmaz.
+- **Karar:** Fiyatlar 250-7.500 ₺, plaka 300 ₺. Başlangıç parası boya, şerit ve janta yetsin, turbo ise ucuz bir araba kadar tutsun diye. Oyuncuyla denenmedi.
+- **Karar:** Sandbox ve odalarda parça ücretsiz, arabalar gibi.
+- **Karar:** Plaka moda bağlı olmadığı için menüden ücretsiz değiştirme durdu. Garajdaki ücret bu yüzden atlatılabilir; istenmezse menüdeki düğme de paralı yapılır.
+- **Etkisi:** E3 (#21), E6 (#45); `src/denge.js` (`PARCA`, `PLAKA`), `src/parca.js`, `src/game/garage.js`, `src/ui.js`
