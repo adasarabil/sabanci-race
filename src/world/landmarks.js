@@ -178,7 +178,7 @@ export function extras({W,G,V,signs,col,ground,R,scene,m,gecit}){
   basamaklar({W,ground,m});renkliMerdiven({W,ground,col,m});
   const gy=(x,y)=>ground.h(x,-y),sf=(x,y)=>ground.surface(x,-y,0,{}).y;
   // fakülteler arasında üst geçit yok, yalnız sütunlu çatı var (Blender haritası); else satırı eski haritanın geçitleri
-  if(gecit)for(const q of gecit){q.kur({W,G,gh:p=>gy(p[0],p[1])});for(const[x,y]of q.sutun)col.circle(x,-y,.25)}else
+  if(gecit)for(const q of gecit){q.kur({W,G,gh:p=>gy(p[0],p[1])});(col.gecit??=[]).push(q.sutun);for(const[x,y]of q.sutun)col.circle(x,-y,.25)}else
   for(const[a,b]of[[[-139,22],[-113.5,30]],[[-35.6,22],[-14.7,31.5]],[[-1.5,-83],[21.9,-73.8]],[[88,-61.6],[110.5,-53.5]]]){const l=Math.hypot(b[0]-a[0],b[1]-a[1]),A=Math.atan2(b[1]-a[1],b[0]-a[0]),x=(a[0]+b[0])/2,y=(a[1]+b[1])/2,h=Math.max(gy(...a),gy(...b),gy(x,y))+(l>40?3.4:6.4);
     W.box(x,h,-y,l,.35,3.8,A,[.93,.93,.92,FL]);if(l<40){W.box(x,h-3.1,-y,l,.3,3.4,A,[.85,.84,.8,FL]);for(const s of[-1,1])W.box(x-Math.sin(A)*1.7*s,h-2.5,-(y+Math.cos(A)*1.7*s),l,1,.06,A,[.5,.56,.6,FL])}
     const n=Math.max(2,Math.round(l/5));for(let i=0;i<=n;i++)for(const s of[-1,1]){const t=i/n,px=lerp(a[0],b[0],t)-Math.sin(A)*1.55*s,py=lerp(a[1],b[1],t)+Math.cos(A)*1.55*s,g=gy(px,py);W.box(px,(g+h)/2-.1,-py,.36,h-g+.2,.36,A,[.95,.8,.75,BR]);col.circle(px,-py,.25)}}
