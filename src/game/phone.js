@@ -19,6 +19,7 @@ import {gorevYazi} from '../gorev/oyunda.js';
 import {arabada} from './bakis.js';
 import {unlock,lock} from './onfoot.js';
 import {gpsTo,kanal,mapOpen} from './roam.js';
+import {odam,odamKur} from './odam.js';
 import {duvarFoto,duvarSil,duvarYap,telefonum} from './telefonum.js';
 import {okunmamisPosta,posta,postaKapat} from './posta.js';
 import {giris,okunmamisYazi,yazilar,yaziOkundu} from './sohbet.js';
@@ -153,5 +154,7 @@ const UYG=[
   {ad:'Banka',renk:'#c92a2a',d:'M12 2l10 5v2H2V7zM4 11h3v7H4zM10.500 11h3v7h-3zM17 11h3v7h-3zM2 20h20v2H2z',kur:banka},
   {ad:'Görevler',renk:'#e8860c',d:'M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zM10.500 16.500l7-7-1.700-1.700-5.300 5.300-2.300-2.300-1.700 1.700z',kur:gorevler},
   {ad:'SuCourse',renk:'#0b1f4d',d:'M12 3l11 5.500-11 5.500L1 8.500zM5 12.500l7 3.500 7-3.500V17c0 1.700-3.500 3.500-7 3.500S5 18.700 5 17z',kur:sucourse},
+  {ad:'Odam',renk:'#b3541e',d:'M12 3l10 8h-3v9h-5v-6h-4v6H5v-9H2z',kur:ic=>odam(ic,{el,dug,yenile,git})},
   {ad:'Telefonum',renk:'#5c677d',d:'M7 2h10a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zM7.500 5v12h9V5zM10.500 18.600v1.400h3v-1.400zM12 7.200l1.100 2.300 2.500.300-1.800 1.700.500 2.500-2.300-1.200-2.300 1.200.500-2.500-1.800-1.700 2.500-.300z',kur:ic=>telefonum(ic,{el,dug,adres})}];
+odamKur(()=>cepAc('Odam'));
 D.kulak=!!store.get('kulak',false);

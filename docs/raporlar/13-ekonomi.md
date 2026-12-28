@@ -61,6 +61,10 @@ Garaj yalnız Kampüs hayatı, Sandbox ve odalarda var; para yalnız Kampüs hay
 
 Başlangıç parası (1.860 ₺) boya, şerit ve janta yeter. Bir arabanın en pahalı hâli 15.550 ₺, yaklaşık beş buçuk saat.
 
+## Oda eşyaları (#27)
+
+Yurt odasına sekiz eşya, bir kez ödenir: harita 200, ayaklı lamba 300, halı 350, puf 450, neon 600, kitaplık ve pikap 800, mini buzdolabı 900, gitar 1.200 ₺. Hepsi 4.800 ₺, Kampüs hayatı işleriyle yaklaşık 100 dakika.
+
 ## Madalya süreleri
 
 Bronz Kalos'la rahat alınır, altın hızlı araba ister. Ölçü: `node tools/test-sim.mjs tur <rota> <araba> <hız payı>`. Ödünç arabayla ve odada verilmez.

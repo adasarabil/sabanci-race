@@ -89,6 +89,9 @@ export class RB{
     circ:(u,v,r,x)=>{const p=at(u,v);this.E.col.circle(p[0],-p[1],r,undefined,x)},shade:(u,v,su,sv,z=0)=>{const p=at(u,v);this.sh.push([p[0],h+z,-p[1],su,sv,a])},
     man:(u,v,da,o={})=>{const p=at(u,v);return this.E.C.add(p[0],p[1],a+da,{h:h+(o.up||0)+((o.an===A.SIT||o.an===A.SITCUP)?.05:0),room:this.R,...o,up:0})},
     sign:(t,u,v,z,nu,nv,w,H,o)=>{const p=at(u,v);this.sg.add(t,[p[0],h+z,p[1]],f.n(nu,nv),w,H,o)}};return f}
+  /** odanın açılıp kapanan parçası: aynı ölçülerle örülür, kendi grubundadır. bitir() örgüyü kurar */
+  parca(){const p=Object.create(RB.prototype),g=new THREE.Group();Object.assign(p,{E:this.E,R:this.R,w:new Geo,o:new Geo,gl:new Geo,sh:[],g,sg:new Signs(g)});this.g.add(g);
+    p.bitir=()=>{const m=new THREE.Mesh(p.w.build(),im());m.castShadow=m.receiveShadow=true;m.matrixAutoUpdate=false;g.add(m);return g};return p}
   /** düz çokgen (zemin/tavan) */
   slab(P,z,col,up=true,holes=[],rot=this.R.rot||0,G=this.w){const s=P.map(p=>new THREE.Vector2(...p)),H=holes.map(r=>r.map(p=>new THREE.Vector2(...p))),T=THREE.ShapeUtils.triangulateShape(s,H),al=[...s,...H.flat()],k=G.count,c=Math.cos(rot),q=Math.sin(rot),h=this.R.y+z;for(const p of al)G.vert(p.x,h,-p.y,0,up?1:-1,0,p.x*c+p.y*q,-p.x*q+p.y*c,col);for(const t of T)G.i.push(k+t[0],k+t[up?1:2],k+t[up?2:1])}
   /** odanın iç duvarları. win(i,e): kenardaki pencereler [t0,t1,z0,z1] */

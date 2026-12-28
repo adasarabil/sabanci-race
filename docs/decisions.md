@@ -890,3 +890,11 @@ Görev planında yazmayan her karar buraya girer. Yeni kayıt **en alta** ekleni
 - **Karar:** Revağın içine, fotoğrafta görünmeyen iki kot arasına merdiven kondu.
 - **Karar:** "FENS" yazısı gerçek binada yok, oyunda bulunabilsin diye kaldı.
 - **Etkisi:** N5 (#72), N6 (#73), N15 (#82), M3 (#31); `blender/fens.blend`, `tools/build-map.py` (`fensKot`), `src/world/ground.js` (`TAS`), harita dosyaları
+
+## 2026-12-28 · Yurt odasına eşya alınır, kıyafet satışı soruldu (#27)
+- **Kim:** Claude, onaysız; işi #27 istedi, nasılı açıktı
+- **Karar:** Oda, karakter ekranının geçtiği 004 numara. Sekiz eşyanın yeri sabittir, oyuncu yalnız alır, kaldırır ya da geri koyar. Eşyalar karakter ekranında da görünür.
+- **Karar:** Telefona "Odam" uygulaması geldi, odadayken E de onu açar. Satın alma 200-1.200 ₺, araba parçaları gibi yalnız Kampüs hayatı'nda paralı.
+- **Karar:** Eşyalar her modda ayrıdır ve odadaki arkadaşlar birbirininkini görmez: ağ iletisi eklenmedi.
+- **Açık:** Kıyafet satışı yapılmadı. Karakter bütün modlarda ortak, para her modda ayrı; bugün ücretsiz olan kıyafetler de kilitlenmiş olurdu. Batu'ya soruldu.
+- **Etkisi:** E5 (#27), M5 (#43); `src/odam.js`, `src/game/odam.js`, `src/world/ic/oda-esya.js` (yeni), `src/world/ic/ortak.js` (`parca`), `src/world/ic/b2-yurdu.js`, `src/game/phone.js`, `src/denge.js` (`ODA`), `src/kayit.js` (`odaEsya`)
