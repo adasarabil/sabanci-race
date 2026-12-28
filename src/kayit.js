@@ -9,7 +9,7 @@ export const YERLER={
   para:{atm:['bakiye','n'],hesap:['hareketler','d'],canta:['canta','d'],arabalar:['arabalar','d'],araba:['sonAraba','s'],tekrar:['tekrar','o']},
   ilerleme:{karne:['transkript','o'],seen:['yerler','d'],bulgu:['bulgu','d'],kedi:['kedi','d'],gol:['balik','d'],kapi:['kapi','n'],sinav:['sinav','o'],calisma:['calisma','n'],mesaj:['mesaj','o'],posta:['posta','d'],guvenlik:['guvenlik','o'],devam:['kalinanYer','o'],hava:['hava','n'],gorev:['gorevler','o'],stil:['stil','o'],hafta:['hafta','o'],kafa:['kafa','n'],penalti:['penalti','n'],tavla:['tavla','n'],basket:['basket','n'],gym:['gym','n'],madalya:['madalya','o']}};
 /** sonuna araç, rota ya da yer adı gelen anahtarlar: her biri ayrı bölümdür */
-export const ONEKLER={tune_:['parca','s'],hasar_:['hasar','s'],dirt_:['kir','n'],best_:['rekor','n'],iz_:['iz','n']};
+export const ONEKLER={tune_:['parca','s'],alinan_:['alinanParca','d'],hasar_:['hasar','s'],dirt_:['kir','n'],best_:['rekor','n'],iz_:['iz','n']};
 /** her modda ayrı tutulan bölümler: kayıtta 'hayat.para', 'yaris.rekor' gibi durur. Modlar: hayat, yaris, mini, sandbox ve odalar (oda-kimlik). Ötekiler ortaktır */
 export const MODLU=['para','ilerleme',...Object.values(ONEKLER).map(o=>o[0])];
 const YER=new Map(),TUR=new Map();for(const b in YERLER)for(const k in YERLER[b]){const[ad,t]=YERLER[b][k];YER.set(k,[b,ad]);TUR.set(b+'\n'+ad,t)}
