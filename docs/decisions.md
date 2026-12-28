@@ -1088,3 +1088,11 @@ Görev planında yazmayan her karar buraya girer. Yeni kayıt **en alta** ekleni
 - **Karar (Claude, onaysız):** Menülerde sağa ya da sola basınca önce aynı sıradaki düğme seçilir.
 - **Neden:** Kampüs hayatı kilitliyken "Destek ol" görününce oklarla ve kolla sağa basarak Sandbox'a ulaşılamıyordu.
 - **Etkisi:** C11 (#179), A7 (#180); `src/destek.js`, `src/game/kol.js`. Havuz 1 Mart 2027'de kapanır, bağlantı o tarihten önce yenilenmeli.
+
+## 2026-12-28 · Göbek 8,40 m kotunda düz
+- **Kim:** Claude, onaysız; düzlüğü #228 istedi
+- **Karar:** Ada, halka yolu ve kaldırım 8,40 m kotunda. Gölün yüzeyi (2,93 m) değişmedi.
+- **Neden:** Doğudan gelen yol 8 m, Rektörlük'ün önü 8,8 m. Daha yüksek kot göl kıyısını dikleştirir, daha alçağı Rektörlük'ün önünü yokuş yapar.
+- **Karar:** Göbeğin doğusundaki çatalda yan yollar, asfaltları ayrılana kadar ana yolun kotunda kalır.
+- **Neden:** Göle inen yol erken alçalıp ana yolu yana yatırıyordu.
+- **Etkisi:** D9 (#228); `tools/build-map.py` (`GOB`, `gobekKot`), harita dosyaları
