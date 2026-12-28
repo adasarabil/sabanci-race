@@ -888,6 +888,14 @@ Görev planında yazmayan her karar buraya girer. Yeni kayıt **en alta** ekleni
 - **Karar:** Plaka moda bağlı olmadığı için menüden ücretsiz değiştirme durdu. Garajdaki ücret bu yüzden atlatılabilir; istenmezse menüdeki düğme de paralı yapılır.
 - **Etkisi:** E3 (#21), E6 (#45); `src/denge.js` (`PARCA`, `PLAKA`), `src/parca.js`, `src/game/garage.js`, `src/ui.js`
 
+## 2026-12-28 · Bağış düğmesi ve panolar hazır, bağlantı boş (#179)
+- **Kim:** Claude, onaysız; işi #179 istedi
+- **Karar:** PayPal bağlantısı daha belli olmadığı için boş bırakıldı. Boşken düğme ve panolar görünmez; bağlantı `src/destek.js` içindeki tek satıra yazılınca ikisi birden açılır.
+- **Karar:** "Destek ol" köşedeki sıraya değil, "Karakteri düzenle"nin sağına kondu. Dar telefonda köşede yer kalmamıştı.
+- **Karar:** Panolarda yalnız "Oyunun ekibine destek ol" yazar, üniversitenin adı geçmez. Yakınında E ile açılır.
+- **Karar:** Panolar ana kapının içindeki otoparkın çiminde, Üniversite Merkezi'nin batı meydanının kenarında ve göl balkonunun kuzeyindeki kıyıda. Üçü de yolun dışında.
+- **Etkisi:** C11 (#179); `src/destek.js` (yeni), `src/world/destek-pano.js` (yeni), `src/world/spots.js`, `src/game/anamenu-html.js`, `src/css/anamenu.css`, `tools/acilis.mjs`
+
 ## 2026-12-28 · FENS gerçek yüksekliğine çıktı, kuzeyindeki zemin düzlendi (#72)
 - **Kim:** Claude, onaysız; işi #72 istedi
 - **Karar:** Çatı kenarı 36,9 yerine 40,1 m. Üniversite Merkezi'nde yükseklik korunmuştu, çünkü orada tek kanat değişiyordu; burada bütün bina yeniden çizildi.
@@ -1062,3 +1070,13 @@ Görev planında yazmayan her karar buraya girer. Yeni kayıt **en alta** ekleni
 - **Karar:** Çizgili ahşap sundurma kalktı, yerine camlı kış bahçesi ve ahşap teras geldi. Teras masaları yeni terasa taşındı.
 - **Neden:** Fotoğraflarda ve uyduda böyle.
 - **Etkisi:** N24 (#91); `blender/sucool.blend`, `src/world/kiosks.js` (`COOL`, `sucoolCevre`), `src/world/spots.js`, `src/world/bina-oku.js`, `tools/build-map.py` (`COO`, `DUZB`, `sucoolKot`), harita dosyaları
+
+## 2026-12-28 · Bağış PayPal havuzuna gider, 28 Aralık yayını ertelendi (#179)
+- **Kim:** Batu
+- **Karar:** Bağış bağlantısı bir PayPal havuzu. Menüdeki düğme ve üç pano artık görünür.
+- **Neden:** PayPal.Me sayfası ana sayfaya yönlendirip bağlantı vermedi.
+- **Karar:** Alt sınır ya da tutar hiçbir yerde yazmaz.
+- **Karar:** 28 Aralık'ta yayına çıkılmıyor, yeni tarih verilmedi. "28 Aralık yayını" kararındaki tarih geçersiz.
+- **Karar (Claude, onaysız):** Menülerde sağa ya da sola basınca önce aynı sıradaki düğme seçilir.
+- **Neden:** Kampüs hayatı kilitliyken "Destek ol" görününce oklarla ve kolla sağa basarak Sandbox'a ulaşılamıyordu.
+- **Etkisi:** C11 (#179), A7 (#180); `src/destek.js`, `src/game/kol.js`. Havuz 1 Mart 2027'de kapanır, bağlantı o tarihten önce yenilenmeli.

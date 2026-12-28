@@ -64,7 +64,7 @@ Herkesin üstüne kuracağı işler. Bunlar bitmeden kalan görevlerin çoğu ba
 | S3 [#225](https://github.com/kutluhangok/sabanci-race/issues/225) | Motor sesi takılmasın | belirli | yok | - |
 | D11 [#230](https://github.com/kutluhangok/sabanci-race/issues/230) | Oto yıkama zemine otursun | belirli | yok | - |
 
-**28 Aralık yayını:** önce C10, O2, Z5, C11 ve A1, sonra A7. O3, O4, G7 ve B6 yayından sonra yapılır. S3 ve D11 yayını bekletmez.
+**Yayın:** 28 Aralık'ta çıkılmadı, yeni tarih yok. Sıra: önce C10, O2, Z5, C11 ve A1, sonra A7. O3, O4, G7 ve B6 yayından sonra yapılır. S3 ve D11 yayını bekletmez.
 
 ## Sprint 2 · Oynanan döngü
 
