@@ -65,7 +65,7 @@ On özel durum:
 
 - **Oyunun özel kodla çizdiği yapılar** (`fasshane`, `gozlem-kulesi`, `sabanci-simit`, `sera-ve-binasi-2`, `sera-ve-binasi-3`, `sera-ve-binasi-4`, `shuttle-alani-barakalari-5`): kendi dosyası gelince o kod çalışmaz, tabelası ve önündeki eşya kaybolur. Görevinde bunlar ayrıca taşınır. Bugünkü `gozlem-kulesi` dosyası oyundaki kuleden kısadır; `sabanci-simit` oyunda haritadakinden farklı bir tabana çizilir, kendi dosyası gelince haritadaki yerinde durur.
 - **Oyunda bilerek gerçeğinden farklı duranlar:** `fman` (teras, avluya 4,5 m çıkan üst kat). Blender dosyası gerçekteki gibi kalır, fark `blender/oyun/<ad>.z` içindedir ve her aktarmada kendiliğinden uygulanır. O bölgeyi Blender'da da değiştirdiysen komut uyarır: üst üste binen parça var mı, oyunda bak. Farkı tamamen bırakmak için o dosyayı sil.
-- **`bilgi-merkezi`:** revak ve çerçevenin altından geçilir, çizgisi `Carpisma` nesnesinde. İki kapının yeri ve içerisi `src/world/interiors.js` içindedir. Revakın taşı `tools/build-map.py` içinde (`KREV`), yaya tarifinin çerçeveden geçen iki noktası `public/m/yaya.z` içindedir.
+- **`bilgi-merkezi`:** revak ve çerçevenin altından geçilir, çizgisi `Carpisma` nesnesinde. İki kapının yeri ve içerisi `src/world/interiors.js` içindedir. Giriş katının kotu 17,30 m (`BMF`), çatının kotu `src/world/ic/bilgi-merkezi.js` içinde de yazılı, bankların üstü `src/world/spots.js` içinde: bina yükselir ya da alçalırsa üçü birlikte değişir. Revakın taşı `tools/build-map.py` içinde (`KREV`), yaya tarifinin çerçeveden geçen iki noktası `public/m/yaya.z` içindedir.
 - **`sl`:** güney revağı ve batı geçidinin altından yürünür, çizgisi `Carpisma` nesnesinde. Bu geçitlerin taş zemini `src/world/ground.js` içindeki `TAS` listesinden gelir, yaya tarifinin kapı önündeki beş noktası `public/m/yaya.z` içindedir. Çevresindeki zemin haritada da değişti (`slKot`), ikisi birlikte düzeltilir.
 - **`rektorluk`:** güney revağının altından yürünür, çizgisi `Carpisma` nesnesinde. Taş zemini `src/world/ground.js` içindeki `TAS` listesinden gelir. Çevresindeki zemin haritada da değişti (`rekKot`), ikisi birlikte düzeltilir.
 - **`yurt-b2`, `yurt-b5`:** B2'nin kuzeybatı kapısı ve içerisi `src/world/ic/b2-yurdu.js` içindedir; zemin katın o ucu bu yüzden haritadaki tabanda durur, burun ve teras üst katlardadır. Zemin kat döşemesinin kotu (28,36 m) o dosyada da yazılıdır. B2-B5 bağlantısı `yurt-b2`, B5-D1 bağlantısı `yurt-b5` dosyasındadır: komşu yurt taşınır ya da alçalırsa birlikte bakılır.
@@ -105,7 +105,7 @@ Dayanağı (N2, MacBook Air M2, "Hızlı"): ekrana giren her 100 bin üçgen kar
 | Görev | Dosya | Bugünkü üçgen |
 |---|---|---|
 | N2 [#65](https://github.com/kutluhangok/sabanci-race/issues/65) | `coffy` | 679 |
-| N3 [#70](https://github.com/kutluhangok/sabanci-race/issues/70) | `bilgi-merkezi` | 12.978 |
+| N3 [#70](https://github.com/kutluhangok/sabanci-race/issues/70) | `bilgi-merkezi` | 13.474 |
 | N4 [#71](https://github.com/kutluhangok/sabanci-race/issues/71) | `universite-merkezi`, `universite-merkezi-2`, `buyuk-merdiven` | 13.140, 8.820, 300 |
 | N5 [#72](https://github.com/kutluhangok/sabanci-race/issues/72) | `fens` | 36.040 |
 | N6 [#73](https://github.com/kutluhangok/sabanci-race/issues/73) | `fass` | 38.800 |
