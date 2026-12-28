@@ -898,3 +898,16 @@ Görev planında yazmayan her karar buraya girer. Yeni kayıt **en alta** ekleni
 - **Karar:** Eşyalar her modda ayrıdır ve odadaki arkadaşlar birbirininkini görmez: ağ iletisi eklenmedi.
 - **Açık:** Kıyafet satışı yapılmadı. Karakter bütün modlarda ortak, para her modda ayrı; bugün ücretsiz olan kıyafetler de kilitlenmiş olurdu. Batu'ya soruldu.
 - **Etkisi:** E5 (#27), M5 (#43); `src/odam.js`, `src/game/odam.js`, `src/world/ic/oda-esya.js` (yeni), `src/world/ic/ortak.js` (`parca`), `src/world/ic/b2-yurdu.js`, `src/game/phone.js`, `src/denge.js` (`ODA`), `src/kayit.js` (`odaEsya`)
+## 2026-12-28 · FASS zemine göre alçaldı, FENS'ten gelen çatılı yol düzleşti (#73)
+- **Kim:** Claude, onaysız; işi #73 istedi
+- **Karar:** Çatı kenarı 36,9 yerine 33,7 m. Kat yükseklikleri gerçekteki gibi ve FENS ile aynı; bina, batısındaki ve kuzeyindeki zemine oturacak kadar alçaltıldı.
+- **Neden:** Eski yükseklikte kalsaydı batı revağı 10 m yüksek olurdu. Batıdaki zemini yükseltmek ise Bilgi Merkezi'ni (#70) de değiştirirdi.
+- **Karar:** Çatılı yol FASS-FENS (`catili-yol-fass-fens`) düz oldu, altındaki zemin 23 m'ye dolduruldu. Modeline dokunulmadı, ayrıntısı #82'nin işi.
+- **Etkisi:** N6 (#73), N15 (#82), M3 (#31); `blender/fass.blend`, `blender/catili-yol-fass-fens.blend`, `tools/build-map.py` (`fassKot`), `src/world/ground.js` (`TAS`), harita dosyaları, `public/m/yaya.z`
+
+## 2026-12-28 · FMAN'ın orta katı dışa alındı, iç mekân yerinde kaldı (#74)
+- **Kim:** Claude, onaysız; işi #74 istedi
+- **Karar:** Güney ve batıda çelik çerçeveli orta kat ayakların hizasına kondu. Birinci katın kendi duvarı ve pencereleri 3 m içeride duruyor, aradaki boşluğa girilmez.
+- **Neden:** Görev iç katların kotlarını değiştirmemeyi istiyor. İçerideki duvarı dışarı almak odaları yeniden kurmak demek.
+- **Karar:** Revak ayakları artık engel, 29,8 m'ye kadar; üstlerindeki terasta yürünmeye devam edilir.
+- **Etkisi:** N7 (#74), #31; `blender/fman.blend`, `src/world/buildings.js`
