@@ -904,3 +904,13 @@ Görev planında yazmayan her karar buraya girer. Yeni kayıt **en alta** ekleni
 - **Neden:** Görev iç katların kotlarını değiştirmemeyi istiyor. İçerideki duvarı dışarı almak odaları yeniden kurmak demek.
 - **Karar:** Revak ayakları artık engel, 29,8 m'ye kadar; üstlerindeki terasta yürünmeye devam edilir.
 - **Etkisi:** N7 (#74), #31; `blender/fman.blend`, `src/world/buildings.js`
+
+## 2026-12-28 · Çatılı yollar bina girişlerine oturdu, oyuna özel farkları kalktı (#82)
+- **Kim:** Claude, onaysız; işi #82 istedi
+- **Karar:** Beş çatılı yolun uçları haritadaki yerinden en çok 3 m kaydırılıp bina girişlerinin ortasına alındı.
+- **Neden:** Binalar yeniden çizilince (#71-#78) girişler belli oldu; eski çizgide çatının üçü bir taş ayağa çarpıyordu.
+- **Karar:** `catili-yol-fman-sinema` ve `catili-yol-sl-fman` için tutulan oyuna özel fark dosyaları silindi. Blender dosyası oyundakiyle aynı.
+- **Karar:** Çatılı yolda kolonların çarpışma yeri artık .blend'deki `M_kolon` nesnelerinden okunur.
+- **Karar:** Işık geçiren çatı için `Cam_cati_alt` malzemesi eklendi. Gerçek saydamlık yok: çizim yükü artmasın diye alt yüz yalnız açık renk.
+- **Karar:** FMAN'ın güneydoğu sahanlığının önündeki görünmez engel sahanlığın batı ucuna alındı.
+- **Etkisi:** N15 (#82), N7 (#74); `blender/catili-yol-*.blend`, `tools/bina.mjs`, `src/world/bina-oku.js`, `ground.js`, `lamba.js`, `landmarks.js`, `ic/fman.js`
