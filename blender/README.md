@@ -10,7 +10,7 @@ Kampüsteki 83 yapının Blender modeli, her biri ayrı dosyada ve yalnızca alt
 
 - `Bina`: düzenlenecek koleksiyon. Ana gövde, ona bağlı pencere, kapı ve sütun parçaları.
 - `Zemin (dokunma)`: yalnız görmek için, seçilemez ve oyuna gitmez.
-- Blender 5.2 ile kaydedildi (`coffy`, `bilgi-merkezi`, `sl`, `rektorluk`, `ana-giris` düz yurt (N9), A yurdu (N16), köşeli B yurdu (N17), tuğla yurt (N18), D1 (N19), lojman (N20), düz blok (N21), `d2-saglik-merkezi` ve `kres` dosyaları 5.3 ile), aynı ya da yeni sürümle aç. Bina ekranda yoksa **Home** tuşuna bas.
+- Blender 5.2 ile kaydedildi (`coffy`, `bilgi-merkezi`, `sl`, `rektorluk`, `ana-giris` düz yurt (N9), A yurdu (N16), köşeli B yurdu (N17), tuğla yurt (N18), D1 (N19), lojman (N20), düz blok (N21), `d2-saglik-merkezi`, `kres` ve `rektor-evi` (N23) dosyaları 5.3 ile), aynı ya da yeni sürümle aç. Bina ekranda yoksa **Home** tuşuna bas.
 
 ## Bozulmaması gerekenler
 
@@ -123,7 +123,7 @@ Dayanağı (N2, MacBook Air M2, "Hızlı"): ekrana giren her 100 bin üçgen kar
 | N20 [#87](https://github.com/kutluhangok/sabanci-race/issues/87) | `lojman-1`, `lojman-2`, `lojman-3`, `lojman-4`, `lojman-5`, `lojman-6` | 4.716, 4.704, 8.008, 8.054, 3.976, 3.982 |
 | N21 [#88](https://github.com/kutluhangok/sabanci-race/issues/88) | `yurt-b13`, `lojman-h` | 3.838, 5.780 |
 | N22 [#89](https://github.com/kutluhangok/sabanci-race/issues/89) | `fasshane`, `sabanci-simit` | 1.292, 778 |
-| N23 [#90](https://github.com/kutluhangok/sabanci-race/issues/90) | `d2-saglik-merkezi`, `kres`, `rektor-evi` | 2.538, 1.710, 3.791 |
+| N23 [#90](https://github.com/kutluhangok/sabanci-race/issues/90) | `d2-saglik-merkezi`, `kres`, `rektor-evi` | 2.538, 1.710, 2.798 |
 | N24 [#91](https://github.com/kutluhangok/sabanci-race/issues/91) | `susam`, `sucool` | 3.668, 2.106 |
 | N25 [#92](https://github.com/kutluhangok/sabanci-race/issues/92) | `isletme-merkezi`, `teknik-bina`, `machine-shop`, `marangozhane`, `gozlem-kulesi` | 1.501, 2.264, 1.784, 256, 376 |
 | N26 [#93](https://github.com/kutluhangok/sabanci-race/issues/93) | `sera-ve-binasi`, `sera-ve-binasi-2`, `sera-ve-binasi-3`, `sera-ve-binasi-4`, `barakalar-toprak-yol-1`, `barakalar-toprak-yol-2`, `shuttle-alani-barakalari`, `shuttle-alani-barakalari-2`, `shuttle-alani-barakalari-3`, `shuttle-alani-barakalari-4`, `shuttle-alani-barakalari-5`, `konteynerler`, `kulube-dogu`, `kulube-guneydogu`, `kulube-machine-shop-kuzeyi`, `kulube-tenis-kortu-dogusu`, `kuzeybati-kapi-barakasi-1`, `kuzeybati-kapi-barakasi-2`, `aritma-tesisi` | 524, 832, 808, 784, 1.264, 948, 2.612, 1.124, 1.124, 838, 776, 954, 608, 784, 1.124, 920, 1.634, 920, 1.179 |
