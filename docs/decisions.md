@@ -882,3 +882,11 @@ Görev planında yazmayan her karar buraya girer. Yeni kayıt **en alta** ekleni
 - **Karar:** Sandbox ve odalarda parça ücretsiz, arabalar gibi.
 - **Karar:** Plaka moda bağlı olmadığı için menüden ücretsiz değiştirme durdu. Garajdaki ücret bu yüzden atlatılabilir; istenmezse menüdeki düğme de paralı yapılır.
 - **Etkisi:** E3 (#21), E6 (#45); `src/denge.js` (`PARCA`, `PLAKA`), `src/parca.js`, `src/game/garage.js`, `src/ui.js`
+
+## 2026-12-28 · Bağış düğmesi ve panolar hazır, bağlantı boş (#179)
+- **Kim:** Claude, onaysız; işi #179 istedi
+- **Karar:** PayPal bağlantısı daha belli olmadığı için boş bırakıldı. Boşken düğme ve panolar görünmez; bağlantı `src/destek.js` içindeki tek satıra yazılınca ikisi birden açılır.
+- **Karar:** "Destek ol" köşedeki sıraya değil, "Karakteri düzenle"nin sağına kondu. Dar telefonda köşede yer kalmamıştı.
+- **Karar:** Panolarda yalnız "Oyunun ekibine destek ol" yazar, üniversitenin adı geçmez. Yakınında E ile açılır.
+- **Karar:** Panolar ana kapının içindeki otoparkın çiminde, Üniversite Merkezi'nin batı meydanının kenarında ve göl balkonunun kuzeyindeki kıyıda. Üçü de yolun dışında.
+- **Etkisi:** C11 (#179); `src/destek.js` (yeni), `src/world/destek-pano.js` (yeni), `src/world/spots.js`, `src/game/anamenu-html.js`, `src/css/anamenu.css`, `tools/acilis.mjs`

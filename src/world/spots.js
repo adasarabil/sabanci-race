@@ -3,6 +3,7 @@ import * as THREE from 'three';
 import {U,patch,Geo,rng,canvasTex,lerp,clamp,smooth} from '../core.js';
 import {taper,table,umbrella,prism,TOWER,GATEP,WASHES,PLACES} from './landmarks.js';
 import {Crowd,A,FL as PF} from './people.js';
+import {destekPano} from './destek-pano.js';
 import {buildInteriors} from './interiors.js';import {buildTeras} from './ic/fman.js';import {Acts} from './acts.js';import {coolAt,COOL,SIMIT,COFFY} from './kiosks.js';import {buildGarage} from './garage.js';import {buildDock} from './ski.js';import {buildAnimals} from './animals.js';import {AMP,ampY} from './ground.js';import {sinif} from '../oyun/toren.js';
 const ST=0,BR=1,PL=2,RF=3,FL=4,TAU=6.2832;
 const WOOD=[.46,.31,.19,FL],BLK=[.035,.035,.04,FL],ALU=[.68,.69,.71,FL],WHT=[.93,.93,.91,FL],CON=[.62,.61,.58,PL];
@@ -461,6 +462,7 @@ export function buildSpots(scene,m,ground,col,bld){
     const mine=C.L.slice(n0).filter(p=>!p.dyn),sd={x:f.at(14,0)[0],y:f.at(14,0)[1],k:'party',v:0,R:22,n:0,zone:46};for(const p of mine)p.hide=true;sounds.push(sd);
     const pl=PLACES.find(q=>q[0].startsWith('Offtown After'));nights.push(v=>{if(pl)pl[3]=v?36:0;if(grp.visible===v)return;grp.visible=v;for(const p of mine)p.hide=!v;sd.v=v?1:0;sd.n=v?150:0;for(const o of new Set([...col.h.values()].flat()))if(o.y0===1e6||o.pn){o.pn=1;o.y0=v?o.ac?.[0]??-1e3:1e6;o.y1=v?o.ac?.[1]??1e3:1e7}C.last=null;C.dirty=true});}
 
+  {const S=new Spot(E);destekPano(S,{sign,acts,col,sf:E.sf});S.done()}
   scene.userData.extraCars=E.cars;scene.userData.noPark=[[-92,-332,24],[-290,376,19],[-3,-355,8],[355,9,7],[-355,-185,14],[-275,386,10.5],...(E.noPark||[])];
   const S9=new Spot(E);Object.assign(E,{C,ground,signs,sounds,cafe:(x,y,um,n)=>cafe(S9,C,x,y,{um,n})});const rooms=buildInteriors(E,bld.plan);S9.done();ground.decks.push(...KAT,...(ground.basamak||[]));{const T=new Spot(E);buildTeras(E,rooms.rooms,T,bench);T.done()}ground.decks.push({b:[TOWER.x-5.4,TOWER.x+5.4,TOWER.y0-5.4,TOWER.y0+5.4],in:(x,y)=>Math.hypot(x-TOWER.x,y-TOWER.y0)<5.3,y:()=>TOWER.y});
   {const S2=new Spot(E),L=ground.lakes.find(l=>l.big);buildGarage(S2,E);buildDock(S2,E,col,ground.decks,L.y);S2.done();
