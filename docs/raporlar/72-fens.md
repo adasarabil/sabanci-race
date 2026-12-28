@@ -43,5 +43,5 @@ Güney cephesinin eni haritada 21,5 m, fotoğraftan 21,9 m çıktı. Kat yüksek
 
 - Revağın içindeki merdivenin yeri tahmin. Fotoğrafta iki kot da görünüyor, aradaki kısım karanlık.
 - Batı ve doğudaki kapılar açılmaz, içerisi ayrı görev (M3).
-- FASS ile FENS arasındaki yol gerçekte daha düz ve yaklaşık 2 m yüksek. FASS'ın tabanını da etkilediği için #73 ile birlikte bakılmalı.
-- FASS aynı mimaride ama hâlâ eski yüksekliğinde (36,9 m), yan yana bakınca alçak kalıyor.
+- FASS ile FENS arasındaki yol gerçekte daha düz. Kuzey yarısı #73 ile düzeldi.
+- Düzeltme (#73): burada "FASS alçak kalıyor" yazıyordu. Fotoğraftan ölçülünce FASS'ın gerçekte de FENS'ten yaklaşık 3 m alçak olduğu görüldü.
