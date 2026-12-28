@@ -84,7 +84,7 @@ Solda önce, sağda sonra: batı meydanı, merdivenin dibi, merdivenin başı, t
 
 Denenen: 15 yürüyüş (merdiven iki yönde ve kenarından, tenteli köşe, Starbucks, ana kapıdan camlara ve bankoya, duvarlardan geçilmediği). Gündüz ve gece bakıldı.
 
-Kalan: aşağıdaki güney kanat. Salondaki yeni bölümün fotoğrafı yoktu; masaların yeri tahmin.
+Salondaki yeni bölümün fotoğrafı yoktu; masaların yeri tahmin.
 
 ## 5. adım: ikinci bina ve cam zemin
 
@@ -109,12 +109,31 @@ Denenen: 15 yürüyüş (doğu geçidinden iki yönde, duvarın ucundan, haritad
 
 Kalan: binanın batı cephesi (gerçekte çizgili taş ayaklı revak) ve çatısı (gerçekte yaklaşık 38,4, oyunda 35,8). Doğu cephesinin önü gerçekte düz, oyunda kuzeye 2 m iniyor.
 
-## Oyunda gezince çıkan sorunlar
+## 6. adım: güney kanat
 
-Batu 27 Aralık'ta oyunda gezdi, on ekran görüntüsü aldı. Zemin ve salon 4. adımda düzeldi, kalanlar:
+En üstte otopark cephesinin yeni hâli. Ortada solda önce, sağda sonra: batı, doğu. En altta gece ve revakın içi.
 
-**Güney kanat** (`blender/universite-merkezi.blend`)
-- Batı: büyük taş ayaklı, altından yürünen revak ve çelik destekler.
-- Güney, otopark cephesi: çizgili taş duvar, yükleme platformu, kapılar, basamak, sağda kırmızı tente.
-- Güneybatı köşesinde çatıdaki camlı kule.
-- Doğu cephesinin fotoğrafı yok, önce Street View'a bakılacak.
+![Güney kanat](71-guney-kanat.webp)
+
+| Yön | Street View |
+|---|---|
+| Otopark | [aç](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.890464,29.380045&heading=0&pitch=6&fov=40) |
+| Otopark, yakından | [aç](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.890650,29.380150&heading=0&pitch=10&fov=90) |
+| Batı | [aç](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.890750,29.379650&heading=60&pitch=8&fov=90) |
+| Güneybatıdan | [aç](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.890600,29.379900&heading=0&pitch=5&fov=60) |
+| Doğu (ağaçların arkasında) | [aç](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.890959,29.380750&heading=270&pitch=5&fov=90) |
+
+- **Batı revakı:** çizgili taş ayaklar, yanlarında tuğla, üstünde kirişe doğru genişleyen çelik destek. Kuzey meydandan otoparka kadar altından yürünür.
+- **Otopark cephesi:** çizgili taş duvar, dik tuğla şeritler, panjurlu cam, yükleme platformu, iki kapı, kırmızı brandalı bölme.
+- **Camlı kule** revakın üstünde, çatıda.
+- **Güney duvarı 3,2 m içeri alındı.** Uydu ve iki Street View noktası, duvarın haritadaki çizgiden yaklaşık 6 m içeride olduğunu gösteriyor. Haritadaki taban değişmedi, aradaki yeri platform ve taş yol doldurdu.
+- **Doğu ve kuzeydoğu:** Street View'da ağaçların arkasında, yalnız çizgili taş ve tuğla sütun seçiliyor. Camların yeri tahmin.
+
+Güney cephesinin ölçüleri iki noktadan ayrı ayrı çıkarıldı, yatayda çoğu 40 cm içinde tutuyor. Yükseklik gerçekte yaklaşık 9,5 m; binanın geri kalanıyla aynı hizada dursun diye oyundaki 7 metreye sığdırıldı. Bina oyunda 8.839 üçgen (eskiden 10.220).
+
+Denenen: 23 yürüyüş (revak iki yönde ve dört gözünden, çatılı yoldan, Öğrenci Birliği'nin kapısı, köşeler; ayaklardan, duvarlardan, platformdan ve kapalı kapılardan geçilmediği). Gündüz ve gece bakıldı.
+
+## Kalan
+
+- `universite-merkezi-2`: batı cephesindeki revak ve çatı yüksekliği (5. adımda yazıyor).
+- "YEMEKHANE" yazısı gerçek binada yok, oyunda bulunabilsin diye duruyor. Kalıp kalmayacağı Batu'ya soruldu.
