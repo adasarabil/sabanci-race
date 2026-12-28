@@ -1168,5 +1168,6 @@ Görev planında yazmayan her karar buraya girer. Yeni kayıt **en alta** ekleni
 - **Karar (Batu):** Patlamanın sıklığı ileride garajdan değiştirilecek (E6, #45). Şimdilik eskisi gibi.
 - **Karar:** Yaklaşık 95 metreden uzaktaki araçların motoru ve yayayken kendi motorumuz hesaplanmaz. Yakındakilerin ses düzeyi değişmedi.
 - **Karar:** Kare gecikirse kendi motorumuzun devri son gidişine göre 0,2 saniye daha ilerler.
-- **Karar:** Hazır motor döngüleri ve daha büyük tampon şimdilik yapılmadı; bu yetmezse sıradaki adım.
+- **Karar:** Hazır motor döngüleri ve daha büyük tampon şimdilik yapılmadı.
+- **Neden:** Yarışta bilgisayar yoğunken 9 saniyede eski ses 72 ve 26 kez koptu, yenisi iki turda da hiç kopmadı. Büyük tampon sesi geciktirirdi.
 - **Etkisi:** S3 (#225); `src/ses/motor-ses.js`, `src/ses/audio.js`, `tools/test-motor.mjs` (yeni)
