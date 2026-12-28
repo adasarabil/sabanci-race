@@ -976,3 +976,13 @@ Görev planında yazmayan her karar buraya girer. Yeni kayıt **en alta** ekleni
 - **Karar:** B4'ün kuzey girişindeki üç basamak kaldırıldı, B4'ün kuzeydoğusundan geçen yol 1-4 m dışarı alındı.
 - **Neden:** Yurdun dibi düzlenince basamaklar havada kaldı; OSM yolu duvarın dibine çizmiş.
 - **Etkisi:** N18 (#85); `blender/yurt-b3.blend`, `blender/yurt-b4.blend`, `tools/build-map.py` (`YURTT`, `yurtLKot`), `public/m/yaya.z`, harita dosyaları
+
+## 2026-12-28 · D1 yurtları: geçit açıldı, dükkânların önü açık saçak
+- **Kim:** Claude, onaysız; işi #86 istedi
+- **Karar:** D1'in güney yurdunun ortasına iki kat yüksek geçit açıldı, meydandan avluya içinden yürünüyor. Yurt haritada tek taban kaldı, çarpışması iki parça.
+- **Neden:** Gerçekte yol oradan geçiyor. Köpüklü'nün içi binanın tabanına bağlı olduğu için taban ikiye bölünmedi.
+- **Karar:** Köpüklü ve Piazza'nın önüne kapalı camekân yerine direkli saçak kondu, meydana bakan duvar yerinde bırakıldı.
+- **Neden:** Görevler ve kafa topu bu iki kapıdan giriyor; duvar gerçekteki gibi 1 m geri alınsa dükkânların içi yeniden kurulacaktı.
+- **Karar:** İki yurt üç katlı.
+- **Neden:** Street View'da bütün yüzlerde üç pencere sırası var.
+- **Etkisi:** N19 (#86); `blender/yurt-d1.blend`, `blender/yurt-d1-2.blend`, `tools/build-map.py` (`D1GEC`), `src/world/ic/kopuklu.js` (binayı köşe sırasına bakmadan bulur), `public/m/yaya.z`, harita dosyaları
