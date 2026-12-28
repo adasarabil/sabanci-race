@@ -890,3 +890,24 @@ Görev planında yazmayan her karar buraya girer. Yeni kayıt **en alta** ekleni
 - **Karar:** Panolarda yalnız "Oyunun ekibine destek ol" yazar, üniversitenin adı geçmez. Yakınında E ile açılır.
 - **Karar:** Panolar ana kapının içindeki otoparkın çiminde, Üniversite Merkezi'nin batı meydanının kenarında ve göl balkonunun kuzeyindeki kıyıda. Üçü de yolun dışında.
 - **Etkisi:** C11 (#179); `src/destek.js` (yeni), `src/world/destek-pano.js` (yeni), `src/world/spots.js`, `src/game/anamenu-html.js`, `src/css/anamenu.css`, `tools/acilis.mjs`
+## 2026-12-28 · FENS gerçek yüksekliğine çıktı, kuzeyindeki zemin düzlendi (#72)
+- **Kim:** Claude, onaysız; işi #72 istedi
+- **Karar:** Çatı kenarı 36,9 yerine 40,1 m. Üniversite Merkezi'nde yükseklik korunmuştu, çünkü orada tek kanat değişiyordu; burada bütün bina yeniden çizildi.
+- **Karar:** Kuzey cephesinin önü zemin kat kotuna (25,8 m) indirildi. Giriş holü de onunla birlikte 2 m alçaldı, kapının yeri değişmedi.
+- **Karar:** Revağın içine, fotoğrafta görünmeyen iki kot arasına merdiven kondu.
+- **Karar:** "FENS" yazısı gerçek binada yok, oyunda bulunabilsin diye kaldı.
+- **Etkisi:** N5 (#72), N6 (#73), N15 (#82), M3 (#31); `blender/fens.blend`, `tools/build-map.py` (`fensKot`), `src/world/ground.js` (`TAS`), harita dosyaları
+
+## 2026-12-28 · FASS zemine göre alçaldı, FENS'ten gelen çatılı yol düzleşti (#73)
+- **Kim:** Claude, onaysız; işi #73 istedi
+- **Karar:** Çatı kenarı 36,9 yerine 33,7 m. Kat yükseklikleri gerçekteki gibi ve FENS ile aynı; bina, batısındaki ve kuzeyindeki zemine oturacak kadar alçaltıldı.
+- **Neden:** Eski yükseklikte kalsaydı batı revağı 10 m yüksek olurdu. Batıdaki zemini yükseltmek ise Bilgi Merkezi'ni (#70) de değiştirirdi.
+- **Karar:** Çatılı yol FASS-FENS (`catili-yol-fass-fens`) düz oldu, altındaki zemin 23 m'ye dolduruldu. Modeline dokunulmadı, ayrıntısı #82'nin işi.
+- **Etkisi:** N6 (#73), N15 (#82), M3 (#31); `blender/fass.blend`, `blender/catili-yol-fass-fens.blend`, `tools/build-map.py` (`fassKot`), `src/world/ground.js` (`TAS`), harita dosyaları, `public/m/yaya.z`
+
+## 2026-12-28 · FMAN'ın orta katı dışa alındı, iç mekân yerinde kaldı (#74)
+- **Kim:** Claude, onaysız; işi #74 istedi
+- **Karar:** Güney ve batıda çelik çerçeveli orta kat ayakların hizasına kondu. Birinci katın kendi duvarı ve pencereleri 3 m içeride duruyor, aradaki boşluğa girilmez.
+- **Neden:** Görev iç katların kotlarını değiştirmemeyi istiyor. İçerideki duvarı dışarı almak odaları yeniden kurmak demek.
+- **Karar:** Revak ayakları artık engel, 29,8 m'ye kadar; üstlerindeki terasta yürünmeye devam edilir.
+- **Etkisi:** N7 (#74), #31; `blender/fman.blend`, `src/world/buildings.js`
