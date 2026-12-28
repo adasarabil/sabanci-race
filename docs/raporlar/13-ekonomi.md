@@ -41,6 +41,10 @@ Yarış süreleri yapay zekânın aynı arabayla attığı turlardan, yarış ba
 
 "Tek başına": yalnız o araba için biriktirince. "Sırayla": Yarış'ta ucuzdan pahalıya hepsini alınca; altı bronz madalya baştan gelir sayıldı. Hepsi yaklaşık 18 saat.
 
+## Günün görevleri (#26)
+
+Günde üç görev, her biri 150 ₺, üçü birden bitince 250 ₺ daha: günde en çok 700 ₺. Oyunun ya da yarışın kendi ödülü ayrıca verilir. Kampüs hayatı işleriyle yaklaşık 15 dakikalık gelir.
+
 ## Parçalar (#21)
 
 Garaj yalnız Kampüs hayatı, Sandbox ve odalarda var; para yalnız Kampüs hayatı'nda istenir. Parça araba başına bir kez ödenir, söküp takmak ücretsizdir. Dakikalar Kampüs hayatı işlerinin geliriyle (saatte 2.850 ₺).

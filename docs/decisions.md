@@ -890,3 +890,13 @@ Görev planında yazmayan her karar buraya girer. Yeni kayıt **en alta** ekleni
 - **Karar:** Revağın içine, fotoğrafta görünmeyen iki kot arasına merdiven kondu.
 - **Karar:** "FENS" yazısı gerçek binada yok, oyunda bulunabilsin diye kaldı.
 - **Etkisi:** N5 (#72), N6 (#73), N15 (#82), M3 (#31); `blender/fens.blend`, `tools/build-map.py` (`fensKot`), `src/world/ground.js` (`TAS`), harita dosyaları
+
+## 2026-12-28 · Her gün üç görev: bir mini oyun, bir iş, bir yarış (#26)
+- **Kim:** Claude, onaysız; işi #26 istedi, nasılı açıktı
+- **Karar:** Görevler tarihten türer, sunucu yok. O gün herkeste aynıdır, bir gruptaki görevler bitmeden aynısı yeniden gelmez. Gün gece yarısı (Türkiye saati) değişir.
+- **Karar:** Üç grup seçildi, çünkü oyuncuyu her gün başka bir şeye götürüyor: hep yarışan bir mini oyun, hep mini oyun oynayan bir yarış görüyor.
+- **Karar:** Her biri 150 ₺, üçü birden 250 ₺ daha. Günlük seri (üst üste gün sayma) yok: bir gün oynamayan bir şey kaybetmesin.
+- **Karar:** Oyun görevi alınmadan da sayılır. Oyuncu oyunu geçtikten sonra listede görüp yeniden oynamak zorunda kalmasın.
+- **Karar:** Yalnız Kampüs hayatı'nda. O mod yayında kilitli olduğu için oyuncular şimdilik görmez.
+- **Karar:** Görev motoruna "mini oyunu geç" adımı (`oyun`) eklendi. Ana hikâye de kullanabilir.
+- **Etkisi:** G6 (#26), G5 (#25); `src/gorev/gunluk.js` (yeni), `src/gorev/motor.js`, `src/gorev/liste.js`, `src/gorev/oyunda.js`, `src/gorev/defter.js`, `src/gorev/calisan.js`, `src/denge.js` (`GUNLUK`), `src/hafta.js`, `src/game/mesaj.js`, `src/game/minigames.js`
