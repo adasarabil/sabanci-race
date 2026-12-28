@@ -943,3 +943,16 @@ Görev planında yazmayan her karar buraya girer. Yeni kayıt **en alta** ekleni
 - **Karar:** Ana salonun arka duvarı 3,2 m öne alındı. Saha ve tribün yerinde, çatı bu yüzden daha az uzadı.
 - **Karar:** Eski spor salonu iki katlı bina yerine fotoğraftaki sac hangar oldu, adı aynı kaldı.
 - **Etkisi:** N14 (#81); `blender/spor-merkezi.blend`, `blender/kapali-tenis-kortu.blend`, `src/world/ic/spor-merkezi.js`, `src/world/landmarks.js`, `src/world/ground.js` (`TAS`), `tools/build-map.py` (`sporKot`), `public/m/yaya.z`, harita dosyaları
+
+## 2026-12-28 · A yurtlarının tabanı daraltıldı, dipleri düzlendi (#83)
+- **Kim:** Claude, onaysız; işi #83 istedi
+- **Karar:** Altı yurt tek ölçüden kuruldu, her birine döndürülerek ya da aynalanarak uygulandı.
+- **Neden:** Uyduda ve fotoğraflarda aynı kalıptan çıktıkları görülüyor.
+- **Karar:** Haritada 13-15 m çizilen kollar 9,7 m oldu, avlular genişledi.
+- **Neden:** Fotoğraftan ve uydudan ölçülen en 9,7 m; haritadaki çizim eğik uydu görüntüsünden fazla geniş çıkmış.
+- **Karar:** Duvar diplerindeki zemin düzlendi, yurtların arasındaki dar geçitler olduğu gibi bırakıldı.
+- **Neden:** Geçitler de düzlenince yollar yana yatıyordu.
+- **Karar:** A5'in kuzeyindeki ve batısındaki iki kısa basamak dizisi kalktı, yerlerinde yokuş var.
+- **Neden:** Düzlenen zeminde yürüyeni durduran 30-50 cm'lik eşikler bırakıyorlardı.
+- **Karar:** Avluya bakan cephelerin fotoğrafı bulunamadı, pencereleri dış cepheden türetildi.
+- **Etkisi:** N16 (#83); `blender/yurt-a1.blend` - `yurt-a6.blend`, `tools/build-map.py` (`YURTL`, `yurtLKot`), `public/m/yaya.z`, harita dosyaları
