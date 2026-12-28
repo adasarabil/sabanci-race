@@ -966,3 +966,13 @@ Görev planında yazmayan her karar buraya girer. Yeni kayıt **en alta** ekleni
 - **Karar:** Duvar dipleri A yurtlarındaki gibi düzlendi. B1, B6, B8 ve B9'da bu düzlük kol boyunca metrede 2,5-8 cm eğimli.
 - **Neden:** Yurtlar yamaçta; dibi tam düz yapınca yanlarından geçen yollar yana yatıyordu.
 - **Etkisi:** N17 (#84); `blender/yurt-b1.blend`, `yurt-b6.blend` - `yurt-b11.blend`, `tools/build-map.py` (`YURTB`, `yurtLKot`), `public/m/yaya.z`, harita dosyaları
+
+## 2026-12-28 · Tuğla yurtlar B3 ve B4: üç kat, altı açık geçitler
+- **Kim:** Claude, onaysız; işi #85 istedi
+- **Karar:** B3 ve B4 dört yerine üç katlı kuruldu: iki kat tuğla, bir kat beyaz sıva.
+- **Neden:** Görev kat sayısını yerinde bakmaya bırakmıştı; Street View'da iki yurdun bütün yüzlerinde üç pencere sırası görünüyor.
+- **Karar:** B3-B4, B3-D1 ve B4-D1 geçitleri B3 ile B4'ün dosyasında duruyor ve haritadaki tabana girmiyor; altlarından yürünüyor. Yaya izleri merdiven kulesinin yanından geçiyor.
+- **Neden:** Gerçekte de altları açık, yaya yolu oradan geçiyor.
+- **Karar:** B4'ün kuzey girişindeki üç basamak kaldırıldı, B4'ün kuzeydoğusundan geçen yol 1-4 m dışarı alındı.
+- **Neden:** Yurdun dibi düzlenince basamaklar havada kaldı; OSM yolu duvarın dibine çizmiş.
+- **Etkisi:** N18 (#85); `blender/yurt-b3.blend`, `blender/yurt-b4.blend`, `tools/build-map.py` (`YURTT`, `yurtLKot`), `public/m/yaya.z`, harita dosyaları

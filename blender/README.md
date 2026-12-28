@@ -10,7 +10,7 @@ Kampüsteki 83 yapının Blender modeli, her biri ayrı dosyada ve yalnızca alt
 
 - `Bina`: düzenlenecek koleksiyon. Ana gövde, ona bağlı pencere, kapı ve sütun parçaları.
 - `Zemin (dokunma)`: yalnız görmek için, seçilemez ve oyuna gitmez.
-- Blender 5.2 ile kaydedildi (`coffy`, `bilgi-merkezi`, `sl`, `rektorluk`, `ana-giris` düz yurt (N9), A yurdu (N16) ve köşeli B yurdu (N17) dosyaları 5.3 ile), aynı ya da yeni sürümle aç. Bina ekranda yoksa **Home** tuşuna bas.
+- Blender 5.2 ile kaydedildi (`coffy`, `bilgi-merkezi`, `sl`, `rektorluk`, `ana-giris` düz yurt (N9), A yurdu (N16), köşeli B yurdu (N17) ve tuğla yurt (N18) dosyaları 5.3 ile), aynı ya da yeni sürümle aç. Bina ekranda yoksa **Home** tuşuna bas.
 
 ## Bozulmaması gerekenler
 
@@ -118,7 +118,7 @@ Dayanağı (N2, MacBook Air M2, "Hızlı"): ekrana giren her 100 bin üçgen kar
 | N15 [#82](https://github.com/kutluhangok/sabanci-race/issues/82) | `catili-yol-fass-fens`, `catili-yol-fens-universite-merkezi`, `catili-yol-fman-sinema`, `catili-yol-rektorluk-sl`, `catili-yol-sl-fman` | 1.450, 1.214, 1.214, 1.446, 1.450 |
 | N16 [#83](https://github.com/kutluhangok/sabanci-race/issues/83) | `yurt-a1`, `yurt-a2`, `yurt-a3`, `yurt-a4`, `yurt-a5`, `yurt-a6` | 3.800, 3.800, 3.752, 3.800, 3.826, 3.800 |
 | N17 [#84](https://github.com/kutluhangok/sabanci-race/issues/84) | `yurt-b1`, `yurt-b6`, `yurt-b7`, `yurt-b8`, `yurt-b9`, `yurt-b10`, `yurt-b11` | 4.363, 4.411, 4.395, 4.347, 4.393, 4.347, 4.411 |
-| N18 [#85](https://github.com/kutluhangok/sabanci-race/issues/85) | `yurt-b3`, `yurt-b4` | 20.840, 22.876 |
+| N18 [#85](https://github.com/kutluhangok/sabanci-race/issues/85) | `yurt-b3`, `yurt-b4` | 5.083, 4.161 |
 | N19 [#86](https://github.com/kutluhangok/sabanci-race/issues/86) | `yurt-d1`, `yurt-d1-2` | 10.593, 10.291 |
 | N20 [#87](https://github.com/kutluhangok/sabanci-race/issues/87) | `lojman-1`, `lojman-2`, `lojman-3`, `lojman-4`, `lojman-5`, `lojman-6` | 16.918, 16.484, 26.568, 26.376, 12.994, 10.698 |
 | N21 [#88](https://github.com/kutluhangok/sabanci-race/issues/88) | `yurt-b13`, `lojman-h` | 12.254, 11.016 |
