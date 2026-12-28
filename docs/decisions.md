@@ -890,3 +890,12 @@ Görev planında yazmayan her karar buraya girer. Yeni kayıt **en alta** ekleni
 - **Karar:** Revağın içine, fotoğrafta görünmeyen iki kot arasına merdiven kondu.
 - **Karar:** "FENS" yazısı gerçek binada yok, oyunda bulunabilsin diye kaldı.
 - **Etkisi:** N5 (#72), N6 (#73), N15 (#82), M3 (#31); `blender/fens.blend`, `tools/build-map.py` (`fensKot`), `src/world/ground.js` (`TAS`), harita dosyaları
+
+## 2026-12-28 · Bisiklet ve kaykay (#42)
+- **Kim:** Kampüste bulunmaları ve 1. sınıfta kullanılmaları Batu'nun kararı; aşağıdakiler Claude, onaysız
+- **Karar:** On durak var, her birinde bir bisiklet ve bir kaykay: başlangıç yerleri ile Yurtlar, Göbek, Çeşmeli meydan ve Spor Merkezi. Para ve kilit yok, gezintinin her modunda var.
+- **Karar:** Hız: bisiklet 5,4 (Shift 7,8), kaykay 4,6 (Shift 6,6) m/sn; koşu 5,6. Çimde bisiklet yarıya, kaykay dörtte bire iner. Yokuş çıkarken yavaşlar, inerken hızlanır.
+- **Karar:** E biner, F iner. Sürerken bir şeyin yanında E'ye basınca önce inilir, sonra o iş yapılır. Binaya girilmez, merdiven çıkılmaz, zıplanmaz.
+- **Karar:** Bırakılan araç yerinde kalır. 60 saniye sahipsiz ve oyuncudan 70 metreden uzaksa durağına döner.
+- **Karar:** Park etmiş araçlar her oyuncunun kendi ekranındadır, sürülenler herkeste görünür. İki arkadaş aynı duraktaki aynı bisiklete binebilir. Ağ iletisi değişmedi, eski sürümdeki arkadaş bisikletliyi oturur, kaykaycıyı ayakta görür.
+- **Etkisi:** Z4 (#42), G5; kurye süreleri bisiklete göre henüz ayarlanmadı; `src/karakter/binek.js`, `src/karakter/binek-durus.js`, `src/world/binek-model.js`, `src/game/binek.js` (yeni), `src/karakter/walk.js`, `src/world/durus.js` (33-35), `src/game/multi.js`, `src/game/onfoot.js`, `src/game/roam.js`, `src/game/hud.js`

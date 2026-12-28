@@ -288,6 +288,14 @@ console.log('Para ve arabalar');
     s.set('atm',PLAKA);ok(tak(s,'kalos',ilk,true)===PLAKA&&atm(s)===0&&/plaka/.test(s.get('hesap')[0][0]),'plaka','garajda paralı');
     s.set('tune_jetta',encode(t({e:2,w:2})));ok(tak(s,'jetta',t({e:2,w:2,c:0}))===0&&tak(s,'jetta',none())===0&&tak(s,'jetta',t({e:2}))===0,'eskiden takılan parça','oyuncunundur, sökse de para istemez');
     s.mod('sandbox');ok(tak(s,'kalos',t({e:2,n:1}),true)===0&&s.get('alinan_kalos',null)===null,'Sandbox','parça ve plaka ücretsiz');s.mod('oda-abc');ok(hesapla(s,'kalos',t({e:2})).top===0,'oda','parçalar ücretsiz')}
+  {// bisiklet ve kaykay: sürüş saf hesaptır
+    const {TUR,BASAMAK,kadans,sur}=await import('../src/karakter/binek.js'),git=(tur,k,m,e,sn,b={})=>{b={tur,v:0,a:0,...b};for(let i=0;i<sn*60;i++)sur(b,k,m,e,1/60);return b},w={f:1},yakin=(a,b)=>Math.abs(a-b)<.05;
+    for(const t in TUR){const T=TUR[t],duz=git(t,w,0,0,8).v,kos=git(t,{f:1,run:1},0,0,12).v,cim=git(t,w,2,0,8).v,cik=git(t,w,0,.08,10).v,in_=git(t,{},0,-.08,12,{v:1}).v,dur=git(t,{f:-1},0,0,2.5,{v:T.v[1]}).v;
+      ok(yakin(duz,T.v[0])&&yakin(kos,T.v[1])&&kos>5.6&&yakin(cim,T.v[0]*T.cim)&&cik>duz*.6&&cik<duz*.9&&in_>1&&in_<=T.ust&&dur===0,T.ad,`düzde ${duz.toFixed(1)}, hızlı ${kos.toFixed(1)}, çimde ${cim.toFixed(1)}, %8 çıkışta ${cik.toFixed(1)}, inişte ${in_.toFixed(1)} m/sn; fren durdurur`)}
+    const sag=git('bisiklet',{f:1,s:1},0,0,.5,{v:5}),yavas=git('bisiklet',{f:1,s:1},0,0,.5,{v:2}),geri=git('kaykay',{f:-1},0,0,3),it=git('kaykay',w,0,0,.5),kay=git('kaykay',w,0,0,8);
+    ok(sag.a>0&&yavas.a>sag.a&&geri.v===0&&it.it&&!kay.it&&BASAMAK<.35&&kadans(0)===0&&kadans(7.8)<1.8,'binek dönüşü','D sağa döner, hızlıyken geniş döner, geri gidilmez, kaykay hızlanırken itilir sonra kayar');
+    const {DURUS,SURER}=await import('../src/karakter/anim.js'),{A,YEDEK}=await import('../src/world/durus.js');await import('../src/karakter/binek-durus.js');
+    ok([A.BISIKLET,A.KAYKAY,A.ITIS].every(a=>{const X=new Float32Array(48);if(!DURUS[a]||!SURER.has(a)||YEDEK[a]===undefined)return false;for(let i=0;i<40;i++){DURUS[a](X,i*.05,0,{ph:i*.03,yat:.1,v:6},{sc:.95+i*.002});if(X.some(v=>!Number.isFinite(v)))return false}return true}),'binek duruşları','üçü de tanımlı, eski sürümde karşılığı var, her anda sayı')}
   {const s=ac('yaris'),a=TEKRAR.concat(.4).map(()=>kazan(s,'x','a',1000));ok(a.join()==='1000,850,700,550,400,400'&&kazan(s,'x','b',1000)===1000&&kazan(s,'x','a',1000)===1000&&s.get('atm')===PARA0+5900,'aynı iş üst üste','giderek az verir, başka iş yapınca düzelir')}
   ok(yarisOdul(4000,1,1)===400&&yarisOdul(4000,4,1)===80&&yarisOdul(4000,1,2)===540&&dersOdul(59)===0&&dersOdul(100,true)===330&&HAFTA[0]>yarisOdul(6200,1,2),'ödüller','yola, sıraya ve zorluğa göre');
   ok(madalya(R[0],500)===0&&madalya(R[0],SURE[R[0]][0])===1&&madalya(R[0],10)===3&&madalyaOdul(0,3)===MADALYA.reduce((a,b)=>a+b)&&madalyaOdul(3,3)===0,'madalyalar','altını doğrudan alan aradakileri de alır');
